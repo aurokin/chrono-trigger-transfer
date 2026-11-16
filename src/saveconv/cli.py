@@ -18,7 +18,6 @@ from typing import Any, Literal, cast
 
 from saveconv.cli_continue import build_parser as build_continue_parser
 from saveconv.cli_identity import report_input_identity, selected_identity_warnings
-from saveconv.cli_parser import add_resolution_args as add_resolution_args
 from saveconv.cli_parser import build_parser as _build_parser
 from saveconv.cli_player import (
     PLAYER_COMMANDS,
@@ -44,22 +43,13 @@ from saveconv.core.fixtures import (
     validate_fixture_manifest,
 )
 from saveconv.core.paths import validate_distinct_paths as _validate_distinct_paths
-from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan, error_summary
+from saveconv.core.plans.conversion_plan import ConversionPlan, error_summary
 from saveconv.core.plans.report import ConversionReport, FileProvenance
-from saveconv.core.policies.decisions import (
-    DecisionOverride,
-    load_decision_bundle,
-    parse_cli_decision,
-)
 from saveconv.core.policies.mismatch_policy import (
-    AmbiguousBehavior,
     ConversionPolicy,
     LossyBehavior,
-    PolicyMode,
     SidecarMode,
     compatible_policy,
-    permissive_policy,
-    strict_policy,
 )
 from saveconv.core.sidecars.document import SidecarStory
 from saveconv.games.chrono_trigger.adapters.ds_analysis import (
@@ -100,59 +90,16 @@ _FORWARD_SPEC = SnesToDsDirectionSpec()
 _REVERSE_SPEC = DsToSnesDirectionSpec()
 
 
-def _base_policy_from_name(name: str) -> ConversionPolicy:
-    if name == PolicyMode.STRICT.value:
-        return strict_policy()
-    if name == PolicyMode.PERMISSIVE.value:
-        return permissive_policy()
-    return compatible_policy()
-
-
 def build_policy_from_args(args: argparse.Namespace) -> ConversionPolicy:
-    """Build one conversion policy from parsed CLI arguments."""
-
-    if getattr(args, "positional_surface", False):
-        mode = SidecarMode.REQUIRED if args.strict else SidecarMode.AUTO
-        return replace(
-            compatible_policy(),
-            sidecar=SidecarMode.OFF if args.no_restoration_file else mode,
-            on_lossy=LossyBehavior.FAIL
-            if args.strict and args.no_restoration_file
-            else LossyBehavior.WARN,
-        )
-    policy = _base_policy_from_name(getattr(args, "policy", PolicyMode.COMPATIBLE.value))
+    """Use restoration support to enforce the player's strict-loss preference."""
+    mode = SidecarMode.REQUIRED if args.strict else SidecarMode.AUTO
     return replace(
-        policy,
-        on_ambiguous=(
-            policy.on_ambiguous
-            if getattr(args, "on_ambiguous", None) is None
-            else AmbiguousBehavior(args.on_ambiguous)
-        ),
-        on_lossy=(
-            policy.on_lossy
-            if getattr(args, "on_lossy", None) is None
-            else LossyBehavior(args.on_lossy)
-        ),
-        sidecar=(
-            policy.sidecar if getattr(args, "sidecar", None) is None else SidecarMode(args.sidecar)
-        ),
-        interactive=bool(getattr(args, "interactive", False)),
+        compatible_policy(),
+        sidecar=SidecarMode.OFF if args.no_restoration_file else mode,
+        on_lossy=LossyBehavior.FAIL
+        if args.strict and args.no_restoration_file
+        else LossyBehavior.WARN,
     )
-
-
-def load_decision_inputs_from_args(
-    args: argparse.Namespace,
-) -> tuple[tuple[AppliedDecision, ...], tuple[DecisionOverride, ...]]:
-    """Load file-based and direct CLI decision inputs from parsed args."""
-
-    file_decisions: tuple[AppliedDecision, ...] = ()
-    decisions_file = getattr(args, "decisions_file", None)
-    if decisions_file is not None:
-        file_decisions = load_decision_bundle(Path(decisions_file))
-    cli_decisions = tuple(
-        parse_cli_decision(value) for value in getattr(args, "decision", []) or []
-    )
-    return file_decisions, cli_decisions
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -161,9 +108,6 @@ def build_parser() -> argparse.ArgumentParser:
     return _build_parser(
         {
             "run_steam": run_steam,
-            "run_convert": run_snes_to_ds,
-            "run_snes_to_ds": run_snes_to_ds,
-            "run_ds_to_snes": run_ds_to_snes,
             "run_inspect_ds_raw": run_inspect_ds_raw,
             "run_snapshot_ds_raw": run_snapshot_ds_raw,
             "run_compare_ds_raw": run_compare_ds_raw,
@@ -180,21 +124,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _selected_output_wrapper(args: argparse.Namespace) -> Literal["match_input", "raw", "dsv"]:
-    if getattr(args, "out_format", None) is not None:
-        return cast(Literal["raw", "dsv"], args.out_format)
-    if args.output_raw:
-        return "raw"
-    if args.output_dsv:
-        return "dsv"
-    return "match_input"
-
-
-def _selected_input_wrapper_hint(args: argparse.Namespace) -> Literal["ds-raw", "ds-dsv"] | None:
-    if getattr(args, "template_raw", False):
-        return "ds-raw"
-    if getattr(args, "template_dsv", False):
-        return "ds-dsv"
-    return None
+    return cast(Literal["raw", "dsv"], args.out_format) if args.out_format else "match_input"
 
 
 @dataclass(frozen=True, slots=True)
@@ -302,7 +232,6 @@ def _finalize_execution_output(
     sidecar_paths: SidecarPaths,
     sidecar_input: SidecarInput,
     force: bool = False,
-    print_plan: bool = True,
     facts: dict[str, object] | None = None,
 ) -> int:
     dynamic_execution = cast(Any, execution)
@@ -327,11 +256,6 @@ def _finalize_execution_output(
             facts,
         )
         payload = _preview_result(payload, plan, report)
-        if report_path is not None:
-            pending_writes = _stage_pending_writes(((report_path, _json_bytes(payload)),))
-            _commit_staged_writes(pending_writes)
-        if print_plan:
-            print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
         errors = error_summary(plan)
         if errors is not None:
             # The real write would refuse; say why here too, with the same exit status.
@@ -345,7 +269,7 @@ def _finalize_execution_output(
         print(summary["text"], file=sys.stderr)
         return 0
     if output_path is None:
-        raise SaveconvError("--out is required unless --dry-run is used")
+        raise SaveconvError("--out is required unless --preview is used")
     if output_bytes is None:
         raise SaveconvError("conversion did not produce output bytes")
     report = replace(report, output_file=_file_provenance(output_path, output_bytes))
@@ -506,9 +430,6 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
     template_path = Path(args.ds_template)
     output_path = Path(args.out)
     report_path = Path(args.json_report) if args.json_report is not None else None
-    decisions_path = (
-        Path(args.decisions_file) if getattr(args, "decisions_file", None) is not None else None
-    )
     direction = SnesToDsDirection(
         snes_version=getattr(args, "snes_version", None) or "usa",
         ds_version=getattr(args, "ds_version", "usa"),
@@ -523,16 +444,13 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
         )
         collision_paths: list[tuple[str, Path]] = [
-            ("--snes", snes_path),
-            ("--ds-template", template_path),
+            ("SOURCE", snes_path),
+            ("DESTINATION", template_path),
         ]
-        if decisions_path is not None:
-            collision_paths.append(("--decisions-file", decisions_path))
         collision_paths.append(("--out", output_path))
         if report_path is not None:
-            collision_paths.append(("--json-report", report_path))
+            collision_paths.append(("--report", report_path))
         _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
-        file_decisions, cli_decisions = load_decision_inputs_from_args(args)
         source_bytes = snes_path.read_bytes()
         sidecar_input = load_sidecar_input(
             sidecar_paths,
@@ -555,10 +473,8 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             target_slot=args.ds_slot - 1,
             profile=profile,
             policy=policy,
-            supplied_decisions=file_decisions,
-            cli_overrides=cli_decisions,
             output_wrapper=_selected_output_wrapper(args),
-            input_wrapper_hint=_selected_input_wrapper_hint(args),
+            input_wrapper_hint=None,
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
             unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
@@ -593,7 +509,6 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             sidecar_paths=sidecar_paths,
             sidecar_input=sidecar_input,
             force=getattr(args, "force", False),
-            print_plan=getattr(args, "print_plan", False),
             facts=input_facts(
                 source_bytes,
                 template_bytes,
@@ -616,9 +531,6 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
     template_path = Path(args.snes_template)
     output_path = Path(args.out)
     report_path = Path(args.json_report) if args.json_report is not None else None
-    decisions_path = (
-        Path(args.decisions_file) if getattr(args, "decisions_file", None) is not None else None
-    )
     direction = DsToSnesDirection(snes_version=args.snes_version or "usa")
     policy = build_policy_from_args(args)
     try:
@@ -630,16 +542,13 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
         )
         collision_paths: list[tuple[str, Path]] = [
-            ("--ds", ds_path),
-            ("--snes-template", template_path),
+            ("SOURCE", ds_path),
+            ("DESTINATION", template_path),
         ]
-        if decisions_path is not None:
-            collision_paths.append(("--decisions-file", decisions_path))
         collision_paths.append(("--out", output_path))
         if report_path is not None:
-            collision_paths.append(("--json-report", report_path))
+            collision_paths.append(("--report", report_path))
         _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
-        file_decisions, cli_decisions = load_decision_inputs_from_args(args)
         source_bytes = ds_path.read_bytes()
         sidecar_input = load_sidecar_input(
             sidecar_paths,
@@ -662,8 +571,6 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             target_slot=args.snes_slot - 1,
             profile=profile,
             policy=policy,
-            supplied_decisions=file_decisions,
-            cli_overrides=cli_decisions,
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
             unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
@@ -698,7 +605,6 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             sidecar_paths=sidecar_paths,
             sidecar_input=sidecar_input,
             force=getattr(args, "force", False),
-            print_plan=getattr(args, "print_plan", False),
             facts=input_facts(
                 source_bytes,
                 template_bytes,
@@ -929,9 +835,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         arguments
         and arguments[0]
         in {
-            "convert",
-            "snes-to-ds",
-            "ds-to-snes",
             "ds-to-steam",
             "steam-to-ds",
             "inspect-ds-raw",

@@ -407,27 +407,24 @@ def _arguments(
     src, dst = source_format.removesuffix("-raw"), target_format.removesuffix("-raw")
     direction = f"{src}-to-{dst}"
     args = [
-        direction,
-        f"--{src}",
         str(source_path),
-        f"--{src}-slot",
-        str(source["slot"]),
-        f"--{dst}-template",
         str(target_path),
-        f"--{dst}-slot",
+        "--source-slot",
+        str(source["slot"]),
+        "--destination-slot",
         str(destination["slot"]),
         "--out",
         str(output),
-        "--json-report",
+        "--report",
         str(report),
     ]
     args += _version_arguments(source, destination, src, dst)
     if keep_story:
-        args += ["--target-profile", f"chrono_trigger.{dst}.default"]
+        args += ["--keep-destination-story"]
     if sidecar is not None:
         sidecar_path = root / "restoration.json"
         sidecar_path.write_bytes(bytes(sidecar["bytes"]))
-        args += ["--sidecar-in", str(sidecar_path)]
+        args += ["--restoration-file", str(sidecar_path)]
     return args, output, report, direction
 
 
@@ -535,7 +532,7 @@ def convert(
     """Run the normal CLI conversion in an isolated directory and return downloads.
 
     An uploaded sidecar is explicit: unreadable or mismatched files refuse, just as
-    ``--sidecar-in`` does. Browsers cannot discover neighboring files on the host disk.
+    ``--restoration-file`` does. Browsers cannot discover neighboring files on the host disk.
     """
 
     stderr = io.StringIO()
@@ -557,7 +554,7 @@ def convert(
             if code:
                 raise SaveconvError(stderr.getvalue().strip())
             report = cast(dict[str, object], json.loads(report_path.read_bytes()))
-            restoration = output.with_name(output.name + ".saveconv.sidecar.json")
+            restoration = output.with_name(output.name + ".restoration.json")
             summary = cast(
                 dict[str, object], cast(dict[str, object], report["technical"])["playerSummary"]
             )
@@ -567,9 +564,9 @@ def convert(
                 False
                 if unlockNewGamePlus
                 else completion_hint(
-                    Path(args[2]),
+                    Path(args[0]),
                     source["slot"],
-                    Path(args[6]),
+                    Path(args[1]),
                     (source if direction == "snes-to-ds" else destination).get("version", "usa"),
                 )
             )
@@ -611,7 +608,9 @@ def convert(
                 filename=_name(sidecar["filename"]),
                 reason=restoration_reason(detail),
                 detail=(
-                    detail.split("cannot be used:")[-1].split("; choose --sidecar-in")[0].strip()
+                    detail.split("cannot be used:")[-1]
+                    .split("; choose --restoration-file")[0]
+                    .strip()
                 ),
                 error=f"The restoration file '{_name(sidecar['filename'])}' could not "
                 f"be used. {restoration_reason(detail)}",

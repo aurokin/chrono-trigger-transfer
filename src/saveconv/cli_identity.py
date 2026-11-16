@@ -21,17 +21,11 @@ def selected_identity_warnings(
             return ()
         ir = adapter.extract_ir(save, slot)
     else:
-        # Match forward-template normalization, including raw cookie false positives.
+        # Normalize wrappers; conversion callers have already admitted the selected slot.
         if classify_dsv_candidate(raw) == "valid_dsv":
             raw = DsDsvAdapter().unwrap(raw)
         ds_adapter = ds.DsSaveAdapter()
         save = ds_adapter.parse(raw)
-        data = save.slots[slot].data
-        if (
-            not any(data)
-            or data[ds.SLOT_MARKER_OFFSET : ds.RECORD_LENGTH_OFFSET] == ds.UNUSED_SLOT_MARKER_BYTES
-        ):
-            return ()
         ir = ds_adapter.extract_ir(save, slot)
     warnings = tuple(
         warning.replace(

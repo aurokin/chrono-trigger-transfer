@@ -72,11 +72,7 @@ def _version(args: argparse.Namespace, path: Path, slot: int, role: str) -> None
     from saveconv.games.chrono_trigger.adapters import snes
 
     save = snes.SnesSaveAdapter().parse(path.read_bytes())
-    if save.checksum_status.expected[slot - 1] != save.checksum_status.actual[slot - 1]:
-        return
     data = save.slots[slot - 1].data
-    if snes.is_empty_slot(data):
-        return
     readable = [
         v
         for v in ("usa", "japan")
@@ -101,22 +97,10 @@ def _version(args: argparse.Namespace, path: Path, slot: int, role: str) -> None
 
 def prepare(args: argparse.Namespace) -> None:
     """Resolve direction, valid-slot defaults, output name and readable SNES encoding."""
-    auto = args.command == "convert"
-    if auto:
-        source, destination = Path(args.source), Path(args.destination)
-    elif args.command == "snes-to-ds":
-        source, destination = Path(args.snes), Path(args.ds_template)
-    else:
-        source, destination = Path(args.ds), Path(args.snes_template)
+    source, destination = Path(args.source), Path(args.destination)
     forward = len(source.read_bytes()) == 0x2000
     command = "snes-to-ds" if forward else "ds-to-snes"
-    if not auto and args.command != command:
-        _inspect(source, args.snes_version or "usa", "source")
-        platform = "SNES" if forward else "DS"
-        raise SaveconvError(f"This looks like a {platform} save; use {command}.")
-    source_slot, destination_slot = _resolve_slots(args, source, destination, forward, auto)
-    if not forward:
-        _validate_ds_source(source)
+    source_slot, destination_slot = _resolve_slots(args, source, destination)
     args.snes_slot, args.ds_slot = (
         (source_slot, destination_slot) if forward else (destination_slot, source_slot)
     )
@@ -129,37 +113,23 @@ def prepare(args: argparse.Namespace) -> None:
         "source" if forward else "destination",
     )
     _finish_defaults(args, source, destination, source_slot, forward)
-    if auto:
-        args.command = command
-        print(f"Detected direction: {command}.", file=sys.stderr)
+    args.command = command
+    print(f"Detected direction: {command}.", file=sys.stderr)
 
 
 def _resolve_slots(
     args: argparse.Namespace,
     source: Path,
     destination: Path,
-    forward: bool,
-    auto: bool,
 ) -> tuple[int, int]:
-    source_flag, destination_flag = (
-        ("--snes-slot", "--ds-slot") if forward else ("--ds-slot", "--snes-slot")
+    source_info = _inspect(source, args.snes_version or "usa", "source")
+    destination_info = _inspect(destination, args.snes_version or "usa", "destination")
+    if source_info["platform"] == destination_info["platform"]:
+        raise SaveconvError("Choose a SNES save and a DS save to continue on.")
+    return (
+        _slot(source_info, args.source_slot, "source", "--source-slot"),
+        _slot(destination_info, args.destination_slot, "destination", "--destination-slot"),
     )
-    source_slot = args.source_slot if auto else getattr(args, source_flag[2:].replace("-", "_"))
-    destination_slot = (
-        args.destination_slot if auto else getattr(args, destination_flag[2:].replace("-", "_"))
-    )
-    if auto:
-        source_flag, destination_flag = "--source-slot", "--destination-slot"
-    if auto or source_slot is None or destination_slot is None:
-        source_info = _inspect(source, args.snes_version or "usa", "source")
-        destination_info = _inspect(destination, args.snes_version or "usa", "destination")
-        if source_info["platform"] == destination_info["platform"]:
-            raise SaveconvError("Choose a SNES save and a DS save to continue on.")
-        source_slot = _slot(source_info, source_slot, "source", source_flag)
-        destination_slot = _slot(
-            destination_info, destination_slot, "destination", destination_flag
-        )
-    return source_slot, destination_slot
 
 
 def _finish_defaults(
@@ -195,20 +165,6 @@ def require_fresh(paths: list[Path | None], force: bool) -> None:
             )
 
 
-def _validate_ds_source(source: Path) -> None:
-    from saveconv.games.chrono_trigger.adapters.ds_dsv import (
-        DsDsvAdapter,
-        classify_dsv_candidate,
-    )
-
-    raw = source.read_bytes()
-    candidate = classify_dsv_candidate(raw)
-    if candidate == "valid_dsv":
-        DsDsvAdapter().unwrap(raw)
-    elif candidate == "ambiguous_dsv_candidate" or source.suffix.lower() == ".dsv":
-        raise SaveconvError("The DeSmuME wrapper is malformed. Export a raw save first.")
-
-
 def print_output_kind(report: ConversionReport, output: bytes, path: Path) -> None:
     if report.meta.target_format != "ds-raw" or len(output) < 0x8000:
         return
@@ -219,11 +175,9 @@ def print_output_kind(report: ConversionReport, output: bytes, path: Path) -> No
 
 
 def completion_hint(source: Path, slot: int, destination: Path, version: str) -> str | None:
-    try:
-        source_info = _inspect(source, version, "source")
-        destination_info = _inspect(destination, version, "destination")
-    except SaveconvError:
-        return None
+    # Both callers have already inspected the selected inputs.
+    source_info = _inspect(source, version, "source")
+    destination_info = _inspect(destination, version, "destination")
     selected = cast(list[dict[str, object]], source_info["slots"])[slot - 1]
     if selected.get("completionProven") and not destination_info["titleNewGamePlusUnlocked"]:
         return (
@@ -247,13 +201,6 @@ def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> No
     source_data = (
         snes.SnesSaveAdapter().parse(source.read_bytes()).slots[cast(int, args.snes_slot) - 1].data
     )
-    if (
-        snes.is_empty_slot(source_data)
-        or not any(data)
-        or (data[ds.SLOT_MARKER_OFFSET : ds.RECORD_LENGTH_OFFSET] == ds.UNUSED_SLOT_MARKER_BYTES)
-    ):
-        args.ds_version = "usa"
-        return
     names = snes.decode_slot_names(source_data, version=args.snes_version or "usa")
     if (
         language != 0

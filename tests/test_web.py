@@ -265,29 +265,25 @@ def test_convert_matches_cli_and_return_sidecar(
     result = web.convert(source, target, keepDestinationStory=keep_story)
     assert result["ok"] is True, result
     _assert_public_result(result)
-    src_platform, dst_platform = src.removesuffix("-raw"), dst.removesuffix("-raw")
     source_path, target_path = tmp_path / "source", tmp_path / "destination"
     source_path.write_bytes(bytes(source["bytes"]))
     target_path.write_bytes(bytes(target["bytes"]))
     output = tmp_path / "continued"
     report_path = tmp_path / "report.json"
     args = [
-        f"{src_platform}-to-{dst_platform}",
-        f"--{src_platform}",
         str(source_path),
-        f"--{src_platform}-slot",
-        "1",
-        f"--{dst_platform}-template",
         str(target_path),
-        f"--{dst_platform}-slot",
+        "--source-slot",
+        "1",
+        "--destination-slot",
         "3",
         "--out",
         str(output),
-        "--json-report",
+        "--report",
         str(report_path),
     ]
     if keep_story:
-        args += ["--target-profile", f"chrono_trigger.{dst_platform}.default"]
+        args += ["--keep-destination-story"]
     assert main(args) == 0
     assert bytes(_artifact(result, "output")["bytes"]) == output.read_bytes()
     assert target["bytes"] == before
@@ -321,22 +317,19 @@ def test_convert_matches_cli_and_return_sidecar(
         sidecar_path.write_bytes(bytes(sidecar["bytes"]))
         back_path = tmp_path / "returned"
         back_args = [
-            f"{dst_platform}-to-{src_platform}",
-            f"--{dst_platform}",
             str(played_path),
-            f"--{dst_platform}-slot",
-            "3",
-            f"--{src_platform}-template",
             str(source_path),
-            f"--{src_platform}-slot",
+            "--source-slot",
+            "3",
+            "--destination-slot",
             "1",
             "--out",
             str(back_path),
-            "--sidecar-in",
+            "--restoration-file",
             str(sidecar_path),
         ]
         if keep_story:
-            back_args += ["--target-profile", f"chrono_trigger.{src_platform}.default"]
+            back_args += ["--keep-destination-story"]
         assert main(back_args) == 0
         assert bytes(_artifact(back, "output")["bytes"]) == back_path.read_bytes()
     transferred = cast(list[str], summary["transferred"])
@@ -625,21 +618,17 @@ def test_title_unlock_report_and_cli_parity(tmp_path: Path, fmt: StoryFormat, mo
         dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"]))["technical"]
     )
     _assert_title_outcome(mode, report, unlock, summary)
-    src, dst = fmt.removesuffix("-raw"), target_format.removesuffix("-raw")
     source_path, target_path, output = (tmp_path / name for name in ("source", "target", "output"))
     source_path.write_bytes(bytes(source["bytes"]))
     target_path.write_bytes(bytes(target["bytes"]))
     assert (
         main(
             [
-                f"{src}-to-{dst}",
-                f"--{src}",
                 str(source_path),
-                f"--{src}-slot",
-                "1",
-                f"--{dst}-template",
                 str(target_path),
-                f"--{dst}-slot",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "1",
                 "--out",
                 str(output),
@@ -821,14 +810,11 @@ def test_wrong_destination_version_refuses_and_correct_choice_converts(
     cli_source.write_bytes(bytes(source["bytes"]))
     cli_target.write_bytes(original)
     args = [
-        "ds-to-snes",
-        "--ds",
         str(cli_source),
-        "--ds-slot",
-        "1",
-        "--snes-template",
         str(cli_target),
-        "--snes-slot",
+        "--source-slot",
+        "1",
+        "--destination-slot",
         "3",
         "--snes-version",
         "japan",
@@ -836,7 +822,7 @@ def test_wrong_destination_version_refuses_and_correct_choice_converts(
         str(cli_output),
     ]
     if keep_story:
-        args += ["--target-profile", "chrono_trigger.snes.default"]
+        args += ["--keep-destination-story"]
     assert main(args) == 0
     assert cli_output.read_bytes() == output
 

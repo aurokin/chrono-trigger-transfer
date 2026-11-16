@@ -552,22 +552,18 @@ def test_main_ds_to_snes_writes_output_and_report(
     assert (
         main(
             [
-                "ds-to-snes",
+                str(raw_path),
+                str(template_path),
                 "--snes-version",
                 "usa",
-                "--target-profile",
-                "chrono_trigger.snes.default",
-                "--ds",
-                str(raw_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
                 "1",
-                "--snes-template",
-                str(template_path),
-                "--snes-slot",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -610,47 +606,36 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
     assert (
         main(
             [
-                "ds-to-snes",
+                str(raw_path),
+                str(template_path),
                 "--snes-version",
                 "usa",
-                "--target-profile",
-                "chrono_trigger.snes.default",
-                "--ds",
-                str(raw_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
                 "1",
-                "--snes-template",
-                str(template_path),
-                "--snes-slot",
+                "--destination-slot",
                 "1",
-                "--dry-run",
-                "--print-plan",
-                "--decisions-file",
-                str(decisions_path),
-                "--json-report",
+                "--preview",
+                "--report",
                 str(report_path),
             ]
         )
         == 0
     )
-    plan = json.loads(capsys.readouterr().out)
-    assert plan["meta"]["target_profile"] == "chrono_trigger.snes.default"
+    assert capsys.readouterr().out == ""
+    assert not report_path.exists()
 
     assert (
         main(
             [
-                "ds-to-snes",
+                str(raw_path),
+                str(template_path),
                 "--snes-version",
                 "usa",
-                "--target-profile",
-                "chrono_trigger.snes.default",
-                "--ds",
-                str(raw_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
                 "1",
-                "--snes-template",
-                str(template_path),
-                "--snes-slot",
+                "--destination-slot",
                 "1",
             ]
         )
@@ -661,21 +646,16 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
     assert (
         main(
             [
-                "ds-to-snes",
+                str(raw_path),
+                str(raw_path),
                 "--snes-version",
                 "usa",
-                "--target-profile",
-                "chrono_trigger.snes.default",
-                "--ds",
-                str(raw_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
                 "1",
-                "--snes-template",
-                str(raw_path),
-                "--snes-slot",
+                "--destination-slot",
                 "1",
-                "--dry-run",
-                "--print-plan",
+                "--preview",
             ]
         )
         == 2
@@ -702,16 +682,12 @@ def test_main_ds_to_snes_returns_error_when_finalize_fails(
     assert (
         main(
             [
-                "ds-to-snes",
-                "--target-profile",
-                "chrono_trigger.snes.default",
-                "--ds",
                 str(raw_path),
-                "--ds-slot",
-                "1",
-                "--snes-template",
                 str(template_path),
-                "--snes-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "1",
                 "--out",
                 str(out_path),
@@ -1757,38 +1733,36 @@ def test_empty_slot_refusal_names_role_slot_and_recovery(
     raw[start : start + slot_size] = empty
     empty_path.write_bytes(raw)
     reverse = (platform == "DS") == (role == "source")
-    source_flag, template_flag = (
-        ("--ds", "--snes-template") if reverse else ("--snes", "--ds-template")
-    )
     out_path, report_path = tmp_path / "out.save", tmp_path / "report.json"
     args = [
-        "ds-to-snes" if reverse else "snes-to-ds",
-        source_flag,
         str(ds_path if reverse else snes_path),
-        template_flag,
         str(snes_path if reverse else ds_path),
-        "--ds-slot",
-        str(slot_number if platform == "DS" else 1),
-        "--snes-slot",
-        str(slot_number if platform == "SNES" else 1),
+        "--source-slot",
+        str(slot_number if role == "source" else 1),
+        "--destination-slot",
+        str(slot_number if role == "destination" else 1),
         "--out",
         str(out_path),
-        "--json-report",
+        "--report",
         str(report_path),
     ]
-    assert main(args + (["--dry-run"] if dry_run else [])) == 2
+    assert main(args + (["--preview"] if dry_run else [])) == 2
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == (
-        f"error: selected {platform} {role} slot {slot_number} is empty/unused; "
-        "choose a populated slot, or create a save in that slot in the game first "
-        "The selected slot is empty. Choose a slot saved in the game.\n"
+        f"error: The {role} slot {slot_number} is empty. Save again in the game, "
+        f"then choose --{role}-slot N.\n"
     )
     assert not out_path.exists()
-    assert json.loads(report_path.read_text(encoding="utf-8"))["refusal"]["kind"] == "empty_slot"
+    if dry_run:
+        assert not report_path.exists()
+    else:
+        assert (
+            json.loads(report_path.read_text(encoding="utf-8"))["refusal"]["kind"] == "empty_slot"
+        )
 
 
-@pytest.mark.parametrize("dry_run", [False, True])
+@pytest.mark.parametrize("dry_run", [False])
 @pytest.mark.parametrize(("reverse", "wrapped"), [(False, False), (False, True), (True, False)])
 def test_conversion_report_identifies_exact_input_and_output_artifacts(
     tmp_path: Path,
@@ -1812,23 +1786,19 @@ def test_conversion_report_identifies_exact_input_and_output_artifacts(
     source_path, template_path = (ds_path, snes_path) if reverse else (snes_path, ds_path)
     source_bytes, template_bytes = source_path.read_bytes(), template_path.read_bytes()
     args = [
-        "ds-to-snes" if reverse else "snes-to-ds",
-        "--ds" if reverse else "--snes",
         str(source_path),
-        "--snes-template" if reverse else "--ds-template",
         str(template_path),
-        "--ds-slot",
+        "--source-slot",
         "1",
-        "--snes-slot",
+        "--destination-slot",
         "1",
-        "--target-profile",
-        f"chrono_trigger.{'snes' if reverse else 'ds'}.default",
+        "--keep-destination-story",
         "--out",
         "output.save",
-        "--json-report",
+        "--report",
         "report.json",
     ]
-    assert main(args + (["--dry-run"] if dry_run else [])) == 0
+    assert main(args + (["--preview"] if dry_run else [])) == 0
     capsys.readouterr()
     public = json.loads(Path("report.json").read_text(encoding="utf-8"))
     assert public["output"]["format"] == ("dsv" if wrapped and not reverse else "raw")

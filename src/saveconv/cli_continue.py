@@ -44,7 +44,5 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--out-format", choices=("raw", "dsv"), help="Override the DS destination wrapper."
     )
-    parser.set_defaults(
-        command="convert", positional_surface=True, output_raw=False, output_dsv=False
-    )
+    parser.set_defaults(command="convert", positional_surface=True)
     return parser

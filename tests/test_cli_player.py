@@ -12,7 +12,6 @@ from games.chrono_trigger.test_snes_japanese import japanese_save
 from saveconv.cli import main
 from saveconv.cli_sidecar import SidecarPaths, load_sidecar_input
 from saveconv.core.policies.mismatch_policy import SidecarMode
-from saveconv.core.sidecars.document import sidecar_path_for
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
 
@@ -43,8 +42,8 @@ def test_detected_conversion_defaults_and_short_preview(
 ) -> None:
     snes, ds = player_inputs(tmp_path, wrapped=wrapped)
     source, destination = (ds, snes) if reverse else (snes, ds)
-    command = ["convert", str(source), str(destination)]
-    assert main([*command, "--dry-run"]) == 0
+    command = [str(source), str(destination)]
+    assert main([*command, "--preview"]) == 0
     preview = capsys.readouterr()
     assert len(preview.err.splitlines()) < 30
     assert "Preview:" in preview.err and preview.out == ""
@@ -68,17 +67,13 @@ def test_existing_artifacts_are_preserved_until_force(
 ) -> None:
     source, destination = player_inputs(tmp_path)
     output, report = tmp_path / "result.sav", tmp_path / "report.json"
-    existing = {"save": output, "report": report, "restoration": sidecar_path_for(output)}[which]
+    existing = {
+        "save": output,
+        "report": report,
+        "restoration": Path(f"{output}.restoration.json"),
+    }[which]
     existing.write_bytes(b"original")
-    args = [
-        "convert",
-        str(source),
-        str(destination),
-        "--out",
-        str(output),
-        "--json-report",
-        str(report),
-    ]
+    args = [str(source), str(destination), "--out", str(output), "--report", str(report)]
     assert main(args) == 2
     assert existing.read_bytes() == b"original"
     assert "Use a fresh output path" in capsys.readouterr().err
@@ -95,9 +90,9 @@ def test_defaults_require_unique_usable_slots_and_explicit_slots_still_work(
     from saveconv.games.chrono_trigger.adapters.snes import write_snes_checksums
 
     source.write_bytes(write_snes_checksums(bytes(raw)))
-    assert main(["convert", str(source), str(destination), "--dry-run"]) == 2
+    assert main([str(source), str(destination), "--preview"]) == 2
     assert "--source-slot N" in capsys.readouterr().err
-    assert main(["convert", str(source), str(destination), "--source-slot", "2", "--dry-run"]) == 0
+    assert main([str(source), str(destination), "--source-slot", "2", "--preview"]) == 0
 
 
 @pytest.mark.parametrize("invalid", ["empty", "checksum"])
@@ -113,7 +108,7 @@ def test_selected_unusable_slot_gets_actionable_refusal(
     else:
         raw[2] ^= 1
     source.write_bytes(raw)
-    assert main(["convert", str(source), str(destination), "--source-slot", "1", "--dry-run"]) == 2
+    assert main([str(source), str(destination), "--source-slot", "1", "--preview"]) == 2
     text = capsys.readouterr().err
     assert "source slot 1" in text and "Save again in the game" in text
     assert "Version check:" not in text
@@ -124,35 +119,12 @@ def test_detected_command_rejects_unrecognized_files(tmp_path: Path, bad: bytes)
     source, destination = player_inputs(tmp_path)
     source = source.with_suffix(".dsv")
     source.write_bytes(bad)
-    assert main(["convert", str(source), str(destination), "--dry-run"]) == 2
-
-
-def test_keep_story_alias_and_explicit_plan_json(tmp_path: Path) -> None:
-    source, destination = player_inputs(tmp_path)
-    report = tmp_path / "report.json"
-    assert (
-        main(
-            [
-                "convert",
-                str(source),
-                str(destination),
-                "--keep-destination-story",
-                "--dry-run",
-                "--print-plan",
-                "--json-report",
-                str(report),
-            ]
-        )
-        == 0
-    )
-    assert json.loads(report.read_text(encoding="utf-8"))["technical"]["meta"][
-        "target_profile"
-    ].endswith(".default")
+    assert main([str(source), str(destination), "--preview"]) == 2
 
 
 def test_same_platform_refuses(tmp_path: Path) -> None:
     source, _ = player_inputs(tmp_path)
-    assert main(["convert", str(source), str(source), "--dry-run"]) == 2
+    assert main([str(source), str(source), "--preview"]) == 2
 
 
 def test_renamed_restoration_discovered_by_binding_and_ambiguity_is_not_guessed(
@@ -165,21 +137,9 @@ def test_renamed_restoration_discovered_by_binding_and_ambiguity_is_not_guessed(
     raw[offset : offset + 4] = (20_000_000).to_bytes(4, "little")
     source.write_bytes(ds.write_ds_slot_checksum(bytes(raw), 0))
     exported = tmp_path / "played.srm"
-    assert (
-        main(
-            [
-                "convert",
-                str(source),
-                str(target),
-                "--keep-destination-story",
-                "--out",
-                str(exported),
-            ]
-        )
-        == 0
-    )
-    restoration = sidecar_path_for(exported)
-    renamed = tmp_path / "renamed.saveconv.sidecar.json"
+    assert main([str(source), str(target), "--keep-destination-story", "--out", str(exported)]) == 0
+    restoration = Path(f"{exported}.restoration.json")
+    renamed = tmp_path / "renamed.restoration.json"
     restoration.rename(renamed)
     document = json.loads(renamed.read_text(encoding="utf-8"))
     lineage = document["lineage"]
@@ -194,7 +154,7 @@ def test_renamed_restoration_discovered_by_binding_and_ambiguity_is_not_guessed(
             source_lineage=lambda: lineage,
         )
 
-    (tmp_path / "bad.saveconv.sidecar.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "bad.restoration.json").write_text("{}", encoding="utf-8")
     assert load().report is not None
     assert "discovered by content" in capsys.readouterr().err
     # A played or unrelated, more advanced save also "has not gone backwards": name the
@@ -204,7 +164,7 @@ def test_renamed_restoration_discovered_by_binding_and_ambiguity_is_not_guessed(
     assert load().report is None
     assert "may belong to this save" in capsys.readouterr().err
     lineage = exported_lineage
-    (tmp_path / "second.saveconv.sidecar.json").write_bytes(renamed.read_bytes())
+    (tmp_path / "second.restoration.json").write_bytes(renamed.read_bytes())
     assert load().report is None
     assert "Multiple restoration files match" in capsys.readouterr().err
 
@@ -216,12 +176,11 @@ def test_omitted_japanese_encoding_is_selected_and_wrong_explicit_choice_refuses
     source, destination = player_inputs(tmp_path)
     source.write_bytes(japanese_save())
     args = [
-        "convert",
         str(source),
         str(destination),
         "--source-slot",
         "1",
-        "--dry-run",
+        "--preview",
         "--ds-version",
         "japan",
     ]
@@ -231,22 +190,6 @@ def test_omitted_japanese_encoding_is_selected_and_wrong_explicit_choice_refuses
     assert "Choose --snes-version japan" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("reverse", [False, True])
-def test_old_command_wrong_role_names_the_right_command(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-    reverse: bool,
-) -> None:
-    snes_path, ds_path = player_inputs(tmp_path)
-    args = (
-        ["ds-to-snes", "--ds", str(snes_path), "--snes-template", str(ds_path)]
-        if reverse
-        else ["snes-to-ds", "--snes", str(ds_path), "--ds-template", str(snes_path)]
-    )
-    assert main([*args, "--dry-run"]) == 2
-    assert f"use {'snes-to-ds' if reverse else 'ds-to-snes'}" in capsys.readouterr().err
-
-
 def test_explicit_reverse_rejects_malformed_dsv(tmp_path: Path) -> None:
     destination, source = player_inputs(tmp_path)
     broken = source.with_suffix(".dsv")
@@ -254,16 +197,13 @@ def test_explicit_reverse_rejects_malformed_dsv(tmp_path: Path) -> None:
     assert (
         main(
             [
-                "ds-to-snes",
-                "--ds",
                 str(broken),
-                "--snes-template",
                 str(destination),
-                "--ds-slot",
+                "--source-slot",
                 "1",
-                "--snes-slot",
+                "--destination-slot",
                 "1",
-                "--dry-run",
+                "--preview",
             ]
         )
         == 2
@@ -279,7 +219,7 @@ def test_ambiguous_ds_language_only_asks_for_version_when_kana_must_move(
     raw = bytearray(destination.read_bytes())
     raw[ds.SLOT_BASE + 0x2208 : ds.SLOT_BASE + 0x220C] = (1).to_bytes(4, "little")
     destination.write_bytes(ds.write_ds_slot_checksum(bytes(raw), 0))
-    args = ["convert", str(source), str(destination), "--source-slot", "1", "--dry-run"]
+    args = [str(source), str(destination), "--source-slot", "1", "--preview"]
     assert main(args) == 2
     assert "Choose --ds-version japan" in capsys.readouterr().err
     assert main([*args, "--ds-version", "japan"]) == 0
@@ -294,14 +234,13 @@ def test_completed_source_announces_optional_title_unlock(
     assert (
         main(
             [
-                "convert",
                 str(source),
                 str(destination),
                 "--source-slot",
                 "1",
                 "--destination-slot",
                 "1",
-                "--dry-run",
+                "--preview",
             ]
         )
         == 0
@@ -313,14 +252,13 @@ def test_completed_source_announces_optional_title_unlock(
     assert (
         main(
             [
-                "convert",
                 str(source),
                 str(destination),
                 "--source-slot",
                 "1",
                 "--destination-slot",
                 "1",
-                "--dry-run",
+                "--preview",
             ]
         )
         == 0
@@ -362,14 +300,13 @@ def test_field_save_off_a_save_point_names_the_next_step(
     assert (
         main(
             [
-                "convert",
                 str(source),
                 str(destination),
                 "--source-slot",
                 "1",
                 "--destination-slot",
                 "1",
-                "--dry-run",
+                "--preview",
             ]
         )
         == 2
@@ -403,16 +340,8 @@ def test_campaign_refusal_reports_the_underlying_player_state_cause(
         if reverse
         else snes.write_snes_checksums(bytes(raw))
     )
-    args = [
-        "convert",
-        str(source),
-        str(destination),
-        "--source-slot",
-        "1",
-        "--destination-slot",
-        "1",
-    ]
-    assert main([*args, *(["--dry-run"] if dry_run else [])]) == 2
+    args = [str(source), str(destination), "--source-slot", "1", "--destination-slot", "1"]
+    assert main([*args, *(["--preview"] if dry_run else [])]) == 2
     text = capsys.readouterr().err
     assert ("Technique data is inconsistent" if fault == "tech" else "Some source names") in text
     assert "--target-profile" not in text

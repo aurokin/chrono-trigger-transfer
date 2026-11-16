@@ -268,7 +268,7 @@ def test_reverse_conversion_refuses_or_patches_only_the_target_slot(
 
 def _assert_clean_refusal(err: str) -> None:
     assert err.startswith("error: ")
-    assert err.count("\n") == 1
+    assert sum(line.startswith("error:") for line in err.splitlines()) == 1
     assert "Traceback" not in err
 
 
@@ -300,27 +300,21 @@ def test_inspect_reports_or_refuses_damaged_saves(
 def _cli_conversion(direction: str, source: Path, template: Path, output: Path) -> list[str]:
     if direction == "snes-to-ds":
         return [
-            "snes-to-ds",
-            "--snes",
             str(source),
-            "--snes-slot",
-            "1",
-            "--ds-template",
             str(template),
-            "--ds-slot",
+            "--source-slot",
+            "1",
+            "--destination-slot",
             "3",
             "--out",
             str(output),
         ]
     return [
-        "ds-to-snes",
-        "--ds",
         str(source),
-        "--ds-slot",
-        "1",
-        "--snes-template",
         str(template),
-        "--snes-slot",
+        "--source-slot",
+        "1",
+        "--destination-slot",
         "3",
         "--out",
         str(output),
@@ -391,23 +385,16 @@ _MALFORMED_DSV_TEMPLATES = {
 }
 
 
-@pytest.mark.parametrize("hint", [[], ["--template-dsv"], ["--template-raw"]])
 @pytest.mark.parametrize("case", sorted(_MALFORMED_DSV_TEMPLATES))
 def test_cli_refuses_malformed_dsv_templates_without_a_traceback(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], case: str, hint: list[str]
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], case: str
 ) -> None:
     source, template, output = tmp_path / "source.srm", tmp_path / "t.dsv", tmp_path / "out.dsv"
     source.write_bytes(_BASE["snes-raw"])
     template.write_bytes(_MALFORMED_DSV_TEMPLATES[case])
 
-    status = main([*_cli_conversion("snes-to-ds", source, template, output), *hint])
+    status = main(_cli_conversion("snes-to-ds", source, template, output))
 
-    if status == 0:
-        # Forced raw, a complete save followed by a broken footer is a save with trailing
-        # bytes; the footer travels through untouched.
-        assert hint == ["--template-raw"]
-        _check_ds_output(template.read_bytes(), output.read_bytes(), 2)
-        return
     assert status == 2
     _assert_clean_refusal(capsys.readouterr().err)
     assert not output.exists()
@@ -452,7 +439,7 @@ def test_inspect_prints_into_a_redirected_text_stream(tmp_path: Path) -> None:
     assert json.loads(stream.getvalue())["slots"][0]["slot_number"] == 1
 
 
-@pytest.mark.parametrize("flag", ["--decisions-file", "--sidecar-in"])
+@pytest.mark.parametrize("flag", ["--restoration-file"])
 @pytest.mark.parametrize("payload", [b'{"game": "\xff"}', b"[" * 100_000], ids=["latin1", "deep"])
 def test_cli_refuses_unreadable_json_inputs_without_a_traceback(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], flag: str, payload: bytes

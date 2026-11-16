@@ -211,34 +211,29 @@ def test_cli_unlock_paths(
     )
     src.write_bytes(source)
     dst.write_bytes(target)
-    command, src_arg, dst_arg, src_slot, dst_slot = (
-        ("snes-to-ds", "--snes", "--ds-template", "--snes-slot", "--ds-slot")
-        if fmt == "snes-raw"
-        else ("ds-to-snes", "--ds", "--snes-template", "--ds-slot", "--snes-slot")
-    )
     args = [
-        command,
-        src_arg,
         str(src),
-        dst_arg,
         str(dst),
-        src_slot,
+        "--source-slot",
         "1",
-        dst_slot,
+        "--destination-slot",
         "1",
         "--out",
         str(out),
-        "--json-report",
+        "--report",
         str(report),
-        "--sidecar",
-        "off",
+        "--no-restoration-file",
     ]
     if mode != "off":
         args.append("--unlock-new-game-plus")
     if mode == "dry-run":
-        args.append("--dry-run")
+        args.append("--preview")
     assert main(args) == 0
     captured = capsys.readouterr()
+    if mode == "dry-run":
+        assert not out.exists() and not report.exists()
+        assert "Preview:" in captured.err and not captured.out
+        return
     payload = cast(dict[str, object], json.loads(report.read_text(encoding="utf-8"))["technical"])
     _check_cli_result(mode, target_fmt, out, payload, captured.out, captured.err)
 
@@ -251,11 +246,6 @@ def _check_cli_result(
     stdout: str,
     stderr: str,
 ) -> None:
-    if mode == "dry-run":
-        assert not out.exists()
-        assert "Preview:" in stderr and not stdout
-        assert "file_writes" in payload
-        return
     if mode == "no-proof":
         assert "no completed game" in stderr
         assert "no completed game" in str(payload["warnings"])
@@ -289,14 +279,11 @@ def test_cli_rejects_bad_destination_settings_without_output(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--snes",
                 str(src),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(dst),
-                "--ds-slot",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "1",
                 "--out",
                 str(out),
@@ -434,20 +421,17 @@ def test_no_proof_still_converts_without_the_unlock(tmp_path: Path) -> None:
     src.write_bytes(fixture("snes-raw"))
     dst.write_bytes(fixture("ds-raw"))
     out.write_bytes(b"existing output")
-    sidecar = tmp_path / "output.saveconv.sidecar.json"
+    sidecar = tmp_path / "output.restoration.json"
     sidecar.write_bytes(b"existing sidecar")
     assert (
         main(
             [
-                "snes-to-ds",
-                "--force",
-                "--snes",
                 str(src),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(dst),
-                "--ds-slot",
+                "--force",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "1",
                 "--out",
                 str(out),

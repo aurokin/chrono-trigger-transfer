@@ -1,8 +1,8 @@
 """Restoration-sidecar file handling for conversion commands.
 
-Discovery rule: without ``--sidecar-in``, a return trip looks for
-``<source file name>.saveconv.sidecar.json`` beside its source save. A real
-write pairs ``<--out file name>.saveconv.sidecar.json`` with its output.
+Discovery reads ``<source>.restoration.json`` beside the source, with the legacy
+``<source>.saveconv.sidecar.json`` as a fallback. Positional conversions write
+``<output>.restoration.json``; the transitional Steam commands keep the legacy name.
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ class SidecarPaths:
 
         paths: list[tuple[str, Path]] = []
         if self.input_path is not None:
-            label = "--sidecar-in" if self.input_origin == "explicit" else "discovered sidecar"
+            label = "restoration file" if self.input_origin == "explicit" else "discovered sidecar"
             paths.append((label, self.input_path))
         if self.output_path is not None:
             paths.append(("output sidecar", self.output_path))
@@ -134,7 +134,7 @@ def _discover_bound(
 
     Progress markers that merely have not gone backwards also fit unrelated, more advanced
     saves, so only a file whose markers all equal the source's (the unplayed output) is
-    used. Other fitting files are named for the player to confirm with ``--sidecar-in``.
+    used. Other fitting files are named for the player to confirm with ``--restoration-file``.
     """
 
     if paths.search_folder is None:
@@ -266,7 +266,7 @@ def _refuse_stale_pairing(path: Path, meta: PlanMeta, lineage: Mapping[str, int]
     if problem is None:
         raise SaveconvError(
             f"existing sidecar {path} would pair with the new --out; "
-            "remove it or rerun without --sidecar off"
+            "remove it or enable restoration files"
         )
 
 
@@ -288,11 +288,11 @@ def sidecar_file(
         return None
     if paths.mode is SidecarMode.OFF:
         _refuse_stale_pairing(path, report.meta, lineage)
-        if path.name.endswith(".restoration.json"):
-            legacy = path.with_name(
-                path.name.removesuffix(".restoration.json") + ".saveconv.sidecar.json"
-            )
-            _refuse_stale_pairing(legacy, report.meta, lineage)
+        # Only positional SNES/DS writes use this transaction; also protect legacy artifacts.
+        legacy = path.with_name(
+            path.name.removesuffix(".restoration.json") + ".saveconv.sidecar.json"
+        )
+        _refuse_stale_pairing(legacy, report.meta, lineage)
         return None
     document = build_sidecar_document(report.meta, report.sidecar_captures, lineage, story)
     payload = json.dumps(document.to_dict(), ensure_ascii=False, indent=2) + "\n"

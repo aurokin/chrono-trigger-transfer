@@ -90,3 +90,37 @@ skipped with private data; 2,923 passed / 1,398 skipped without it; both 100%
 coverage. All ten focused positional-command tests pass. Legacy command removal
 and the research/policy cleanup remain unimplemented, so this is a stage boundary,
 not completion of stage (b) or M47.
+
+
+Stage (b2) removes the `snes-to-ds`, `ds-to-snes` and `convert` grammar and its
+old flags. SNES/DS behavior tests, browser invocation and the campaign smoke
+script use positional inputs; browser completion hints and restoration downloads
+use the new argument positions and suffix. Steam and research commands remain
+for the next stages. CLI-only resolution loaders and wrapper overrides are gone;
+core policy, decision and ambiguity machinery remains for stage (b3).
+
+The migration retains atomic writes, interrupted-write recovery, input/output
+alias guards, refusal/force behavior, selected-slot isolation, restoration discovery,
+version handling, title unlocks and wrapper behavior. Preview assertions now require
+no report file. Counts are test function definitions, including migration through
+same-module helpers: 79 migrated, 19 removed, 1,262 kept unchanged, none added.
+The machine record lists their names. Removed tests exercise retired flags,
+printed plans, preview report files or explicit-command direction selection.
+
+`shape/release-b2-final.json`: passed and complete, 944 cases, no changed freezes.
+`shape/sweep-b2.json` equals the baseline JSON: 212 rows, 209 conversions,
+three malformed DS bags refused, no return-state differences. The 531 focused
+behavior checks passed before the final removal of two retired-policy help tests.
+Built-wheel Pyodide, gameplay and the later stages remain unverified; the existing
+page still needs its separately owned rebuild.
+
+The first stable T0 run passed all 4,279 tests but exited 1 on coverage: eight
+lines and six branch exits became unreachable when all conversion inputs passed
+through inspection. Removed only duplicate validation/empty-slot fallbacks in
+`cli_player`/`cli_identity` and the legacy-output branch in `cli_sidecar`'s
+SNES/DS writer; the machine record lists each. Core policy machinery is untouched.
+
+Final stage (b2) T0: exit 0, `/tmp/shape-t0-b2-final.txt`; private 4,279 passed /
+five skipped, no-private 2,886 passed / 1,398 skipped, both 100% coverage.
+Leak scan and diff checks pass. Stage (b2) is complete; (b3), Steam fold-in,
+keep-story inventory changes and the final docs/Pyodide stage remain.

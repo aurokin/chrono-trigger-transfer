@@ -903,7 +903,7 @@
       "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
       "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s01",
       "status": "incomplete",
-      "played": "One converted lineage: Medina wardrobe -> End of Time -> Mystic Mountains; both scripted Reptite encounters, Ayla movie and naming, ordinary descent encounters; world save at 6F. No reconversion used to advance play.",
+      "played": "One converted lineage from 6C through 7E: prior 6F stretch, Ioka contest, Ayla 78, Kino 7B, Reptite Lair/Nizbel, Gate Key and farewell 7D; Mystic Mountains return and End of Time 7E. No reconversion to advance play.",
       "checks": {
         "forward_exit_code": 0,
         "forward_losses": [],
@@ -953,9 +953,9 @@
         "checkpoint_return_exit_code": 0,
         "checkpoint_return_losses": [],
         "checkpoint_return_story": "events, all locations, roster, joined mask and keys equal played DS save",
-        "return_vs_previous_checkpoint_changed_slot_bytes": 104,
+        "return_vs_previous_checkpoint_changed_slot_bytes": 55,
         "fresh_reload_exit_code": 2,
-        "fresh_reload": "Every mapped region exact except documented eight character clears; exact offsets checked.",
+        "fresh_reload": "World checkpoints: documented eight character clears only. First 7E field reload: same clears plus five scene-local clears and primary-to-tertiary tuple copy, reproduced exactly by fresh native 7E control.",
         "native_6f": {
           "event_differences": 8,
           "all_already_present_at_6c": true,
@@ -979,30 +979,136 @@
         "owned_sessions_stopped": true,
         "port_free": 56010,
         "failed_save_attempt": "Save count34 instead of35; manually saved and freeze accepted35.",
-        "helper_interruption": "One subsequent input rejected for5 vs4 frames; stable paused status checked before resuming; logs retained."
+        "helper_interruption": "One subsequent input rejected for5 vs4 frames; stable paused status checked before resuming; logs retained.",
+        "relay2": {
+          "checkpoints": [
+            {
+              "counter": "0x78",
+              "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s03/frozen/checkpoint-78.sav",
+              "sha256": "da1133660d82b2e0fd197c73a3eb9f7df0fe88297d1996d49dabb9b75eeb8246",
+              "return_exit_code": 0,
+              "return_losses": [],
+              "changed_return_slot_bytes": 41,
+              "reload_exit_code": 2,
+              "reload": "all mapped regions exact except verified eight known character clears",
+              "native_event_residual_count": 8,
+              "canonical_player_differences": 83
+            },
+            {
+              "counter": "0x7B",
+              "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s05/frozen/checkpoint-7b.sav",
+              "sha256": "41564af75ee872f124d32145ed2e440be84e72aafcd8deb352684e1287829413",
+              "return_exit_code": 0,
+              "return_losses": [],
+              "changed_return_slot_bytes": 15,
+              "reload_exit_code": 2,
+              "reload": "all mapped regions exact except verified eight known character clears",
+              "native_event_residual_count": 8,
+              "canonical_player_differences": 83
+            },
+            {
+              "counter": "0x7D",
+              "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s06/frozen/checkpoint-7d.sav",
+              "sha256": "aba980a5da741dde28caddc220c636d08f6d68a779ac8df636da83616a498141",
+              "return_exit_code": 0,
+              "return_losses": [],
+              "changed_return_slot_bytes": 175,
+              "reload_exit_code": 2,
+              "reload": "all mapped regions exact except verified eight known character clears",
+              "native_event_residual_count": 9,
+              "canonical_player_differences": 73
+            },
+            {
+              "counter": "0x7E",
+              "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s07/frozen/checkpoint-7e.sav",
+              "sha256": "86fab60597e144cfbe31cf57a37e6ac191c5dcc1b0be021eb614ae8a72253756",
+              "return_exit_code": 0,
+              "return_losses": [],
+              "changed_return_slot_bytes": 55,
+              "reload_exit_code": 2,
+              "reload": "Eight character clears plus five local clears and two tertiary-coordinate changes, reproduced exactly by native-eot01.",
+              "native_event_residual_count": 9,
+              "canonical_player_differences": 74
+            }
+          ],
+          "native_event_classification": "Eight original source-pair residuals unchanged; additional 1D1.10 reproduced natively as Hunting Range route-local state",
+          "native_hunt_control": {
+            "result": "local-data/runtime-probe/audit-20261115/play-long-ds/hunt-control-result.json",
+            "sha256": "cf2eab206a43765593ce6521574adeee51b5f0d08a047fb18df06ab4e156cde1",
+            "before": 0,
+            "saved_and_fresh_reloaded": 16,
+            "no_battle": true,
+            "both_roms_script": "0x8A",
+            "snes_map": "0x123"
+          },
+          "operator_variance": [
+            "Navigation/menu retries; refused 7B save and accidental double save; resumed accepted 78 rather than editing saves",
+            "Heavy Mid-Potion use; one mistargeted Lightning; Marle KO during Nizbel, automatic 1 HP return, Shelter recovery",
+            "Battle speed 5->3, messages 5->1, Wait retained"
+          ],
+          "converter_code_changed": false,
+          "wall_time_minutes": 137,
+          "all_shared_story_returns_exact": [
+            "events",
+            "three locations",
+            "roster",
+            "joined mask",
+            "key multiset"
+          ],
+          "return_story_proof": "local-data/runtime-probe/audit-20261115/play-long-ds/relay-return-story-checks.json",
+          "all_owned_sessions_stopped": true,
+          "ports_free": [
+            56010,
+            56011
+          ],
+          "native_field_reload_control": {
+            "result": "local-data/runtime-probe/audit-20261115/play-long-ds/native-eot-control-result.json",
+            "native_source_sha256": "6716fd2842076fc443c46ed467dce9a3d33687c618e7bab8dd0924ad14c6668c",
+            "local_clear_offsets": [
+              14,
+              24,
+              26,
+              28,
+              510
+            ],
+            "tertiary_changed_offsets": [
+              2,
+              3
+            ],
+            "matches_converted_exactly": true
+          },
+          "t0": {
+            "exit_code": 0,
+            "log": "relay2-t0.txt",
+            "private_passed": 4631,
+            "private_skipped": 5,
+            "public_passed": 3322,
+            "public_skipped": 1314,
+            "coverage": "100.00% both"
+          }
+        }
       },
       "evidence": "docs/implementation/m43-play-long-ds-validation.md",
       "private_evidence": "local-data/runtime-probe/audit-20261115/play-long-ds/",
       "not_verified": [
-        "Continuous route beyond6F through ending and New Game+",
-        "Checkpoints78,7B,7E,88,9F,AB,BD,CF,D3,D5,D6 and NG+",
-        "DS extras and later party/story/vehicle/key-item consumers",
-        "Native runtime name control",
-        "Meanings of event offsets011,013,A4 (pre-existing source/native differences)"
+        "Full continuous route beyond 0x7E through ending and New Game+",
+        "Required remaining counters 88,9F,AB,BD,CF,D3,D5,D6 and NG+",
+        "Later party/story/vehicle/key-item consumers; Arena and bestiary/treasure menus",
+        "Meanings of baseline 011,013,A4 (unchanged source-pair differences)"
       ],
       "result_save": {
-        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s01/frozen/checkpoint-6f.sav",
-        "sha256": "55ca84fea7a6fc5dac30db5727eef4886256bd5c9208987c6b3675ae1deda102",
-        "counter": "0x6F",
-        "map": "0x1F3",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s07/frozen/checkpoint-7e.sav",
+        "sha256": "86fab60597e144cfbe31cf57a37e6ac191c5dcc1b0be021eb614ae8a72253756",
+        "counter": "0x7E",
+        "map": "0x1D0",
         "xy": [
-          50,
-          90
+          24,
+          22
         ],
-        "save_count": 35
+        "save_count": 39
       },
-      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s02",
-      "wall_time_minutes": 39
+      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s08",
+      "wall_time_minutes": 176
     }
   ]
 }

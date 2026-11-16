@@ -39,7 +39,20 @@ and DS animated rock-opening sequence87, then Magus Castle's introduction88.
 Relay 3's four audited checkpoints include **one required target (88)** and three
 extra boundaries (81,84,87). The latest save is count 43, world1F1(84,59).
 
-The eight original source/native event differences remain unchanged:
+Relay 4 resumed the accepted 88 save in `s15`, with the same eight boot clears
+and all other mapped regions exact. Both Slash forms (3,200/5,200 HP), fake Flea
+and real Flea (4,120 HP) were defeated; Slasher was equipped. Marle was KO'd and
+revived once during Slash; all three survived both boss finishes. **No required
+target was reached in relay 4.** No intermediate save/freeze, new return conversion
+or native checkpoint audit was made. The accepted frozen save remains 88/count43.
+Unsaved progress is retained in 5,249 controller steps (126,654 frames) and the
+`relay4-stop` capture. The harness accepts the log, but fresh replay/capture
+equivalence is **unverified**; it must be checked before relying on that continuation.
+No new converter defect is established. Menu/readiness corrections and extra
+ordinary encounters are operator variance; full inputs remain private.
+
+Through the last audited checkpoint (88), the eight original source/native event
+differences remained unchanged:
 004,011,013,051,054,055,058,A4. Meanings of011/013/A4 remain unassigned.
 The additional `1D1 & 10` is native Hunting Range route residue, reproduced by
 `native-hunt01` entry/wait without battle and retained after save/fresh reload.
@@ -60,8 +73,8 @@ won the woods fight, and escaped two return encounters. Cave Grimlings required
 magic after a bounded physical attempt. The DS minimap and animated scene looked
 normal; Frog's overnight scene restored all seven HP/MP, checked live.
 
-All owned relay/control sessions are stopped; ports 56010/56011 are free. T0 exited 0: 4,631 passed/5 skipped with private data,
-3,322 passed/1,314 skipped without; both 100% coverage. Release-check rerun is unnecessary because converter
+All owned relay/control sessions, including relay4 s15, are stopped; port 56010 is free. Relay4 T0 exited 0: private 4,631 passed/5 skipped, public 3,322 passed/1,314
+skipped; both 100% coverage. Release-check rerun is unnecessary because converter
 code is unchanged. 9F and later required targets, final Lavos/credits, New Game+,
-Frog magic preparation, castle combat, Arena and bestiary/treasure menus remain
+Frog magic preparation, castle completion, Arena and bestiary/treasure menus remain
 unverified. Private `stop-note.md`/`progress.json` contain exact resume instructions.

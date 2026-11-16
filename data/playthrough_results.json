@@ -690,7 +690,7 @@
       },
       "template": "jp_fair_pre:ds-raw, then native Japanese-language setting/save",
       "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2",
-      "played": "Converted End of Time: native English\u2192Japanese switch, Robo dialogue and party UI; Japanese title-menu Arena introduction and room tour, walked to far-right save point, saved, and freshly loaded ordinary Adventure. Japanese names additionally survive native SNES and JP DS movement/save/reload and a separate full-name-record fresh reload.",
+      "played": "Converted End of Time: native English→Japanese switch, Robo dialogue and party UI; Japanese title-menu Arena introduction and room tour, walked to far-right save point, saved, and freshly loaded ordinary Adventure. Japanese names additionally survive native SNES and JP DS movement/save/reload and a separate full-name-record fresh reload.",
       "result_save": {
         "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/frozen/japanese-arena.sav",
         "sha256": "035405ae4e2665a25e8929d51d8bffbd3346e055af1cad0411eb5a01ee394a40",
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "question": "M36 \u2014 Japanese Super Famicom qualification",
+      "question": "M36 — Japanese Super Famicom qualification",
       "date": "2026-10-25",
       "source": {
         "path": "local-data/runtime-probe/versions-20261025/m36/converted-usa/snes-return/frozen/smoke-save.srm",
@@ -903,7 +903,7 @@
       "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
       "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s01",
       "status": "incomplete",
-      "played": "One converted lineage from 6C through 7E: prior 6F stretch, Ioka contest, Ayla 78, Kino 7B, Reptite Lair/Nizbel, Gate Key and farewell 7D; Mystic Mountains return and End of Time 7E. No reconversion to advance play. Relay 3: Masamune repaired81, Frog joined84, Magic Cave opened87 and castle introduction88. No reconversion advanced the lineage.",
+      "played": "One converted lineage from 6C through 7E: prior 6F stretch, Ioka contest, Ayla 78, Kino 7B, Reptite Lair/Nizbel, Gate Key and farewell 7D; Mystic Mountains return and End of Time 7E. No reconversion to advance play. Relay 3: Masamune repaired81, Frog joined84, Magic Cave opened87 and castle introduction88. No reconversion advanced the lineage. Relay4 resumed accepted88, defeated both Slash forms and fake/real Flea, equipped Slasher, and cleared intervening groups. No required target reached; no new in-game save or freeze. Unsaved progress is preserved as controller inputs plus a capture; fresh replay equivalence remains unverified.",
       "checks": {
         "forward_exit_code": 0,
         "forward_losses": [],
@@ -932,7 +932,7 @@
         "native_baseline": "Full raw event/player difference list retained in baseline-native-diff.json; unknown differences explicitly UNEXPLAINED.",
         "t0": {
           "exit_code": 0,
-          "log": "relay3-t0.txt",
+          "log": "relay4-t0.txt",
           "private_passed": 4631,
           "private_skipped": 5,
           "public_passed": 3322,
@@ -1447,6 +1447,113 @@
             "public_passed": 3322,
             "public_skipped": 1314,
             "coverage": "100.00% both"
+          }
+        },
+        "relay4": {
+          "status": "incomplete_no_required_checkpoint",
+          "session": null,
+          "port": 56010,
+          "counter": "0x88",
+          "required_checkpoints": [],
+          "operator_variance": [
+            "Combat helper menu-index and readiness corrections; no wrong tech submitted at label stops",
+            "Marle KO once in Slashsecond form; oneAthenianWater revived her; all3alive at battle end",
+            "Transient finalEther assertion: menu displays40MP and settled field record confirms40; no corruption claim",
+            "Children encounter accepted instead of bypass; ordinary Shadow immunity required magic",
+            "Physical helper interrupted in a neutral step; harness recorded_steps accepts the full log and frame sum equals126654",
+            "Illusion navigation/menu transitions required live correction; ordinary additional encounters retained"
+          ],
+          "latest_durable_checkpoint": "s13/frozen/checkpoint-88.sav",
+          "live_progress_not_yet_saved": true,
+          "ending_and_ng_plus": false,
+          "stopped_session": "s15",
+          "checkpoints": [],
+          "owned_sessions_stopped": true,
+          "port_free": true,
+          "wall_time_minutes": 99,
+          "final_location": {
+            "map": "0xAD",
+            "xy": [
+              7.5,
+              26.0
+            ]
+          },
+          "final_party": {
+            "Crono": {
+              "hp": [
+                152,
+                337
+              ],
+              "mp": [
+                0,
+                46
+              ]
+            },
+            "Frog": {
+              "hp": [
+                197,
+                286
+              ],
+              "mp": [
+                5,
+                41
+              ]
+            },
+            "Marle": {
+              "hp": [
+                127,
+                284
+              ],
+              "mp": [
+                4,
+                48
+              ]
+            }
+          },
+          "new_checkpoint_return_conversions": 0,
+          "new_native_checkpoint_audits": 0,
+          "fresh_replay_verified": false,
+          "findings": "No converter defect established; no new checkpoint-native event or return audit was possible before9F. Replay equivalence is unverified.",
+          "input_replay": {
+            "session": "s15",
+            "input": "s13/frozen/checkpoint-88.sav",
+            "input_sha256": "9bc73ad7f2376646470853d338fdf5d6ad4dac015d8d4d535a96dd4960debb04",
+            "log": "local-data/runtime-probe/audit-20261115/play-long-ds/s15/actions.jsonl",
+            "log_sha256": "80df99e2353203d905fd2330458d6f3dfda2549f4dcd6a3ab9a2ad178bc34706",
+            "steps": 5249,
+            "boot_steps": 13,
+            "resume_first": 13,
+            "resume_count": 5236,
+            "frames": 126654,
+            "capture_frame": 126654,
+            "capture": "local-data/runtime-probe/audit-20261115/play-long-ds/s15/captures/relay4-stop",
+            "fresh_replay_verified": false,
+            "note": "recorded_steps accepts the complete log, including the interrupted neutral step; actual replay/capture equivalence remains unverified"
+          },
+          "boot_character_clear_offsets": [
+            7,
+            26,
+            27,
+            94,
+            95,
+            103,
+            122,
+            123
+          ],
+          "boot_other_mapped_regions": "exact",
+          "t0": {
+            "exit_code": 0,
+            "log": "relay4-t0.txt",
+            "private_passed": 4631,
+            "private_skipped": 5,
+            "public_passed": 3322,
+            "public_skipped": 1314,
+            "coverage": "100.00% both"
+          },
+          "leak_scan": {
+            "exit_code": 0,
+            "scope": "two publication candidates",
+            "log": "relay4-leak-scan.json"
           }
         }
       },

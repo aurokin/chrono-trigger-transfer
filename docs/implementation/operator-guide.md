@@ -165,8 +165,8 @@ records refuse the option. It is unavailable on the Steam hop. The report's
 
 Refusals normally exit 2 and print one `error:` line. Read its instruction first.
 A requested report is written for recognized pre-write refusals when possible;
-parser/path/transaction failures need not leave a report. A preview writes **no
-files**, including no report, even with `--report`.
+parser/path/transaction failures need not leave a report. A preview writes no save or restoration file. With `--report PATH`, it writes
+the requested report with status `preview` or `refused`.
 
 | Refusal | Action |
 |---|---|
@@ -277,7 +277,7 @@ ct-convert snes.srm ds.sav --out reported.sav --report conversion.json
 ```
 
 `status` is `converted`, `preview` or `refused` in the shared result structure;
-CLI preview only prints text. `source` / `destination` identify platform, version
+CLI preview prints text and writes a report when requested. `source` / `destination` identify platform, version
 and **one-based** slot; `output` gives filename, format and `loadSlot`.
 Read `moved`, `kept`, `losses`, `warnings` and `notes` first. Entries have stable
 `kind` identifiers and player text; item lists carry `name`, `id`, `count`.

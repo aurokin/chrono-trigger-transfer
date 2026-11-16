@@ -1,5 +1,6 @@
 """Positional conversions use the same transaction and return-state rules."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -20,7 +21,9 @@ def test_positional_conversion_return_and_preview(
     report = tmp_path / "report.json"
     args = [str(source), str(destination), "--out", str(output), "--report", str(report)]
     assert main([*args, "--preview"]) == 0
-    assert not output.exists() and not report.exists()
+    assert not output.exists()
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "preview"
+    report.unlink()
     assert main(args) == 0
     restoration = Path(f"{output}.restoration.json")
     assert restoration.exists() and report.exists()

@@ -231,7 +231,8 @@ def test_cli_unlock_paths(
     assert main(args) == 0
     captured = capsys.readouterr()
     if mode == "dry-run":
-        assert not out.exists() and not report.exists()
+        assert not out.exists()
+        assert json.loads(report.read_text(encoding="utf-8"))["status"] == "preview"
         assert "Preview:" in captured.err and not captured.out
         return
     payload = cast(dict[str, object], json.loads(report.read_text(encoding="utf-8"))["technical"])

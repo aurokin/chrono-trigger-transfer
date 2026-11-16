@@ -619,7 +619,8 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
         == 0
     )
     assert capsys.readouterr().out == ""
-    assert not report_path.exists()
+    assert json.loads(report_path.read_text(encoding="utf-8"))["status"] == "preview"
+    report_path.unlink()
 
     assert (
         main(
@@ -1747,15 +1748,10 @@ def test_empty_slot_refusal_names_role_slot_and_recovery(
     assert captured.out == ""
     assert captured.err.startswith(
         f"error: The {role} slot {slot_number} is empty. Save again in the game, "
-        f"then choose --{role}-slot N.\n"
+        f"then choose a saved slot. Choose --{role}-slot N.\n"
     )
     assert not out_path.exists()
-    if dry_run:
-        assert not report_path.exists()
-    else:
-        assert (
-            json.loads(report_path.read_text(encoding="utf-8"))["refusal"]["kind"] == "empty_slot"
-        )
+    assert json.loads(report_path.read_text(encoding="utf-8"))["refusal"]["kind"] == "empty_slot"
 
 
 @pytest.mark.parametrize("dry_run", [False])

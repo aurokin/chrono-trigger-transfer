@@ -138,7 +138,7 @@ def test_completion_signal_is_boolean_with_browser_text() -> None:
         web.convert(_selected(source.raw, "ds-raw"), _selected(bytes(target), "snes-raw"))
     )
     assert summary["newGamePlusNotCarried"] is True
-    assert "--unlock-new-game-plus" in str(summary["newGamePlusNotCarriedText"])
+    assert "You can carry" in str(summary["newGamePlusNotCarriedText"])
 
 
 @pytest.mark.parametrize(

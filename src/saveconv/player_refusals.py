@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import re
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 
 class Refusal(TypedDict):
     kind: str
     message: str
     nextStep: str
+    actions: NotRequired[list[dict[str, object]]]
 
 
 def area_refusal(message: str) -> str | None:
@@ -56,13 +57,10 @@ def restoration_reason(detail: str) -> str:
 
 
 def same_platform_message(platform: str) -> str:
-    return (
-        f"Both files are {platform.upper()} saves. "
-        "Choose one SNES save and one DS save (or a Steam save with --steam-exe)."
-    )
+    return f"Both files are {platform.upper()} saves. Choose one SNES save and one DS save."
 
 
-def classify_refusal(detail: str) -> Refusal:
+def _classify_refusal(detail: str) -> Refusal:
     """Classify the underlying failure before considering incidental name warnings."""
     detail = detail.strip()
     area = area_refusal(detail)
@@ -95,14 +93,14 @@ def classify_refusal(detail: str) -> Refusal:
         (
             ("different platforms", "choose a snes save and a ds save"),
             "same_platform",
-            "Choose one SNES save and one DS save (or a Steam save with --steam-exe).",
+            "Choose one SNES save and one DS save.",
             "Choose a file from another platform.",
         ),
         (
             ("already exists",),
             "output_exists",
             "The output already exists.",
-            "Choose a fresh output path or use --force to replace it.",
+            "Choose a fresh output path or replace the existing output.",
         ),
         (
             ("empty/unused", "is empty"),
@@ -146,7 +144,7 @@ def classify_refusal(detail: str) -> Refusal:
             detail,
             (
                 "Use a real DS save for the intermediate trip and provide "
-                "--steam-exe PATH for Steam conversions."
+                "your own executable for Steam conversions."
             ),
         ),
     ):
@@ -162,7 +160,7 @@ def classify_refusal(detail: str) -> Refusal:
         return {
             "kind": "version",
             "message": (
-                "Some names cannot be read. Check --snes-version usa or japan "
+                "Some names cannot be read. Check the selected game version "
                 "and use a supported in-game save."
             ),
             "nextStep": "Choose the version matching your game, then retry.",
@@ -218,13 +216,13 @@ def _choice_refusal(detail: str) -> Refusal | None:
         return {
             "kind": "version",
             "message": detail,
-            "nextStep": "Choose --ds-version japan or usa, then retry.",
+            "nextStep": "Choose Japanese or USA DS, then retry.",
         }
     if "--strict" in detail or "lossy conversion" in detail.lower():
         return {
             "kind": "strict_loss",
             "message": "This trip would lose values that cannot be restored.",
-            "nextStep": "Keep restoration files enabled, or omit --strict after reviewing losses.",
+            "nextStep": "Enable restoration files, or allow losses after reviewing them.",
         }
     if "Both files are " in detail or "both are Steam saves" in detail:
         return {
@@ -245,3 +243,80 @@ def _choice_refusal(detail: str) -> Refusal | None:
             "nextStep": "Choose a slot saved in the game.",
         }
     return None
+
+
+def _name_version_actions(detail: str) -> list[dict[str, object]]:
+    if "DS save" in detail:
+        return [{"kind": "choose_ds_version", "values": ["japan", "usa"]}]
+    match = re.search(r"Choose --snes-version (usa|japan)", detail)
+    return (
+        [{"kind": "choose_snes_version", "value": match[1]}]
+        if match
+        else [{"kind": "choose_snes_version", "values": ["usa", "japan"]}]
+    )
+
+
+def classify_refusal(detail: str) -> Refusal:
+    """Publish player wording; keep raw diagnostics in the technical report only."""
+    refusal = _classify_refusal(detail)
+    kind = refusal["kind"]
+    actions: list[dict[str, object]] = []
+    if kind == "version":
+        if "kana" in detail:
+            refusal["message"] = (
+                "These names use kana. Choose Japanese DS to carry them, "
+                "or USA/Europe DS to keep the destination names."
+            )
+            actions = [{"kind": "choose_ds_version", "values": ["japan", "usa"]}]
+        else:
+            refusal["message"] = "Some names cannot be read in the selected game version."
+            actions = _name_version_actions(detail)
+        refusal["nextStep"] = "Choose the matching game version and retry."
+    elif kind in {"empty_slot", "invalid_slot"}:
+        refusal["message"] = (
+            "The selected slot is empty."
+            if kind == "empty_slot"
+            else "No usable save in the selected slot."
+        )
+        selected = re.search(r"The (source|destination) slot (\d+) is (empty|unusable)", detail)
+        if selected:
+            refusal["message"] = selected[0] + "."
+        refusal["nextStep"] = "Save again in the game, then choose a saved slot."
+        role = "destination" if "destination" in detail else "source"
+        actions = [{"kind": "choose_slot", "role": role}]
+    else:
+        return _neutral_refusal(refusal)
+    refusal["actions"] = actions
+    return refusal
+
+
+def _neutral_refusal(refusal: Refusal) -> Refusal:
+    kind = refusal["kind"]
+    actions: list[dict[str, object]] = []
+    if kind == "same_platform":
+        refusal["message"] = (
+            "Both files are from the same platform. Choose one SNES save and one DS save."
+        )
+    elif kind == "output_exists":
+        refusal["nextStep"] = "Choose a fresh output path or replace the existing output."
+        actions = [{"kind": "replace_output"}]
+    elif kind == "output_conflict":
+        refusal["message"] = "The output conflicts with an input or another output."
+    elif kind == "strict_loss":
+        refusal["nextStep"] = "Enable restoration files, or allow losses after reviewing them."
+        actions = [{"kind": "enable_restoration_files"}, {"kind": "allow_losses"}]
+    elif kind == "steam_gate":
+        refusal["message"] = (
+            "Steam conversions require a real DS save and your own supported game executable."
+        )
+        refusal["nextStep"] = "Use a DS save for the intermediate trip."
+        actions = [{"kind": "provide_steam_executable"}]
+    elif kind == "story_position":
+        refusal["message"] = "This story position is beyond the supported adventure."
+        refusal["nextStep"] = "Choose a save from a supported story position."
+    elif kind == "restoration_file":
+        actions = [{"kind": "add_restoration_file", "candidates": []}]
+    elif kind == "conversion":
+        refusal["message"] = "The conversion could not be completed with these files and choices."
+    refusal["actions"] = actions
+    return refusal

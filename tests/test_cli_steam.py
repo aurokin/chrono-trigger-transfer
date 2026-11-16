@@ -141,7 +141,7 @@ def test_file_output_and_dry_run(inputs: Inputs, reverse: bool, mode: str) -> No
     ]
     assert main([*command, "--preview", "--report", str(report)]) == 0
     assert not output.exists() and not sidecar_path_for(output).exists()
-    assert not report.exists()
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "preview"
     assert main(command) == 0
     assert output.is_file()
     assert sidecar_path_for(output).exists() == (mode != "off")
@@ -155,7 +155,9 @@ def test_file_output_and_dry_run(inputs: Inputs, reverse: bool, mode: str) -> No
         )
 
 
-def test_discovered_and_explicit_sidecars_restore_exact_original(inputs: Inputs) -> None:
+def test_discovered_and_explicit_sidecars_restore_exact_original(
+    inputs: Inputs, capsys: pytest.CaptureFixture[str]
+) -> None:
     exported = inputs.root / "export"
     assert main([*inputs.command(), "--out", str(exported)]) == 0
     returned = inputs.root / "returned.sav"
@@ -163,6 +165,10 @@ def test_discovered_and_explicit_sidecars_restore_exact_original(inputs: Inputs)
     command[command.index(str(inputs.steam))] = str(exported)
     assert main([*command, "--out", str(returned)]) == 0
     assert returned.read_bytes() == inputs.ds.read_bytes()
+    assert (
+        "Nothing needed to change: the destination slot already matches the source."
+        in capsys.readouterr().err
+    )
     assert json.loads(sidecar_path_for(returned).read_text())["entries"]
     report = inputs.root / "explicit.json"
     # Copy/rename the exported slot and provide its folder sidecar explicitly.
@@ -183,7 +189,7 @@ def test_discovered_and_explicit_sidecars_restore_exact_original(inputs: Inputs)
         )
         == 0
     )
-    assert not report.exists()
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "preview"
 
 
 def _seed_arena(inputs: Inputs, reverse: bool) -> None:
@@ -705,7 +711,7 @@ def test_positional_steam_selection_refusals(inputs: Inputs, problem: str,
                     "wrapper": ["--out-format", "raw"]}[problem]
     assert main([*command, "--preview"]) == 2
     if problem.startswith("snes-"):
-        assert "two steps through a real DS save" in capsys.readouterr().err
+        assert "Use a DS save for the intermediate trip" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("folder", [False, True])

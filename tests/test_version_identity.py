@@ -189,7 +189,7 @@ def test_existing_campaign_refusal_keeps_the_version_clue(
     assert not output.exists()
     report = tmp_path / "report.json"
     assert main([*args, "--preview", "--report", str(report)]) == 2
-    assert not report.exists()
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "refused"
 
 
 @pytest.mark.parametrize(
@@ -230,5 +230,5 @@ def test_wrong_destination_version_cli_refuses_without_output_and_reports_dry_ru
     assert json.loads(report.read_text(encoding="utf-8"))["status"] == "refused"
     report.unlink()
     assert main([*args, "--preview"]) == 2
-    assert not report.exists()
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "refused"
     assert target_path.read_bytes() == target.raw

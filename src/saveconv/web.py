@@ -197,7 +197,7 @@ def _version_check(
         "signals": signals,
         "ok": not details,
         "problems": [_plain_name_problem(detail) for detail in details],
-        "detail": "\n".join(details) or None,
+        "detail": "\n".join(_plain_name_problem(d) for d in details) or None,
     }
 
 
@@ -316,8 +316,10 @@ def _campaign_check(story: dict[str, object]) -> dict[str, object]:
             "kind": "damaged_bag",
             "count": count,
             "problems": [damaged_bag_message(count)],
-            "detail": detail,
+            "detail": damaged_bag_message(count),
         }
+    problems = [classify_refusal(p)["message"] for p in problems]
+    detail = "\n".join(problems)
     if problems and "DS-only area" in problems[0]:
         return {"ok": False, "kind": "ds_only_area", "problems": problems, "detail": detail}
     return {"ok": not problems, "problems": problems}
@@ -411,9 +413,9 @@ def _arguments(
     _, target_format, _ = _load(target_bytes, destination["filename"])
     if source_format == target_format:
         raise SaveconvError(same_platform_message(source_format.removesuffix("-raw")))
-    for selected in (source, destination):
+    for selected, role in ((source, "source"), (destination, "destination")):
         if type(selected["slot"]) is not int or not 1 <= selected["slot"] <= 3:
-            raise SaveconvError("Choose a save slot from 1 to 3.")
+            raise SaveconvError(f"Choose a {role} slot from 1 to 3.")
     source_path = root / "source" / _name(source["filename"])
     target_path = root / "destination" / _name(destination["filename"])
     for path, payload in ((source_path, source_bytes), (target_path, target_bytes)):
@@ -573,9 +575,7 @@ def convert(
                 args.append("--unlock-new-game-plus")
             with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
                 code = (
-                    _run_player_command(build_parser().parse_args(args))
-                    if preview
-                    else main(args)
+                    _run_player_command(build_parser().parse_args(args)) if preview else main(args)
                 )
             if code:
                 if report_path.exists():
@@ -656,10 +656,38 @@ def browser_convert(
         _, fmt, _ = _load(bytes(source["bytes"]), source["filename"])
     except SaveconvError:
         # The normal conversion boundary supplies the shared refusal payload.
-        return convert(source, destination, **options)
+        return _public_browser_result(convert(source, destination, **options))
     source, destination = source.copy(), destination.copy()
     if snesVersion is not None:
         (source if fmt == "snes-raw" else destination)["version"] = snesVersion
     if dsVersion is not None and fmt == "snes-raw":
         destination["version"] = dsVersion
-    return convert(source, destination, **options)
+    return _public_browser_result(convert(source, destination, **options))
+
+
+def _public_browser_result(result: dict[str, object]) -> dict[str, object]:
+    """Keep diagnostics in the downloadable report, away from page sentences."""
+    keys = {
+        "ok",
+        "tool",
+        "status",
+        "direction",
+        "source",
+        "destination",
+        "output",
+        "moved",
+        "kept",
+        "losses",
+        "warnings",
+        "notes",
+        "restorationFile",
+        "newGamePlus",
+        "refusal",
+        "text",
+        "actions",
+        "versionSignals",
+        "outputArtifact",
+        "sidecar",
+        "report",
+    }
+    return {key: value for key, value in result.items() if key in keys}

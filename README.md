@@ -50,8 +50,8 @@ The second prints `Continuing your DS save on SNES.` and
 what the destination kept, losses, version assumptions and restoration files.
 With multiple usable slots, choose `--source-slot N` and `--destination-slot N`
 (1–3 for SNES/DS). Choose `--out PATH` for another output name.
-Use `--preview` to see the summary without writing any files; `--report PATH`
-writes JSON during a real conversion. Existing outputs require `--force`.
+Use `--preview` to see the summary without writing save or restoration files;
+`--report PATH` writes JSON for previews and real conversions. Existing outputs require `--force`.
 
 Keep **`<output>.restoration.json`** beside the save. After playing and saving
 on DS, return using the latest DS save and your SNES save:

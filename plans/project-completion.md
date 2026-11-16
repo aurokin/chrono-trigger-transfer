@@ -457,7 +457,7 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   default source slot and output name; a readable summary instead of plan JSON; refusals lead
   with the cause and the fix; research commands leave the main help. Page follow-up by the
   designer (version preselect, the USA/Europe DS question, loss wording).
-- [ ] **M47 Shape cleanup.** User decision (Nov 15): the project has no outside consumers, so
+- [x] **M47 Shape cleanup.** User decision (Nov 15): the project has no outside consumers, so
   command names, flags, report and page payload shapes and file names may change wherever that
   makes the tool better; the next release is 1.2.0. One player summary structure (moved, kept,
   losses by kind with item lists, restoration file, warnings, technical detail) built once and
@@ -465,6 +465,14 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   command, Steam included; flags in the page's words (`--restoration-file`,
   `--keep-destination-story`); flags that do nothing removed; research tools out of the player
   command.
+  *Done (Nov 16):* merged through `3607211`. `ct-convert SOURCE DESTINATION` (Steam with
+  `--steam-exe`), `<output>.restoration.json`, one result structure with enumerated kinds and
+  structured actions for CLI, `--report` and the browser engine (`load`, `inspect`, `convert`),
+  keep-story moves ordinary items exactly (five bag-only freeze changes), unreachable policy
+  machinery removed, research tools at `python -m saveconv.research_cli`, README and player
+  guide rewritten; 28 built-engine browser cases match the CLI byte for byte
+  ([record](../docs/implementation/m47-shape-validation.md),
+  [engine API](../docs/implementation/web-page.md)).
 - [x] **M48 Retire superseded profiles.** The fingerprint-bound experimental profiles (Cathedral,
   rescue, cat/candy, Silver Points, household, safe v1/v2) are superseded by the campaign
   profiles. Remove them with their planners, tests and frozen cases; every remaining frozen

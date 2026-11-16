@@ -62,14 +62,16 @@ Updated November 15, 2026. Overwrite each session; keep under 80 lines. Older: [
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.
 
-**1.1.1 round (opened Nov 15, in flight)**: project-completion "1.1.1 round", M42–M46. Briefs,
-reports and stop notes: `local-data/runtime-probe/audit-20261115/` (T3 `delegate_task`; Sol 6.1
-high for play and fixes, Terra for simple work). Merged: M45 (CLEAN5), M44 CLI (CLI-UX plus lead
-wording), M42 parts 1–2 (gear return, DS-only area refusal, name symbols, grouped losses, clear
-count). Running: FIX-CORE-3 (tech admission, area guard scope, item order), OPTIONS (M46), and
-play relays (each runner does a few checkpoints, then the lead relaunches from stop-note.md in
-the same worktree): PLAY-LONG-DS and PLAY-LONG-SNES (6C → ending; at 6F), PLAY-OWNER-1/2 (owner
-saves; menus match), PLAY-DSONLY-2. Then: Opus 5.5 page design round, release 1.1.1 (checklist).
+**Round opened Nov 15, in flight; releases as 1.2.0** (project-completion M42–M48; briefs,
+reports, stop notes in `local-data/runtime-probe/audit-20261115/`; T3 `delegate_task`, Sol 6.1
+high for play and fixes, Opus 5.5 high for page design). User (Nov 15): no outside consumers, so
+commands, flags, report/payload shapes and file names may change freely. Merged: M45, M46
+(settings travel), M42 (gear return verified in game, DS-only area refusal, tech admission, DS
+gate and movie derivation, grouped losses), M44 CLI (`convert`, `--force`), design round 8.
+Running: ENGINE5 (page payload fixes); play relays, each relaunched from its stop-note.md in the
+same worktree: PLAY-LONG-DS (at 7E) and PLAY-LONG-SNES (6C → ending), PLAY-OWNER-1 (owner SNES
+save on DS), PLAY-DSONLY-4. Next: M47 shape cleanup, M48 profile retirement, design round 9,
+then release per `docs/implementation/release-checklist.md`. Page is live on 1.1.0 until then.
 
 ## Known gaps to watch
 

@@ -436,7 +436,7 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   and fresh reload pass with exact names and captured state; recorded in
   [M36 validation](../docs/implementation/japanese-sfc-validation.md).
 
-## 1.1.1 round (opened November 15, 2026)
+## 1.1.1 round, released as 1.2.0 (opened November 15, 2026)
 
 A whole-project audit after 1.1.0 (four independent reads, serious claims checked in code)
 found five defects and two validation gaps. Briefs: `local-data/runtime-probe/audit-20261115/`.
@@ -457,6 +457,18 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   default source slot and output name; a readable summary instead of plan JSON; refusals lead
   with the cause and the fix; research commands leave the main help. Page follow-up by the
   designer (version preselect, the USA/Europe DS question, loss wording).
+- [ ] **M47 Shape cleanup.** User decision (Nov 15): the project has no outside consumers, so
+  command names, flags, report and page payload shapes and file names may change wherever that
+  makes the tool better; the next release is 1.2.0. One player summary structure (moved, kept,
+  losses by kind with item lists, restoration file, warnings, technical detail) built once and
+  used by the CLI text, the JSON report and the page; `convert SOURCE DESTINATION` as the main
+  command, Steam included; flags in the page's words (`--restoration-file`,
+  `--keep-destination-story`); flags that do nothing removed; research tools out of the player
+  command.
+- [ ] **M48 Retire superseded profiles.** The fingerprint-bound experimental profiles (Cathedral,
+  rescue, cat/candy, Silver Points, household, safe v1/v2) are superseded by the campaign
+  profiles. Remove them with their planners, tests and frozen cases; every remaining frozen
+  campaign and keep-story case must stay byte-identical.
 - [x] **M46 Game settings.** Played on the owner's saves (Nov 15): a converted save runs with
   the destination's options (battle and message speed, cursor memory), silently. Map the
   options on both platforms and carry the shared ones; report what stays the destination's.

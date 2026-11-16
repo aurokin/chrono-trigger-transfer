@@ -51,6 +51,7 @@ from saveconv.games.chrono_trigger.planners.player_state_guard import (
     CHARACTER_FIELDS,
     player_transfer_failure,
 )
+from saveconv.games.chrono_trigger.planners.progress import DS_CLOCK_REASON
 from saveconv.games.chrono_trigger.planners.reverse_characters import DS_ONLY_GEAR_REASON
 from saveconv.games.chrono_trigger.planners.source_inventory import (
     DS_ONLY_REASON,
@@ -99,7 +100,9 @@ STASH_DS_ONLY_REASON: Final[str] = (
     "DS-only gear in the Blackbird stash left empty on SNES; kept in the restoration sidecar"
 )
 # Reported, sidecar-captured losses of things the target platform cannot hold.
-_PLATFORM_LIMIT_REASONS: Final[frozenset[str]] = frozenset({DS_ONLY_REASON, DS_ONLY_GEAR_REASON})
+_PLATFORM_LIMIT_REASONS: Final[frozenset[str]] = frozenset({
+    DS_ONLY_REASON, DS_ONLY_GEAR_REASON, DS_CLOCK_REASON,
+})
 _LENGTHS: Final[dict[str, int]] = {"u8": 1, "u16le": 2}
 _COUNTER: Final[int] = 0x000
 

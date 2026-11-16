@@ -293,3 +293,28 @@ def test_new_game_plus_clock_reset_refuses_a_pre_start_capture() -> None:
         source_lineage={_TIMER: 10, _EXP: 440, "canonical.resources.save_count": 0},
     )
     assert problem is not None and "timer is 10, below the exported 3600" in problem
+
+
+@pytest.mark.parametrize(
+    ("platform", "exported", "current", "accepted"),
+    [("ds", 359999, 359940, True), ("ds", 359999, 359939, False),
+     ("snes", 400000, 359999, True), ("snes", 400000, 359998, False)],
+)
+def test_legacy_export_native_clock_saturation(
+    platform: str, exported: int, current: int, accepted: bool
+) -> None:
+    source = f"{platform}-raw"
+    target = "snes-raw" if platform == "ds" else "ds-raw"
+    document = build_sidecar_document(
+        replace(_META, source_format=target, target_format=source), (),
+        {_TIMER: exported, _EXP: 9999999},
+    )
+    problem = sidecar_binding_problem(
+        document, game="chrono-trigger", source_format=source, target_format=target,
+        source_slot=1, source_lineage={_TIMER: current, _EXP: 9999999},
+    )
+    assert (problem is None) == accepted
+    assert sidecar_binding_problem(
+        document, game="chrono-trigger", source_format=source, target_format=target,
+        source_slot=1, source_lineage={_TIMER: current, _EXP: 9999998},
+    ) is not None

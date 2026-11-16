@@ -494,8 +494,12 @@ def test_ds_resource_and_timer_roundtrip_saturates_once_with_explicit_losses(
         canonical = _decoded_fields(raw, ds_format=ds_format).canonical
         assert canonical["resources"]["gold"] == expected_gold
         assert canonical["resources"]["save_count"] == count
-        assert canonical["progress"]["timer"] == {"seconds": expected_seconds}
-    assert int.from_bytes(returned[0x28 + 0xD4C : 0x28 + 0xD50], "little") == expected_seconds
+        assert canonical["progress"]["timer"] == {
+            "seconds": min(expected_seconds, 359940) if ds_format else expected_seconds
+        }
+    assert int.from_bytes(returned[0x28 + 0xD4C : 0x28 + 0xD50], "little") == min(
+        expected_seconds, 359940
+    )
     assert returned[0x28 + 0xD4C : 0x28 + 0xD50] == returned[0x28 + 0x21E8 : 0x28 + 0x21EC]
 
 
@@ -516,9 +520,10 @@ def test_snes_whole_seconds_and_resource_limits_survive_while_frames_are_explici
     clamp = next(loss for loss in forward.losses if loss.field == "canonical.resources.save_count")
     assert (clamp.source_value, clamp.written_value) == (255, 99)
     assert any(c.field == "canonical.resources.save_count" for c in forward.sidecar_captures)
-    assert result["progress"]["timer"] == {"seconds": seconds}
+    assert result["progress"]["timer"] == {"seconds": min(seconds, 359940)}
     assert returned[0x5E3] == returned[0x5E9] == 0
-    assert returned[0x5E4:0x5E9] == source[0x5E4:0x5E9]
+    if seconds <= 359940:
+        assert returned[0x5E4:0x5E9] == source[0x5E4:0x5E9]
     assert any("sub-second" in assumption.reason for assumption in forward.assumptions)
     assert any("frame counter" in assumption.reason for assumption in reverse.assumptions)
 

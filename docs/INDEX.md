@@ -184,3 +184,5 @@ they cannot be mistaken for live results.
 - [M48 profile retirement](implementation/m48-retirement-validation.md): retained case hashes, identical corpus sweep, removed surfaces and boundaries.
 
 - [M47 final actions and preview-report validation](implementation/final-pass-validation.md)
+
+- [M42 Vortex exits and capped clocks](implementation/m42-vortex-validation.md): ROM latch evidence, admission census, restoration compatibility and played SNES return.

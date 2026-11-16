@@ -1349,3 +1349,17 @@ EMPTY_SNES_PROFILE = CapabilityProfile(
     profile_id="test.empty.snes", game="chrono-trigger", target_format="snes-raw",
     write_enabled_field_groups=frozenset(), description="Empty test ownership",
 )
+
+
+def test_progress_clamps_to_ds_native_clock_with_restorable_loss() -> None:
+    source = _make_source_ir()
+    source.canonical["progress"]["timer"] = {"seconds": 359999}
+    plan = ProgressPlanner().build_plan(
+        source=source, source_slot=0, target=None, target_slot=1,
+        profile=_profile_with("progress"), policy=compatible_policy(),
+    )
+    assert [write.value_preview for write in plan.writes] == [359940, 359940]
+    assert plan.losses[0].source_value == 359999
+    assert plan.losses[0].written_value == 359940
+    assert plan.sidecar_captures[0].original_value == 359999
+    assert plan.sidecar_captures[0].exported_value == 359940

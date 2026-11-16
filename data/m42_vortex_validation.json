@@ -1,0 +1,2525 @@
+{
+  "version": 1,
+  "date": "2026-11-15",
+  "base_commit": "dd57064c19fe54813b2f67f7f323d48d8b5e79e3",
+  "branch": "t3/fix-vortex-runtime-defects",
+  "scratch": "local-data/runtime-probe/audit-20261115/fix-vortex",
+  "rom_hashes": {
+    "arm9": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "overlay0": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a",
+    "overlay2": "5138071242cb0204061722317209a25486a1c5a695e36fbe0ea58d2bfe01fcae",
+    "overlay4": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304"
+  },
+  "rom_findings": {
+    "latch_set": "DS opcode31 021248CC..021248D6 sets bit7 and clears bit6",
+    "latch_acknowledge": "0210C5D8..0210C5E4 sets bit6",
+    "latch_complete": "0212490A..0212491A clears bits6/7",
+    "field_init": "02121BCC..02121BE0 clears C4 before dispatch",
+    "world_dispatch": "02100494 resets active+27C before 020FDD1E dispatch; extended bit7 is not this mode",
+    "SNES": "Opcode31 at C066BD loads current input $00F8 and tests mask80; alternate branch reads pressed input $00F2. No corresponding persistent handshake byte in the DS-only extended block. Verified against pinned USA ROM and data/ds_rescue_scene_evidence.json.",
+    "clock": "DS ARM9 0202C95C increment and 0202CA08 getter cap at 359940",
+    "experience": "DS 0202BE6C..0202BE88 caps9999999; both platform cap equivalence in data/character_rules.json",
+    "level": "DS0202BE8C/0202BEE0 and SNESC1F7B9 cap99; level is not a lineage marker"
+  },
+  "census": {
+    "slots": 118,
+    "invalid_slots": [
+      {
+        "path": "local-data/corpus/incoming/owner-saves/Chrono Trigger (USA) (En,Fr).sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/corpus/incoming/owner-saves/Chrono Trigger (USA) (En,Fr).sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly/fresh/frozen/arena-trained.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly/fresh/frozen/arena-trained.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-01/frozen/fresh-gate-blocked-world.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-01/frozen/fresh-gate-blocked-world.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-reload/frozen/training-clock-elapsed.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-reload/frozen/training-clock-elapsed.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-reload/frozen/training-returned.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-reload/frozen/training-returned.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/coast-reload/frozen/tear-outside.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/coast-reload/frozen/tear-outside.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/fresh-01/frozen/coast-checkpoint.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/fresh-01/frozen/coast-checkpoint.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/tear-return-play/frozen/twoquest-outside.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/tear-return-play/frozen/twoquest-outside.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-clear/frozen/clear-data.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-clear/frozen/clear-data.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-cleared-reload/frozen/vortex-inside.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-cleared-reload/frozen/vortex-inside.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-inside-reload/frozen/vortex-outside.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-inside-reload/frozen/vortex-outside.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-outside-reload/frozen/vortex-after-shared-field.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-outside-reload/frozen/vortex-after-shared-field.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-6F.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-6F.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-78.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-78.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s12/frozen/m15-7E-native-reloaded.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s12/frozen/m15-7E-native-reloaded.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s41/frozen/m15-d5-end-of-time-resaved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s41/frozen/m15-d5-end-of-time-resaved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hero66-01/frozen/native-hero66-world.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hero66-01/frozen/native-hero66-world.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-recovery-01/frozen/native-hilt69-world32.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-recovery-01/frozen/native-hilt69-world32.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world32-reload-01/frozen/native-hilt69-world33.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world32-reload-01/frozen/native-hilt69-world33.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-world34-reload-20261015T1511-v1/frozen/native-hilt6C-postload-world35.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-world34-reload-20261015T1511-v1/frozen/native-hilt6C-postload-world35.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-french-resave/frozen/native-french.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-french-resave/frozen/native-french.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-fair_pre/frozen/smoke-save.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-fair_pre/frozen/smoke-save.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-mel6C/frozen/smoke-save.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-mel6C/frozen/smoke-save.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-srm_lavos_s1/frozen/smoke-save.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-srm_lavos_s1/frozen/smoke-save.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/usa-french-resave/frozen/native-french.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/usa-french-resave/frozen/native-french.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-fair_pre/frozen/smoke-save.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-fair_pre/frozen/smoke-save.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-mel6C/frozen/smoke-save.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-mel6C/frozen/smoke-save.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-srm_lavos_s1/frozen/smoke-save.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-srm_lavos_s1/frozen/smoke-save.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18311.raw.sav",
+        "slot": 2,
+        "classification": "invalid-checksum-unused-slot"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18311.raw.sav",
+        "slot": 3,
+        "classification": "invalid-checksum-unused-slot"
+      }
+    ],
+    "files": 88,
+    "missing": [],
+    "classification_counts": {
+      "world-admitted": 68,
+      "DS-only-area-refused": 6,
+      "field-not-world": 42,
+      "world-admitted-residue": 2
+    },
+    "mode_counts": {
+      "0x204a": {
+        "5": 70,
+        "2": 25,
+        "3": 23
+      },
+      "0x2050": {
+        "0": 88,
+        "2": 30
+      },
+      "0x2129": {
+        "0": 57,
+        "128": 24,
+        "1": 33,
+        "129": 4
+      }
+    },
+    "rows": [
+      {
+        "path": "local-data/corpus/incoming/owner-saves/Chrono Trigger (USA) (En,Fr).sav",
+        "sha256": "34f303b5caa215467ff3c1773934a4a8a77dbe12bd92811dd46fda9ba5f75a57",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly/fresh/frozen/arena-trained.sav",
+        "sha256": "d67553388c04ab4bfbe616e973efc2f670febcd25f7456b4e4bb427264902ed3",
+        "slot": 1,
+        "map": "0x29b",
+        "modes": [
+          2,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "DS-only-area-refused"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly/used-manual/frozen/arena-inherited.sav",
+        "sha256": "f7f548b55fa8da3d57fa575f6049591ab0adc0aa75c87d66a66442f74b9d0276",
+        "slot": 1,
+        "map": "0x29b",
+        "modes": [
+          2,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "DS-only-area-refused"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly/used-manual/frozen/arena-inherited.sav",
+        "sha256": "f7f548b55fa8da3d57fa575f6049591ab0adc0aa75c87d66a66442f74b9d0276",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly/used-manual/frozen/arena-inherited.sav",
+        "sha256": "f7f548b55fa8da3d57fa575f6049591ab0adc0aa75c87d66a66442f74b9d0276",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/crown-reload/frozen/crown-outside-final.sav",
+        "sha256": "72d2f57ec961e16b1bf5b70484574ca93bf2f68d2913bfd5472bba760e0f7c7d",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/crown-reload/frozen/crown-outside-final.sav",
+        "sha256": "72d2f57ec961e16b1bf5b70484574ca93bf2f68d2913bfd5472bba760e0f7c7d",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/crown-reload/frozen/crown-outside-final.sav",
+        "sha256": "72d2f57ec961e16b1bf5b70484574ca93bf2f68d2913bfd5472bba760e0f7c7d",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-01/frozen/fresh-gate-blocked-world.sav",
+        "sha256": "43ffae39ce2a8fd6c299e07854575e6e90ab25da1a8340bd17433df2e5286a12",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-reload/frozen/training-clock-elapsed.sav",
+        "sha256": "c78278a838ed468ca5beda8307356c282287c7462ff66752998534d0b8f8cc15",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-reload/frozen/training-returned.sav",
+        "sha256": "ab6cc1584316a98b82315995ea34dccd43694218d1c520215ba7c8078ef984b5",
+        "slot": 1,
+        "map": "0x29b",
+        "modes": [
+          2,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "DS-only-area-refused"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/used-01/frozen/sanctum-village-saved.sav",
+        "sha256": "306bb3a533223c70898920bad7bd642b297c9a29cf18b1d12d83693d0a581c74",
+        "slot": 1,
+        "map": "0x249",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "DS-only-area-refused"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/used-01/frozen/sanctum-village-saved.sav",
+        "sha256": "306bb3a533223c70898920bad7bd642b297c9a29cf18b1d12d83693d0a581c74",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/used-01/frozen/sanctum-village-saved.sav",
+        "sha256": "306bb3a533223c70898920bad7bd642b297c9a29cf18b1d12d83693d0a581c74",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/used-sanctum-reload/frozen/crown-equipped.sav",
+        "sha256": "8118c94e76908c48bc54a07a998ee132fb2c7545f4734d6be4b025dc5d0f34db",
+        "slot": 1,
+        "map": "0x249",
+        "modes": [
+          3,
+          2,
+          0
+        ],
+        "problems": [],
+        "classification": "DS-only-area-refused"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/used-sanctum-reload/frozen/crown-equipped.sav",
+        "sha256": "8118c94e76908c48bc54a07a998ee132fb2c7545f4734d6be4b025dc5d0f34db",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/used-sanctum-reload/frozen/crown-equipped.sav",
+        "sha256": "8118c94e76908c48bc54a07a998ee132fb2c7545f4734d6be4b025dc5d0f34db",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/coast-reload/frozen/tear-outside.sav",
+        "sha256": "1779e8127f44fc32b2f07da50edf1c9ee65926c2646e308d6d949cda379a932b",
+        "slot": 1,
+        "map": "0x1f3",
+        "modes": [
+          5,
+          2,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/fresh-01/frozen/coast-checkpoint.sav",
+        "sha256": "b36099010df174ec8385e85d9f65a34dfb9501639ec329ca94fd0aef7d681085",
+        "slot": 1,
+        "map": "0x1f3",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/native-vortex-exit-control/frozen/native-post-vortex-world2.sav",
+        "sha256": "ad11b114d53a9cf36b73a193d2824504d83a33454d05a5f5ad827c251c058caa",
+        "slot": 1,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "world-admitted-residue"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/native-vortex-exit-control/frozen/native-post-vortex-world2.sav",
+        "sha256": "ad11b114d53a9cf36b73a193d2824504d83a33454d05a5f5ad827c251c058caa",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/native-vortex-exit-control/frozen/native-post-vortex-world2.sav",
+        "sha256": "ad11b114d53a9cf36b73a193d2824504d83a33454d05a5f5ad827c251c058caa",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/tear-return-play/frozen/twoquest-outside.sav",
+        "sha256": "744988dfba34ea8f77058420eefac50854387dd331ea6afc1d4a2878b362b718",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/used-quest02/frozen/used-medieval-world.sav",
+        "sha256": "239e5bbde5228c2f1b31120bb1bcf1f7baadd923545e26064a9e8ab29a56dfcd",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/used-quest02/frozen/used-medieval-world.sav",
+        "sha256": "239e5bbde5228c2f1b31120bb1bcf1f7baadd923545e26064a9e8ab29a56dfcd",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/used-quest02/frozen/used-medieval-world.sav",
+        "sha256": "239e5bbde5228c2f1b31120bb1bcf1f7baadd923545e26064a9e8ab29a56dfcd",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/used-world-reload/frozen/used-both-villages-world.sav",
+        "sha256": "a374e38edb0f81cd0ef8ade018001e5fceeaaa019813a3d3f59c0ffdfbf04016",
+        "slot": 1,
+        "map": "0x1f3",
+        "modes": [
+          5,
+          2,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/used-world-reload/frozen/used-both-villages-world.sav",
+        "sha256": "a374e38edb0f81cd0ef8ade018001e5fceeaaa019813a3d3f59c0ffdfbf04016",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/used-world-reload/frozen/used-both-villages-world.sav",
+        "sha256": "a374e38edb0f81cd0ef8ade018001e5fceeaaa019813a3d3f59c0ffdfbf04016",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-clear/frozen/clear-data.sav",
+        "sha256": "1ec52534f75812938ec1eb64c112d8dba0dcb20c0fb058452194b8db45aaa1b4",
+        "slot": 1,
+        "map": "0x1da",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-cleared-reload/frozen/vortex-inside.sav",
+        "sha256": "07ae97b2ea922a5d053c97b4f2c1cb4514b435c8c3b256ca6744d71232c5eb41",
+        "slot": 1,
+        "map": "0x297",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "DS-only-area-refused"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-inside-reload/frozen/vortex-outside.sav",
+        "sha256": "216edd4d44451d29315bdd88d51ac122249e5c8e71306aa577a38e6db28a3c3a",
+        "slot": 1,
+        "map": "0x1f2",
+        "modes": [
+          5,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "world-admitted-residue"
+      },
+      {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-outside-reload/frozen/vortex-after-shared-field.sav",
+        "sha256": "4e58ba0473d1b4ef3b5a719d2f2be3c8aac1144af9a9178699d2776ed5ae51db",
+        "slot": 1,
+        "map": "0x1f2",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+        "sha256": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c",
+        "slot": 1,
+        "map": "0x1d",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+        "sha256": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd",
+        "slot": 1,
+        "map": "0x1d",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1,
+        "map": "0x1f2",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+        "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+        "slot": 1,
+        "map": "0xd6",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+        "sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+        "slot": 1,
+        "map": "0xd6",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav",
+        "sha256": "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a",
+        "slot": 1,
+        "map": "0x1f2",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+        "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+        "slot": 1,
+        "map": "0x1f2",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+        "sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c",
+        "slot": 1,
+        "map": "0xe5",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+        "sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37",
+        "slot": 1,
+        "map": "0xe5",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+        "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+        "slot": 1,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+        "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+        "slot": 1,
+        "map": "0x31",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+        "sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+        "sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+        "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+        "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+        "sha256": "b75399d0c826f855090c63018c1e19aaf8eb472b786224b5c8d52728a933a38a",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav",
+        "sha256": "ff8b029a6730a7b7f26e90fdf741d5389cb5fb3fbb805aa992002fd46cd2a7ea",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+        "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+        "sha256": "ae252b9d53d82d252eb08187469db6f60c00d8c9e085599806128b75cd472d71",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+        "sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7",
+        "slot": 1,
+        "map": "0x47",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+        "sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c",
+        "slot": 1,
+        "map": "0x47",
+        "modes": [
+          3,
+          2,
+          0
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+        "sha256": "7087c9b98cfd0aa058291669f49a1e53aa4b855a375d581a8ba3beaf4fdaf8db",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+        "sha256": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+        "sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+        "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav",
+        "sha256": "20886c478cb768c1a33f3c6006ec6be0ea9bfd6e1aec629755108ac2d2a62183",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-6F.sav",
+        "sha256": "d83d1b8cda1adceb03e1f9df2e19d28af234d021449327f88d5f03b3a5ed8ab6",
+        "slot": 1,
+        "map": "0x1f3",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-78.sav",
+        "sha256": "b24838b8343c234adbfc4a5c1e546d571e79022682c09a4701cd88734401f4d5",
+        "slot": 1,
+        "map": "0x1f3",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+        "sha256": "0c994ea27ca24b5fd6671b59b26ca865864ee5aae66296580f3fabc74c2e1374",
+        "slot": 1,
+        "map": "0x1f3",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s12/frozen/m15-7E-native-reloaded.sav",
+        "sha256": "8641674ce67bd3dac598dac3ee018a4824d052ff3aa8d34b27d591815e9f4bbc",
+        "slot": 1,
+        "map": "0x1d0",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+        "sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          2,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+        "sha256": "314e581531cd3d007aaf435b743223bc6914b4582f0973c731f5f09789efe8e1",
+        "slot": 1,
+        "map": "0x1f4",
+        "modes": [
+          5,
+          2,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+        "slot": 1,
+        "map": "0x1f3",
+        "modes": [
+          5,
+          2,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
+        "sha256": "3ac9baac3ae764e01ebb4ee759ce873076bb9fb5a24efa85dfff8c3b1c388412",
+        "slot": 1,
+        "map": "0x194",
+        "modes": [
+          2,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+        "slot": 1,
+        "map": "0x173",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+        "slot": 1,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s41/frozen/m15-d5-end-of-time-resaved.sav",
+        "sha256": "c5ea78bc7c4325ede4e8fb9eabb9f0df7034c8f702a0cd008baae82ad731dc11",
+        "slot": 1,
+        "map": "0x1d0",
+        "modes": [
+          3,
+          2,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+        "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+        "slot": 1,
+        "map": "0x1da",
+        "modes": [
+          2,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav",
+        "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          2,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hero66-01/frozen/native-hero66-world.sav",
+        "sha256": "e1bd519bae554543b63dee972b01304e58354cc7e17e94b56833b4db61a3fd96",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-recovery-01/frozen/native-hilt69-world32.sav",
+        "sha256": "606b24fe146115a7825a2bece2babf8f033a6c318d183330f41d0788b8ad1761",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world32-reload-01/frozen/native-hilt69-world33.sav",
+        "sha256": "a26fe258b83889dff331ffb69f2a63c0b3a8529b870409f2c8a5fde7affc44b7",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+        "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-world34-reload-20261015T1511-v1/frozen/native-hilt6C-postload-world35.sav",
+        "sha256": "145276d38b1fdcbdf8f2f63fd883cd24d839533812a81bf0703198ad1a98fee3",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+        "sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+        "sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+        "sha256": "c9500fbebeb30158c5ef9d1f8b32c9a08e85cdfe8aa651964b72f0733b30ce95",
+        "slot": 1,
+        "map": "0x1f1",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-french-resave/frozen/native-french.sav",
+        "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-fair_pre/frozen/smoke-save.sav",
+        "sha256": "15317d94e4f6a2ed9233e2863774bb7838e10ca57f45c5e2f321e44ea550d88a",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-mel6C/frozen/smoke-save.sav",
+        "sha256": "c8b257aad6c3c20e03508e3310197c6fd1b393f02d8a060779ae2fc181a2324a",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-native_ngplus/frozen/smoke-save.sav",
+        "sha256": "4f9a5585fc220640d7feac3460fffffd5dbff69194760bd21f48641d80f21a5e",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-native_ngplus/frozen/smoke-save.sav",
+        "sha256": "4f9a5585fc220640d7feac3460fffffd5dbff69194760bd21f48641d80f21a5e",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-native_ngplus/frozen/smoke-save.sav",
+        "sha256": "4f9a5585fc220640d7feac3460fffffd5dbff69194760bd21f48641d80f21a5e",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-srm_lavos_s1/frozen/smoke-save.sav",
+        "sha256": "894b0ae3c0aa1e4f0cb1c3950c52acc6c59157ca710a437f7b6fc867a775f804",
+        "slot": 1,
+        "map": "0x1da",
+        "modes": [
+          2,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m32/usa-french-resave/frozen/native-french.sav",
+        "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+        "sha256": "93e51fc80270686e3578ca415dcec3f47d104e8158b148644794d1dc2925bd96",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-fair_pre/frozen/smoke-save.sav",
+        "sha256": "2ca88398f9637a6f0cc563b9fdbfa5109f3d76e272c48206f3448145b655dd08",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-mel6C/frozen/smoke-save.sav",
+        "sha256": "22d5bc02c72d74c1fde41cc6facf99deea334ffb9c977b8d5827ae62347bbb5e",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-native_ngplus/frozen/smoke-save.sav",
+        "sha256": "a854e9423a292fc0083462c901c228f27de913294d17e59ed6cd535dad01f101",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-native_ngplus/frozen/smoke-save.sav",
+        "sha256": "a854e9423a292fc0083462c901c228f27de913294d17e59ed6cd535dad01f101",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-native_ngplus/frozen/smoke-save.sav",
+        "sha256": "a854e9423a292fc0083462c901c228f27de913294d17e59ed6cd535dad01f101",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-srm_lavos_s1/frozen/smoke-save.sav",
+        "sha256": "f7511f31d406d466713363b22c3fc9fbc356401e19221353137fd320a4c1abd1",
+        "slot": 1,
+        "map": "0x1da",
+        "modes": [
+          2,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18311.raw.sav",
+        "sha256": "239da647131928b7b99a7dfa3a5667c1a9c55bf67748193795048929a8fadd1b",
+        "slot": 1,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          128
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18394.raw.sav",
+        "sha256": "6e03a6a30c88b9d6cab32d3c796e5689a41048f0fe849cc91c8381a26ea693ca",
+        "slot": 1,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          129
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18394.raw.sav",
+        "sha256": "6e03a6a30c88b9d6cab32d3c796e5689a41048f0fe849cc91c8381a26ea693ca",
+        "slot": 2,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          129
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18394.raw.sav",
+        "sha256": "6e03a6a30c88b9d6cab32d3c796e5689a41048f0fe849cc91c8381a26ea693ca",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18484.raw.sav",
+        "sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+        "slot": 1,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18484.raw.sav",
+        "sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+        "slot": 2,
+        "map": "0x1f0",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18484.raw.sav",
+        "sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+        "slot": 3,
+        "map": "0x1da",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18485.raw.sav",
+        "sha256": "f5172637d5511713b01d1ffd95bba9bc2d468af994053aa9da5c89b67a8eb7f7",
+        "slot": 1,
+        "map": "0x1da",
+        "modes": [
+          3,
+          2,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18485.raw.sav",
+        "sha256": "f5172637d5511713b01d1ffd95bba9bc2d468af994053aa9da5c89b67a8eb7f7",
+        "slot": 2,
+        "map": "0x1da",
+        "modes": [
+          3,
+          2,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18485.raw.sav",
+        "sha256": "f5172637d5511713b01d1ffd95bba9bc2d468af994053aa9da5c89b67a8eb7f7",
+        "slot": 3,
+        "map": "0x1da",
+        "modes": [
+          3,
+          2,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18486.raw.sav",
+        "sha256": "a2a7d47787435462ed5f12cc0abad3cae922eb586270dc85a6a9e4d207e83524",
+        "slot": 1,
+        "map": "0x1da",
+        "modes": [
+          3,
+          2,
+          129
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18486.raw.sav",
+        "sha256": "a2a7d47787435462ed5f12cc0abad3cae922eb586270dc85a6a9e4d207e83524",
+        "slot": 2,
+        "map": "0x1da",
+        "modes": [
+          3,
+          2,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18486.raw.sav",
+        "sha256": "a2a7d47787435462ed5f12cc0abad3cae922eb586270dc85a6a9e4d207e83524",
+        "slot": 3,
+        "map": "0x1da",
+        "modes": [
+          3,
+          2,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "slot": 1,
+        "map": "0x1da",
+        "modes": [
+          3,
+          2,
+          129
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          2,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+        "slot": 1,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          0
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+        "slot": 2,
+        "map": "0x1f6",
+        "modes": [
+          5,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "world-admitted"
+      },
+      {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+        "slot": 3,
+        "map": "0x1d0",
+        "modes": [
+          2,
+          0,
+          1
+        ],
+        "problems": [],
+        "classification": "field-not-world"
+      }
+    ]
+  },
+  "proof": {
+    "history_differences": {
+      "minimap": [],
+      "area_registry": [],
+      "clear_count": [],
+      "music_history": [],
+      "tech_registry": [],
+      "item_registry": [],
+      "bestiary": [],
+      "extras_unlocks": [
+        "0x20ad"
+      ],
+      "extras_endings": [],
+      "arena": [],
+      "ds_areas": [],
+      "ds_only_events": []
+    },
+    "characters_differences": {
+      "Crono": [],
+      "Marle": [],
+      "Lucca": [],
+      "Robo": [],
+      "Frog": [],
+      "Ayla": [],
+      "Magus": []
+    },
+    "inventory_exact": true,
+    "names_exact": true,
+    "party_exact": true,
+    "events_differences": [],
+    "slot_byte_differences": [
+      "0x0",
+      "0x1",
+      "0x42a",
+      "0xd48",
+      "0x2052",
+      "0x20ad",
+      "0x2129",
+      "0x21e8"
+    ],
+    "resources_before": {
+      "gold": 9999999,
+      "save_count": 14,
+      "silver_points": 200,
+      "cat_food": 0
+    },
+    "resources_after": {
+      "gold": 9999999,
+      "save_count": 15,
+      "silver_points": 200,
+      "cat_food": 0
+    },
+    "clock_before": {
+      "seconds": 359940
+    },
+    "clock_after": {
+      "seconds": 359940
+    },
+    "locations_before": [
+      [
+        498,
+        142,
+        86,
+        1
+      ],
+      [
+        663,
+        29,
+        20,
+        0
+      ],
+      [
+        663,
+        29,
+        20,
+        0
+      ]
+    ],
+    "locations_after": [
+      [
+        498,
+        141,
+        86,
+        1
+      ],
+      [
+        663,
+        29,
+        20,
+        0
+      ],
+      [
+        663,
+        29,
+        20,
+        0
+      ]
+    ],
+    "difference_classification": {
+      "0x0..0x1": "DS checksum",
+      "0x42a": "walk X142 to141",
+      "0xd48": "in-game save14 to15",
+      "0x2052": "entrance copy tracks X*8",
+      "0x20ad": "existing campaign derivation ORs movie8 from EF&10 and movie9 from counter>=CF; 00 to03, no bits lost",
+      "0x2129": "DS-only latch cleared on new world tile",
+      "0x21e8": "mirror359987 to canonical DS-native359940"
+    }
+  },
+  "inside_original_binding_refusal": {
+    "command": [
+      "uv",
+      "run",
+      "ct-convert",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-cleared-reload/frozen/vortex-inside.sav",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie27-FinalBattle/27 - The Final Battle.srm",
+      "--source-slot",
+      "1",
+      "--destination-slot",
+      "1",
+      "--restoration-file",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly4/vortex-d6-unlock.sav.saveconv.sidecar.json",
+      "--preview"
+    ],
+    "exit_code": 2,
+    "message": "error: a real write would refuse: This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum or Dimensional Vortex). Leave the area, save on the world map or at another save point, and convert that save.\n"
+  },
+  "release": {
+    "passed": true,
+    "complete": true,
+    "changed_freezes": [],
+    "totals": {
+      "manifests": {
+        "pass": 41,
+        "fail": 0,
+        "unavailable": 0
+      },
+      "cases": {
+        "pass": 944,
+        "fail": 0,
+        "unavailable": 0
+      }
+    }
+  },
+  "T0": {
+    "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data scripts/check.sh",
+    "log": "/tmp/fix-vortex-t0.txt",
+    "exit_code": 0,
+    "private": {
+      "passed": 4305,
+      "skipped": 5,
+      "coverage_percent": 100
+    },
+    "without_private": {
+      "passed": 2912,
+      "skipped": 1398,
+      "coverage_percent": 100
+    }
+  },
+  "limits": [
+    "USA DS/SNES ROM runtime only",
+    "No physical hardware or other emulator",
+    "No new EU/JP runtime replay",
+    "No complete Vortex campaign",
+    "No independent native maximum-clock save; cap is ROM-backed"
+  ],
+  "artifacts": {
+    "returned.srm": "82860d4e46beae4d4fbdc90992208b902ba80babb986a69fe32330eaa7f689be",
+    "continued.sav": "23414daabe2679c5b3b2eb2644476f618b9252f2cb9980b23b466a79adca7812",
+    "snes/frozen/walked.srm": "6f27d337f15eb1193adf57e1f6af18a6a94dd6a6c818e6bc45894f2916cb1b17",
+    "rom-trace.txt": "11f999a7fa21e210858c52a36bdcc335a1bf8cdea2fbd18c0fc27f169e8faf71",
+    "census.json": "610d496382dd232b6184efc154f532fb7e1fdcc771b7b7a807960a2c6fd3cc11",
+    "proof.json": "521967f7b7353a062811eb2679a63c0c2bcc384f934a4680b3fe0525790f5df8",
+    "release-final.json": "19d295e07faa1315cbb3bdd09079e647d55e3a1d3f48bb8db4d17ddaef7d2a3c"
+  },
+  "progress_markers_review": {
+    "save_count": "Existing SNES->DS planner caps99 with loss/capture; native DS99 remains99 and equality binds. No additional exception needed. SNES wrap rule retained.",
+    "experience": "Both valid native totals cap9999999; equality binds and lower totals still refuse. No unequal native-cap conversion.",
+    "level": "Native max99 in both formats; carried independently; not included in lineage_markers."
+  },
+  "runtime": {
+    "port": 56060,
+    "boot": "snes/captures/boot-0/capture.json; comparison in scratch/boot.txt",
+    "sessions": [
+      "snes",
+      "snes-reload"
+    ],
+    "initial_boot_all_regions_exact": true,
+    "fresh_reload_all_regions_exact": true,
+    "walk_world_x": [
+      142,
+      141
+    ],
+    "freeze_sha256": "6f27d337f15eb1193adf57e1f6af18a6a94dd6a6c818e6bc45894f2916cb1b17",
+    "cleanup": {
+      "running": false,
+      "port_free": true
+    },
+    "log_files": [
+      "/tmp/fix-vortex-boot.txt",
+      "/tmp/fix-vortex-save.txt",
+      "/tmp/fix-vortex-reload.txt",
+      "/tmp/fix-vortex-stop.txt"
+    ]
+  },
+  "legacy_restoration_sha256": "c8ff485c8ac4f26cefb2d128daf48939c3f774bc424ca94afa3f61a602217f1e"
+}

@@ -441,13 +441,22 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
 A whole-project audit after 1.1.0 (four independent reads, serious claims checked in code)
 found five defects and two validation gaps. Briefs: `local-data/runtime-probe/audit-20261115/`.
 
-- [ ] **M42 DS-only state on unusual returns.** (a) DS-only gear unequipped for SNES is lost
+- [x] **M42 DS-only state on unusual returns.** (a) DS-only gear unequipped for SNES is lost
   when the slot is re-equipped on SNES and the return goes onto a DS save that does not wear
   it; (b) it duplicates when the return goes onto another save of the same playthrough;
   (c) a DS save located on a DS-only map converts to SNES without complaint; (d) eight USA
   naming-screen symbols are missing from the SNES name table; (e) DS play time above the SNES
   limit refuses although the guide says it clamps; (f) DS-only history is missing from
   `losses`, items are named by ID, and refusals hide the root cause.
+  *Done (Nov 16):* DS-only gear returns to the bag or is a reported loss, with no duplication
+  (verified in game on three return destinations); saves made inside the Arena, Lost Sanctum
+  or a Vortex are refused with an instruction, and saves made after leaving convert; the DS
+  gates and late movies the DS game sets from shared story state are derived, so the Lost
+  Sanctum and the Vortex open for SNES-origin saves (played); eight naming symbols added;
+  natively tolerated technique data is carried with a warning; losses are grouped and named;
+  the DS clear count and the native play-clock cap are handled. Records: `m42-validation.md`,
+  `m42-dsgates-validation.md`, `m42-small-validation.md`, `m42-vortex-validation.md`. Known
+  differences: DS-only bag order can change on return; one Arena flag (`2137&02`) is not carried.
 - [ ] **M43 Real saves and continuous play.** The owner's two saves load and play after
   conversion in both directions; one converted save per direction plays continuously from
   `6C` to the ending; DS-only content opens from a SNES-origin `D5` save on a fresh and on a

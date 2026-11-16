@@ -1,13 +1,17 @@
 {
   "milestone": "M47",
   "status": "in_progress",
-  "stage": "shared_summary_foundation",
+  "stage": "public_result_envelope",
   "old_to_new_surface": {
     "cli_player.player_summary": "player_summary.build_player_summary",
-    "web._summary": "report.playerSummary"
+    "web._summary": "report.playerSummary",
+    "report.playerSummary": "report.technical.playerSummary; public fields at root",
+    "web.output bytes": "web.outputArtifact; web.output is metadata",
+    "web._refusal / cli_player.explain_failure": "player_refusals.classify_refusal"
   },
   "removed_machinery": [
-    "browser summary reconstruction"
+    "browser summary reconstruction",
+    "duplicate browser refusal classification"
   ],
   "changed_freezes": [],
   "transcripts": [],
@@ -16,7 +20,8 @@
     "complete": true,
     "cases": 944,
     "failed": 0,
-    "unavailable": 0
+    "unavailable": 0,
+    "rerun": "shape/release-envelope.json"
   },
   "sweep_comparison": {
     "baseline": "retire/sweep.json",
@@ -24,14 +29,26 @@
     "entries": 212,
     "converted": 209,
     "refused": 3,
-    "return_state_mismatches": 0
+    "return_state_mismatches": 0,
+    "rerun": "shape/sweep-envelope.json"
   },
   "unverified": [
     "new command and flags",
     "Steam fold-in",
     "keep-story exact inventory",
-    "public result envelope",
     "real-save command transcripts",
     "Pyodide browser execution"
-  ]
+  ],
+  "checks": {
+    "t0_log": "/tmp/shape-t0-envelope-commit.txt",
+    "status": "passed",
+    "focused_cli_tests_passed": 106,
+    "bridge_syntax": "node --check web/engine.js passed",
+    "t0_exit_code": 0,
+    "private_passed": 4306,
+    "private_skipped": 5,
+    "without_private_passed": 2913,
+    "without_private_skipped": 1398,
+    "coverage_percent": 100
+  }
 }

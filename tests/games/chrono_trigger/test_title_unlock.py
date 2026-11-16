@@ -239,7 +239,7 @@ def test_cli_unlock_paths(
         args.append("--dry-run")
     assert main(args) == 0
     captured = capsys.readouterr()
-    payload = cast(dict[str, object], json.loads(report.read_text(encoding="utf-8")))
+    payload = cast(dict[str, object], json.loads(report.read_text(encoding="utf-8"))["technical"])
     _check_cli_result(mode, target_fmt, out, payload, captured.out, captured.err)
 
 

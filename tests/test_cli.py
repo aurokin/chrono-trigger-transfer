@@ -577,7 +577,7 @@ def test_main_ds_to_snes_writes_output_and_report(
     captured = capsys.readouterr()
     assert captured.out.strip() == str(out_path)
     assert "Moved: names, gold and save counts, party, inventory, play time" in captured.err
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["outcome_summary"]["transferred"] == [
         "names",
         "resources",
@@ -1781,10 +1781,11 @@ def test_empty_slot_refusal_names_role_slot_and_recovery(
     assert captured.out == ""
     assert captured.err == (
         f"error: selected {platform} {role} slot {slot_number} is empty/unused; "
-        "choose a populated slot, or create a save in that slot in the game first\n"
+        "choose a populated slot, or create a save in that slot in the game first "
+        "The selected slot is empty. Choose a slot saved in the game.\n"
     )
     assert not out_path.exists()
-    assert not report_path.exists()
+    assert json.loads(report_path.read_text(encoding="utf-8"))["refusal"]["kind"] == "empty_slot"
 
 
 @pytest.mark.parametrize("dry_run", [False, True])
@@ -1829,7 +1830,9 @@ def test_conversion_report_identifies_exact_input_and_output_artifacts(
     ]
     assert main(args + (["--dry-run"] if dry_run else [])) == 0
     capsys.readouterr()
-    report = json.loads(Path("report.json").read_text(encoding="utf-8"))
+    public = json.loads(Path("report.json").read_text(encoding="utf-8"))
+    assert public["output"]["format"] == ("dsv" if wrapped and not reverse else "raw")
+    report = public["technical"]
     jsonschema.validate(report, schema)
     assert report["meta"]["source_file"] == {
         "path": str(source_path.resolve()),
@@ -1872,7 +1875,7 @@ def test_output_provenance_names_replaced_symlink_not_its_old_target(
         == 0
     )
     capsys.readouterr()
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["meta"]["output_file"] == {
         "path": str(output),
         "sha256": hashlib.sha256(b"new save").hexdigest(),

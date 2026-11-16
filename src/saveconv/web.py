@@ -31,6 +31,8 @@ from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTrigg
 from saveconv.games.chrono_trigger.planners.title_unlock import completion_proofs
 from saveconv.games.chrono_trigger.slot_summary import story_summary
 from saveconv.games.chrono_trigger.story_state import StoryFormat
+from saveconv.player_refusals import classify_refusal, version_refusal_message
+from saveconv.player_result import refused_result
 
 
 class InputFile(TypedDict):
@@ -430,30 +432,8 @@ def _arguments(
 
 
 def _refusal(detail: str) -> str | None:
-    area = area_refusal(detail)
-    if area:
-        return area
-    count = damaged_bag_count(detail)
-    if count:
-        return damaged_bag_message(count)
-    if "sidecar" in detail or "restoration file" in detail.lower():
-        return "The restoration file could not be used. " + restoration_reason(detail)
-    if "tech" in detail.lower() and ("inconsistent" in detail or "invalid" in detail):
-        return "The technique data is inconsistent. Save again in the source game and retry."
-    for key, message in (
-        ("different platforms", "Choose a SNES save and a DS save."),
-        ("slot from", "Choose a save slot from 1 to 3."),
-        ("sidecar", "The restoration file could not be used with this save and slot."),
-        ("empty/unused", "The selected slot is empty. Choose a slot saved in the game."),
-        ("checksum", "No usable save in this slot (never saved, or unreadable)."),
-        ("save point", "Save on the world map or at an in-game save point before converting."),
-        ("story counter", "This story position is beyond the supported campaign."),
-        ("marker", "This file does not contain a recognized Chrono Trigger save record."),
-        ("wrapper", "Export a raw battery save from the emulator before converting."),
-    ):
-        if key in detail:
-            return message
-    return None
+    refusal = classify_refusal(detail)
+    return None if refusal["kind"] in {"conversion", "version"} else refusal["message"]
 
 
 def _conversion_version_warnings(
@@ -490,28 +470,6 @@ def _conversion_version_warnings(
     return warnings
 
 
-def _version_refusal(signal: dict[str, object]) -> str:
-    if signal["platform"] == "ds":
-        return (
-            "The names in this DS save could not be read. Check that it is an in-game "
-            "save from a supported DS version and try again."
-        )
-    if signal["suggestedVersion"] == "japan":
-        return (
-            "The names in this save look like they are from the Japanese Super Famicom "
-            "version. Choose 'Japan · Super Famicom' for this file and try again."
-        )
-    if signal["suggestedVersion"] == "usa":
-        return (
-            "The names in this save do not fit the Japanese Super Famicom version. "
-            "Choose 'USA · SNES' for this file and try again."
-        )
-    return (
-        "The names in this save could not be read in the selected version. "
-        "Check its version and save again in a supported game."
-    )
-
-
 def _causing_signal(detail: str, name_signals: list[dict[str, object]]) -> dict[str, object]:
     """Prefer the SNES destination clue when its name guard is what refused.
 
@@ -536,7 +494,7 @@ def _failure(
         signal = _causing_signal(detail, name_signals)
         return {
             "ok": False,
-            "error": _version_refusal(signal),
+            "error": version_refusal_message(signal),
             "detail": detail,
             **signal,
             "versionSignals": signals,
@@ -600,7 +558,9 @@ def convert(
                 raise SaveconvError(stderr.getvalue().strip())
             report = cast(dict[str, object], json.loads(report_path.read_bytes()))
             restoration = output.with_name(output.name + ".saveconv.sidecar.json")
-            summary = cast(dict[str, object], report["playerSummary"])
+            summary = cast(
+                dict[str, object], cast(dict[str, object], report["technical"])["playerSummary"]
+            )
             for warning in cast(list[dict[str, object]], summary["warnings"]):
                 warning.update(version_warnings.get(str(warning["detail"]), {}))
             summary["newGamePlusNotCarried"] = bool(
@@ -621,9 +581,10 @@ def convert(
             )
             summary["dsVersionRequiredForKana"] = _kana_required(source, destination, direction)
             return {
+                **report,
                 "ok": True,
                 "direction": direction,
-                "output": _artifact(output),
+                "outputArtifact": _artifact(output),
                 "sidecar": _artifact(restoration) if restoration.exists() else None,
                 "report": _artifact(report_path),
                 "summary": summary,
@@ -631,6 +592,7 @@ def convert(
             }
     except VersionChoiceError as exc:
         return {
+            **refused_result(str(exc)),
             "ok": False,
             "error": str(exc),
             "detail": str(exc),
@@ -638,7 +600,10 @@ def convert(
             "versionSignals": [exc.signal],
         }
     except (SaveconvError, OSError) as exc:
-        failure = _failure(str(exc), list(version_warnings.values()))
+        failure = {
+            **refused_result(str(exc)),
+            **_failure(str(exc), list(version_warnings.values())),
+        }
         detail = str(exc)
         if sidecar is not None and ("sidecar" in detail or "restoration file" in detail.lower()):
             failure.update(

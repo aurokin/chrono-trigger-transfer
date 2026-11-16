@@ -1,0 +1,185 @@
+"""One classification and actionable explanation for player conversion refusals."""
+
+from __future__ import annotations
+
+import re
+from typing import TypedDict
+
+
+class Refusal(TypedDict):
+    kind: str
+    message: str
+    nextStep: str
+
+
+def area_refusal(message: str) -> str | None:
+    """Keep the actionable DS-only-area instruction ahead of save-point hints."""
+    area = re.search(r"This save was made inside a DS-only area [^.]*\.[^.]*\.", message)
+    return area[0] if area else None
+
+
+def damaged_bag_count(message: str) -> int:
+    # Planner errors can repeat an entry in admission and inventory diagnostics.
+    entries = len(set(re.findall(r"([^()]+ inventory [^()]+): requires a nonzero ID", message)))
+    stated = re.search(r"The item bag in this save is damaged: (\d+) entries", message)
+    return entries or (int(stated[1]) if stated else 0)
+
+
+def damaged_bag_message(count: int) -> str:
+    return (
+        f"The item bag in this save is damaged: {count} entries have a missing item "
+        "or a quantity outside 1-99. The game itself does not produce this."
+    )
+
+
+def restoration_reason(detail: str) -> str:
+    """Explain binding failures without paths, schema names or CLI instructions."""
+    if "sidecar describes a " in detail or "sidecar restores " in detail:
+        return "It belongs to the other conversion direction."
+    if any(
+        key in detail
+        for key in (
+            "exported slot",
+            "continuation of the export",
+            "written for game",
+        )
+    ):
+        return "It belongs to a different save or slot."
+    if "lineage" in detail:
+        return "Its play history could not be matched to this save."
+    return "It is not a readable restoration file from this converter."
+
+
+def classify_refusal(detail: str) -> Refusal:
+    """Classify the underlying failure before considering incidental name warnings."""
+    area = area_refusal(detail)
+    if area:
+        return {
+            "kind": "ds_only_area",
+            "message": area,
+            "nextStep": (
+                "Leave the DS-only area and save on the world map or at another save point."
+            ),
+        }
+    count = damaged_bag_count(detail)
+    if count:
+        return {
+            "kind": "damaged_bag",
+            "message": damaged_bag_message(count),
+            "nextStep": "Use an undamaged in-game save.",
+        }
+    lower = detail.lower()
+    for keys, kind, message, action in (
+        (
+            ("sidecar", "restoration file"),
+            "restoration_file",
+            "The restoration file could not be used. " + restoration_reason(detail),
+            "Choose the restoration file from this save's earlier conversion.",
+        ),
+        (
+            ("different platforms", "choose a snes save and a ds save"),
+            "same_platform",
+            "Choose a SNES save and a DS save.",
+            "Choose files from different platforms.",
+        ),
+        (
+            ("already exists",),
+            "output_exists",
+            "The output already exists.",
+            "Choose a fresh output path or use --force to replace it.",
+        ),
+        (
+            ("empty/unused", "is empty"),
+            "empty_slot",
+            "The selected slot is empty.",
+            "Choose a slot saved in the game.",
+        ),
+        (
+            ("checksum", "unusable", "slot from", "usable slots"),
+            "invalid_slot",
+            "No usable save in this slot (never saved, or unreadable).",
+            "Save again in the game, then choose a saved slot.",
+        ),
+        (
+            ("save point",),
+            "save_point",
+            "Save on the world map or at an in-game save point before converting.",
+            "Save on the world map or at an in-game save point, then retry.",
+        ),
+        (
+            ("story counter",),
+            "story_position",
+            "This story position is beyond the supported campaign.",
+            "Choose a supported campaign save.",
+        ),
+        (
+            ("marker",),
+            "save_record",
+            "This file does not contain a recognized Chrono Trigger save record.",
+            "Choose a complete in-game battery save.",
+        ),
+        (
+            ("wrapper",),
+            "wrapper",
+            "Export a raw battery save from the emulator before converting.",
+            "Export a complete raw battery save.",
+        ),
+        (
+            ("steam",),
+            "steam_gate",
+            detail,
+            (
+                "Use a real DS save for the intermediate trip and provide "
+                "--steam-exe PATH for Steam conversions."
+            ),
+        ),
+    ):
+        if any(key in lower for key in keys):
+            return {"kind": kind, "message": message, "nextStep": action}
+    if "tech" in lower and ("inconsistent" in lower or "invalid" in lower):
+        return {
+            "kind": "techniques",
+            "message": "Technique data is inconsistent. Save again in the source game, then retry.",
+            "nextStep": "Save again in the source game, then retry.",
+        }
+    if "name" in lower:
+        return {
+            "kind": "version",
+            "message": (
+                "Some names cannot be read. Check --snes-version usa or japan "
+                "and use a supported in-game save."
+            ),
+            "nextStep": "Choose the version matching your game, then retry.",
+        }
+    cleaned = re.sub(
+        r"cannot apply conversion plan with error-level issues: (canonical\.[\w.\[\]]+: )?",
+        "",
+        detail,
+    )
+    return {
+        "kind": "conversion",
+        "message": cleaned,
+        "nextStep": "Check the detailed report and choose a supported in-game save.",
+    }
+
+
+def version_refusal_message(signal: dict[str, object]) -> str:
+    if signal["platform"] == "ds":
+        return (
+            "The names in this DS save could not be read. Check that it is an in-game "
+            "save from a supported DS version and try again."
+        )
+    if signal["suggestedVersion"] == "japan":
+        return (
+            "The names in this save look like they are from the Japanese Super Famicom "
+            "version. Choose 'Japan · Super Famicom' for this file and try again."
+        )
+    if signal["suggestedVersion"] == "usa":
+        return (
+            "The names in this save do not fit the Japanese Super Famicom version. "
+            "Choose 'USA · SNES' for this file and try again."
+        )
+    return (
+        "The names in this save could not be read in the selected version. "
+        "Check its version and save again in a supported game."
+    )

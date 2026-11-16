@@ -62,6 +62,7 @@ class SidecarInput:
     """Entries and story records from a sidecar bound to this return trip, plus its report."""
 
     entries: tuple[SidecarCapture, ...] = ()
+    candidates: tuple[str, ...] = ()
     report: SidecarInputPayload | None = None
     # Story ancestor/origin (schema version 2): the story report's delta reads it.
     story: SidecarStory | UnreadableSidecarStory | None = None
@@ -122,7 +123,7 @@ def _discover_bound(
     target_format: str,
     source_slot: int,
     lineage: Mapping[str, int],
-) -> Path | None:
+) -> tuple[Path | None, tuple[str, ...]]:
     """Find a renamed restoration file in the source's folder.
 
     Progress markers that merely have not gone backwards also fit unrelated, more advanced
@@ -131,7 +132,7 @@ def _discover_bound(
     """
 
     if paths.search_folder is None:
-        return None
+        return None, ()
     exact: list[Path] = []
     possible: list[Path] = []
     for candidate in sorted(paths.search_folder.glob("*.saveconv.sidecar.json")):
@@ -154,7 +155,7 @@ def _discover_bound(
             (exact if same else possible).append(candidate)
     if len(exact) == 1:
         print(f"Restoration file discovered by content: {exact[0]}", file=sys.stderr)
-        return exact[0]
+        return exact[0], ()
     if exact:
         print("Multiple restoration files match; choose --sidecar-in PATH.", file=sys.stderr)
     elif possible:
@@ -164,7 +165,7 @@ def _discover_bound(
             "If it does, convert again with --sidecar-in PATH.",
             file=sys.stderr,
         )
-    return None
+    return None, tuple(str(path) for path in (exact or possible))
 
 
 def load_sidecar_input(
@@ -184,10 +185,13 @@ def load_sidecar_input(
     """
 
     path = paths.input_path
+    candidates: tuple[str, ...] = ()
     if path is None and paths.mode is not SidecarMode.OFF:
-        path = _discover_bound(paths, source_format, target_format, source_slot, source_lineage())
+        path, candidates = _discover_bound(
+            paths, source_format, target_format, source_slot, source_lineage()
+        )
     if path is None:
-        return SidecarInput()
+        return SidecarInput(candidates=candidates)
     if paths.output_path is not None and path.resolve() == paths.output_path.resolve():
         raise SaveconvError(
             "The output restoration file would replace the input restoration file; "

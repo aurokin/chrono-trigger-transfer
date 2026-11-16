@@ -145,9 +145,9 @@ def test_keep_story_alias_and_explicit_plan_json(tmp_path: Path) -> None:
         )
         == 0
     )
-    assert json.loads(report.read_text(encoding="utf-8"))["meta"]["target_profile"].endswith(
-        ".default"
-    )
+    assert json.loads(report.read_text(encoding="utf-8"))["technical"]["meta"][
+        "target_profile"
+    ].endswith(".default")
 
 
 def test_same_platform_refuses(tmp_path: Path) -> None:

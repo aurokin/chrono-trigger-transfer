@@ -91,6 +91,8 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
 )
 from saveconv.games.chrono_trigger.planners.title_unlock import TITLE_GROUP
 from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
+from saveconv.player_refusals import classify_refusal
+from saveconv.player_result import build_result, input_facts, refused_result
 from saveconv.player_summary import build_player_summary
 
 _FORWARD_SPEC = SnesToDsDirectionSpec()
@@ -260,6 +262,25 @@ def _print_version_assumptions(report: ConversionReport) -> None:
             print(f"note: {warning}", file=sys.stderr)
 
 
+def _output_format(raw: bytes | None, facts: dict[str, object] | None) -> str:
+    from saveconv.games.chrono_trigger.adapters.ds_dsv import classify_dsv_candidate
+
+    if raw is None:
+        return str((facts or {}).get("outputFormat", "raw"))
+    return "dsv" if classify_dsv_candidate(raw) == "valid_dsv" else "raw"
+
+
+def _preview_result(
+    payload: dict[str, object], plan: ConversionPlan, report: ConversionReport
+) -> dict[str, object]:
+    errors = error_summary(plan)
+    if errors is not None:
+        payload.update(
+            status="refused", refusal=refused_result(refusal_cause(report) or errors)["refusal"]
+        )
+    return payload
+
+
 def _finalize_execution_output(
     execution: object,
     *,
@@ -270,6 +291,7 @@ def _finalize_execution_output(
     sidecar_input: SidecarInput,
     force: bool = False,
     print_plan: bool = True,
+    facts: dict[str, object] | None = None,
 ) -> int:
     dynamic_execution = cast(Any, execution)
     plan = cast(ConversionPlan, dynamic_execution.plan)
@@ -284,7 +306,15 @@ def _finalize_execution_output(
         summary = build_player_summary(
             report, sidecar_input, dry_run, sidecar_paths.mode is not SidecarMode.OFF
         )
-        payload = {**report.to_dict(), "playerSummary": summary}
+        payload = build_result(
+            report,
+            summary,
+            dry_run,
+            None if output_path is None else str(output_path),
+            _output_format(output_bytes, facts),
+            facts,
+        )
+        payload = _preview_result(payload, plan, report)
         if report_path is not None:
             pending_writes = _stage_pending_writes(((report_path, _json_bytes(payload)),))
             _commit_staged_writes(pending_writes)
@@ -322,7 +352,14 @@ def _finalize_execution_output(
     summary = build_player_summary(
         report, sidecar_input, dry_run, sidecar_paths.mode is not SidecarMode.OFF
     )
-    payload = {**report.to_dict(), "playerSummary": summary}
+    payload = build_result(
+        report,
+        summary,
+        dry_run,
+        str(output_path),
+        _output_format(output_bytes, facts),
+        facts,
+    )
     if report_path is not None:
         staged_items.append((report_path, _json_bytes(payload)))
     pending_writes = _stage_pending_writes(staged_items)
@@ -545,6 +582,14 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             sidecar_input=sidecar_input,
             force=getattr(args, "force", False),
             print_plan=getattr(args, "print_plan", False),
+            facts=input_facts(
+                source_bytes,
+                template_bytes,
+                execution.report,
+                args.snes_version or "usa",
+                getattr(args, "ds_version", None),
+                _selected_output_wrapper(args),
+            ),
         )
         return result
     except (OSError, SaveconvError) as exc:
@@ -642,6 +687,13 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             sidecar_input=sidecar_input,
             force=getattr(args, "force", False),
             print_plan=getattr(args, "print_plan", False),
+            facts=input_facts(
+                source_bytes,
+                template_bytes,
+                execution.report,
+                args.snes_version or "usa",
+                getattr(args, "ds_version", None),
+            ),
         )
         return result
     except (OSError, SaveconvError) as exc:
@@ -805,6 +857,32 @@ def _use_utf8_stdout() -> None:
         reconfigure(encoding="utf-8", errors=sys.stdout.errors)
 
 
+def _write_refusal_report(args: argparse.Namespace, detail: str) -> None:
+    """Publish pre-plan refusals without replacing any input or an existing report."""
+    if args.json_report is None or classify_refusal(detail)["kind"] == "conversion":
+        return
+    path = Path(args.json_report)
+    inputs = [
+        Path(value)
+        for name in (
+            "out",
+            "source",
+            "destination",
+            "snes",
+            "ds",
+            "ds_template",
+            "snes_template",
+            "sidecar_in",
+        )
+        if (value := getattr(args, name, None)) is not None
+    ]
+    _validate_distinct_paths(
+        [("input", item) for item in dict.fromkeys(inputs)] + [("report", path)]
+    )
+    require_fresh([path], False)
+    _commit_staged_writes(_stage_pending_writes(((path, _json_bytes(refused_result(detail))),)))
+
+
 def _run_player_command(args: argparse.Namespace) -> int:
     """Keep a refusal's root cause ahead of optional default/version announcements."""
     messages = io.StringIO()
@@ -818,6 +896,13 @@ def _run_player_command(args: argparse.Namespace) -> int:
             result = 2
     lines = messages.getvalue().splitlines(keepends=True)
     if result:
+        detail = "".join(
+            line.removeprefix("error: ") for line in lines if line.startswith("error:")
+        )
+        if detail and not (args.json_report is not None and Path(args.json_report).exists()):
+            # Preserve the original cause; report-path collisions must never mask it.
+            with suppress(SaveconvError, OSError):
+                _write_refusal_report(args, detail.strip())
         lines.sort(key=lambda line: not line.startswith("error:"))
     print("".join(lines), end="", file=sys.stderr)
     return result

@@ -3,8 +3,12 @@
 from types import SimpleNamespace
 from typing import cast
 
+import pytest
+
 from saveconv import cli_player, player_summary
 from saveconv.core.plans.report import ConversionReport
+from saveconv.player_refusals import classify_refusal
+from saveconv.player_result import refused_result
 
 
 def _report(losses: list[tuple[str, str]], target_format: str, profile: str) -> ConversionReport:
@@ -89,3 +93,29 @@ def test_deliberately_kept_techniques_and_keys_are_not_cli_losses() -> None:
     )
     lines = player_summary.loss_lines(report)  # pyright: ignore[reportPrivateUsage]
     assert len(lines) == 3 and all(line.startswith("Kept:") for line in lines)
+
+
+@pytest.mark.parametrize(
+    ("detail", "kind"),
+    [
+        ("selected SNES source slot 1 is empty/unused", "empty_slot"),
+        ("checksum mismatch", "invalid_slot"),
+        ("The item bag in this save is damaged: 9 entries", "damaged_bag"),
+        ("save point required", "save_point"),
+        ("unsupported story counter", "story_position"),
+        ("invalid marker", "save_record"),
+        ("malformed wrapper", "wrapper"),
+        ("Choose different platforms", "same_platform"),
+        ("output already exists", "output_exists"),
+        ("Steam gate refused", "steam_gate"),
+        ("inconsistent tech data", "techniques"),
+        ("source names cannot be read", "version"),
+    ],
+)
+def test_refusal_protocol_keeps_action_and_diagnostics(detail: str, kind: str) -> None:
+    result = refused_result(detail)
+    assert result["status"] == "refused"
+    assert result["refusal"] == classify_refusal(detail)
+    assert classify_refusal(detail)["kind"] == kind
+    assert classify_refusal(detail)["nextStep"]
+    assert result["technical"] == {"detail": detail}

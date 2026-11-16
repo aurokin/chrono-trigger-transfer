@@ -3,13 +3,27 @@
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from pathlib import Path
 from typing import Literal, cast
 
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.report import ConversionReport
+from saveconv.player_refusals import (
+    area_refusal as area_refusal,
+)
+from saveconv.player_refusals import (
+    classify_refusal,
+)
+from saveconv.player_refusals import (
+    damaged_bag_count as damaged_bag_count,
+)
+from saveconv.player_refusals import (
+    damaged_bag_message as damaged_bag_message,
+)
+from saveconv.player_refusals import (
+    restoration_reason as restoration_reason,
+)
 from saveconv.player_summary import player_summary as player_summary
 
 PLAYER_COMMANDS = {"convert", "snes-to-ds", "ds-to-snes"}
@@ -257,77 +271,18 @@ def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> No
         )
 
 
-def area_refusal(message: str) -> str | None:
-    """Keep the actionable DS-only-area instruction ahead of save-point hints."""
-    area = re.search(r"This save was made inside a DS-only area [^.]*\.[^.]*\.", message)
-    return area[0] if area else None
-
-
-def damaged_bag_count(message: str) -> int:
-    # Planner errors can repeat an entry in admission and inventory diagnostics.
-    return len(set(re.findall(r"([^()]+ inventory [^()]+): requires a nonzero ID", message)))
-
-
-def damaged_bag_message(count: int) -> str:
-    return (
-        f"The item bag in this save is damaged: {count} entries have a missing item "
-        "or a quantity outside 1-99. The game itself does not produce this."
-    )
-
-
-def restoration_reason(detail: str) -> str:
-    """Explain binding failures without paths, schema names or CLI instructions."""
-    if "sidecar describes a " in detail or "sidecar restores " in detail:
-        return "It belongs to the other conversion direction."
-    if any(
-        key in detail
-        for key in (
-            "exported slot",
-            "continuation of the export",
-            "written for game",
-        )
-    ):
-        return "It belongs to a different save or slot."
-    if "lineage" in detail:
-        return "Its play history could not be matched to this save."
-    return "It is not a readable restoration file from this converter."
-
-
 def explain_failure(message: str) -> str:
     """Lead known conversion refusals with the action the player can take."""
-    area = area_refusal(message)
-    if area:
-        return area
-    count = damaged_bag_count(message)
-    if count:
-        return (
-            damaged_bag_message(count)
-            + " "
-            + message.removeprefix(damaged_bag_message(count)).lstrip()
-        )
-    if "Restoration file " in message and "cannot be used:" in message:
-        return restoration_reason(message) + " " + message
-    message = re.sub(
-        r"cannot apply conversion plan with error-level issues: (canonical\.[\w.\[\]]+: )?",
-        "",
-        message,
-    )
-    if "checksum" in message.lower():
-        detail = message.replace("target", "destination")
-        return f"{detail}. Save again in the game, then retry with that save."
-    if "tech" in message.lower() and ("inconsistent" in message or "invalid" in message):
-        return (
-            "Technique data is inconsistent. Save again in the source game, then retry. "
-            + re.sub(r" \(to keep the template's story[^)]*\)", "", message)
-        )
-    if "save point" in message.lower():
-        return "Save on the world map or at an in-game save point, then retry. " + message
-    if "name" in message.lower() and "Campaign story" in message:
-        return (
-            "Some names cannot be read. Check --snes-version usa or japan and use a supported "
-            "in-game save. " + re.sub(r" \(to keep the template's story[^)]*\)", "", message)
-        )
-    return message
+    refusal = classify_refusal(message)
+    if refusal["kind"] == "ds_only_area":
+        return refusal["message"]
+    if refusal["kind"] == "conversion":
+        return refusal["message"]
+    if refusal["kind"] == "damaged_bag":
+        return refusal["message"] + " " + message.removeprefix(refusal["message"]).lstrip()
+    if refusal["kind"] == "version":
+        return refusal["message"] + " " + message
+    return message + " " + refusal["message"] + " " + refusal["nextStep"]
 
 
 def refusal_cause(report: ConversionReport) -> str | None:

@@ -128,7 +128,7 @@ def test_cli_and_browser_warn_on_selected_input(
     ]
     assert main(args) == 0
     assert f"{role} slot {1 if role == 'source' else 3}:" in capsys.readouterr().err
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     warnings = [w for w in report["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
     assert len(warnings) == 1
     result = web.convert(
@@ -143,7 +143,7 @@ def test_cli_and_browser_warn_on_selected_input(
     assert "USA" in entry["text"] and role in entry["detail"]
     assert entry["kind"] == "version" and entry["role"] == role
     assert entry["platform"] == fmt.removesuffix("-raw")
-    assert bytes(cast(web.Artifact, result["output"])["bytes"]) == output_path.read_bytes()
+    assert bytes(cast(web.Artifact, result["outputArtifact"])["bytes"]) == output_path.read_bytes()
     # Dry-run emits the same warning and report without requiring an output path.
     assert main([*args[:-2], "--dry-run", "--force"]) == 0
     assert warnings[0] in capsys.readouterr().err
@@ -197,7 +197,7 @@ def test_existing_campaign_refusal_keeps_the_version_clue(
     assert not output.exists()
     report = tmp_path / "report.json"
     assert main([*args, "--dry-run", "--json-report", str(report)]) == 2
-    assert not report.exists()
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "refused"
 
 
 @pytest.mark.parametrize(
@@ -238,6 +238,8 @@ def test_wrong_destination_version_cli_refuses_without_output_and_reports_dry_ru
     assert main([*args, "--out", str(output)]) == 2
     assert "Choose --snes-version japan" in capsys.readouterr().err
     assert not output.exists()
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "refused"
+    report.unlink()
     assert main([*args, "--dry-run"]) == 2
-    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "error"
+    assert json.loads(report.read_text(encoding="utf-8"))["technical"]["status"] == "error"
     assert target_path.read_bytes() == target.raw

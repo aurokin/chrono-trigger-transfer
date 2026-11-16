@@ -266,7 +266,7 @@ def test_main_snes_to_ds_converts_raw_template_and_writes_report(
 
     captured = capsys.readouterr()
     assert captured.out.strip() == str(out_path)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 1)
     assert report["meta"]["source_slot"] == 0
     assert report["meta"]["target_slot"] == 1
@@ -405,7 +405,7 @@ def test_main_snes_to_ds_dry_run_supports_player_state_profile(
 
     captured = capsys.readouterr()
     payload = json.loads(captured.out)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert payload["meta"]["target_profile"] == "chrono_trigger.ds.default"
     assert "inventory" in payload["owned_field_groups"]
     assert report["template_compatibility"]["classification"] == "risky"
@@ -456,7 +456,7 @@ def test_main_snes_to_ds_dry_run_can_write_report_file(
     )
 
     payload = json.loads(capsys.readouterr().out)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert payload["meta"]["target_slot"] == 1
     assert report["meta"]["target_slot"] == 1
     assert report["meta"]["target_format"] == "ds-raw"
@@ -500,7 +500,7 @@ def test_main_snes_to_ds_dry_run_report_tracks_forced_dsv_output_format(
     )
 
     payload = json.loads(capsys.readouterr().out)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert payload["meta"]["target_format"] == "ds-raw"
     assert report["meta"]["target_format"] == "ds-dsv"
 
@@ -613,7 +613,7 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
     captured = capsys.readouterr()
     assert captured.out.strip() == str(out_path)
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 1)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["meta"]["target_profile"] == "chrono_trigger.ds.default"
     assert report["outcome_summary"]["resolution_status"] == "resolved"
     assert report["outcome_summary"]["continuation_status"] == "risky"
@@ -678,7 +678,7 @@ def test_main_snes_to_ds_can_force_dsv_output_from_raw_template(
 
     assert capsys.readouterr().out.strip() == str(out_path)
     assert out_path.read_bytes().endswith(b"|-DESMUME SAVE-|")
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["meta"]["target_format"] == "ds-dsv"
     assert report["byte_diff_summary"]["comparison_space"] == "artifact"
     assert report["byte_diff_summary"]["before_size"] == MIN_FILE_SIZE

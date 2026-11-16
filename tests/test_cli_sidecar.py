@@ -142,7 +142,8 @@ def _ds_canonical(path: Path) -> Any:
 
 
 def _json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    document = json.loads(path.read_text(encoding="utf-8"))
+    return document.get("technical", document)
 
 
 def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> None:

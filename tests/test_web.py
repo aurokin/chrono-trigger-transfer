@@ -30,7 +30,7 @@ def _selected(raw: bytes, fmt: StoryFormat, slot: int = 1) -> web.SelectedFile:
 
 
 def _artifact(result: dict[str, object], key: str) -> web.Artifact:
-    return cast(web.Artifact, result[key])
+    return cast(web.Artifact, result["outputArtifact" if key == "output" else key])
 
 
 @pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
@@ -239,7 +239,15 @@ def test_dsv_footer_does_not_admit_an_invalid_ds_payload(payload: bytes) -> None
         {"bytes": wrapped, "filename": "invalid.dsv", "slot": 1},
     )
     assert result["ok"] is False
-    assert "output" not in result
+    assert result["output"] is None
+
+
+def _assert_public_result(result: dict[str, object]) -> None:
+    assert result["status"] == "converted" and result["refusal"] is None
+    assert cast(dict[str, object], result["output"])["loadSlot"] == 3
+    assert cast(dict[str, object], result["source"])["slot"] == 1
+    assert cast(dict[str, object], result["destination"])["slot"] == 3
+    assert cast(dict[str, object], result["restorationFile"])["written"] is True
 
 
 @pytest.mark.parametrize("reverse", [False, True])
@@ -256,6 +264,7 @@ def test_convert_matches_cli_and_return_sidecar(
     before = bytes(target["bytes"])
     result = web.convert(source, target, keepDestinationStory=keep_story)
     assert result["ok"] is True, result
+    _assert_public_result(result)
     src_platform, dst_platform = src.removesuffix("-raw"), dst.removesuffix("-raw")
     source_path, target_path = tmp_path / "source", tmp_path / "destination"
     source_path.write_bytes(bytes(source["bytes"]))
@@ -283,8 +292,8 @@ def test_convert_matches_cli_and_return_sidecar(
     assert bytes(_artifact(result, "output")["bytes"]) == output.read_bytes()
     assert target["bytes"] == before
     summary = cast(dict[str, object], result["summary"])
-    cli_summary = json.loads(report_path.read_text(encoding="utf-8"))["playerSummary"]
-    browser_report = json.loads(bytes(_artifact(result, "report")["bytes"]))
+    cli_summary = json.loads(report_path.read_text(encoding="utf-8"))["technical"]["playerSummary"]
+    browser_report = json.loads(bytes(_artifact(result, "report")["bytes"]))["technical"]
     assert summary["text"] == cli_summary["text"]
     assert summary["text"] == browser_report["playerSummary"]["text"]
     assert summary["sidecarHolds"] == cli_summary["sidecarHolds"]
@@ -536,7 +545,9 @@ def test_restoration_description_comes_from_actual_captures(entries: int) -> Non
     )
     assert "The save count above the destination's maximum" in cast(list[str], held)
     assert "DS map exploration" in cast(list[str], held)
-    report = cast(dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"])))
+    report = cast(
+        dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"]))["technical"]
+    )
     sidecar = cast(dict[str, object], report["sidecar"])
     assert held == player_summary.restoration_contents(sidecar)  # pyright: ignore[reportPrivateUsage]
     assert cast(dict[str, object], result["summary"])["warnings"] == []
@@ -610,7 +621,9 @@ def test_title_unlock_report_and_cli_parity(tmp_path: Path, fmt: StoryFormat, mo
     unlock = cast(dict[str, object], summary["newGamePlus"])
     assert unlock["requested"] is True
     assert unlock["applied"] is (mode == "proof")
-    report = cast(dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"])))
+    report = cast(
+        dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"]))["technical"]
+    )
     _assert_title_outcome(mode, report, unlock, summary)
     src, dst = fmt.removesuffix("-raw"), target_format.removesuffix("-raw")
     source_path, target_path, output = (tmp_path / name for name in ("source", "target", "output"))
@@ -767,7 +780,7 @@ def test_wrong_destination_version_refuses_and_correct_choice_converts(
     result = web.convert(source, destination, keepDestinationStory=keep_story)
     assert result["ok"] is False, result
     assert {
-        key: result[key]
+        key: result["outputArtifact" if key == "output" else key]
         for key in (
             "kind",
             "role",
@@ -878,5 +891,5 @@ def test_tech_refusal_has_specific_player_cause(monkeypatch: pytest.MonkeyPatch)
         _selected(save("snes-raw", 0).raw, "snes-raw"), _selected(save("ds-raw", 0).raw, "ds-raw")
     )
     assert result["error"] == (
-        "The technique data is inconsistent. Save again in the source game and retry."
+        "Technique data is inconsistent. Save again in the source game, then retry."
     )

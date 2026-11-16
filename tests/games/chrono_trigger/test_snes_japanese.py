@@ -172,7 +172,7 @@ def test_cli_and_browser_use_selected_slot_and_explicit_versions(
         {"bytes": target, "filename": "jp.sav", "slot": 2, "version": "japan"},
     )
     assert result["ok"] is True, result
-    assert bytes(cast(web.Artifact, result["output"])["bytes"]) == out.read_bytes()
+    assert bytes(cast(web.Artifact, result["outputArtifact"])["bytes"]) == out.read_bytes()
     inspected = web.inspect(raw, "jp.srm", snesVersion="japan")
     assert cast(list[dict[str, object]], inspected["slots"])[2]["party"] == [
         unicodedata.normalize("NFKC", text) for text in (names(raw, slot=2)[0], "ルッカ", "マール")
@@ -182,7 +182,7 @@ def test_cli_and_browser_use_selected_slot_and_explicit_versions(
         {"bytes": raw, "filename": "jp.srm", "slot": 3, "version": "japan"},
     )
     assert returned["ok"] is True, returned
-    assert names(bytes(cast(web.Artifact, returned["output"])["bytes"]), slot=2) == names(
+    assert names(bytes(cast(web.Artifact, returned["outputArtifact"])["bytes"]), slot=2) == names(
         raw, slot=2
     )
 
@@ -222,7 +222,7 @@ def test_omitted_version_warns_without_claiming_detection(
         == 0
     )
     assert "defaults to USA" in capsys.readouterr().err
-    payload = json.loads(report.read_text(encoding="utf-8"))
+    payload = json.loads(report.read_text(encoding="utf-8"))["technical"]
     assert any("defaults to USA" in warning for warning in payload["warnings"])
     result = web.convert(
         {"bytes": source.read_bytes(), "filename": "source", "slot": 1},

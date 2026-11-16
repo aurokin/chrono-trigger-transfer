@@ -361,6 +361,17 @@ def kept_line(report: ConversionReport, restored: bool) -> str:
     return f"Kept from the destination: {', '.join(kept)}."
 
 
+MOVE_LABELS = {
+    "resources": "gold and save counts",
+    "characters": "character stats",
+    "progress": "play time",
+    "story": "story and location",
+    "techs": "techniques",
+    "campaign_story": "story and location",
+    "options": "battle and message settings",
+}
+
+
 def player_summary(
     report: ConversionReport,
     restoration: SidecarInput,
@@ -370,18 +381,10 @@ def player_summary(
     """Explain the report's actual moves, losses and destination preservation."""
     outcome = report.to_dict()["outcome_summary"]
     assert isinstance(outcome, dict)
-    labels = {
-        "resources": "gold and save counts",
-        "characters": "character stats",
-        "progress": "play time",
-        "techs": "techniques",
-        "campaign_story": "story and location",
-        "options": "battle and message settings",
-    }
     groups = cast(list[str], outcome["transferred"])
     if any("names" in loss.field for loss in report.losses):
         groups = [group for group in groups if group != "names"]
-    moved = ", ".join(labels.get(group, group) for group in groups) or "no values"
+    moved = ", ".join(MOVE_LABELS.get(group, group) for group in groups) or "no values"
     if report.meta.target_profile.endswith(".campaign"):
         moved += ", story and location"
     used = restoration.report
@@ -430,4 +433,5 @@ def build_player_summary(
     return {
         **summarize(report.to_dict(), requested),
         "text": player_summary(report, restoration, preview, enabled),
+        "restorationCandidates": list(restoration.candidates),
     }

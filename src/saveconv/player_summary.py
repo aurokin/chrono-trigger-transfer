@@ -456,11 +456,13 @@ def player_summary(
 ) -> str:
     """Explain the report's actual moves, losses and destination preservation."""
     groups = cast(list[str], summary["transferred"])
-    moved = ", ".join(MOVE_LABELS.get(group, group) for group in groups) or "no values"
+    moved = ", ".join(MOVE_LABELS.get(group, group) for group in groups)
     used = restoration.report
     applied = enabled and used is not None and used["status"] == "applied"
     lines = [
-        f"{'Preview' if dry_run else 'Moved'}: {moved}.",
+        f"{'Preview' if dry_run else 'Moved'}: {moved}."
+        if moved
+        else "Nothing needed to change: the destination slot already matches the source.",
         kept_line(report, applied),
         *loss_lines(report),
     ]

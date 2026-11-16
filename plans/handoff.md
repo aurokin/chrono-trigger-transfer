@@ -36,15 +36,18 @@ Updated November 16, 2026. Overwrite each session; keep under 80 lines. Older: [
   Briefs, reports and stop notes: `local-data/runtime-probe/audit-20261115/` (play, fixes)
   and `local-data/runtime-probe/web-20261116/` (page).
 
-## In flight
+## In flight (paused: start nothing new until the user says continue)
 
-1. **M49 new page.** User chose direction B, "Two Sides" (stage A report and mocks in
-   `web-20261116/design9/`). Build task WD9-B launched Nov 16 from `brief-design9b.md`
-   (own worktree; scratch `web-20261116/design9b/`; ports 56030–56039). Lead decisions in
-   the brief: platforms never swap sides; the page proposes which game continues from play
-   time and asks only when unclear; preview runs automatically; result re-inspects the
-   output; self-hosted Barlow Condensed and Source Sans 3. On completion: review the copy
-   table in `web/DESIGN.md`, run T0 and leak scan, merge, check the page myself in a browser.
+1. **M49 new page: built, NOT merged or reviewed** (paused Nov 16 at the user's request to
+   save usage; resume on "continue"). Branch `t3/d84acdf4`, head `29f692f` (from `9c22aeb`);
+   agent report `web-20261116/design9b/report.md`, contact sheet `design9b/contact.png`.
+   Reported: 27/27 byte parity with the CLI in Chromium, Firefox, WebKit; axe AA clean; T0 0.
+   To do: (a) leak scan flags the two woff2 fonts as high-entropy (decide the scanner rule);
+   (b) engine defect: `convert(..., {preview: true})` raises `KeyError: 'detail'`
+   (`saveconv/web.py` ~584) for ds_only_area and damaged_bag refusals, fine without preview;
+   (c) engine payload gaps: no field for the load instruction, warnings without a subject,
+   inspection checks without `nextStep`; (d) review the copy table in `web/DESIGN.md`, look
+   at the page myself, then merge.
 2. **M43 long continuous playthroughs** (`6C` to the ending and a New Game+ save), both in
    Magus's Castle, evidence on their branches and not yet merged:
    - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,

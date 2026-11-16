@@ -40,6 +40,8 @@ and dated evidence have separate homes.
 
 ## Planning and evidence
 
+- [M47 command and summary consolidation](implementation/m47-shape-validation.md) (in progress).
+
 - [M43 DS-only gear returns, Sanctum access and location refusals](implementation/m43-play-dsonly-validation.md) (partial; DSONLY-1 open).
 
 - [Working process](../plans/process.md): evidence tiers, gameplay, hygiene and definition of done. Binding.

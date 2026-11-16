@@ -3,7 +3,7 @@
 from types import SimpleNamespace
 from typing import cast
 
-from saveconv import cli_player
+from saveconv import cli_player, player_summary
 from saveconv.core.plans.report import ConversionReport
 
 
@@ -34,7 +34,7 @@ def test_item_losses_are_one_line_with_names_and_history_reads_as_written() -> N
         "chrono_trigger.snes.campaign",
     )
 
-    lines = cli_player._loss_lines(report)  # pyright: ignore[reportPrivateUsage]
+    lines = player_summary.loss_lines(report)  # pyright: ignore[reportPrivateUsage]
 
     assert len(lines) == 4
     assert lines[0].endswith("Items: " + ", ".join(f"Item {n}" for n in range(12)) + " and 2 more.")
@@ -44,7 +44,7 @@ def test_item_losses_are_one_line_with_names_and_history_reads_as_written() -> N
 
 
 def test_destination_line_names_ds_content_only_when_it_is_inherited() -> None:
-    kept = cli_player._kept_line  # pyright: ignore[reportPrivateUsage]
+    kept = player_summary.kept_line  # pyright: ignore[reportPrivateUsage]
     forward = _report([], "ds-raw", "chrono_trigger.ds.campaign")
 
     assert "DS-only content" in kept(forward, False)
@@ -87,5 +87,5 @@ def test_deliberately_kept_techniques_and_keys_are_not_cli_losses() -> None:
         "ds-raw",
         "chrono_trigger.ds.default",
     )
-    lines = cli_player._loss_lines(report)  # pyright: ignore[reportPrivateUsage]
+    lines = player_summary.loss_lines(report)  # pyright: ignore[reportPrivateUsage]
     assert len(lines) == 3 and all(line.startswith("Kept:") for line in lines)

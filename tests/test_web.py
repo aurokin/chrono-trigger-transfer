@@ -12,7 +12,7 @@ import pytest
 from games.chrono_trigger.planners.story_saves import patch, save, slot_base
 from games.chrono_trigger.test_snes_japanese import japanese_save
 from games.chrono_trigger.test_title_unlock import fixture as title_fixture
-from saveconv import web
+from saveconv import player_summary, web
 from saveconv.cli import main
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
@@ -261,6 +261,7 @@ def test_convert_matches_cli_and_return_sidecar(
     source_path.write_bytes(bytes(source["bytes"]))
     target_path.write_bytes(bytes(target["bytes"]))
     output = tmp_path / "continued"
+    report_path = tmp_path / "report.json"
     args = [
         f"{src_platform}-to-{dst_platform}",
         f"--{src_platform}",
@@ -273,6 +274,8 @@ def test_convert_matches_cli_and_return_sidecar(
         "3",
         "--out",
         str(output),
+        "--json-report",
+        str(report_path),
     ]
     if keep_story:
         args += ["--target-profile", f"chrono_trigger.{dst_platform}.default"]
@@ -280,6 +283,11 @@ def test_convert_matches_cli_and_return_sidecar(
     assert bytes(_artifact(result, "output")["bytes"]) == output.read_bytes()
     assert target["bytes"] == before
     summary = cast(dict[str, object], result["summary"])
+    cli_summary = json.loads(report_path.read_text(encoding="utf-8"))["playerSummary"]
+    browser_report = json.loads(bytes(_artifact(result, "report")["bytes"]))
+    assert summary["text"] == cli_summary["text"]
+    assert summary["text"] == browser_report["playerSummary"]["text"]
+    assert summary["sidecarHolds"] == cli_summary["sidecarHolds"]
     assert summary["newGamePlus"] == {
         "requested": False,
         "applied": False,
@@ -405,7 +413,7 @@ def test_conversion_reports_losses_and_name_normalization() -> None:
     ],
 )
 def test_loss_summary_keeps_technical_detail_separate(field: str, message: str) -> None:
-    summary = web._summary(  # pyright: ignore[reportPrivateUsage]
+    summary = player_summary.summarize(  # pyright: ignore[reportPrivateUsage]
         {
             "outcome_summary": {"transferred": ["party"]},
             "meta": {"target_profile": "chrono_trigger.ds.default"},
@@ -418,9 +426,7 @@ def test_loss_summary_keeps_technical_detail_separate(field: str, message: str) 
     loss = cast(list[dict[str, object]], summary["losses"])[0]
     assert loss["what"] == message and loss["detail"] == "technical cause"
     assert loss["field"] == field and loss["kind"]
-    assert summary["warnings"] == [
-        {"text": "technical caution", "detail": "technical caution"}
-    ]
+    assert summary["warnings"] == [{"text": "technical caution", "detail": "technical caution"}]
     assert summary["sidecarHolds"] == []
     assert summary["sidecarUsed"] == {"status": "ignored", "reason": "different slot"}
 
@@ -532,7 +538,7 @@ def test_restoration_description_comes_from_actual_captures(entries: int) -> Non
     assert "DS map exploration" in cast(list[str], held)
     report = cast(dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"])))
     sidecar = cast(dict[str, object], report["sidecar"])
-    assert held == web._sidecar_holds(sidecar)  # pyright: ignore[reportPrivateUsage]
+    assert held == player_summary.restoration_contents(sidecar)  # pyright: ignore[reportPrivateUsage]
     assert cast(dict[str, object], result["summary"])["warnings"] == []
 
 
@@ -557,7 +563,7 @@ def test_restoration_description_comes_from_actual_captures(entries: int) -> Non
     ],
 )
 def test_capture_descriptions(field: str, expected: str) -> None:
-    assert web._capture_label(field) == expected  # pyright: ignore[reportPrivateUsage]
+    assert player_summary.capture_label(field) == expected  # pyright: ignore[reportPrivateUsage]
 
 
 @pytest.mark.parametrize(
@@ -575,7 +581,7 @@ def test_capture_descriptions(field: str, expected: str) -> None:
     ],
 )
 def test_known_warning_descriptions_preserve_details(warning: str) -> None:
-    summary = web._summary(  # pyright: ignore[reportPrivateUsage]
+    summary = player_summary.summarize(  # pyright: ignore[reportPrivateUsage]
         {
             "outcome_summary": {"transferred": []},
             "meta": {"target_profile": "chrono_trigger.ds.default"},
@@ -788,14 +794,16 @@ def test_wrong_destination_version_refuses_and_correct_choice_converts(
     output = bytes(_artifact(corrected, "output")["bytes"])
     original = bytes(destination["bytes"])
     assert output[: 2 * snes.SLOT_SIZE] == original[: 2 * snes.SLOT_SIZE]
-    assert output[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE] == (
-        original[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE]
+    assert (
+        output[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE]
+        == (original[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE])
     )
     # The selected slot checksum changes along with its mapped preferences.
-    assert output[snes.CHECKSUM_BASE:snes.CHECKSUM_BASE + 4] == (
-        original[snes.CHECKSUM_BASE:snes.CHECKSUM_BASE + 4]
+    assert (
+        output[snes.CHECKSUM_BASE : snes.CHECKSUM_BASE + 4]
+        == (original[snes.CHECKSUM_BASE : snes.CHECKSUM_BASE + 4])
     )
-    assert output[snes.CHECKSUM_BASE + 6:] == original[snes.CHECKSUM_BASE + 6:]
+    assert output[snes.CHECKSUM_BASE + 6 :] == original[snes.CHECKSUM_BASE + 6 :]
     cli_source, cli_target, cli_output = (tmp_path / name for name in ("ds", "snes", "out"))
     cli_source.write_bytes(bytes(source["bytes"]))
     cli_target.write_bytes(original)

@@ -11,7 +11,7 @@ import pytest
 
 from games.chrono_trigger.planners.story_saves import patch, save
 from games.chrono_trigger.test_snes_japanese import japanese_save
-from saveconv import cli_player, web
+from saveconv import cli_player, player_summary, web
 from saveconv.games.chrono_trigger.adapters import snes
 from test_web import _selected  # pyright: ignore[reportPrivateUsage]
 
@@ -223,7 +223,7 @@ def test_structured_losses_preserve_item_quantities_without_parsing_reasons() ->
             {"severity": "info", "message": "other"},
         ],
     }
-    summary = web._summary(report, False)  # pyright: ignore[reportPrivateUsage]
+    summary = player_summary.summarize(report, False)  # pyright: ignore[reportPrivateUsage]
     losses = cast(list[dict[str, object]], summary["losses"])
     assert losses[0]["items"] == [{"id": 8219, "name": "Master's Crown", "count": 2}]
     assert losses[1]["items"] == [{"id": 96, "name": "Dreamseeker", "count": 1}]

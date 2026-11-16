@@ -989,6 +989,10 @@
         },
         "additionalProperties": false
       }
+    },
+    "playerSummary": {
+      "type": "object",
+      "description": "Shared player-facing summary, also returned by the browser engine."
     }
   },
   "additionalProperties": false,

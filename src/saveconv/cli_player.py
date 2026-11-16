@@ -8,14 +8,11 @@ import sys
 from pathlib import Path
 from typing import Literal, cast
 
-from saveconv.cli_sidecar import SidecarInput
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.report import ConversionReport
+from saveconv.player_summary import player_summary as player_summary
 
 PLAYER_COMMANDS = {"convert", "snes-to-ds", "ds-to-snes"}
-# Item losses lead with "Name (0xID): "; list a readable number of names per line.
-_ITEM_NAME = re.compile(r"(.+?) \(0x[0-9A-Fa-f]{4}\): ")
-_NAMES_SHOWN = 12
 
 
 def _inspect(path: Path, version: str, role: str) -> dict[str, object]:
@@ -182,107 +179,6 @@ def require_fresh(paths: list[Path | None], force: bool) -> None:
             )
 
 
-def _loss_lines(report: ConversionReport) -> list[str]:
-    """One line per kind of loss; item losses list the item names the report carries."""
-    from saveconv.web import kept_description, kept_loss, plain_loss
-
-    grouped: dict[str, list[str]] = {}
-    for loss in report.losses:
-        if kept_loss({"field": loss.field, "reason": loss.reason}):
-            grouped.setdefault(kept_description(loss.field), [])
-            continue
-        what = loss.reason if "ds_history" in loss.field else plain_loss(loss.field)
-        grouped.setdefault(what, []).append(loss.reason)
-    lines: list[str] = []
-    for what, reasons in grouped.items():
-        if not reasons:
-            lines.append(f"Kept: {what}")
-            continue
-        names = [match[1] for reason in reasons if (match := _ITEM_NAME.match(reason))]
-        if names and len(names) == len(reasons):
-            shown = ", ".join(names[:_NAMES_SHOWN])
-            more = f" and {len(names) - _NAMES_SHOWN} more" if len(names) > _NAMES_SHOWN else ""
-            lines.append(f"Loss: {what} Items: {shown}{more}.")
-        elif reasons == [what]:
-            lines.append(f"Loss: {what}.")
-        elif len(reasons) == 1:
-            lines.append(f"Loss: {what} ({reasons[0]})")
-        else:
-            lines.append(f"Loss: {what} ({len(reasons)} values; details are in the report)")
-    return lines
-
-
-def _kept_line(report: ConversionReport, restored: bool) -> str:
-    """What the destination save keeps, in the words the page uses."""
-    kept = ["its button layout and platform-only settings", "its other save slots"]
-    if report.meta.target_format == "ds-raw" and not restored:
-        kept.insert(0, "its DS-only content (Arena, Lost Sanctum, Extras)")
-    if report.meta.target_profile.endswith(".default"):
-        kept.insert(0, "its story, location and available party")
-    return f"Kept from the destination: {', '.join(kept)}."
-
-
-def player_summary(
-    report: ConversionReport,
-    restoration: SidecarInput,
-    dry_run: bool,
-    enabled: bool = True,
-) -> str:
-    """Explain the report's actual moves, losses and destination preservation."""
-    outcome = report.to_dict()["outcome_summary"]
-    assert isinstance(outcome, dict)
-    labels = {
-        "resources": "gold and save counts",
-        "characters": "character stats",
-        "progress": "play time",
-        "techs": "techniques",
-        "campaign_story": "story and location",
-        "options": "battle and message settings",
-    }
-    groups = cast(list[str], outcome["transferred"])
-    if any("names" in loss.field for loss in report.losses):
-        groups = [group for group in groups if group != "names"]
-    moved = ", ".join(labels.get(group, group) for group in groups) or "no values"
-    if report.meta.target_profile.endswith(".campaign"):
-        moved += ", story and location"
-    used = restoration.report
-    applied = enabled and used is not None and used["status"] == "applied"
-    lines = [
-        f"{'Preview' if dry_run else 'Moved'}: {moved}.",
-        _kept_line(report, applied),
-        *_loss_lines(report),
-    ]
-    if not enabled:
-        lines.append("Restoration files were ignored (--sidecar off).")
-    elif used is None:
-        lines.append(
-            "No restoration file from an earlier conversion was found beside the source, so "
-            "this is treated as a first trip. If this save came from the other version "
-            "before, convert again with --sidecar-in PATH."
-        )
-    elif applied:
-        restored = sum(item.status == "restored" for item in report.sidecar_restorations)
-        lines.append(f"Restoration file used: {used['path']}; {restored} values restored.")
-    else:
-        lines.append(f"Restoration file found but ignored: {used['reason']}")
-    lines.append(
-        f"Load slot {(report.meta.target_slot or 0) + 1}; "
-        "check your party and inventory, then save and reload in game."
-    )
-    lines.extend(_issue_notes(report))
-    return "\n".join(lines)
-
-
-def _issue_notes(report: ConversionReport) -> list[str]:
-    return [
-        f"Note: {issue.message}"
-        for issue in report.issues
-        if issue.severity == "warning"
-        and issue.classification != "lossy"
-        and issue.field_group != "title_unlock"
-    ]
-
-
 def _validate_ds_source(source: Path) -> None:
     from saveconv.games.chrono_trigger.adapters.ds_dsv import (
         DsDsvAdapter,
@@ -404,7 +300,11 @@ def explain_failure(message: str) -> str:
         return area
     count = damaged_bag_count(message)
     if count:
-        return damaged_bag_message(count) + " " + message
+        return (
+            damaged_bag_message(count)
+            + " "
+            + message.removeprefix(damaged_bag_message(count)).lstrip()
+        )
     if "Restoration file " in message and "cannot be used:" in message:
         return restoration_reason(message) + " " + message
     message = re.sub(

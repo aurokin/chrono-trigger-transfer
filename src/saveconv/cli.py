@@ -22,7 +22,6 @@ from saveconv.cli_parser import build_parser as _build_parser
 from saveconv.cli_player import (
     PLAYER_COMMANDS,
     explain_failure,
-    player_summary,
     prepare,
     print_output_kind,
     refusal_cause,
@@ -92,6 +91,7 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
 )
 from saveconv.games.chrono_trigger.planners.title_unlock import TITLE_GROUP
 from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
+from saveconv.player_summary import build_player_summary
 
 _FORWARD_SPEC = SnesToDsDirectionSpec()
 _REVERSE_SPEC = DsToSnesDirectionSpec()
@@ -281,8 +281,12 @@ def _finalize_execution_output(
     )
     if dry_run:
         report = annotate_report(report, sidecar_input=sidecar_input, written=None, dry_run=True)
+        summary = build_player_summary(
+            report, sidecar_input, dry_run, sidecar_paths.mode is not SidecarMode.OFF
+        )
+        payload = {**report.to_dict(), "playerSummary": summary}
         if report_path is not None:
-            pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
+            pending_writes = _stage_pending_writes(((report_path, _json_bytes(payload)),))
             _commit_staged_writes(pending_writes)
         if print_plan:
             print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
@@ -296,6 +300,7 @@ def _finalize_execution_output(
             )
             return 2
         _print_version_assumptions(report)
+        print(summary["text"], file=sys.stderr)
         return 0
     if output_path is None:
         raise SaveconvError("--out is required unless --dry-run is used")
@@ -314,8 +319,12 @@ def _finalize_execution_output(
         written=None if sidecar is None else sidecar[0],
         dry_run=False,
     )
+    summary = build_player_summary(
+        report, sidecar_input, dry_run, sidecar_paths.mode is not SidecarMode.OFF
+    )
+    payload = {**report.to_dict(), "playerSummary": summary}
     if report_path is not None:
-        staged_items.append((report_path, _json_bytes(report.to_dict())))
+        staged_items.append((report_path, _json_bytes(payload)))
     pending_writes = _stage_pending_writes(staged_items)
     _commit_staged_writes(pending_writes)
     print(str(output_path))
@@ -323,6 +332,7 @@ def _finalize_execution_output(
     if sidecar is not None:
         print(f"Restoration file written: {sidecar[0]} (keep it with the output)", file=sys.stderr)
     _print_version_assumptions(report)
+    print(summary["text"], file=sys.stderr)
     return 0
 
 
@@ -536,11 +546,6 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             force=getattr(args, "force", False),
             print_plan=getattr(args, "print_plan", False),
         )
-        summary = player_summary(
-            execution.report, sidecar_input, args.dry_run, policy.sidecar is not SidecarMode.OFF
-        )
-        if result == 0:
-            print(summary, file=sys.stderr)
         return result
     except (OSError, SaveconvError) as exc:
         print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
@@ -638,11 +643,6 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             force=getattr(args, "force", False),
             print_plan=getattr(args, "print_plan", False),
         )
-        summary = player_summary(
-            execution.report, sidecar_input, args.dry_run, policy.sidecar is not SidecarMode.OFF
-        )
-        if result == 0:
-            print(summary, file=sys.stderr)
         return result
     except (OSError, SaveconvError) as exc:
         print(f"error: {explain_failure(str(exc))}", file=sys.stderr)

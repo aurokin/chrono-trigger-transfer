@@ -1,6 +1,6 @@
-# M43 LONG-SNES: continuous play through `7E`
+# M43 LONG-SNES: continuous play through `88`
 
-November 15, 2026. **Incomplete: reached `7E`; ending and New Game+ remain open.**
+November 15, 2026. **Incomplete: reached `88`; ending and New Game+ remain open.**
 [Question](../../plans/playthroughs.md#m43-real-saves-and-continuous-play-november-15-2026) ·
 [Evidence](../../data/m43_play_long_snes_validation.json) ·
 [Playthrough index](../../data/playthrough_results.json).
@@ -29,9 +29,19 @@ edits, emulator states, repeated scenes, wrong joins, KOs or Revives in relay2.
 | `7B` | 37 | `84e5ec090c3faa5e108af86b90b11f42515937fbfdb05bb4e4374c766b4ea2c2` | Ten regions exact | Exit0, losses[] |
 | `7E` | 38 | `6204af09409c637dc1274214614227d3f2fa9c30207555f48d36c865aeb23657` | Nine exact; native-qualified location update | Exit0, losses[] |
 
+| `88` | 39 | `6b0bc06fea3a27cc5c053466544c33ca3cbfab18c979aae3d4f84aa34c721721` | Ten regions exact | Exit0, losses[] |
+
 Every return explicitly used the original export sidecar and original DS `mel6C`
-template. Names and unselected slots remain exact. The `7B→7E` returned event
+template. Names and unselected slots remain exact. The earlier `7B→7E` returned event
 changes are `000:7B→7E`, `158:00→01` and the field-save latch `1CF:00→80`.
+
+Relay3 resumed the frozen `7E` lineage: Melchior repaired the Masamune (`81`),
+Frog joined after the Cyrus flashback (`84`), Magic Cave opened (`87`), one cave
+fight and Frog’s magic dialogue passed, then the castle approach reached `88`.
+Two canyon fights and one woods fight won; one woods encounter escaped. No KOs
+or item consumption. A dialogue batch entered the party selector; cancellation
+retained Crono/Frog/Marle. Frog has not visited Spekkio for Water yet.
+
 
 ## Classified differences and limitations
 
@@ -56,9 +66,18 @@ changes are `000:7B→7E`, `158:00→01` and the field-save latch `1CF:00→80`.
   The controller helper's lightning cadence/MP reserve were adjusted during combat;
   a post-victory heal check reported `tech-not-executed` after boss HP reached zero.
 
-Owned sessions are stopped and UDP56020 is free. Resume from `s05/frozen/checkpoint-7e.srm`;
+At `88`, all public event residuals are unchanged from the initial export except
+played cave progression `0F3` (matches native DS88) and battle scratch. Against
+retained first-cycle native DS88, returned events differ only at template-owned
+`14C/1EE` and previously known route residue `1D1`. Slots2/3 remain exact in both
+platforms. Public consumables, gear, names and Jerky reflect independent history;
+castle entrance tuples reflect the walked path. No demonstrated converter defect.
+
+Owned sessions are stopped and UDP56020 is free. Resume from `s07/frozen/checkpoint-88.srm`;
 exact commands and next route are in scratch `stop-note.md`. Later requested counters,
 Lavos, ending/credits, New Game+, identical-input native replay and returned-DS
 play remain unverified. This does not close LONG-SNES or M43.
 
-T0 exit0: 4,631 tests with private data and 3,322 without; both coverage runs100%.
+Relay2 T0 exit0: 4,631 tests with private data and 3,322 without; both coverage runs100%.
+Relay3 T0 exit0: 4,631 tests with private data and 3,322 without; both coverage runs100%.
+Relay3 stopped at the context limit after one requested checkpoint; the four-checkpoint aim was not met.

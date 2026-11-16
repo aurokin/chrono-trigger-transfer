@@ -26,6 +26,7 @@
         <li><a href="#before">Before you convert</a></li>
         <li><a href="#replace">Replacing the save file in an emulator</a></li>
         <li><a href="#check">What to check in the game</a></li>
+        <li><a href="#moves">What moves and what stays</a></li>
         <li><a href="#restoration">The restoration file</a></li>
         <li><a href="#return">Return trips</a></li>
         <li><a href="#options">The other options</a></li>
@@ -41,9 +42,10 @@
       <h2 id="before-title">Before you convert</h2>
       <ul>
         <li><strong>Save in the game on the world map or at a save point.</strong> Any point of the story up to the final battle works, New Game+ playthroughs included.</li>
+        <li><strong>On DS, leave the DS-only areas first.</strong> A save made inside the Arena of the Ages, the Lost Sanctum or the Dimensional Vortex can't be converted, because the SNES version has no such place to load it in. Leave the area, save on the world map or at another save point, and convert that save.</li>
         <li><strong>Close the emulator</strong> before you pick the files, so the save is written to disk.</li>
         <li><strong>You need a save file from the other version too.</strong> The slot you convert into must hold a normal in-game save. It can be at any chapter: its story, place and party are replaced by yours. If you don't have one, start a new game on that version and save once.</li>
-        <li>Only the slot you choose changes. The other two slots of that file are copied as they are. When you continue on DS, the file also keeps its own DS history (the DS map, bestiary and DS-only dungeon progress).</li>
+        <li>Only the slot you choose changes. The other two slots of that file are copied as they are. When only one slot of a file can be used, the page chooses it for you and says so.</li>
       </ul>
     </section>
 
@@ -74,16 +76,30 @@
       <p>If something looks wrong, keep every file, including the technical report, and don't save over the slot.</p>
     </section>
 
+    <section id="moves" aria-labelledby="moves-title">
+      <h2 id="moves-title">What moves and what stays</h2>
+      <ul>
+        <li><strong>Moves:</strong> the story and where you saved, your party, the characters with their levels, techniques and equipment, items, gold, play time and names (when the other version can show them).</li>
+        <li><strong>Settings move too:</strong> battle speed, battle message speed, Active or Wait battles, the menu and battle cursor memory, and the window background come from the save you have been playing.</li>
+        <li><strong>Stays as it was in the save you continue on:</strong> its button layout and the settings only that version has, and its other two slots.</li>
+        <li><strong>Continuing on DS:</strong> the DS-only content of the save you continue on stays as it was: its Arena of the Ages, its Lost Sanctum and Dimensional Vortex progress, and its Extras. When you bring a playthrough back with its restoration file, your own DS-only content comes back instead.</li>
+        <li><strong>DS content follows your story.</strong> A playthrough coming from SNES opens what its story has reached on DS: once the Black Omen has risen, the gate to the Lost Sanctum is open, and the Extras theater offers the late story movies you have reached.</li>
+      </ul>
+      <p>The result lists both: what moved, what stayed, and anything that couldn't move.</p>
+    </section>
+
     <section id="restoration" aria-labelledby="restoration-title">
       <h2 id="restoration-title">The restoration file</h2>
       <p>Some things exist in only one version. When the version you continue on has no place for part of your playthrough, the converter also gives you a restoration file, named like your new save with <code>.saveconv.sidecar.json</code> added. Keep it in the same folder as the converted save. It is only needed if you bring the playthrough back.</p>
       <p>It can keep:</p>
       <ul>
-        <li>DS-only items: bag and key items left out on SNES, and DS-only gear taken off there;</li>
-        <li>DS-only history: the DS map, area, music, item, technique and bestiary records, Extras unlocks, the Arena of the Ages and DS-only area progress;</li>
+        <li>DS-only items: bag and key items left out on SNES, and DS-only gear taken off there, each listed by name in the result;</li>
+        <li>DS-only records and progress: the DS map, area, music, item, technique and bestiary records, Extras unlocks and endings, the clear count, the Arena of the Ages (its monster and training) and Lost Sanctum and Dimensional Vortex progress;</li>
         <li>names that don't fit the other version's lettering, such as kana names on a USA or European DS;</li>
-        <li>gold and play time above the SNES limits, and a save count above the DS limit of 99.</li>
+        <li>gold and play time above the SNES limits, and a save count above the DS limit of 99;</li>
+        <li>the order of your SNES bag, for a trip back to SNES.</li>
       </ul>
+      <p>The result says what this file keeps. Going from DS to SNES you always get one; going to DS you get one whenever there is something to keep, which is usually at least the bag order.</p>
       <p>It does not keep fractions of a second of SNES play time, or anything else the result lists as lost. It is not a backup: keep your original saves as well.</p>
     </section>
 
@@ -98,7 +114,7 @@
       </ol>
       <p>The restoration file is used only for the playthrough it was made for: play time, save count and experience can only have gone up since. If it belongs to a different or older save, the converter says so and converts nothing; remove it or choose the right one.</p>
       <p>Whatever you changed while playing on the other version stays as you played it. A value is put back only where your save still holds what was set aside. DS-only gear goes back on when that equipment place is still empty; DS-only items go back into the bag.</p>
-      <p>Without the restoration file the trip back still works, but what only it held, such as DS-only items, doesn't come back.</p>
+      <p>Without the restoration file the trip back still works, but what only it held, such as DS-only items, doesn't come back. The result reminds you when no restoration file was used, so you can add it and convert again.</p>
     </section>
 
     <section id="options" aria-labelledby="options-title">
@@ -106,17 +122,17 @@
       <h3>Keep the destination's story</h3>
       <p>Normally the whole playthrough moves: story, place, party, characters and items. With this option, your characters with their levels, techniques and equipment, your items and your gold move into the slot, and the slot keeps its own chapter, place and party members. If the two saves are on different sides of learning magic, techniques stay as they were in that slot, and the result says so.</p>
       <h3>Unlock “New Game +” on the title screen</h3>
-      <p>Your playthrough's own New Game+ progress always moves. The “New Game +” choice on the title screen belongs to the whole file, not to a slot: a file that has never finished the game doesn't show it, even after a finished playthrough is converted into it. This option asks the converter to add it; the result says whether it did.</p>
+      <p>Your playthrough's own New Game+ progress always moves. The “New Game +” choice on the title screen belongs to the whole file, not to a slot: a file that has never finished the game doesn't show it, even after a finished playthrough is converted into it. When the slot you continue from has finished the game and the save you continue on doesn't show the choice yet, the page offers it next to the Convert button. Ticking it changes the title screen of the new copy; the saves in its other slots stay as they are. The result says whether it was added.</p>
     </section>
 
     <section id="game-version" aria-labelledby="game-version-title">
       <h2 id="game-version-title">Choosing the game version</h2>
       <p>An SNES save file looks the same whether the USA game or the Japanese Super Famicom game wrote it, so the converter can't tell them apart and the page asks. The version decides how names are read: the same bytes are Latin letters in one and kana in the other.</p>
       <ul>
-        <li><strong>SNES and Super Famicom saves:</strong> USA is chosen at first. Under each choice the page shows how your party's names read in that version, so pick the one that shows the names you gave. The converter also checks all seven characters' names and the Epoch's, including characters not in your party, and the page tells you when they don't fit the chosen version and which choice to try.</li>
+        <li><strong>SNES and Super Famicom saves:</strong> the converter checks all seven characters' names and the Epoch's, including characters not in your party. When only one version reads all of them, the page chooses that version and says so; you can still change it. When both read them, as with most USA saves, USA is chosen. Under each choice the page shows how your party's names read in that version, so pick the one that shows the names you gave.</li>
         <li>With the wrong version the converter usually stops. It never writes into an SNES save to continue on whose names it can't read, because the game would show them in the wrong letters. When it stops for this reason, the page says which file it is about and offers a button that switches that file to the version that reads all its names; then convert again. When neither version reads them, it asks you to check the save instead.</li>
         <li>Names that happen to read in both versions can't be checked this way, so look at the names under each choice.</li>
-        <li><strong>The DS save you continue on:</strong> choose its version too. Only names depend on it: the Japanese DS version can show names in kana, the USA and European versions can't. The DS save you continue from needs no choice.</li>
+        <li><strong>The DS save you continue on:</strong> the USA and European versions are converted alike, and the Japanese version differs only in showing names in kana. So the page asks for the DS version only when kana names are coming in (from a Super Famicom save) and the slot you continue on isn't set to Japanese. A slot set to Japanese is from the Japanese DS, and the page says so. Otherwise the version changes nothing, and the page says that instead of asking. The DS save you continue from needs no choice.</li>
       </ul>
       <p>When the version you continue on can't show a name, that slot keeps its own name in its place. The result lists it, and the restoration file keeps yours, so a return trip brings it back. This works both ways: the Japanese Super Famicom has no Latin letters, so Latin names coming from a DS save stay behind the same way. Blank names, digits and the punctuation both versions share move as they are.</p>
     </section>

@@ -10,7 +10,7 @@ and dated evidence have separate homes.
 | Understand the project or try a plan | [README](../README.md) |
 | See what is implemented, played and still open | [Project status](overview/project-status.md) |
 | See the milestones and how work is done | [Milestones](../plans/project-completion.md), [process](../plans/process.md) |
-| Convert a save or understand a report | [Operator guide](implementation/operator-guide.md) |
+| Convert a save or understand a report | [Player guide](implementation/operator-guide.md) |
 | Play a converted save in the emulator | [Playthrough guide](implementation/playthrough-guide.md), [runtime harness](implementation/runtime-harness.md) |
 | Check an exact field/profile boundary | [Mapping matrix](overview/mapping-matrix.md) |
 | Inspect the proof behind a claim | [Evidence guide](implementation/evidence-guide.md) |
@@ -24,10 +24,10 @@ and dated evidence have separate homes.
 - [Implementation contracts](implementation/implementation-plan.md): module responsibilities and how to promote a behavior.
 - [Test plan](implementation/test-plan.md): required checks, and how software checks differ from played results.
 - [Mismatch policy](implementation/mismatch-policy.md): exact, derived, preserved, lost and blocked state.
-- [Inventory contract](implementation/inventory-merge-design.md): default merge versus exact ordinary counts.
+- [Inventory contract](implementation/inventory-merge-design.md): historical merge design; both shipping modes now use source-exact ordinary counts ([M47](implementation/m47-shape-validation.md)).
 - [Partial round-trip invariants](implementation/roundtrip-invariants.md): what round trips promise and lose.
 - [Reverse representability](implementation/reverse-representability.md): DS → SNES limits.
-- [Template catalog](implementation/template-catalog.md): local selection, confidence and missing payloads.
+- [Template catalog](implementation/template-catalog.md): retired local-selection design, retained as history.
 - [Research methods](implementation/reverse-engineering-plan.md) and [evidence scoreboard](implementation/reverse-engineering-scoreboard.md).
 
 ## Format and data reference
@@ -40,7 +40,10 @@ and dated evidence have separate homes.
 
 ## Planning and evidence
 
-- [M47 command and summary consolidation](implementation/m47-shape-validation.md) (in progress).
+Evidence pages dated before November 15, 2026 show retired command names.
+Use the [player guide](implementation/operator-guide.md) for current commands.
+
+- [M47 command and summary consolidation](implementation/m47-shape-validation.md) (one command, shared summary, final 944-case check).
 
 - [M43 DS-only gear returns, Sanctum access and location refusals](implementation/m43-play-dsonly-validation.md) (partial; DSONLY-1 open).
 

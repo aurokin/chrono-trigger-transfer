@@ -2,13 +2,16 @@
 
 ## Project State
 
-- Python package managed with `uv`; CLI entry point is `ct-convert`.
-- Goal: faithful Chrono Trigger SNES <-> DS continuation of the shared campaign, in both directions.
-- Patch only one selected slot in a target template; preserve unowned bytes.
-- The default profiles are the campaign profiles (`chrono_trigger.{ds,snes}.campaign`, `planners/campaign_story.py`). They carry the source's whole story state with the player state: world saves and save-point field saves through counter `D6`, validated on the sample corpus (`data/sample_corpus.json`).
-- The `*.default` profiles keep the template's story, location and party availability and move player state only; their party writes only reorder the same active members.
-- Only campaign and `*.default` profiles ship for SNES/DS. Conservative, source-inventory and fingerprint-bound experiments were retired on 2026-11-15; per-step story profiles on 2026-10-17. Steam profiles are separate.
-- Milestones and the definition of done are in `plans/project-completion.md`; M1–M36 are closed (M29 cross-platform CI passed on Linux, macOS and Windows Oct 25); M37–M39 and M41 are closed, M40 remains open, and 1.1.0 is released.
+- Python package managed with `uv`; player command: `ct-convert SOURCE DESTINATION [options]` (no subcommand).
+- Goal: faithful Chrono Trigger SNES <-> DS continuation of the shared campaign in both directions; bounded DS <-> Steam uses the same command with the owner's pinned `--steam-exe`.
+- Two SNES/DS modes: carry the whole playthrough (default campaign profiles, `planners/campaign_story.py`), or `--keep-destination-story` (internal `*.default` profiles). Both replace shared ordinary inventory exactly; keep-story retains destination keys, location and party availability and only reorders the same active members.
+- Patch one selected destination slot; preserve unowned bytes. Optional `--unlock-new-game-plus` also owns the file-level title gate/checksum.
+- World/save-point saves through counter `D6` are covered by the corpus (`data/sample_corpus.json`); DS-only-area campaign sources refuse. Shared battle/message settings travel; platform-only settings stay destination-owned.
+- Restoration files use `<output>.restoration.json`; `--restoration-file` selects one explicitly, `--no-restoration-file` disables IO, `--preview` writes no files and `--report` writes the shared result JSON on real runs.
+- Research/inspection lives in `python -m saveconv.research_cli`, separate from the player command. Removed command names survive only in historical evidence.
+- Only campaign and `*.default` profiles ship for SNES/DS; obsolete experiments were retired November 15, 2026. Steam profiles are separate.
+- Milestones: M1–M39, M41–M42 and M44–M48 closed; M40 (Cloud/Windows/Deck import) open; M43 long continuous playthroughs in progress; M49 new browser page pending. 1.1.0 is released; next release is 1.2.0. See `plans/project-completion.md` for the lead-maintained checklist.
+- Release qualification has 944 cases; require `passed` and `complete`, not merely exit 0. Windows evidence is CI only; no real hardware or other emulators qualified.
 - Keep multi-game support out of scope.
 
 ## First Read
@@ -54,14 +57,16 @@
 
 ## Useful Commands
 
-- Search paths/text: `rg "pattern" .`
+- Search paths/text with `rg`; list files with `rg --files`.
+- Player help: `uv run ct-convert --help`
 - Review current changes: `git status --short`
-- T0: `make check` (runs `scripts/check.sh`).
-- Leak scan: `python scripts/leak_scan.py` (also accepts `--rev A..B` or `--path DIR`).
+- T0: `scripts/check.sh`.
+- Leak scan: `uv run python scripts/leak_scan.py` (also accepts `--rev A..B` or `--path DIR`).
 - Lint: `uv run ruff check src tests docs`
 - Typecheck: `uv run basedpyright`
 - Complexity: `uv run xenon --max-absolute C --max-modules B --max-average A src tests`
 - Test: `uv run pytest -q` (private-save tests read `local-data/` or `SAVECONV_LOCAL_DATA`; check coverage with `SAVECONV_LOCAL_DATA=/nonexistent` too)
+- Release qualification: `uv run python -m saveconv.games.chrono_trigger.release_check --help`; pass `--local-data` for private payloads and `--output` under scratch.
 - GitHub CI is manual-only; these checks run locally.
 - Runtime sessions: `uv run python -m saveconv.games.chrono_trigger.runtime_cli --help`; see `docs/implementation/runtime-harness.md`
 

@@ -1072,3 +1072,17 @@ def test_ds_gate_derivation_keeps_bound_history_and_unowned_progress(
     derived = ds_derived_bytes(extract_story_record(source.slot, "snes-raw"), template.slot,
                                captured)
     assert derived[0x423] == (captured if captured is not None else output[0x423])
+
+
+@pytest.mark.parametrize(("counter", "epoch", "expected"), [
+    (0xBD, False, 0), (0xAE, True, 1), (0xCE, True, 1), (0xCF, True, 3),
+])
+@pytest.mark.parametrize("history", [0, 0x80, 3, 0xFF])
+def test_late_movies_follow_epoch_departure_and_ocean_palace(
+    counter: int, epoch: bool, expected: int, history: int,
+) -> None:
+    source = save("snes-raw", SOURCE_SLOT, {0: counter, 0xEF: 0x10 if epoch else 0}).slot
+    template = bytearray(save("ds-raw", TEMPLATE_SLOT).slot)
+    template[0x20AD] = history
+    values = ds_derived_bytes(extract_story_record(source, "snes-raw"), bytes(template))
+    assert values[0x20AD] == history | expected

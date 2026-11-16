@@ -2669,7 +2669,7 @@
     "203": 4,
     "204": 2
    },
-   "expected_output_sha256": "730e15af50bb27aea9016647b34d12d3fb0d05c455927a5d642f80684f1e119f"
+   "expected_output_sha256": "70afe8f9f8fa43a0746e048bfd626e6dea51a7caf858af7f12d2a1d868b60ea5"
   },
   {
    "id": "campaign-ds-to-snes-srm_ocean_palace_s1",
@@ -2788,7 +2788,7 @@
     "204": 2,
     "206": 1
    },
-   "expected_output_sha256": "907e53fd1ccfdfd514477bc6e3e7f048f98a01243b4770ff4dc4dbe320c6d1e6"
+   "expected_output_sha256": "8ab36273f091d9662652a16fb96f89013fbf17031f0bf3123356fb0ce5962652"
   },
   {
    "id": "campaign-ds-to-snes-srm_crono_gone_s1",
@@ -2893,7 +2893,7 @@
     "204": 2,
     "206": 1
    },
-   "expected_output_sha256": "124f74f25ae2ebfd193cbe62151cbeed82b62bdd70b4ef7fce7aca8d2c68bc99"
+   "expected_output_sha256": "744a4a59dd5182b2430ebde66d89b1ca3d17078f1c87363590869fb8923b5f37"
   },
   {
    "id": "campaign-ds-to-snes-enhasa_thetimeegg_s1",
@@ -3020,7 +3020,7 @@
     "203": 4,
     "204": 2
    },
-   "expected_output_sha256": "9e1a5171ae8aff606bacd37097a3c29aadee65df0211921c3f1ea87588389f47"
+   "expected_output_sha256": "07475e50f511daf3b7547e3baf2dcd3634641fc1aa0ead96f6d12f8b2459508b"
   },
   {
    "id": "campaign-ds-to-snes-srm_side_quests1_s2",
@@ -3175,7 +3175,7 @@
     "203": 18,
     "204": 18
    },
-   "expected_output_sha256": "5ff7b782f2fb9836ecfbcbdbbd6a8fefb9ef18b3c8dfc046e28cc7d5a890783e"
+   "expected_output_sha256": "958a0a234bfcd6aee0c638556877455c0b840d2d1896652a79f42cae839bca2d"
   },
   {
    "id": "campaign-ds-to-snes-srm_lavos_s1",

@@ -110,7 +110,7 @@ class StageOneScopePayload(TypedDict):
 
 
 class DeltaPayload(TypedDict):
-    status: Literal["no_ancestor", "unreadable", "computed"]
+    status: Literal["no_ancestor", "unreadable", "computed", "not_applicable"]
     reason: str | None
     fork_check: ForkCheckPayload | None
     story_counter: StoryCounterPayload | None
@@ -135,7 +135,7 @@ class StoryReportPayload(TypedDict):
     stage: StoryStage
     writes: str | list[StoryWritePayload]
     admission_table_version: int
-    governing_check: Literal["join", "delta"]
+    governing_check: Literal["join", "delta", "campaign"]
     world_save: WorldSavesPayload
     join: JoinPayload
     delta: DeltaPayload
@@ -445,12 +445,18 @@ def build_story_report(
     table = load_admission_table()
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
-    delta = compute_delta(source, template_slot, template, baseline, table)
+    if stage == "campaign":
+        delta = _no_delta("no_ancestor", "campaign admission is reported by the conversion plan")
+        delta["status"] = "not_applicable"
+        delta["verdict_rule"] = "retired per-step admission does not govern campaign conversion"
+    else:
+        delta = compute_delta(source, template_slot, template, baseline, table)
     return {
         "stage": stage,
         "writes": STAGE_WRITES if stage == 0 else _written(writes, template_slot, template_format),
         "admission_table_version": table.version,
-        "governing_check": "join" if baseline is None else "delta",
+        "governing_check": "campaign"
+        if stage == "campaign" else ("join" if baseline is None else "delta"),
         "world_save": {
             "source": _world_save(source),
             "template": _world_save(template),

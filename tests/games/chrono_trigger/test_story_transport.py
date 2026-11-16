@@ -735,3 +735,21 @@ def test_story_export_records_the_written_ancestor_and_the_source_origin() -> No
     assert story.origin == record_regions(extract_story_record(source, "ds-raw"))
     assert story.origin_settled_sha256 == settled_slot_sha256(source, "ds-raw")
     assert story.profile_id == "chrono_trigger.snes.default"
+
+
+@pytest.mark.parametrize("baseline_kind", ["absent", "valid", "unreadable"])
+def test_campaign_reports_do_not_apply_retired_admission(baseline_kind: str) -> None:
+    origin, ancestor = _ds_slot(), _snes_slot(events={0: 0x6C})
+    baseline = {
+        "absent": None,
+        "valid": _story(origin, ancestor),
+        "unreadable": UnreadableSidecarStory("bad ancestor"),
+    }[baseline_kind]
+    report = build_story_report(
+        source_slot=_snes_slot(events={0: 0x6F}), source_format="snes-raw",
+        template_slot=origin, template_format="ds-raw", baseline=baseline, stage="campaign",
+    )
+    assert report["governing_check"] == "campaign"
+    assert report["delta"]["status"] == "not_applicable"
+    assert report["delta"]["verdict"] is None
+    assert report["delta"]["events"] == report["delta"]["reasons"] == []

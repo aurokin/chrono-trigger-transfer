@@ -66,9 +66,9 @@ _RECORDED = {
 _WORLD = [point for point in _CORPUS.points if point.world_pair]
 _FIELD = [point for point in _CORPUS.points if point.snes.kind == point.ds.kind == "field"]
 _UNPAIRED_SNES = [item for item in _CORPUS.unpaired if item[2].platform == "snes-raw"]
-# DS bytes the planner derives: join (0xD5A, 0xD5B, 0x20AE, 0x20AC), era (0x2138, 0x2166)
+# DS bytes the planner derives: join/movies (0xD5A, 0xD5B, 0x20AE, 0x20AC/D), era (0x2138, 0x2166)
 # and the story-opened gate bits in event 0x1FB (0x423).
-_DS_DERIVED = (0xD5A, 0xD5B, 0x20AE, 0x20AC, 0x2138, 0x2166, 0x423)
+_DS_DERIVED = (0xD5A, 0xD5B, 0x20AE, 0x20AC, 0x20AD, 0x2138, 0x2166, 0x423)
 _MAGIC = 0x1E0
 _DS_KEYS = slice(0xBB4, 0xBB4 + 45 * 4)  # key list: ID u16, count, flags
 type _Template = Literal["earliest", "latest"]
@@ -231,7 +231,8 @@ def test_snes_world_save_converts_to_ds_with_native_derived_bytes(
     # A watched-movie log ORs history, never clears it: later template movies survive.
     # All other derived bytes still equal native in full; early templates prove exact
     # native movie equality when they contribute no later bits.
-    expected[0x20AC] |= template.slot_bytes(_file(template))[0x20AC]
+    for offset in (0x20AC, 0x20AD):
+        expected[offset] |= template.slot_bytes(_file(template))[offset]
     assert {offset: slot[offset] for offset in _DS_DERIVED} == expected
     if which == "earliest":
         assert slot[0x20AC] == native[0x20AC]
@@ -400,7 +401,8 @@ def test_snes_field_save_converts_to_ds_with_native_world_bytes(
     source = extract_story_record(point.snes.slot_bytes(source_raw), "snes-raw")
     assert slot[0x2129] & 1 == (source.events[0x1CF] & 0x10) >> 4
     expected = {offset: native[offset] for offset in checked}
-    expected[0x20AC] |= template.slot_bytes(_file(template))[0x20AC]
+    for offset in (0x20AC, 0x20AD):
+        expected[offset] |= template.slot_bytes(_file(template))[offset]
     assert {offset: slot[offset] for offset in checked} == expected
     if which == "earliest":
         assert slot[0x20AC] == native[0x20AC]
@@ -504,12 +506,12 @@ def test_movie_rule_matches_all_native_ds_cycles(name: str, save: CorpusSave) ->
 
     native = save.slot_bytes(_file(save))
     source = extract_story_record(native, "ds-raw")
-    derived = ds_derived_bytes(source, bytes(len(native)))[0x20AC]
-
-    assert derived & ~native[0x20AC] == 0, name
-    assert ds_derived_bytes(source, native)[0x20AC] == native[0x20AC], name
-    if source.events[0x1FB] == 0:
-        assert derived == native[0x20AC], name
+    for offset in (0x20AC, 0x20AD):
+        derived = ds_derived_bytes(source, bytes(len(native)))[offset]
+        assert derived & ~native[offset] == 0, name
+        assert ds_derived_bytes(source, native)[offset] == native[offset], name
+        if not source.events[0x1FB] & 0x45:
+            assert derived == native[offset], name
 
 
 _THIRD_EYE = 0x3014

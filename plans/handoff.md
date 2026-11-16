@@ -46,18 +46,11 @@ Updated November 15, 2026. Overwrite each session; keep under 80 lines. Older: [
 1. **1.0.0 released Oct 26** (user approved): tag `v1.0.0` on `9ff9a70`, GitHub release with
    wheel and sdist (private repo; no package index upload). CI green on all platforms (run
    40390046434); release check 1,040/1,040; RCA found no blockers. Live page = same code.
-2. Steam (experimental, not in CLI/browser): M37 closed; M38 parts A–E and the Oct 27 swarm
-   integration merged (`steam-integration-validation.md`); natural corpus to Tata `5D`
-   (`steam-m39c-validation.md` has resume steps); converted outputs, played returns and D5 Epoch
-   round trips pass natively (`steam-{native-conversions,native-checks,archive-native}-validation.md`).
-   Oct 27: gate criteria set (project-completion M41); C3, bounded NG+ and Arena opened
-   (`steam-gates-validation.md`); `ds-to-steam`/`steam-to-ds` in the CLI (`steam-cli-validation.md`,
-   unreleased; not in the browser). Story 03–D6 open (world saves; C3/CF points; NG+, Arena;
-   `steam-late2-validation.md`). M38, M39, M41 closed. Open: M40 online Cloud/Windows/Deck
-   import (after the owner's Control work). **1.1.0 released Oct 28**: tag `v1.1.0` on
-   `e8bcdbb` (CI 40722714690 green on `7b2969f`; later commits docs only), GitHub release with
-   wheel/sdist. Page redeployed Nov 15 with 1.1.0 (wheel f0663de5…; footer 1.1.0); live checks
-   pass (forward/reverse and Japanese SFC flows match CLI bytes).
+2. Steam CLI (`ds-to-steam`/`steam-to-ds`; not in the browser): M37–M39 and M41 closed; evidence
+   in `docs/implementation/steam-*-validation.md`; gate criteria in project-completion (M41).
+   Open: M40 online Cloud/Windows/Deck import (after the owner's Control work). **1.1.0 released
+   Oct 28**: tag `v1.1.0` on `e8bcdbb` (CI 40722714690 green on `7b2969f`), GitHub release with
+   wheel/sdist; page redeployed Nov 15 (wheel f0663de5…), live checks pass.
 3. Browser page: design rounds 1–7 and engine rounds 1–4 live.
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.

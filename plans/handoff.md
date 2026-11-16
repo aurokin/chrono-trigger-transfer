@@ -63,8 +63,8 @@ commands, flags, report/payload shapes and file names may change freely. Merged:
 gate and movie derivation, grouped losses), M44 CLI (`convert`, `--force`), design round 8.
 Running: ENGINE5 (page payload fixes); play relays, each relaunched from its stop-note.md in the
 same worktree: PLAY-LONG-DS (at 7E) and PLAY-LONG-SNES (6C → ending), PLAY-OWNER-1 (owner SNES
-save on DS), PLAY-DSONLY-4. Next: M47 shape cleanup, M48 profile retirement, design round 9,
-then release per `docs/implementation/release-checklist.md`. Page is live on 1.1.0 until then.
+save on DS), PLAY-DSONLY-4. RETIRE (M48, approved). Next: M47 shape cleanup, then M49 a new page
+from scratch (user: current one looks generic; Opus 5.5 high), then release per `docs/implementation/release-checklist.md`. Page is live on 1.1.0 until then.
 
 ## Known gaps to watch
 

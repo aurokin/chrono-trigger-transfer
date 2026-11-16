@@ -469,6 +469,10 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   rescue, cat/candy, Silver Points, household, safe v1/v2) are superseded by the campaign
   profiles. Remove them with their planners, tests and frozen cases; every remaining frozen
   campaign and keep-story case must stay byte-identical.
+- [ ] **M49 New browser page.** User decision (Nov 15): the current page looks generic; discard
+  its design and build a new one from scratch (Claude Opus 5.5 high, the only design owner),
+  after M47 so it is built once on the final engine payload. Same function: both directions,
+  files stay on the player's computer, byte-identical to the CLI, accessible.
 - [x] **M46 Game settings.** Played on the owner's saves (Nov 15): a converted save runs with
   the destination's options (battle and message speed, cursor memory), silently. Map the
   options on both platforms and carry the shared ones; report what stays the destination's.

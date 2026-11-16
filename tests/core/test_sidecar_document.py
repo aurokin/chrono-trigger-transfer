@@ -42,7 +42,7 @@ _STORY = SidecarStory(
     ancestor={"events": bytes((0x33, 0)), "keys": b""},
     origin={"events": bytes((0x33, 1)), "keys": b"\x01\x50\x01"},
     origin_settled_sha256="ab" * 32,
-    profile_id="chrono_trigger.snes.campaign_experimental",
+    profile_id="chrono_trigger.snes.campaign",
 )
 
 
@@ -69,7 +69,7 @@ def test_document_round_trips_through_json_shape() -> None:
         "ancestor": {"events": "3300", "keys": ""},
         "origin": {"events": "3301", "keys": "015001"},
         "origin_settled_sha256": "ab" * 32,
-        "profile_id": "chrono_trigger.snes.campaign_experimental",
+        "profile_id": "chrono_trigger.snes.campaign",
     }
 
 

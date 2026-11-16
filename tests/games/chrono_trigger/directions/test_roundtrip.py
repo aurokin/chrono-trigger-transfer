@@ -8,10 +8,10 @@ import pytest
 from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_DS_CAMPAIGN,
     CHRONO_TRIGGER_DS_DEFAULT,
-    CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
+    CHRONO_TRIGGER_SNES_CAMPAIGN,
     CHRONO_TRIGGER_SNES_DEFAULT,
-    CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
@@ -244,9 +244,9 @@ def test_source_exact_inventory_survives_repeated_bidirectional_transfer(start_d
     for _ in range(4):
         target_ds = not current_ds
         profile = replace(
-            CHRONO_TRIGGER_DS_SOURCE_INVENTORY
+            CHRONO_TRIGGER_DS_CAMPAIGN
             if target_ds
-            else CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
+            else CHRONO_TRIGGER_SNES_CAMPAIGN,
             write_enabled_field_groups=frozenset({"inventory"}),
         )
         direction = SnesToDsDirection() if target_ds else DsToSnesDirection()

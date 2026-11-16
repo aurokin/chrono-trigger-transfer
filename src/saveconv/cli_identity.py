@@ -53,7 +53,7 @@ def selected_identity_warnings(
 def report_input_identity(
     report: ConversionReport,
     source: bytes,
-    template: bytes | None = None,
+    template: bytes,
     *,
     snes_version: SnesVersion | None = "usa",
 ) -> ConversionReport:
@@ -62,12 +62,11 @@ def report_input_identity(
     warnings = selected_identity_warnings(
         source, report.meta.source_format, report.meta.source_slot, "source", snes_version
     )
-    if template is not None:
-        warnings += selected_identity_warnings(
-            template,
-            report.meta.target_format,
-            report.meta.target_slot,
-            "destination",
-            snes_version,
-        )
+    warnings += selected_identity_warnings(
+        template,
+        report.meta.target_format,
+        report.meta.target_slot,
+        "destination",
+        snes_version,
+    )
     return with_input_warnings(report, warnings)

@@ -457,196 +457,6 @@
       },
       "additionalProperties": false
     },
-    "template_selection": {
-      "type": [
-        "object",
-        "null"
-      ],
-      "required": [
-        "template_id",
-        "fixture_id",
-        "family_id",
-        "spawn_profile_id",
-        "path",
-        "slot_number",
-        "active_party",
-        "selection_role",
-        "support_level",
-        "rank",
-        "auto_selected",
-        "selection_policy",
-        "party_match",
-        "spawn_safety",
-        "override_used"
-      ],
-      "properties": {
-        "template_id": {
-          "type": "string"
-        },
-        "fixture_id": {
-          "type": "string"
-        },
-        "family_id": {
-          "type": "string"
-        },
-        "spawn_profile_id": {
-          "type": "string"
-        },
-        "path": {
-          "type": "string"
-        },
-        "slot_number": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "active_party": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "selection_role": {
-          "type": "string",
-          "enum": [
-            "primary",
-            "alternate",
-            "supporting_only"
-          ]
-        },
-        "support_level": {
-          "type": "string",
-          "enum": [
-            "trusted",
-            "supporting_only"
-          ]
-        },
-        "rank": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "auto_selected": {
-          "type": "boolean"
-        },
-        "selection_policy": {
-          "type": "object",
-          "required": [
-            "action",
-            "override_flag",
-            "reasons"
-          ],
-          "properties": {
-            "action": {
-              "type": "string",
-              "enum": [
-                "allow",
-                "require_override",
-                "block"
-              ]
-            },
-            "override_flag": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "reasons": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          "additionalProperties": false
-        },
-        "party_match": {
-          "type": "object",
-          "required": [
-            "classification",
-            "source_party",
-            "candidate_party",
-            "reason"
-          ],
-          "properties": {
-            "classification": {
-              "type": "string",
-              "enum": [
-                "exact",
-                "near",
-                "partial",
-                "none",
-                "unknown"
-              ]
-            },
-            "source_party": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "candidate_party": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "reason": {
-              "type": [
-                "string",
-                "null"
-              ]
-            }
-          },
-          "additionalProperties": false
-        },
-        "spawn_safety": {
-          "type": "object",
-          "required": [
-            "profile_id",
-            "level",
-            "label",
-            "band_id",
-            "reasons"
-          ],
-          "properties": {
-            "profile_id": {
-              "type": "string"
-            },
-            "level": {
-              "type": "string",
-              "enum": [
-                "trusted_anchor",
-                "conditional_anchor",
-                "supporting_only"
-              ]
-            },
-            "label": {
-              "type": "string"
-            },
-            "band_id": {
-              "type": "string",
-              "enum": [
-                "early_present",
-                "late_open_hub",
-                "final_approach",
-                "present_secondary",
-                "unknown"
-              ]
-            },
-            "reasons": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          "additionalProperties": false
-        },
-        "override_used": {
-          "type": "boolean"
-        }
-      },
-      "additionalProperties": false
-    },
     "template_band_validation": {
       "description": "Static comparison of inferred template/output progression bands; does not verify emulator loading or playability.",
       "type": [
@@ -701,7 +511,7 @@
       "description": "DS runtime crosswalk check of the written output (SNES -> DS writes only)."
     },
     "story": {
-      "description": "Story-transport checks (docs/research/story-transport-design.md). Present on snes-to-ds, auto-snes-to-ds and ds-to-snes runs, dry runs included. Nothing here adds a plan write: default profiles report stage 0 and campaign_experimental profiles report stage campaign with the campaign story's writes. The story_history_experimental and story_crossing_experimental profiles, retired on 2026-10-17, reported stages 1a through 3b.",
+      "description": "Story diagnostics for SNES/DS conversion. Player-state profiles report stage 0; campaign profiles report stage campaign.",
       "type": [
         "object",
         "null"
@@ -717,19 +527,11 @@
       ],
       "properties": {
         "stage": {
-          "description": "0 (report only) or campaign (campaign_experimental profiles, plans/project-completion.md M4). The other values appear only in reports of earlier versions, written by the per-window story profiles retired on 2026-10-17: 1a (story history), 2a or 2b (the 2300 A.D. window), 2c or 2d (the Medina-to-Zombor window), 3a (the End of Time save-point window), 2e (the End of Time to Zombor) and 3b (the Bike Key through Zombor).",
           "enum": [
             0,
-            "1a",
-            "2a",
-            "2b",
-            "2c",
-            "2d",
-            "3a",
-            "2e",
-            "3b",
             "campaign"
-          ]
+          ],
+          "description": "Player-state diagnostics (0) or whole campaign transport (campaign)."
         },
         "writes": {
           "oneOf": [

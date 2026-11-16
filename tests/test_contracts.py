@@ -22,9 +22,7 @@ from saveconv.core.plans.conversion_plan import (
 from saveconv.core.plans.report import ConversionReport
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_DEFAULT,
-    CHRONO_TRIGGER_DS_SAFE_V1,
     CHRONO_TRIGGER_SNES_DEFAULT,
-    CHRONO_TRIGGER_SNES_SAFE_V1,
     CapabilityProfile,
     default_profiles,
 )
@@ -42,40 +40,18 @@ from saveconv.games.chrono_trigger.adapters.ds import PARTY_EMPTY_SENTINEL, PART
 from saveconv.games.chrono_trigger.planners.party import PARTY_NAME_TO_ID
 
 
-def test_capability_profiles_expose_safe_v1_defaults() -> None:
-    assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("names")
-    assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("resources")
-    assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("party")
+def test_capability_profiles_expose_campaign_and_player_state_choices() -> None:
     assert CHRONO_TRIGGER_DS_DEFAULT.can_write("characters")
     assert CHRONO_TRIGGER_DS_DEFAULT.can_write("inventory")
     assert CHRONO_TRIGGER_DS_DEFAULT.can_write("progress")
     assert CHRONO_TRIGGER_SNES_DEFAULT.can_write("names")
     assert CHRONO_TRIGGER_SNES_DEFAULT.can_write("progress")
-    assert not CHRONO_TRIGGER_SNES_SAFE_V1.can_write("names")
     assert default_profiles()[-1].can_write("names")
     assert [profile.profile_id for profile in default_profiles()] == [
         "chrono_trigger.ds.default",
-        "chrono_trigger.ds.safe_v1",
-        "chrono_trigger.ds.safe_v2",
-        "chrono_trigger.ds.source_inventory",
-        "chrono_trigger.ds.cathedral_experimental",
-        "chrono_trigger.ds.rescue_experimental",
-        "chrono_trigger.ds.cat_candy_experimental",
-        "chrono_trigger.ds.silver_points_experimental",
-        "chrono_trigger.ds.household_experimental",
         "chrono_trigger.ds.campaign",
-        "chrono_trigger.ds.campaign_experimental",
         "chrono_trigger.snes.default",
-        "chrono_trigger.snes.safe_v1",
-        "chrono_trigger.snes.source_inventory",
-        "chrono_trigger.snes.cathedral_experimental",
-        "chrono_trigger.snes.rescue_experimental",
-        "chrono_trigger.snes.cat_candy_experimental",
-        "chrono_trigger.snes.silver_points_experimental",
-        "chrono_trigger.snes.household_experimental",
         "chrono_trigger.snes.campaign",
-        "chrono_trigger.snes.campaign_experimental",
-        "chrono_trigger.snes.report_v1",
     ]
 
 
@@ -95,7 +71,6 @@ def test_capability_profile_serialization_is_sorted() -> None:
         "write_enabled_field_groups": ["names", "resources"],
         "description": "example profile",
         "inventory_policy": "direction_default",
-        "checkpoint_policy": "none",
     }
 
 
@@ -299,6 +274,51 @@ def test_empty_plan_has_no_writes() -> None:
     assert plan.to_dict()["writes"] == []
 
 
+def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:
+    payload = json.loads(
+        Path("src/saveconv/data/verified_party_ids.json").read_text(encoding="utf-8")
+    )
+
+    assert payload["field"] == "canonical.party.active"
+    assert payload["confidence"] == "confirmed"
+    assert payload["empty_sentinel"] == PARTY_EMPTY_SENTINEL
+    assert payload["verified_party_ids"] == {
+        str(key): value for key, value in PARTY_ID_TO_NAME.items()
+    } | {str(PARTY_EMPTY_SENTINEL): None}
+
+
+def test_verified_party_ids_data_matches_planner_mapping() -> None:
+    payload = json.loads(
+        Path("src/saveconv/data/verified_party_ids.json").read_text(encoding="utf-8")
+    )
+
+    verified_names = {
+        value: int(key)
+        for key, value in payload["verified_party_ids"].items()
+        if value is not None and int(key) != payload["empty_sentinel"]
+    }
+
+    assert verified_names == PARTY_NAME_TO_ID
+
+
+def test_progression_band_model_contains_expected_source_side_bands() -> None:
+    payload = json.loads(
+        Path("src/saveconv/data/progression_band_model.json").read_text(encoding="utf-8")
+    )
+
+    bands = cast(dict[str, Any], payload["bands"])
+    assert set(bands) == {
+        "early_present",
+        "prehistoric_arc",
+        "ocean_palace_crisis",
+        "late_open_hub",
+        "late_endgame_open",
+        "final_approach",
+        "present_secondary",
+    }
+    assert bands["prehistoric_arc"]["anchors"]["snes"]["world_values"] == [499]
+
+
 def test_conversion_report_serializes_schema_shape() -> None:
     report = ConversionReport(
         status="warning",
@@ -377,38 +397,6 @@ def test_conversion_report_serializes_schema_shape() -> None:
             },
             "reasons": ["same trusted progression band"],
         },
-        template_selection={
-            "template_id": "gbatemp_jp_slot1",
-            "fixture_id": "ct-ds-claude-gbatemp-jp-trimmed",
-            "family_id": "gbatemp_jp",
-            "spawn_profile_id": "early_present_anchor",
-            "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
-            "slot_number": 1,
-            "active_party": ["Crono"],
-            "selection_role": "primary",
-            "support_level": "trusted",
-            "rank": 1,
-            "auto_selected": True,
-            "selection_policy": {
-                "action": "allow",
-                "override_flag": None,
-                "reasons": ["compatibility score is trusted enough for default auto-selection"],
-            },
-            "party_match": {
-                "classification": "exact",
-                "source_party": ["Crono"],
-                "candidate_party": ["Crono"],
-                "reason": "template active party exactly matches the source active party: Crono",
-            },
-            "spawn_safety": {
-                "profile_id": "early_present_anchor",
-                "level": "trusted_anchor",
-                "label": "Trusted Early Present Anchor",
-                "band_id": "early_present",
-                "reasons": ["trusted early spawn anchor"],
-            },
-            "override_used": False,
-        },
         template_band_validation={
             "classification": "matches_template",
             "source_output_classification": "risky",
@@ -469,143 +457,15 @@ def test_conversion_report_serializes_schema_shape() -> None:
 
 def _assert_report_template_metadata(payload: dict[str, Any]) -> None:
     template_compatibility = cast(dict[str, Any], payload["template_compatibility"])
-    template_selection = cast(dict[str, Any], payload["template_selection"])
     template_band_validation = cast(dict[str, Any], payload["template_band_validation"])
     sidecar_recommendation = cast(dict[str, Any], payload["sidecar_recommendation"])
     assert template_compatibility["classification"] == "compatible"
     assert template_compatibility["score"] == 100
     assert template_compatibility["source_band"]["band_id"] == "early_present"
     assert template_compatibility["target_band"]["band_id"] == "early_present"
-    assert template_selection["template_id"] == "gbatemp_jp_slot1"
-    assert template_selection["family_id"] == "gbatemp_jp"
-    assert template_selection["slot_number"] == 1
-    assert template_selection["active_party"] == ["Crono"]
-    assert template_selection["auto_selected"] is True
-    assert template_selection["selection_policy"]["action"] == "allow"
-    assert template_selection["party_match"]["classification"] == "exact"
-    assert template_selection["spawn_safety"]["level"] == "trusted_anchor"
-    assert template_selection["override_used"] is False
     assert sidecar_recommendation["recommended"] is True
     assert sidecar_recommendation["filename_suffix"] == ".saveconv.sidecar.json"
     assert sidecar_recommendation["payload_keys"] == ["losses", "issues"]
     assert template_band_validation["classification"] == "matches_template"
     assert template_band_validation["source_output_classification"] == "risky"
     assert template_band_validation["output_band"]["band_id"] == "early_present"
-
-
-def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:
-    payload = json.loads(
-        Path("src/saveconv/data/verified_party_ids.json").read_text(encoding="utf-8")
-    )
-
-    assert payload["field"] == "canonical.party.active"
-    assert payload["confidence"] == "confirmed"
-    assert payload["empty_sentinel"] == PARTY_EMPTY_SENTINEL
-    assert payload["verified_party_ids"] == {
-        str(key): value for key, value in PARTY_ID_TO_NAME.items()
-    } | {str(PARTY_EMPTY_SENTINEL): None}
-
-
-def test_verified_party_ids_data_matches_planner_mapping() -> None:
-    payload = json.loads(
-        Path("src/saveconv/data/verified_party_ids.json").read_text(encoding="utf-8")
-    )
-
-    verified_names = {
-        value: int(key)
-        for key, value in payload["verified_party_ids"].items()
-        if value is not None and int(key) != payload["empty_sentinel"]
-    }
-
-    assert verified_names == PARTY_NAME_TO_ID
-
-
-def test_progression_band_model_contains_expected_source_side_bands() -> None:
-    payload = json.loads(
-        Path("src/saveconv/data/progression_band_model.json").read_text(encoding="utf-8")
-    )
-
-    bands = cast(dict[str, Any], payload["bands"])
-    assert set(bands) == {
-        "early_present",
-        "prehistoric_arc",
-        "ocean_palace_crisis",
-        "late_open_hub",
-        "late_endgame_open",
-        "final_approach",
-        "present_secondary",
-    }
-    assert bands["prehistoric_arc"]["anchors"]["snes"]["world_values"] == [499]
-
-
-def test_template_selection_policy_data_matches_expected_defaults() -> None:
-    payload = json.loads(
-        Path("src/saveconv/data/template_selection_policy.json").read_text(encoding="utf-8")
-    )
-
-    assert payload["version"] == 1
-    assert payload["override_flag"] == "--allow-untrusted-template"
-    assert payload["classification_actions"] == {
-        "compatible": "allow",
-        "risky": "require_override",
-        "unknown": "require_override",
-        "incompatible": "block",
-    }
-    assert payload["support_level_actions"] == {
-        "trusted": "inherit",
-        "supporting_only": "require_override",
-    }
-    assert payload["spawn_safety_actions"] == {
-        "trusted_anchor": "inherit",
-        "conditional_anchor": "require_override",
-        "supporting_only": "require_override",
-    }
-
-
-def test_safe_spawn_model_contains_expected_profiles() -> None:
-    payload = json.loads(
-        Path("src/saveconv/data/safe_spawn_model.json").read_text(encoding="utf-8")
-    )
-
-    profiles = cast(dict[str, Any], payload["profiles"])
-    assert set(profiles) == {
-        "early_present_anchor",
-        "late_open_hub_anchor",
-        "final_approach_stable_anchor",
-        "final_approach_mixed_supporting",
-        "present_secondary_supporting",
-    }
-    assert profiles["final_approach_stable_anchor"]["level"] == "conditional_anchor"
-    assert profiles["final_approach_mixed_supporting"]["level"] == "supporting_only"
-
-
-def test_portability_matrix_marks_progression_and_spawn_as_high_value() -> None:
-    payload = json.loads(Path("data/portability_matrix.json").read_text(encoding="utf-8"))
-
-    field_groups = cast(dict[str, dict[str, Any]], payload["field_groups"])
-    assert field_groups["coarse_progression_band"]["user_value"] == "very_high"
-    assert field_groups["safe_spawn_model"]["user_value"] == "very_high"
-    assert field_groups["safe_spawn_model"]["current_state"] == "selection_policy_integrated"
-    assert field_groups["story_event_flags"]["current_state"] == "blocked"
-    assert field_groups["inventory"]["current_state"] == "owned_default_template_aware"
-
-
-def test_ds_template_catalog_parses_end_to_end() -> None:
-    from saveconv.games.chrono_trigger.template_compatibility import catalog_template_candidates
-
-    candidates = catalog_template_candidates()
-
-    assert candidates
-    assert all(candidate.spawn_profile_id for candidate in candidates)
-
-
-def test_ds_template_catalog_contains_family_metadata_for_late_open_cues() -> None:
-    payload = json.loads(
-        Path("src/saveconv/data/ds_template_catalog.json").read_text(encoding="utf-8")
-    )
-
-    families = {item["family_id"]: item for item in payload["families"]}
-
-    assert families["dethguild"]["late_open_hub_cue"]["label"] == "broad_slotset"
-    assert families["gamefaqs_18394"]["late_open_hub_cue"]["priority"] == 2
-    assert "late_open_hub_cue" not in families["gamefaqs_18485"]

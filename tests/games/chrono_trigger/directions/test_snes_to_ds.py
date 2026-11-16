@@ -15,7 +15,7 @@ from saveconv.core.plans.conversion_plan import (
 )
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_CAMPAIGN,
-    CHRONO_TRIGGER_DS_SAFE_V1,
+    CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
@@ -349,16 +349,7 @@ def test_get_default_target_profile_continues_the_playthrough() -> None:
 def test_available_target_profiles_excludes_non_ds_targets() -> None:
     assert [profile.profile_id for profile in available_target_profiles()] == [
         "chrono_trigger.ds.default",
-        "chrono_trigger.ds.safe_v1",
-        "chrono_trigger.ds.safe_v2",
-        "chrono_trigger.ds.source_inventory",
-        "chrono_trigger.ds.cathedral_experimental",
-        "chrono_trigger.ds.rescue_experimental",
-        "chrono_trigger.ds.cat_candy_experimental",
-        "chrono_trigger.ds.silver_points_experimental",
-        "chrono_trigger.ds.household_experimental",
         "chrono_trigger.ds.campaign",
-        "chrono_trigger.ds.campaign_experimental",
     ]
 
 
@@ -387,10 +378,6 @@ def test_get_default_target_profile_skips_nonmatching_profile(
     assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_CAMPAIGN.profile_id
 
 
-def test_get_target_profile_returns_requested_safe_v2() -> None:
-    assert get_target_profile("chrono_trigger.ds.safe_v2").profile_id == "chrono_trigger.ds.safe_v2"
-
-
 def test_get_target_profile_raises_for_unknown_profile() -> None:
     with pytest.raises(SnesToDsDirectionError, match="unknown target profile"):
         get_target_profile("chrono_trigger.ds.unknown")
@@ -404,7 +391,7 @@ def test_build_plan_from_bytes_emits_names_and_resource_writes() -> None:
         source_slot=0,
         target_bytes=_make_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -427,7 +414,7 @@ def test_build_plan_type_checks_source_and_target() -> None:
             source_slot=0,
             target=target_ir,
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
         )
     with pytest.raises(TypeError, match="ChronoTriggerIr target"):
@@ -436,7 +423,7 @@ def test_build_plan_type_checks_source_and_target() -> None:
             source_slot=0,
             target=object(),
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -449,7 +436,7 @@ def test_execute_conversion_raw_template_patches_names_and_resources_only() -> N
         source_slot=0,
         target_bytes=_make_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -483,7 +470,7 @@ def test_execute_conversion_raw_template_preserves_non_target_bytes_and_reports_
         source_slot=0,
         target_bytes=target_bytes,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -521,7 +508,7 @@ def test_execute_conversion_dsv_template_preserves_wrapper_by_default() -> None:
         source_slot=0,
         target_bytes=wrapped_template,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -556,7 +543,7 @@ def test_execute_conversion_dsv_template_preserves_non_target_and_wrapper_bytes(
         source_slot=0,
         target_bytes=wrapped_template,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -600,7 +587,7 @@ def test_execute_conversion_can_force_raw_output_from_dsv_template() -> None:
         source_slot=0,
         target_bytes=DsDsvAdapter().wrap(_make_ds_raw_file()),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
         output_wrapper="raw",
     )
@@ -621,7 +608,7 @@ def test_execute_conversion_can_force_dsv_output_from_raw_template() -> None:
         source_slot=0,
         target_bytes=_make_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
         output_wrapper="dsv",
     )
@@ -648,7 +635,7 @@ def test_execute_conversion_dry_run_returns_report_and_no_output() -> None:
         source_slot=0,
         target_bytes=_make_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
         dry_run=True,
     )
@@ -668,7 +655,7 @@ def test_execute_conversion_dry_run_reports_forced_dsv_output_format() -> None:
         source_slot=0,
         target_bytes=_make_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
         output_wrapper="dsv",
         dry_run=True,
@@ -691,7 +678,7 @@ def test_execute_conversion_dry_run_rejects_invalid_ds_template() -> None:
             source_slot=0,
             target_bytes=bytes(raw),
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
             dry_run=True,
         )
@@ -706,7 +693,7 @@ def test_execute_conversion_raw_template_noop_reports_zero_changed_bytes() -> No
         source_slot=0,
         target_bytes=target_bytes,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -727,7 +714,7 @@ def test_execute_conversion_rejects_invalid_source_checksum() -> None:
             source_slot=0,
             target_bytes=_make_ds_raw_file(),
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -741,7 +728,7 @@ def test_execute_conversion_rejects_out_of_range_source_slot() -> None:
             source_slot=99,
             target_bytes=_make_ds_raw_file(),
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -755,7 +742,7 @@ def test_execute_conversion_treats_invalid_dsv_cookie_tail_as_raw_template() -> 
         source_slot=0,
         target_bytes=raw_template,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -773,7 +760,7 @@ def test_execute_conversion_rejects_invalid_dsv_cookie_tail_with_dsv_hint() -> N
             source_slot=0,
             target_bytes=raw_template,
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
             input_wrapper_hint="ds-dsv",
         )
@@ -788,7 +775,7 @@ def test_execute_conversion_treats_long_cookie_terminated_raw_tail_as_raw_templa
         source_slot=0,
         target_bytes=raw_template,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -807,7 +794,7 @@ def test_execute_conversion_rejects_malformed_dsv_template() -> None:
             source_slot=0,
             target_bytes=bytes(wrapped_template),
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -823,7 +810,7 @@ def test_execute_conversion_rejects_zero_padded_size_dsv_template() -> None:
             source_slot=0,
             target_bytes=bytes(wrapped_template),
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -845,7 +832,7 @@ def test_execute_conversion_rejects_structured_invalid_footer_tail_without_hint(
             source_slot=0,
             target_bytes=raw_template,
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -866,7 +853,7 @@ def test_execute_conversion_treats_structured_invalid_footer_tail_as_raw_with_hi
         source_slot=0,
         target_bytes=raw_template,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
         input_wrapper_hint="ds-raw",
     )
@@ -892,7 +879,7 @@ def test_execute_conversion_rejects_structured_invalid_footer_tail_as_dsv_with_h
             source_slot=0,
             target_bytes=raw_template,
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
             input_wrapper_hint="ds-dsv",
         )
@@ -919,7 +906,7 @@ def test_execute_conversion_preserves_noop_wrapped_output_bytes() -> None:
         source_slot=0,
         target_bytes=wrapped_template,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -938,7 +925,7 @@ def test_execute_conversion_rejects_unresolved_plan_before_writer(
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -963,7 +950,7 @@ def test_execute_conversion_rejects_unresolved_plan_before_writer(
             source_slot=0,
             target_bytes=_make_ds_raw_file(),
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=replace(compatible_policy(), interactive=True),
         )
 
@@ -977,7 +964,7 @@ def test_protocol_execute_requires_explicit_slots() -> None:
             source_slot=None,
             target_bytes=_make_ds_raw_file(),
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -990,7 +977,7 @@ def test_protocol_execute_returns_raw_output_and_report() -> None:
         source_slot=0,
         target_bytes=_make_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1023,7 +1010,7 @@ def test_execute_conversion_reports_risky_template_band_match() -> None:
         source_slot=0,
         target_bytes=_make_late_open_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
         dry_run=True,
     )
@@ -1040,7 +1027,7 @@ def test_execute_conversion_reports_risky_related_template_band_match() -> None:
         source_slot=0,
         target_bytes=_make_final_approach_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
         dry_run=True,
     )
@@ -1057,7 +1044,7 @@ def test_execute_conversion_reports_template_band_validation_for_matching_band()
         source_slot=0,
         target_bytes=_make_late_open_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1102,7 +1089,7 @@ def test_execute_conversion_keeps_incompatible_template_blocked_after_matching_o
         source_slot=0,
         target_bytes=_make_late_open_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1125,7 +1112,7 @@ def test_execute_conversion_reports_unknown_template_band_when_selected_template
         source_slot=0,
         target_bytes=_make_unknown_band_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1151,7 +1138,7 @@ def test_execute_conversion_reports_shifted_template_band_validation(
         source_slot=0,
         target_bytes=_make_late_open_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1176,7 +1163,7 @@ def test_execute_conversion_reports_unknown_template_band_validation(
         source_slot=0,
         target_bytes=_make_late_open_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1211,7 +1198,7 @@ def test_execute_conversion_normalizes_non_target_output_band_to_unknown(
         source_slot=0,
         target_bytes=_make_late_open_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1252,7 +1239,7 @@ def test_execute_conversion_reports_template_band_without_extra_reason_when_comp
         source_slot=0,
         target_bytes=_make_ds_raw_file(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1262,24 +1249,6 @@ def test_execute_conversion_reports_template_band_without_extra_reason_when_comp
     assert execution.report.template_band_validation["reasons"] == [
         "output progression band remains aligned with the selected template band"
     ]
-
-
-def test_rank_templates_returns_late_open_source_band_and_honors_top() -> None:
-    direction = SnesToDsDirection()
-
-    ranking = direction.rank_templates(
-        source_bytes=_make_late_open_snes_raw_file(),
-        source_slot=0,
-        include_supporting_only=False,
-        top=2,
-    )
-
-    assert ranking.source_band.band_id == "late_open_hub"
-    assert ranking.source_party == ("Crono", "Marle", "Lucca")
-    assert len(ranking.ranked_candidates) == 2
-    assert ranking.ranked_candidates[0].rank == 1
-    assert ranking.ranked_candidates[1].rank == 2
-    assert ranking.ranked_candidates[0].candidate.band_id == "late_open_hub"
 
 
 def test_conversion_preserves_target_fair_resources_with_confirmed_source_values() -> None:
@@ -1294,7 +1263,7 @@ def test_conversion_preserves_target_fair_resources_with_confirmed_source_values
         source_slot=0,
         target_bytes=write_ds_slot_checksum(bytes(target), 1),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1313,3 +1282,11 @@ def test_conversion_preserves_target_fair_resources_with_confirmed_source_values
     }
     assert all(issue.default_action == "preserve_target" for issue in issues)
     assert all("not write-owned" in issue.message for issue in issues)
+
+
+# Restricted ownership isolates writer and planner behavior from campaign admission.
+MINIMAL_DS_PROFILE = CapabilityProfile(
+    profile_id="test.minimal.ds", game="chrono-trigger", target_format="ds-raw",
+    write_enabled_field_groups=frozenset({"names", "resources", "party"}),
+    description="Restricted test ownership",
+)

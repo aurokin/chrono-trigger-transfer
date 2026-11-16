@@ -12,7 +12,6 @@ from saveconv.core.plans.report import (
     ConversionReport,
     TargetTemplateCompatibilityBand,
     TemplateBandValidationPayload,
-    TemplateSelectionPayload,
     build_conversion_report,
 )
 from saveconv.core.plans.resolve import resolve_conversion_plan
@@ -62,11 +61,8 @@ from saveconv.games.chrono_trigger.story_report import (
 )
 from saveconv.games.chrono_trigger.template_compatibility import (
     ProgressionBand,
-    RankedTemplateCandidate,
     TemplateCompatibility,
-    extract_active_party_shape,
     infer_progression_band,
-    rank_template_candidates,
     score_template_compatibility,
 )
 from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
@@ -115,15 +111,6 @@ class SnesToDsExecution:
     export_lineage: dict[str, int] = field(default_factory=dict[str, int])
     # Story ancestor/origin records for the next sidecar; ``None`` on dry runs.
     export_story: SidecarStory | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class SnesTemplateRanking:
-    """Ranked DS template candidates for one SNES source slot."""
-
-    source_band: ProgressionBand
-    ranked_candidates: tuple[RankedTemplateCandidate, ...]
-    source_party: tuple[str, ...] = ()
 
 
 def get_default_target_profile() -> CapabilityProfile:
@@ -502,28 +489,6 @@ class SnesToDsDirection:
 
         return lineage_markers(_load_source_ir(self._snes_adapter, source_bytes, source_slot))
 
-    def rank_templates(
-        self,
-        *,
-        source_bytes: bytes,
-        source_slot: int,
-        include_supporting_only: bool = True,
-        top: int | None = None,
-    ) -> SnesTemplateRanking:
-        """Rank curated DS templates for one SNES source slot."""
-
-        source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)
-        ranked_candidates = rank_template_candidates(
-            source=source_ir,
-            include_supporting_only=include_supporting_only,
-        )
-        if top is not None:
-            ranked_candidates = ranked_candidates[:top]
-        return SnesTemplateRanking(
-            source_band=infer_progression_band(source_ir),
-            ranked_candidates=ranked_candidates,
-            source_party=extract_active_party_shape(source_ir),
-        )
 
     def execute_conversion(
         self,
@@ -540,7 +505,6 @@ class SnesToDsDirection:
         dry_run: bool = False,
         unlock_new_game_plus: bool = False,
         input_wrapper_hint: InputWrapperHint = None,
-        template_selection: TemplateSelectionPayload | None = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
     ) -> SnesToDsExecution:
@@ -604,7 +568,6 @@ class SnesToDsDirection:
                     resolved,
                     meta=report_meta,
                     template_compatibility=template_compatibility,
-                    template_selection=template_selection,
                     story=story,
                 ),
                 output_bytes=None,
@@ -666,7 +629,6 @@ class SnesToDsDirection:
                 output_format=output_format,
             ),
             template_compatibility=template_compatibility,
-            template_selection=template_selection,
             template_band_validation=template_band_validation,
             runtime_crosswalk_validation=runtime_crosswalk_validation,
             story=story,

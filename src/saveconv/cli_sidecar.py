@@ -263,8 +263,7 @@ def sidecar_file(
 ) -> tuple[Path, bytes] | None:
     """Return the sidecar to stage with a real write, if any.
 
-    Outside ``off``, a sidecar is written when the plan captured values, or to
-    supersede an older sidecar that would otherwise describe a previous output. A written
+    Outside ``off``, write the current return record, superseding any older sidecar. A written
     sidecar also carries ``story``: the output's story record (the ancestor), the
     source's record (the origin), the origin settled-slot hash and the profile.
     """
@@ -274,8 +273,6 @@ def sidecar_file(
         return None
     if paths.mode is SidecarMode.OFF:
         _refuse_stale_pairing(path, report.meta, lineage)
-        return None
-    if not report.sidecar_captures and not path.exists():
         return None
     document = build_sidecar_document(report.meta, report.sidecar_captures, lineage, story)
     payload = json.dumps(document.to_dict(), ensure_ascii=False, indent=2) + "\n"

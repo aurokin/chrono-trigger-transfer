@@ -1,3 +1,5 @@
+> Historical record: `source_inventory` profiles were retired on November 15, 2026; the campaign profiles supersede them.
+
 # Marle Silver Earring observation — October 11, 2026
 
 [Evidence guide](evidence-guide.md) · [Character behavior matrix](../../data/character_behavior_matrix.json)

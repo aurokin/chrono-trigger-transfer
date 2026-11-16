@@ -265,22 +265,13 @@ Common path:
 - [Current fidelity boundary](#current-fidelity-boundary)
 - [Read the report](#report-shape)
 
-Optional workflows and bounded profiles:
+Optional workflow:
 
 - [Optional title New Game+ unlock](#optional-title-new-game-unlock)
-- [Source-exact inventory](#source-exact-ordinary-inventory-profiles)
-- [Catalog-assisted conversion](#catalog-assisted-forward-workflow),
-  [ranking](#rank-curated-ds-templates) and [catalog validation](#validate-the-curated-template-catalog)
-- [Batch previews](#batch-auto-migration-dry-runs)
-- [Cathedral](#opt-in-cathedral-checkpoint-profiles),
-  [rescue](#experimental-rescue-checkpoint),
-  [cat/candy](#experimental-cat-and-candy-history),
-  [Silver Points](#experimental-silver-points) and [household](#experimental-household)
 
 Research and development (after the operating instructions):
 
 - [Story-report internals](#story-transport-report-stage-0)
-- [Retired story profiles](#retired-story-history-and-crossing-profiles)
 - [Offline fixture validation](#offline-inventory-fixture-validation)
 - [Release qualification](#release-qualification-summary)
 - [Byte-diff interpretation](#byte-diff-interpretation)
@@ -292,7 +283,7 @@ and the [release notes](../release-notes-1.1.0.md).
 
 ## Continue a playthrough on the other platform
 
-This is the default. `snes-to-ds`, `ds-to-snes` and `auto-snes-to-ds` use the campaign
+This is the default. `snes-to-ds` and `ds-to-snes` use the campaign
 profiles (`chrono_trigger.ds.campaign`, `chrono_trigger.snes.campaign`) unless
 `--target-profile` says otherwise. They carry the whole story state of the source save
 (events, location, party and key items) together with the player state. Choose a
@@ -316,7 +307,7 @@ ct-convert ds-to-snes \
 To keep the destination save's own story and move player state into it instead, pass
 `--target-profile chrono_trigger.ds.default` or `chrono_trigger.snes.default`. A refused
 campaign conversion names that fallback in its error. The ids
-`*.campaign_experimental` remain as aliases.
+The former experimental aliases are retired.
 
 - The source must be saved on the world map or on a save point, at any point up to
   the final battle. During the Blackbird confiscation the stashed gear is translated
@@ -342,7 +333,7 @@ campaign conversion names that fallback in its error. The ids
 
 ## Optional title New Game+ unlock
 
-Add `--unlock-new-game-plus` to `snes-to-ds`, `ds-to-snes` or `auto-snes-to-ds`
+Add `--unlock-new-game-plus` to `snes-to-ds`, `ds-to-snes`
 to enable the destination file's title-screen **New Game+** entry. It is off by
 default, including for every capability profile. Use it with the same source,
 template and selected slots as an ordinary conversion; `--dry-run` previews it.
@@ -413,20 +404,12 @@ Successful parsing alone does not establish that gameplay continues correctly.
 
 ### Choose the write surface deliberately
 
-| Command or profile | Behavior |
+| Profile | Behavior |
 |---|---|
-| `snes-to-ds` / `ds-to-snes` without `--target-profile` | Use the campaign profiles: the source's story, location, party, key items and complete player state ([above](#continue-a-playthrough-on-the-other-platform)). |
-| `chrono_trigger.ds.default` / `chrono_trigger.snes.default` | Keep the template's story; transfer confirmed characters/techs, time and ordinary inventory (forward merges, reverse replaces shared counts). `chrono_trigger.ds.safe_v2` is a compatibility alias. |
-| `chrono_trigger.ds.safe_v1` | Names, gold/save count and guarded party order only (the manual forward default before October 17, 2026). |
-| `auto-snes-to-ds` | Uses the campaign profile and chooses a curated template subject to selection policy; requires local catalog save payloads. |
-| Either `source_inventory` profile | Source-exact ordinary quantities, including zero; stricter inventory rejection rules below. |
-| `*_experimental` profiles | Only exact admitted save families and their documented coupled writes; never a general progression switch. |
+| `chrono_trigger.{ds,snes}.campaign` (default) | Carry the source's story, location, party, key items and complete player state. |
+| `chrono_trigger.{ds,snes}.default` | Keep destination story and party availability; transfer player state. Forward inventory merges; reverse replaces shared counts. |
 
-Profile names are destination-specific. In particular,
-`chrono_trigger.snes.safe_v1` is a legacy no-write scaffold, not the reverse
-counterpart of the forward conservative profile. `ds-to-snes-report` is also a
-separate, narrower template-free report workflow; use `ds-to-snes --dry-run`
-with the actual template to preview a real reverse conversion.
+Use `--keep-destination-story` for the second choice. Profile names are destination-specific.
 
 ## DS wrapper options
 
@@ -451,15 +434,7 @@ restoration files and reports require `--force` to replace.
 ## Reverse DS → SNES details
 
 See [reverse representability](reverse-representability.md) for the field-by-field
-contract. For source-only diagnostics, without choosing a template:
-
-```sh
-ct-convert ds-to-snes-report \
-  --ds source.sav --ds-slot 1 --json-report reverse-report.json
-```
-
-This defaults to the narrower `chrono_trigger.snes.report_v1` profile. It does
-not preview the template-dependent writes of `ds-to-snes --dry-run`.
+contract. Use `ds-to-snes --dry-run` with your destination to preview the writes.
 
 Unrepresentable equipment or EXP preserves the entire destination character.
 Tech state transfers as a guarded unit, preserving opaque bits. Active-party
@@ -481,7 +456,7 @@ name and report the lost source text. SNES has five encoded glyphs plus a termin
 Shift_JIS bytes. For example, four SNES ellipsis glyphs expand to twelve periods
 and cannot fit the DS field. See [partial round-trip invariants](roundtrip-invariants.md).
 
-The experimental exceptions are described below. Reverse JSON reports
+Reverse JSON reports
 describe each unsupported field and DS-only loss:
 
 - DS-only/unmapped items are reported as losses.
@@ -492,12 +467,11 @@ describe each unsupported field and DS-only loss:
   block bag writes. Under `chrono_trigger.snes.default`, source key-item differences
   are reported while template key items are retained; campaign carries source keys.
 
-The strict source inventory profiles reject the uncertain inventory cases above
-instead of clamping or dropping them; their contract is described below.
+The campaign profiles require source-exact shared inventory.
 
 ## Restoration sidecars
 
-`snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` keep values the destination
+`snes-to-ds` and `ds-to-snes` keep values the destination
 cannot hold, so the return trip can put them back. Restorable values are
 character and Epoch names (unrepresentable names, and DS full-width text narrowed
 for SNES), DS gold above the SNES limit, over-limit raw DS time under player-only
@@ -536,7 +510,7 @@ SNES → DS also captures validated bag order, including interspersed key items:
 - Each entry is restored only when the returning save still holds exactly the
   exported value and the return plan already writes that field. If the player
   changed the field, the played value wins. Profiles that do not write a field,
-  such as time under `safe_v1`, leave it unrestored. A restored field is not
+  such as an unowned field, leave it unrestored. A restored field is not
   captured again, so the next sidecar describes what was actually written.
 
 Lineage is a plausibility check, not proof: a different save that has since
@@ -564,12 +538,10 @@ case-only or Unicode-normalization differences as the same path, including when
 neither output exists. This naming restriction also applies on case-sensitive
 filesystems.
 
-Conversion and batch report writes are staged beside their destinations. Handled
+Conversion writes are staged beside their destinations. Handled
 write failures and interruptions restore previous files; if recovery fails,
 backup files are retained for recovery. This does not make a multi-file commit
-atomic across a process kill or power loss. Batch reports protect every manifest
-fixture and eligible catalog template, including fixtures that produce no SNES
-planning entry. Reverse reports also protect their decisions file. Offline
+atomic across a process kill or power loss. Reports also protect their decisions file. Offline
 transport validation rejects reports that alias its manifest or input saves.
 Sidecar paths below join the same alias check and staged commit.
 
@@ -619,7 +591,7 @@ reproduce keeps them as stored; every native corpus save is consistent. A DS bat
 reads stored max HP and defense, while the SNES rebuilds every derived stat in battle.
 The campaign profiles carry the story counter and magic access with the event
 buffer and re-plan learned techs and TP from the source
-([campaign story](../overview/mapping-matrix.md#experimental-campaign-story)).
+([campaign story](../overview/mapping-matrix.md#campaign-story-default)).
 Under the `*.default` profiles, learned techs, TP and magic access transfer together
 when confirmed and all loadouts are representable, and only when the source and
 template already grant the same magic access. Spekkio grants magic together with
@@ -630,9 +602,8 @@ When SNES → DS conversion transfers them, it also
 owns the DS Extras (Dojo) tech-list registry (slot `0x20BB`, 15 bytes). It writes
 the template's bits OR the bits the game derives from the tech masks it already
 owns and the output's joined mask, and never clears a bit. Every DS profile that
-owns `characters` does this: `default`, `safe_v2`, `source_inventory` and the
-Cathedral, rescue, cat/candy, Silver Points, household and campaign experimental
-profiles. `safe_v1` and plans that preserve template techs leave
+owns `characters` does this: both the campaign and player-state profiles.
+Plans that preserve template techs leave
 the registry alone. Under the `*.default` profiles, story/location progression comes from the template;
 their forward inventory merging also retains template-only items. The campaign
 profiles and the opt-in source inventory policy below remove shared ordinary items
@@ -706,8 +677,7 @@ like `mapped_fields`, `preserved_target_features`, and
 `blocked_field_groups` remain in the report so automation and debugging can
 inspect exact planner output without forcing users to read raw internals first.
 
-A `trusted` continuation label describes the catalog and parser policy, not a
-completed gameplay certification. Post-write `template_band_validation` can be
+Continuation labels describe static diagnostics, not completed gameplay certification. Post-write `template_band_validation` can be
 `matches_template`, `shifted`, or `unknown`. It is `null` on dry runs and reverse
 runs. An unknown
 band does not imply that DS parsing failed; the decoded map/position may simply
@@ -717,301 +687,19 @@ fall outside the supported classification model.
 and `sidecar.output_path` do. Review reported losses directly. For policy flags and decision bundles, see the
 [mismatch policy](mismatch-policy.md).
 
-## Source-exact ordinary inventory profiles
+## Retired experiments
 
-Use `chrono_trigger.ds.source_inventory` or
-`chrono_trigger.snes.source_inventory` when ordinary bag quantities should
-exactly follow the source, including an item consumed down to zero, while keeping
-template story. The campaign profiles already carry source-exact shared ordinary
-quantities. `chrono_trigger.ds.default` merges with the template;
-`chrono_trigger.snes.default` retains its replacement/preservation policy.
-
-```sh
-ct-convert snes-to-ds \
-  --snes source.srm --snes-slot 2 \
-  --ds-template template.sav --ds-slot 1 \
-  --target-profile chrono_trigger.ds.source_inventory \
-  --out result.sav --json-report inventory-forward.report.json
-
-ct-convert ds-to-snes \
-  --ds source.sav --ds-slot 1 \
-  --snes-template template.srm --snes-slot 2 \
-  --target-profile chrono_trigger.snes.source_inventory \
-  --out result.srm --json-report inventory-reverse.report.json
-```
-
-Replace `--out ...` with `--dry-run` to inspect first. Both selected slots must
-have valid checksums and clean raw inventories; the destination's other slots may be
-in any state. DS-only items are left out on SNES, reported and kept in the restoration
-sidecar. Unknown/dummy IDs,
-duplicates, half-empty ID/count pairs, wrong DS categories, counts above 99, or
-nonzero DS ordinary fourth bytes prevent output. The strict policy does not
-clamp counts or retain uncertain ordinary entries. Key IDs/counts stay at their
-template byte positions, DS fourth bytes remain unchanged, and genuine source
-key differences are reported. Story/location stays template-owned under these
-profiles.
-
-The shared item crosswalk is corrected for all profiles: SNES `BD..CF` are
-consumables, while `D0..E7` are DS-key-category items. Petal/Fang/Horn/Feather/Seed
-remain with the template keys; Pendant is SNES `D6` → DS `5007`. See the
-[inventory contract](inventory-merge-design.md) for the ROM evidence and exact
-ownership rules.
-
-## Catalog-assisted forward workflow
-
-Auto-selection is useful when the curated DS save files already exist locally.
-The package ships catalog metadata, **not those save payloads**. A fresh install
-can use the manual commands above with the user's own saves. Catalog paths
-resolve from the working directory; without the payloads, `auto-snes-to-ds`
-exits `2` with a missing-file error. See the
-[template catalog](template-catalog.md) for available anchors and their limits.
-
-```sh
-ct-convert validate-ds-template-catalog
-ct-convert auto-snes-to-ds \
-  --snes source.srm --snes-slot 1 \
-  --dry-run --json-report auto.report.json
-```
-
-After review, replace `--dry-run` with `--out result.sav`. Auto-selection ranks
-catalog anchors and reports the selected template, family, party match,
-spawn-safety policy and grouped outcome. It rejects an incompatible best choice.
-A risky, unknown, supporting-only or conditionally safe choice requires
-`--allow-untrusted-template` for a real write; dry-run remains available for
-inspection. An override does not establish gameplay safety.
-
-Useful options are `--exclude-supporting-only`, `--output-dsv`, and an explicit
-`--target-profile`. `--output-raw` is the default for catalog templates.
-
-## Rank curated DS templates
-
-```sh
-ct-convert rank-ds-templates --snes source.srm --snes-slot 1 --top 3
-```
-
-Add `--exclude-supporting-only` to hide supporting candidates. The JSON output
-contains `source`, normalized `source_party`, inferred `source_band`, and
-`ranked_templates`. Each candidate exposes compatibility reasons, policy,
-`selection_summary` (`trusted`, `override-only`, `blocked`), a recommended
-command, party match, family and spawn profile.
-
-Ranking considers compatibility, party shape, selection role and spawn safety;
-within a tied tier it uses tracked family cues and shows distinct families
-before additional slots from the same family. The [catalog reference](template-catalog.md)
-explains these inputs. They rank preserved progression anchors; they do not
-transfer source story state.
-
-## Validate the curated template catalog
-
-Before relying on local curated template files, validate the tracked catalog
-metadata against the raw bytes available on this machine:
-
-```bash
-ct-convert validate-ds-template-catalog
-```
-
-Use `--root <path>` when running outside the repository root, because catalog
-template paths are stored relative to the repo. Use
-`--exclude-supporting-only` when you only want to check templates that can be
-selected without supporting-only entries.
-
-The command prints JSON and returns a non-zero exit code when any catalog entry
-is missing, has an invalid checksum, or decodes to a different active party,
-map, position, or progression band than the catalog claims. This is the
-preflight check for local template provenance before batch migration or
-controlled fixture analysis.
-
-## Batch auto-migration dry runs
-
-Use the SNES fixture manifest batch runner when you want to see how the current
-auto-selection model behaves across a corpus:
-
-```bash
-ct-convert batch-auto-snes-to-ds \
-  --manifest local-data/path/to/fixtures.snes.manifest.json \
-  --dry-run \
-  --out-report batch.auto-snes-to-ds.report.json
-```
-
-The command validates the fixture manifest, runs the same curated-template
-auto-selection path for each occupied SNES raw slot, and writes one aggregate
-JSON report. Each entry records the inferred source band, selected template,
-template compatibility, outcome summary, and any per-slot failure. The command
-exits `1` when any entry fails, after still writing the report. Template paths
-resolve from the working directory unless `--template-root` is given.
-
-Batch mode is intentionally dry-run-only for now. Real output fan-out still
-needs an explicit output directory and naming policy before it should write
-multiple DS saves.
-
-Summarize one or more batch reports when you want the corpus-level decision
-surface instead of per-slot detail:
-
-```bash
-ct-convert summarize-batch-auto-snes-to-ds \
-  batch.auto-snes-to-ds.report.json
-```
-
-The summary groups source bands, selected templates, template families,
-compatibility classes, continuation statuses, blocked groups, and risk entries.
-Use this output to decide whether the next work is more DS templates, better
-SNES banding, compatibility-score changes, or controlled progression fixtures.
-
-## Opt-in Cathedral checkpoint profiles
-
-`chrono_trigger.ds.cathedral_experimental` and
-`chrono_trigger.snes.cathedral_experimental` add a narrow checkpoint transition
-to the corresponding character/resource write surface and require the strict
-ordinary inventory policy above. Default story ownership remains unchanged.
-
-Only recorded US save families are accepted. SNES sources include the recorded
-pre-organ, post-organ and `post_organ_return` families. DS sources include the
-independently played post-organ church save and the corrected
-`post_organ_treasure_return`. The older DS pre-organ and post-organ converted
-references lost pickup flags and are now rejected; see
-[reference provenance](../../data/checkpoint_reference_provenance.json). The
-destination is the original pre-Frog template.
-Both selected slots need valid checksums. Fingerprints retain event state,
-location, roster, key state, and opaque bytes. Validated ordinary IDs/counts are
-normalized. SNES hashes an ordered key projection so normal bag sorting can move
-keys without changing checkpoint identity; output key positions remain intact.
-DS key-array bytes and every fourth byte stay bound.
-
-Other exclusions cover documented player fields, DS checksum bytes, proven
-battle scratch, and the ROM-identified SNES menu/battle RNG byte `0x5AD`.
-Secondary locations remain exact: the additional SNES return reference records
-its observed secondary X instead of masking it. Changing an arbitrary byte can
-still reject a save at the same visible chapter. See the
-[checkpoint model](../../data/cathedral_checkpoint_model.json) for exact masks.
-
-The profile writes story counter `0x15`, the recorded organ state at event
-`+0xFF` (`0x00` or bit `0x10`), the complete nine-entry roster, joined mask
-`0xE8`, three pickup bits (`event04&40`, `event1E&08`, `event1D3&08`), and X/Y
-`(25,35)` on the already matching map `0x01F1`. It requires
-complete character, equipment, name, tech, and ordinary inventory writes. A failed fingerprint,
-missing coupled write, or loss/preservation in those coupled fields produces an
-error and prevents output; it does not fall back to a partial conversion.
-
-Preview with explicit templates and one-based slot numbers:
-
-```sh
-ct-convert snes-to-ds \
-  --snes post-frog.srm --snes-slot 2 \
-  --ds-template pre-frog.sav --ds-slot 1 \
-  --target-profile chrono_trigger.ds.cathedral_experimental \
-  --dry-run --json-report cathedral-forward.report.json
-
-ct-convert ds-to-snes \
-  --ds post-frog.sav --ds-slot 1 \
-  --snes-template pre-frog.srm --snes-slot 2 \
-  --target-profile chrono_trigger.snes.cathedral_experimental \
-  --dry-run --json-report cathedral-reverse.report.json
-```
-
-Use the actual fingerprint-matching saves; the filenames above are placeholders.
-To write an accepted plan, replace `--dry-run` with `--out result.sav` (forward)
-or `--out result.srm` (reverse). Inspect errors and preserved state in the report.
-The [checkpoint validation](cathedral-checkpoint-validation.md) separates static
-scene evidence and observed gameplay. This profile does not support arbitrary
-checkpoints, whole event-buffer copying, or general story/location transport.
-
-The recorded profile-driven round trip passed: forward output loaded in DS,
-opened the organ, battled, saved, and reloaded; that played DS save then converted
-into the original pre-Frog SNES template, retained the open passage without
-replaying recruitment or the organ, battled, saved, and freshly reloaded.
-That recorded trajectory used no manual save patches or savestates. It validates
-that bounded checkpoint, not an indefinitely repeatable playthrough. Consult the
-linked validation record for the separately observed scope of later inventory
-policy changes.
-The September 26 castle-chest correction passed DS empty-chest interactions and
-a game-written DS return to SNES with battle/save/fresh reload. A subsequent
-audit also identified the Guardia Forest Power Tab/Strength Capsule flag. Its
-source state now accompanies the bag and character stats. Its DS immediate
-save/fresh reload and tested no-award forest interactions pass; the game-written DS return also passed SNES battle/save/fresh reload.
-
-## Experimental rescue checkpoint
-
-`chrono_trigger.ds.rescue_experimental` and
-`chrono_trigger.snes.rescue_experimental` select the separate post-rescue,
-post-farewell checkpoint before Marle rejoins. Use the same explicit-template
-commands above with the rescue profile and an admitted rescue source. The target
-is still the original pre-Frog reference. Earlier Cathedral sources, incomplete
-farewell state and later Marle-recovered saves are not interchangeable.
-
-The profile writes counter `1C`, farewell, Hall-latch and puzzle state, three
-source pickup bits, the full roster/joined mask, and world-map X/Y `(35,26)`.
-Complete coupled player/inventory transfer is required; all fingerprint masks
-remain unchanged. Fair/trial history and secondary locations remain target-owned.
-See [rescue evidence and acceptance](rescue-progression-evidence.md) for the
-recorded successful immediate reload, castle/Marle/battle and Cathedral revisit
-checks in both directions, with their exact limitations. These results apply to
-the recorded references, not arbitrary post-rescue saves.
-
-## Experimental cat and candy history
-
-The opt-in profiles `chrono_trigger.ds.cat_candy_experimental` and
-`chrono_trigger.snes.cat_candy_experimental` exchange cat and candy choices
-between four exact reviewed post-Marle save families at world `(35,26)`.
-Use the explicit-template commands with the appropriate destination profile;
-check the dry-run report before writing. Unknown references reject the entire
-conversion, including nearby saves with changed trial, household, key or opaque
-state. A matching location or story counter is insufficient.
-
-These profiles transfer source-exact ordinary inventory and complete confirmed
-player state, and reject reported losses or missing play-time writes. They own
-only the two cat-history bits and the coupled candy complaint/testimony bits.
-Other fair choices, Silver Points, Cat Food, keys, story progression and position
-remain target-owned. They cannot be combined with checkpoint advancement.
-The [validation record](cat-candy-transport-validation.md) identifies exact
-references, completed trial/parcel routes and their limits; this is not general fair-history or
-whole-campaign transport.
-
-## Experimental Silver Points
-
-Use `chrono_trigger.ds.silver_points_experimental` or
-`chrono_trigger.snes.silver_points_experimental` with an explicit template to
-exchange the fair balance between the reviewed story `08`, world `1F0` save
-families. Inspect `--dry-run` first. A matching chapter and position alone is
-insufficient: unknown retained state rejects output.
-
-The profile accepts balances from 0 through 200, requires matching household
-state and complete loss-free player transfer, and adds only the Silver Points
-byte to the source-exact inventory profile. The report shows source and template
-trial-history bytes `54/55`; the template's choices remain in the output.
-Cat Food, cat population, prizes, keys, story and location also remain with the
-template. This profile cannot be combined with cat/candy or checkpoint writes.
-
-The [currency validation record](silver-points-transport-validation.md) identifies
-accepted references and actual save/reload and spending checks. Arbitrary fair
-saves, suspended scenes and later campaign states remain outside this contract.
-
-## Experimental household
-
-`chrono_trigger.ds.household_experimental` and
-`chrono_trigger.snes.household_experimental` are experimental. Converted
-households from the recorded families are accepted in play, within the limits in
-the [household validation](household-transport-validation.md). With an explicit template they copy the source's cat
-count, prize/won-cat flags, clone flags and Cat Food (events `53/5D/5E/5F`) as
-one unit, on top of the source-exact inventory profile. Only the recorded
-native fair saves listed in `data/household_transport_model.json` are admitted as
-source or template; other saves are rejected. Inspect `--dry-run`
-first; its warnings show the source and template household values.
-
-The whole conversion is rejected, with the reason in the report, for
-out-of-range household values, prize or clone flags for characters the template
-has not recruited, a won cat with fewer than two joined template characters, the
-Clone revival route (`7C&01`, `14F&01` or the Clone key) in either save, a template
-saved inside the fair, or an incomplete player-state transfer. It cannot be
-combined with checkpoint, cat/candy or Silver Points profiles; Silver Points and
-story stay with the template. See the
-[mapping matrix](../overview/mapping-matrix.md#experimental-household).
+The earlier conservative, source-inventory, fingerprint-bound and per-step story
+profiles and catalog-selection commands were retired on November 15, 2026. Use the
+campaign profiles to carry a playthrough, or `--keep-destination-story` for player state.
+Historical validation records retain the observations made with those profiles.
 
 ## Story transport report (stage 0)
 
 The remaining sections describe research, historical contracts and development
 checks. They are not required for a normal campaign conversion.
 
-Every `snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` report, dry runs
+Every `snes-to-ds` and `ds-to-snes` report, dry runs
 included, has a `story` object. With the campaign profiles (the CLI defaults),
 `stage` is `campaign` and `writes` lists every campaign-story write that changes a
 byte: event, location, roster, joined-mask, DS key-list and DS-derived bytes.
@@ -1024,7 +712,6 @@ report section does not change those profiles' output bytes.
 For campaign story writes, each entry has `field`, slot
 `offset`, event `index` (`null` for writes that are not event bytes), and the `template`
 and `written` values. Reports written before October 17, 2026 by the
-[retired](#retired-story-history-and-crossing-profiles) story-history and story-crossing
 profiles name stages `1a` through `3b`. The checks below are unchanged.
 
 - `world_save`: the per-platform world-save test for source and template. It
@@ -1122,29 +809,6 @@ write. A conversion with no restorable captures writes no sidecar, so it leaves 
 ancestor. Its return trip then reports only the join, and the delta stays
 `no_ancestor`.
 
-## Retired story history and crossing profiles
-
-<a id="experimental-story-history-stage-1a"></a><a id="experimental-story-crossing-stages-2a-and-2b"></a><a id="stage-2b-robos-join"></a><a id="exact-tata-counter-return"></a><a id="stage-2d-window-medina-to-zombor"></a><a id="stage-3a-spekkios-grant-at-the-end-of-time"></a><a id="stage-2e-from-the-end-of-time-to-medina"></a><a id="stage-3b-from-robos-join-to-the-end-of-time"></a>
-The `chrono_trigger.ds.story_history_experimental`,
-`chrono_trigger.snes.story_history_experimental`,
-`chrono_trigger.ds.story_crossing_experimental` and
-`chrono_trigger.snes.story_crossing_experimental` profiles were retired on October 17,
-2026, together with their stage 1a to 3b windows, the exact Tata counter return and the
-separate summit and Hero Medal returns. The CLI now rejects those profile IDs. Use the
-campaign profiles `chrono_trigger.ds.campaign` and `chrono_trigger.snes.campaign`, the
-defaults, instead
-([ownership](../overview/mapping-matrix.md#experimental-campaign-story)). They carry the
-source's whole story state from a world or save-point save, need no story sidecar, and
-convert every input the retired profiles were validated on
-(`tests/games/chrono_trigger/test_campaign_legacy_cases.py`). They pass the corpus
-differential and load smoke; M11–M23 also cover targeted gameplay, reviews and
-hardening. Play results are in `data/playthrough_results.json`.
-
-Sidecars written by the retired profiles still load: their entries restore as usual and
-their story record feeds only the report's `delta`. The retired profiles' gameplay records
-remain in the [evidence guide](evidence-guide.md), and their transport manifests are
-archived under `data/archive/`, where `release_check` no longer reruns them.
-
 ## Offline inventory fixture validation
 
 The module runner converts fixtures in memory and writes a JSON report:
@@ -1167,13 +831,7 @@ Optional case fields are validated strictly and checked against the decoded
 output. `expected_first_two_characters` lists Crono's and Marle's
 `learned_count`, `single_mask`, `total_tp` and `next_tech_tp`.
 `expected_dual_group0` is the first dual-tech mask's transported `0xE0` bits.
-`expected_household` gives the output's events `53`, `5D`, `5E` and `5F` as an
-object with exactly those keys. `expected_output_sha256` is the lowercase
-SHA-256 of the whole output file; record it only after checking the output's
-protected regions independently, because it fingerprints every written byte.
-A manifest may also carry a top-level `output_revisions` list. It records when
-and why pinned outputs changed, with the previous hashes. It is provenance only:
-neither the checker nor `release_check` reads or validates it.
+
 
 On September 30, 2026 the DS tech-list registry write changed 22 SNES → DS
 transport outputs, only by added registry bits plus the slot checksum. The 12
@@ -1222,7 +880,7 @@ lists each manifest as `pass`, `fail` or `unavailable` with per-case statuses an
 totals. A case whose save or capture is absent is `unavailable`, not a failure;
 `complete` is true only when every case ran and passed. `unchecked_case_fields`
 names recorded case fields the checker does not read at all. Manifests of
-retired profiles live in `data/archive/` and are not rerun;
+retired profiles were removed in M48; legacy input records remain for campaign regression checks;
 `provenance_case_fields` names fields, such as `ancestry`, that are only
 link-checked and copied into the checker report. The exit status is nonzero only on
 failures. Like the underlying checkers, a pass reproduces byte comparisons only;

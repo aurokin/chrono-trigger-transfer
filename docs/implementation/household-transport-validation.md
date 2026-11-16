@@ -1,3 +1,5 @@
+> Historical record: `chrono_trigger.ds.household_experimental`, `chrono_trigger.snes.household_experimental` was retired on November 15, 2026; the campaign profiles supersede it.
+
 # Household transport validation
 
 [Evidence guide](evidence-guide.md) · [Runtime harness](runtime-harness.md) · [Fair history](fair-history-validation.md)

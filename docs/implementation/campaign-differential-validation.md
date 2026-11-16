@@ -1,3 +1,5 @@
+> Historical record: `campaign_experimental` profiles were retired on November 15, 2026; the campaign profiles supersede them.
+
 # Campaign story transport: T1 differential
 
 Updated October 23, 2026. Milestones M2 to M4 in [project-completion.md](../../plans/project-completion.md);

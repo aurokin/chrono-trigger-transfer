@@ -110,7 +110,7 @@ refusals, report details and recovery after an interrupted write.
   restores only supported values under its binding and played-value rules.
 - To keep the destination's story and move player state instead, use
   `--keep-destination-story` (the corresponding `*.default` profile).
-  Automatic template selection needs a separate local save catalog.
+
 - **Steam (PC), build 11890051:** bounded **CLI** commands
   `ds-to-steam` and `steam-to-ds` are included in 1.1.0.
   Supply your own `Chrono Trigger.exe`

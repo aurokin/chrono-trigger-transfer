@@ -1,3 +1,5 @@
+> Historical record: `chrono_trigger.snes.report_v1`, `chrono_trigger.snes.source_inventory` was retired on November 15, 2026; the campaign profiles supersede it.
+
 # Reverse Representability
 
 `ds-to-snes` patches one SNES template slot. This is the contract for

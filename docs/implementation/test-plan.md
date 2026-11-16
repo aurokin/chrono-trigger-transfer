@@ -1,3 +1,5 @@
+> Historical record: `source_inventory` profiles were retired on November 15, 2026; the campaign profiles supersede them.
+
 # Test plan
 
 Tests must prove each conversion's declared writes and preservation boundaries.

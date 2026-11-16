@@ -7,7 +7,7 @@
 - Patch only one selected slot in a target template; preserve unowned bytes.
 - The default profiles are the campaign profiles (`chrono_trigger.{ds,snes}.campaign`, `planners/campaign_story.py`). They carry the source's whole story state with the player state: world saves and save-point field saves through counter `D6`, validated on the sample corpus (`data/sample_corpus.json`).
 - The `*.default` profiles keep the template's story, location and party availability and move player state only; their party writes only reorder the same active members.
-- The per-step story-history/crossing profiles were retired on 2026-10-17. Other experimental profiles own recorded families only; see `docs/overview/mapping-matrix.md`.
+- Only campaign and `*.default` profiles ship for SNES/DS. Conservative, source-inventory and fingerprint-bound experiments were retired on 2026-11-15; per-step story profiles on 2026-10-17. Steam profiles are separate.
 - Milestones and the definition of done are in `plans/project-completion.md`; M1–M36 are closed (M29 cross-platform CI passed on Linux, macOS and Windows Oct 25); M37–M39 and M41 are closed, M40 remains open, and 1.1.0 is released.
 - Keep multi-game support out of scope.
 

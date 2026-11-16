@@ -1,3 +1,5 @@
+> Historical record: `chrono_trigger.ds.source_inventory` was retired on November 15, 2026; the campaign profiles supersede it.
+
 # Story history stage 1a: gameplay gate — September 30, 2026
 
 [Evidence guide](evidence-guide.md) · [Stage 1a plan](../research/story-stage1-plan.md#3-gameplay-gate-the-entry-to-1b-and-stage-2) · [Operator guide](operator-guide.md#experimental-story-history-stage-1a)

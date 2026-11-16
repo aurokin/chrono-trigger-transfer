@@ -1,3 +1,5 @@
+> Historical record: `chrono_trigger.ds.cathedral_experimental`, `chrono_trigger.ds.source_inventory`, `chrono_trigger.snes.source_inventory` was retired on November 15, 2026; the campaign profiles supersede it.
+
 # Repeated Ordinary Inventory Transport Validation
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)

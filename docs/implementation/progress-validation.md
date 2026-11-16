@@ -1,3 +1,5 @@
+> Historical record: `cathedral_experimental`, `rescue_experimental` profiles were retired on November 15, 2026; the campaign profiles supersede them.
+
 # Progress Validation
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)

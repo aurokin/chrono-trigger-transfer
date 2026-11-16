@@ -1,3 +1,5 @@
+> Historical record: `source_inventory` profiles were retired on November 15, 2026; the campaign profiles supersede them.
+
 # Partial round-trip invariants
 
 These are the CT-014 software contracts for the player-state fields. They describe

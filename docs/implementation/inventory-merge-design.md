@@ -1,3 +1,5 @@
+> Historical record: `chrono_trigger.ds.source_inventory`, `chrono_trigger.snes.source_inventory` was retired on November 15, 2026; the campaign profiles supersede it.
+
 # Inventory Transport Contract
 
 The `ds.default` SNES → DS profile owns the five ordinary DS inventory category arrays

@@ -58,8 +58,8 @@ sidecars remain provisional or unimplemented; the JSON record gives each limit.
 | Party slot 3 | `0x582` | `0x0D3A` | Implemented | Same verified roster ordering as slot 1 |
 | Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Five SNES glyphs plus a terminator / full 16-byte DS record (six native USA/EU positions, five JP positions, Shift_JIS plus French accent codes); preserve individual unrepresentable template names with explicit loss and exact DS sidecar restoration |
 | Epoch name | `0x5B0 + 7*6` | `0x0D08` | Implemented | Treat as separate name field on DS |
-| Silver Points | `0x655` (u8) | `0x027A` (u8) | Campaign transfer (event buffer); `*.default` preservation; experimental transfer | Separate `silver_points_experimental` profiles own this byte only between reviewed early-fair world-save families, with complete player transfer and matching household state |
-| Cat Food | `0x662` (u8) | `0x0287` (u8) | Campaign transfer (event buffer); `*.default` preservation; experimental transfer | Only the opt-in `household_experimental` profiles write it, together with events `53/5D/5E`, between recorded families |
+| Silver Points | `0x655` (u8) | `0x027A` (u8) | Campaign transfer (event buffer); `*.default` preservation | Carried with campaign events; preserved by player-state profiles |
+| Cat Food | `0x662` (u8) | `0x0287` (u8) | Campaign transfer (event buffer); `*.default` preservation | Carried with campaign events; preserved by player-state profiles |
 | Character level | `+0x12` (u8) | `+0x19` (u8) | Implemented | No level-copy field; prior interpretation overwrote MP |
 | Character current HP | `+0x03` (u16le) | `+0x0A` (u16le) | Implemented | Current HP only |
 | Character base max HP | `+0x05` (u16le) | `+0x10` (u16le) | Implemented | Growth input before equipment bonuses |
@@ -77,20 +77,20 @@ sidecars remain provisional or unimplemented; the JSON record gives each limit.
 | Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
 | Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
 | Consumable items | IDs `0xBD..0xCF` in flat arrays | `0x0B08`, 43 × 4B; shared IDs `0x4001..0x4013` | Implemented | Default merge; opt-in exact source ordinary counts |
-| Key items | IDs `0xD0..0xE7` in flat arrays | `0x0BB4`, 45 × 4B; shared IDs `0x5001..0x5018` | Implemented preservation; experimental exception | Includes barter materials; Pendant `D6` maps to `5007`; target key bytes preserved, except under the campaign profiles, which carry the source's key items; an equivalent ordered DS list keeps its holes and flags |
+| Key items | IDs `0xD0..0xE7` in flat arrays | `0x0BB4`, 45 × 4B; shared IDs `0x5001..0x5018` | Implemented preservation | Includes barter materials; Pendant `D6` maps to `5007`; target key bytes preserved, except under the campaign profiles, which carry the source's key items; an equivalent ordered DS list keeps its holes and flags |
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
-| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Campaign transfer; `*.default` preservation; experimental exception | Experimental coordinates require the recorded matching map; the campaign profiles copy all three location tuples of a world or save-point source ([campaign story](#experimental-campaign-story)) |
+| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Campaign transfer; `*.default` preservation | The campaign profiles copy all three location tuples of a world or save-point source ([campaign story](#campaign-story-default)) |
 | Save mode | — | `0x204A` (u8) | Derived (campaign) | A save-mode byte, not an era: 5 world, 3 field; End of Time retains route modes 2 or 3; the campaign profiles write it with the location; adjacent `0x204B` is separate |
-| X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Campaign transfer; `*.default` preservation; experimental exception | Cathedral profiles write recorded `(25,35)`; rescue profiles write `(35,26)`; both require matching map `0x01F1`; the campaign profiles copy the source's tuples |
-| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Campaign transfer; `*.default` preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; the campaign profiles carry the whole event buffer except excluded and DS-only bits ([campaign story](#experimental-campaign-story)) |
+| X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Campaign transfer; `*.default` preservation | The campaign profiles copy the source's tuples |
+| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Campaign transfer; `*.default` preservation | The campaign profiles carry the whole event buffer except excluded and DS-only bits ([campaign story](#campaign-story-default)) |
 | Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
 | Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
 | Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
 | Triple-tech masks | `0x044D`, 15 bytes | `0x0C85`, 15 bytes | Implemented | Own upper bit; preserve lower seven |
-| Magic access | `0x07E3`, 1 byte | `0x0408`, 1 byte | Implemented | Own low seven character bits; preserve bit 7. The tech unit transfers only when source and template grant the same low bits; otherwise the template's unit is kept and reported ([probe](../research/magic-access-default-risk.md)). One exception: the campaign profiles carry magic access with the event buffer and re-plan the unit from the source ([campaign story](#experimental-campaign-story)) |
+| Magic access | `0x07E3`, 1 byte | `0x0408`, 1 byte | Implemented | Own low seven character bits; preserve bit 7. The tech unit transfers only when source and template grant the same low bits; otherwise the template's unit is kept and reported ([probe](../research/magic-access-default-risk.md)). One exception: the campaign profiles carry magic access with the event buffer and re-plan the unit from the source ([campaign story](#campaign-story-default)) |
 | Total TP | character `+0x16` (u24le) | character `+0x20` (u32le) | Implemented | Shared range 0..9,999,999 |
 | TP to next tech | character `+0x2D` (u16le) | character `+0x3C` (u16le) | Implemented | Remaining countdown |
-| Extras (Dojo) tech list | none | `0x20BB`, 15 bytes | SNES → DS only, with tech transport | Owned by every DS profile with `characters` (not `safe_v1`) when it transfers techs: template OR the bits the game's rule derives from the owned masks and joined mask `0x0D41` (re-derived after the campaign story writes it); never cleared ([research](../research/ds-only-state.md)) |
+| Extras (Dojo) tech list | none | `0x20BB`, 15 bytes | SNES → DS only, with tech transport | Owned by every DS profile with `characters` when it transfers techs: template OR the bits the game's rule derives from the owned masks and joined mask `0x0D41` (re-derived after the campaign story writes it); never cleared ([research](../research/ds-only-state.md)) |
 
 ## Validation limits
 
@@ -118,7 +118,7 @@ states and converted routes; boosted checkpoints retain the measured effect.
 It adds no field or progression write ownership.
 
 Default forward ordinary inventory merging retains items absent from the source;
-the opt-in `source_inventory`, Cathedral, and rescue profiles use exact source ordinary
+the campaign profiles use exact source ordinary
 counts in both directions. These profiles retain template key items; the campaign profiles carry the source's. Tech state transfers as one coupled unit
 only with confirmed valid counts/masks/TP and representable character loadouts.
 Opaque flag bits remain unchanged. Default active-party writes require the same unique
@@ -152,8 +152,6 @@ surface users should read.
 
 Compatibility profile IDs (the forward command defaults to the campaign profile):
 
-- `chrono_trigger.ds.safe_v1`: conservative compatibility/debug profile that owns only names, resources, and party
-- `chrono_trigger.ds.safe_v2`: compatibility alias for the current default migration write surface
 
 Default preservation boundaries:
 - target slot current-map word (read mapping is confirmed; general travel/event coupling is unowned)
@@ -162,14 +160,14 @@ Default preservation boundaries:
 ## Preserve-only set (`*.default` DS profiles)
 
 The player-state profiles preserve these without attempting semantic edits; the
-campaign profiles own several of them ([campaign story](#experimental-campaign-story)):
+campaign profiles own several of them ([campaign story](#campaign-story-default)):
 
 - DS header bytes
 - other DS slots
 - DS-only feature state (Arena, Lost Sanctum, Dimensional Vortex)
 - unrelated tech-mask bits and unknown character flags
 - key items and party availability/reserve slots
-- story/event flags outside the selected experimental ownership
+- story/event flags
 - current-map word (read mapping confirmed; arbitrary travel/event transitions remain unsupported)
 - save-mode byte `0x204A`
 - X/Y position (DS field confirmed on read, but not written)
@@ -181,208 +179,17 @@ Operator-facing reports should surface this through
 drill into `preserved_target_features` and `blocked_field_groups` only when
 needed.
 
-## Source-exact ordinary inventory profiles
+## Retired experiments
 
-`chrono_trigger.ds.source_inventory` and `chrono_trigger.snes.source_inventory`
-replace the ordinary bag with shared source counts, including removing items
-absent from the source. Both slots need checksum-valid raw inventory evidence.
-Unknown/dummy/DS-only IDs, duplicates, half-empty entries, wrong DS categories,
-counts above 99, and nonzero DS ordinary fourth bytes reject output. Key bytes
-stay at their target positions; genuine source-key differences remain reported.
-
-The corrected crosswalk applies to every profile: SNES `BD..CF` are consumables,
-while `D0..E7` map to DS keys `5001..5018`. This fixes barter-material category
-placement and the old Pendant mismatch. See the
-[inventory contract](../implementation/inventory-merge-design.md) and
-[ROM evidence](../../data/inventory_transport_evidence.json).
-
-## Experimental Cathedral checkpoint ownership
-
-The opt-in `chrono_trigger.ds.cathedral_experimental` and
-`chrono_trigger.snes.cathedral_experimental` profiles add the same narrow
-transition to their respective character/resource surfaces, with the strict
-source-exact ordinary inventory policy:
-
-| State | SNES offset | DS offset | Written value |
-|---|---|---|---|
-| Recruitment counter | `0x603` | `0x228` | `0x15` |
-| Organ passage | `0x702` | `0x327` | Recorded event `+0xFF` state, `0x00` or `0x10` |
-| Two castle chest pickups | `0x607` bit `40`; `0x621` bit `08` | `0x22C` bit `40`; `0x246` bit `08` | Source Ether and Potion/Tonic chest state; preserve all other bits |
-| Guardia Forest stat pickup | `0x7D6` bit `08` | `0x3FB` bit `08` | Source Power Tab/Strength Capsule availability follows bag and stats |
-| Complete roster | `0x580..0x588` | `0xD38..0xD40` | `00 02 04 01 80 80 80 80 80` |
-| Joined mask | `0x5AF` | `0xD41` | `0xE8` |
-| X/Y | `0x5F5/0x5F6` | `0x42A/0x42B` | Decimal `(25,35)`; map stays `0x01F1` |
-
-SNES sources must match the recorded pre-organ, post-organ or
-`post_organ_return` family. DS sources must match the independent native
-post-organ church save or corrected `post_organ_treasure_return`; older
-pickup-inconsistent DS descendants are rejected. The corrected return passed
-immediate save/fresh reload and reverse battle/save/reload. See
-[reference provenance](../../data/checkpoint_reference_provenance.json). Destination must match the
-original pre-Frog family; both slots must have valid checksums. Fingerprints
-normalize validated ordinary inventory and documented player fields. SNES uses
-an ordered key projection for hashing only; actual key positions remain
-preserved in the output. DS key bytes and all fourth bytes stay bound.
-
-Proven battle scratch and SNES menu/battle RNG `0x5AD` are excluded from the
-fingerprint. Other event bits, location, roster, and opaque bytes stay bound;
-the extra SNES family records a different secondary X rather than relaxing
-secondary-location ownership.
-
-All character, equipment, name, tech, gold, save-count, and ordinary inventory
-writes must complete without loss or preservation. Template key preservation is explicit.
-Failed guards create an error and prevent output. The
-[checkpoint model](../../data/cathedral_checkpoint_model.json) defines exact
-masks; [DS scene evidence](../../data/ds_cathedral_scene_evidence.json) binds the
-counter, organ bit, and Frog roster service. Runtime scope is recorded in
-[checkpoint validation](../implementation/cathedral-checkpoint-validation.md).
-No arbitrary roster, chapter, map, or whole event-buffer transport is enabled.
-
-The two castle pickup flags were added after an independent September 26
-[treasure audit](../../data/rescue_treasure_evidence.json) found that the original
-templates disagree. Their source state must accompany the bag to avoid duplicate
-pickups or lost availability. Those corrected outputs passed DS chest
-interactions and the game-written reverse leg. A subsequent audit identified
-`event1D3&08` as the Guardia Forest Power Tab/Strength Capsule pickup; this third
-source flag now transfers with the bag and stats. Its DS immediate save/fresh
-reload and tested no-award interactions pass; the game-written reverse SNES leg also passed battle/save/fresh reload. The historical trajectory below predates these corrections.
-
-Runtime acceptance passed for this recorded family: forward DS load, organ
-opening, battle, normal save/reload, followed by reverse conversion of that
-played save into the original pre-Frog SNES template. The returned game retained
-the open passage, won a battle, saved, and reloaded in a fresh process. No manual
-patches or savestates were used in this profile-driven trajectory. This validates
-the narrow checkpoint path and does not widen the fingerprint or field boundary.
-
-## Experimental rescue checkpoint ownership
-
-The opt-in `chrono_trigger.ds.rescue_experimental` and
-`chrono_trigger.snes.rescue_experimental` profiles accept only recorded
-post-farewell, pre-Marle sources at counter `0x1C`, world map `0x01F1`, and
-coordinates `(35,26)`, against the original pre-Frog target families. Counter
-`0x1C` before farewell and counter `0x21` after Marle recovery are not admitted.
-
-In addition to the three source pickup bits above, this checkpoint owns:
-
-| State | Event-relative offset or field | Written state |
-|---|---|---|
-| Story counter | `+0x00` | `0x1C` |
-| Frog farewell | `+0xA1`, mask `0x20` | Set; retained lower bits produce `0x23` |
-| Hall encounter latch | `+0xF3`, mask `0x08` | Actual source bit; native DS and SNES references differ |
-| East conveyor | `+0xFE`, mask `0x08` | Set |
-| Cathedral puzzle | `+0xFF`, mask `0x16` | Set |
-| Complete roster | Nine entries | `00 02 84 84 01 80 80 80 80` |
-| Joined mask | Joined characters | `0xE8` |
-| X/Y | Same map `0x01F1` | Decimal `(35,26)` |
-
-Admission adds exact source references without broadening fingerprint masks or
-relaxing complete character, equipment, names, tech, resources, and ordinary-bag
-coupling. Key items, fair/trial history, secondary location tuples, and unrelated
-bits remain target-owned. Unknown event/location/opaque differences reject;
-there is no whole-buffer story copy. The
-[checkpoint model](../../data/cathedral_checkpoint_model.json) records exact
-references and masks; [rescue evidence](../implementation/rescue-progression-evidence.md)
-explains the independently traced producers and consumers.
-
-All 11 offline cases pass. Both converted directions have completed immediate
-normal save/fresh reload before map transitions and castle reentry without
-farewell replay, Marle recovery, ordinary battle, and normal save/fresh reload.
-The reverse input is the actual forward output's game-written DS descendant,
-not the independent DS control. Converted Cathedral revisits are tracked
-separately in [rescue transport validation](../../data/rescue_transport_validation.json);
-these observations do not admit arbitrary `0x1C` or post-Marle saves.
-
-## Bounded cat/candy history
-
-`chrono_trigger.ds.cat_candy_experimental` and
-`chrono_trigger.snes.cat_candy_experimental` exchange only these same-stage bits:
-
-| Meaning | SNES slot offset/mask | DS slot offset/mask |
-|---|---|---|
-| Both cat-history bits | `0x657 & 03` | `0x27C & 03` |
-| Candy complaint and testimony-flow latch | `0x658 & 30` | `0x27D & 30` |
-
-They require one of four exact reviewed post-Marle fingerprints: native and
-normal game-written swapped-history variants on each platform. Both source and
-target roles are bounded. Existing normalization is unchanged; no unknown byte,
-location history, key, household state or other fair flag becomes variable.
-The complete ordinary player-state plan must succeed, including source-exact
-ordinary inventory, with no reported loss and a play-time write. Whole-second
-conversion remains derived. Checkpoint advancement cannot be combined with
-this capability. Story, availability and position stay with the template.
-
-[Validation](../implementation/cat-candy-transport-validation.md) separates native
-controls, direct converted continuations and the actual game-written round trip.
-Both converted directions and the game-written SNES → DS → SNES route pass
-return travel, trial, first parcel and repeat after reload. This is not general
-fair-history transport.
-
-## Bounded Silver Points
-
-`chrono_trigger.ds.silver_points_experimental` and
-`chrono_trigger.snes.silver_points_experimental` own SNES `0x655` / DS `0x027A`
-only between reviewed early-fair world-save families. They require complete,
-loss-free player-state transfer and retain trial choices, prize/household state,
-Cat Food and population. Scene-cache and fingerprint guards reject unreviewed
-states. Native cap/spend controls and both actual return orders are recorded in
-[Silver Points validation](../implementation/silver-points-transport-validation.md).
-Cat Food's separately observed native cap does not grant conversion ownership.
-
-## Experimental household
-
-`chrono_trigger.ds.household_experimental` and
-`chrono_trigger.snes.household_experimental` add one `household` group to the
-source-exact inventory profile. Source and template must both match one of six
-recorded native early-fair world-save families
-([model](../../data/household_transport_model.json)); their fingerprint clears
-only these four bytes beyond the checkpoint normalization. It writes the source's
-four fair household events together or not at all:
-
-| Event | Meaning | SNES slot | DS slot |
-|---|---|---|---|
-| `53` | Extra cat count | `0x656` | `0x27B` |
-| `5D` | Per-leader prize dolls; `80` won cat | `0x660` | `0x285` |
-| `5E` | Per-leader clones | `0x661` | `0x286` |
-| `5F` | Cat Food | `0x662` | `0x287` |
-
-Any failed guard rejects the whole conversion: source count above 16, food
-above 200, `5E&80`, or extra cats without `5D&80`; prize or clone bits for a
-character absent from the template's joined mask; the won cat unless the template
-has at least two joined characters; `7C&01`, `14F&01` or the Clone key in either
-save; a template saved in fair map `05`, `1B2` or `1B7`; combination with
-checkpoint, cat/candy or Silver Points ownership; and any incomplete, lossy or
-failed player-state plan. Silver Points, trial choices, keys, story and location
-stay with the template. The guards follow the
-[static census](../../data/household_consumer_static_evidence.json); four
-file-only cases in `data/household_transport_cases.json` pass the offline checker.
-Converted households are accepted in play for protocols B and C, including
-actual game-written returns: house displays, fair-entry updates against the
-formula, a repeat 40-point prize at the food cap and 17 fresh reloads
-([validation](../implementation/household-transport-validation.md)). Only the
-immediate game-written saves remain admitted sources. First prizes, the Clone
-exchange, population 16, a converted empty-bowl branch (observed natively only) and ending consumers remain
-unverified.
-
-## Retired story history and crossing
-
-<a id="experimental-story-history"></a><a id="experimental-story-crossing"></a>
-The `story_history_experimental` and `story_crossing_experimental` profiles (stages 1a
-through 3b, the Tata counter tail and the separate summit and Hero Medal returns) were
-retired on October 17, 2026 in favour of the [campaign story](#experimental-campaign-story),
-which carries every input they were validated on
-(`tests/games/chrono_trigger/test_campaign_legacy_cases.py`). Their contracts remain in the
-stage plans under `docs/research/` and their gameplay records in the
-[evidence guide](../implementation/evidence-guide.md); their transport manifests are archived
-under `data/archive/`.
-
-<a id="experimental-campaign-story"></a>
+The conservative, source-inventory, fingerprint-bound and per-step story profiles
+were retired on November 15, 2026. Campaign profiles supersede their write families;
+`*.default` remains the player-state-only choice. Historical evidence pages remain.
 
 ## Campaign story (default)
 
 `chrono_trigger.ds.campaign` and `chrono_trigger.snes.campaign` (the defaults since
-October 17, 2026; `*.campaign_experimental` are aliases) extend the source-inventory profiles with the `campaign_story` group
-(`planners/campaign_story.py`). They cannot be combined with the checkpoint, cat/candy,
-Silver Points or household groups.
+October 17, 2026) extend the player-state profiles with source-exact ordinary inventory
+and the `campaign_story` group (`planners/campaign_story.py`).
 
 | State | Owner | Rule |
 |---|---|---|
@@ -422,7 +229,7 @@ cycle guard reads the planned marker before captured events merge. Rules and evi
 ## DS → SNES boundary
 
 `ds-to-snes` uses `chrono_trigger.snes.campaign` by default, which adds the
-[campaign story](#experimental-campaign-story). Under `chrono_trigger.snes.default`
+[campaign story](#campaign-story-default). Under `chrono_trigger.snes.default`
 it transfers names, Epoch name, money, save count, party, time, and the
 confirmed character subset above when representable. DS-only gear is unequipped
 to the SNES placeholder, with current stats, attack, defense and max HP recomputed

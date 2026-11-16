@@ -1,3 +1,5 @@
+> Historical record: `chrono_trigger.ds.rescue_experimental`, `chrono_trigger.snes.rescue_experimental` was retired on November 15, 2026; the campaign profiles supersede it.
+
 # Cathedral Rescue Progression Evidence
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)

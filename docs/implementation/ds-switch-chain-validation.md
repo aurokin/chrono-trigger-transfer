@@ -1,3 +1,5 @@
+> Historical record: `source_inventory` profiles were retired on November 15, 2026; the campaign profiles supersede them.
+
 # DS-origin switch chain: six switches with the restoration sidecar — September 30, 2026
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md) · [Six-switch chain from SNES](switch-chain-validation.md)

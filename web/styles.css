@@ -5,21 +5,14 @@
 
 @font-face {
   font-family: "Barlow Condensed";
-  src: url("assets/fonts/barlow-condensed-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Barlow Condensed";
   src: url("assets/fonts/barlow-condensed-700.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Source Sans 3";
-  src: url("assets/fonts/source-sans-3.woff2") format("woff2");
+  font-family: "Sides Sans"; /* Source Sans 3, subset and renamed: see assets/fonts/README.md */
+  src: url("assets/fonts/sides-sans.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -38,7 +31,7 @@
   --stay-tint: #f3e3cf;
   --wire: #1b1a17;
   --focus: #1b1a17;
-  --sans: "Source Sans 3", "Source Sans Pro", Seravek, Calibri, "Segoe UI", system-ui, sans-serif;
+  --sans: "Sides Sans", Seravek, Calibri, "Segoe UI", system-ui, sans-serif;
   --cond: "Barlow Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   color-scheme: light;
@@ -188,7 +181,6 @@ h1, h2, h3 { text-wrap: balance; }
 .loss > p { margin: 0; }
 .loss > p.verbatim { font-weight: 600; }
 .marker { margin-top: .15rem !important; font: 700 .86rem/1.2 var(--cond); text-transform: uppercase; letter-spacing: .05em; }
-.marker.returns::before { content: "↺ "; }
 .marker.lost { color: var(--stay); }
 
 /* Ledger lists: names on dotted leaders, counts in monospace tabular figures. */
@@ -231,7 +223,7 @@ h1, h2, h3 { text-wrap: balance; }
 .reverse { margin: .1rem auto 0; }
 .ask-direction h2 { margin: .4rem 0 .4rem; font: 700 1.3rem/1.15 var(--cond); }
 .ask-direction .btn { display: block; width: 100%; margin: .5rem 0 0; }
-.crossing .refusal { text-align: left; margin-top: 1rem; }
+.commit .refusal h3 { text-align: left; }
 
 /* Wide screens: the route sentence is read by assistive technology; the SVG wire shows it. */
 .route { margin: 0; }

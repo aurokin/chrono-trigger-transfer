@@ -971,8 +971,6 @@
       : refused ? COPY.wireBroken : COPY.wire(s, state.files[s].slot, d, state.files[d].slot);
     kids.push(h("p", { class: `route ${refused ? "broken" : ""}`, "data-arrow": state.direction === "snes-to-ds" ? "down" : "up" },
       h("span", { class: "route-line", "aria-hidden": "true" }), h("span", { class: "route-text" }, line)));
-    const general = refusalHere(null, "crossing");
-    if (general) kids.push(refusalBlock(general));
     return kids;
   }
 
@@ -988,6 +986,9 @@
       ];
     }
     const plan = state.plan;
+    // A refusal about the conversion as a whole (not a slot, file or question) takes Convert's place.
+    const general = refusalHere(null, "crossing");
+    if (general) return [refusalBlock(general)];
     if (activeRefusal()) return [h("p", { class: "hint" }, COPY.notReady)];
     if (state.engine.status === "failed") return [];
     if (state.planBusy || !plan) return [h("p", { class: "checking", role: "status" }, COPY.checking)];

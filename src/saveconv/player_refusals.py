@@ -20,7 +20,12 @@ def area_refusal(message: str) -> str | None:
 
 def damaged_bag_count(message: str) -> int:
     # Planner errors can repeat an entry in admission and inventory diagnostics.
-    entries = len(set(re.findall(r"([^()]+ inventory [^()]+): requires a nonzero ID", message)))
+    # Ordinary admission diagnostics can be long; do not run the bag matcher on them.
+    entries = (
+        len(set(re.findall(r"([^()]+ inventory [^()]+): requires a nonzero ID", message)))
+        if "requires a nonzero ID" in message
+        else 0
+    )
     stated = re.search(r"The item bag in this save is damaged: (\d+) entries", message)
     return entries or (int(stated[1]) if stated else 0)
 
@@ -118,7 +123,7 @@ def classify_refusal(detail: str) -> Refusal:
             "Save on the world map or at an in-game save point, then retry.",
         ),
         (
-            ("story counter",),
+            ("story counter", "past the corpus evidence"),
             "story_position",
             "This story position is beyond the supported campaign.",
             "Choose a supported campaign save.",
@@ -130,7 +135,7 @@ def classify_refusal(detail: str) -> Refusal:
             "Choose a complete in-game battery save.",
         ),
         (
-            ("wrapper",),
+            ("wrapper", "raw battery save"),
             "wrapper",
             "Export a raw battery save from the emulator before converting.",
             "Export a complete raw battery save.",

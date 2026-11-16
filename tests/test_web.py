@@ -885,3 +885,44 @@ def test_tech_refusal_has_specific_player_cause(monkeypatch: pytest.MonkeyPatch)
     assert result["error"] == (
         "Technique data is inconsistent. Save again in the source game, then retry."
     )
+
+
+@pytest.mark.parametrize("preview", [False, True])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_page_options_route_versions_and_preview(preview: bool, reverse: bool) -> None:
+    source = _selected(save("snes-raw", 0).raw, "snes-raw")
+    destination = _selected(save("ds-raw", 0).raw, "ds-raw")
+    if reverse:
+        source, destination = destination, source
+    source.pop("version")
+    destination.pop("version")
+    result = web.browser_convert(
+        source, destination, snesVersion="usa", dsVersion="usa", preview=preview
+    )
+    assert result["ok"] is True
+    assert result["status"] == ("preview" if preview else "converted")
+    assert (result["outputArtifact"] is None) == preview
+    assert result["sidecar"] is None if preview else result["sidecar"] is not None
+    assert "version" not in source and "version" not in destination
+    slot = cast(list[dict[str, object]], web.inspect(bytes(source["bytes"]), "save")["slots"])[0]
+    assert slot["destination"] == {"ok": True, "problems": []}
+    assert "completionProven" in slot
+
+
+def test_page_unreadable_source_returns_refusal() -> None:
+    result = web.browser_convert(
+        _selected(b"bad", "snes-raw"), _selected(save("ds-raw", 0).raw, "ds-raw")
+    )
+    assert result["status"] == "refused" and result["output"] is None
+
+
+def test_page_empty_slot_without_explicit_version_refuses() -> None:
+    source = _selected(save("snes-raw", 0).raw, "snes-raw", 2)
+    source.pop("version")
+    result = web.browser_convert(source, _selected(save("ds-raw", 0).raw, "ds-raw"))
+    assert result["status"] == "refused"
+
+
+def test_page_malformed_wrapper_inspection_explains_raw_export() -> None:
+    result = web.inspect(b"bad", "bad.dsv")
+    assert result["error"] == "Export a raw battery save from the emulator before converting."

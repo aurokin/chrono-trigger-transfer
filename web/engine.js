@@ -63,7 +63,7 @@
       }
       try {
         if (!loading) {
-          loading = request("load").then(result => { version = result.version; }).catch(error => {
+          loading = request("load").then(result => { version = result.version; return result; }).catch(error => {
             worker?.terminate();
             worker = undefined;
             loading = undefined;
@@ -71,7 +71,7 @@
             throw error;
           });
         }
-        await loading;
+        return await loading;
       } finally {
         if (onProgress) listeners.delete(onProgress);
       }
@@ -85,8 +85,28 @@
     window.SaveEngine = Object.freeze({
       get version() { return version; },
       load,
-      inspect: payload => invoke("inspect", payload),
-      convert: payload => invoke("convert", payload),
+      inspect: (bytes, filename, options = {}) => invoke("inspect", { bytes, filename, ...options }),
+      convert: async (sourceBytes, destinationBytes, options = {}) => {
+        const source = { bytes: sourceBytes, filename: options.sourceFilename || "source.sav", slot: options.sourceSlot ?? 1 };
+        const destination = { bytes: destinationBytes, filename: options.destinationFilename || "destination.sav", slot: options.destinationSlot ?? 1 };
+        // Python assigns version choices to the SNES file and the DS destination.
+        const result = await invoke("convert", {
+          source, destination,
+          snesVersion: options.snesVersion,
+          dsVersion: options.dsVersion,
+          sidecar: options.restorationFile,
+          keepDestinationStory: options.keepDestinationStory ?? false,
+          unlockNewGamePlus: options.unlockNewGamePlus ?? false,
+          preview: options.preview ?? false,
+        });
+        const publicResult = Object.fromEntries([
+          "tool", "status", "direction", "source", "destination", "output", "moved", "kept",
+          "losses", "warnings", "notes", "restorationFile", "newGamePlus", "refusal", "text",
+          "technical", "versionSignals",
+        ].filter(key => key in result).map(key => [key, result[key]]));
+        return { ...publicResult, outputArtifact: result.outputArtifact ?? null,
+          restorationArtifact: result.sidecar ?? null, reportArtifact: result.report ?? null };
+      },
     });
     return;
   }
@@ -129,7 +149,7 @@
     if (!response.ok) throw new Error("The converter manifest could not be loaded.");
     const manifest = await response.json();
     if (!/^saveconv-[\w.]+-py3-none-any\.whl$/.test(manifest.wheel) ||
-        !/^[a-f0-9]{64}$/.test(manifest.sha256)) {
+        !/^[a-f0-9]{64}$/.test(manifest.sha256) || typeof manifest.version !== "string") {
       throw new Error("The converter manifest is invalid.");
     }
     const wheelResponse = await fetch(new URL(manifest.wheel, baseURL));
@@ -147,17 +167,18 @@
 import micropip
 await micropip.install("emfs:${wheelPath}", deps=False)
 from importlib.metadata import version
-from saveconv.web import inspect, convert
+from saveconv.web import inspect, browser_convert
 `);
     } finally {
       runtime.FS.unlink(wheelPath);
     }
     version = runtime.runPython('version("saveconv")');
+    if (version !== manifest.version) throw new Error("The converter version does not match its manifest.");
     // snesVersion ("usa" or "japan") selects the SNES name codec; SNES saves cannot say which.
     inspectPython = runtime.runPython(
       "lambda request: inspect(bytes(request['bytes']), request['filename'], request.get('snesVersion', 'usa'), role=request.get('role', 'source'))",
     );
-    convertPython = runtime.runPython("lambda request: convert(**request)");
+    convertPython = runtime.runPython("lambda request: browser_convert(**request)");
     emit("package", 1);
     emit("ready", 1);
   }
@@ -185,6 +206,9 @@ from saveconv.web import inspect, convert
     // JavaScript null has a distinct JsNull representation in current Pyodide.
     // Omitting the optional sidecar selects the Python API's None default.
     if (normalized.sidecar == null) delete normalized.sidecar;
+    for (const key of ["snesVersion", "dsVersion"]) {
+      if (normalized[key] == null) delete normalized[key];
+    }
     const input = runtime.toPy(normalized);
     let output;
     try {

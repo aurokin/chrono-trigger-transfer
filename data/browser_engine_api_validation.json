@@ -1,0 +1,534 @@
+{
+  "date": "2026-11-15",
+  "scope": "Built browser engine API, not page UI or gameplay",
+  "browser": "153.0.8010.12",
+  "host": "Darwin arm64",
+  "loadMs": [
+    1891,
+    1789,
+    1758
+  ],
+  "medianLoadMs": 1789,
+  "proofLoadMs": 1867,
+  "sizeMeasurement": "Decoded response body lengths, unique HTTP URLs; not compressed wire transfer size",
+  "assets": {
+    "http://127.0.0.1:8781/api-proof.html": 98,
+    "http://127.0.0.1:8781/engine.js": 9688,
+    "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.js": 18912,
+    "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide-lock.json": 119077,
+    "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.asm.mjs": 1250344,
+    "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/python_stdlib.zip": 2545637,
+    "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.asm.wasm": 9598218,
+    "http://127.0.0.1:8781/manifest.json": 151,
+    "http://127.0.0.1:8781/saveconv-1.1.0-py3-none-any.whl": 383026,
+    "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/micropip-0.11.1-py3-none-any.whl": 115486
+  },
+  "totalDecodedAssetBytes": 14040637,
+  "manifest": {
+    "version": "1.1.0",
+    "wheel": "saveconv-1.1.0-py3-none-any.whl",
+    "sha256": "09a3ad1020314a403977f08fddb0df831ef8363f0f1831426ebb93967bcefe4f"
+  },
+  "cases": [
+    {
+      "name": "forward",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "native-pre-fair-continued.sav",
+          "size": 65536,
+          "sha256": "15fb801071a055b368eee17f83495cd352960573157ea9bf43cfe2ce6c0115db"
+        },
+        "restorationArtifact": {
+          "filename": "native-pre-fair-continued.sav.restoration.json",
+          "size": 3490,
+          "sha256": "dc7ce47f55822cc6d22a226879d9866a63f99120b31f21c31858e789335899b2"
+        }
+      }
+    },
+    {
+      "name": "reverse",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "baseline-continued.srm",
+          "size": 8192,
+          "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211"
+        },
+        "restorationArtifact": {
+          "filename": "baseline-continued.srm.restoration.json",
+          "size": 7163,
+          "sha256": "000e06f9e839efb92eb3a0c574a4a9125a06b46e920d4b3c4a2958bd68847473"
+        }
+      }
+    },
+    {
+      "name": "preview",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "keep-story",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "native-pre-fair-continued.sav",
+          "size": 65536,
+          "sha256": "3c5f8c454aa6e6be641b909fc75f400a9ed85b92602e5960b4737cf8df18951f"
+        },
+        "restorationArtifact": {
+          "filename": "native-pre-fair-continued.sav.restoration.json",
+          "size": 3488,
+          "sha256": "74c79d9fd158188c6b99266d2a01081569084cd05f6285725b36a531de0b3e8e"
+        }
+      }
+    },
+    {
+      "name": "ds-only",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "damaged",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "wrong-restoration",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "empty",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "same-platform",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "not-save",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "japanese",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "native-pre-fair-continued.sav",
+          "size": 65536,
+          "sha256": "6b1c03e9c32163c7d7db1a7b5a579455977490d15264dfe820da2582c5ac18aa"
+        },
+        "restorationArtifact": {
+          "filename": "native-pre-fair-continued.sav.restoration.json",
+          "size": 3490,
+          "sha256": "d391419ff9024f63b3722f2abb192a97c9b56436c54082d72fc5564f901c30c8"
+        }
+      }
+    },
+    {
+      "name": "kana-choice",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "unreadable-version",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "kana-non-jp",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "native-pre-fair-continued.sav",
+          "size": 65536,
+          "sha256": "5c4142afe8b0e0655de3666a28871f664de6c748e1163ceb5f2bdd8c0156e03a"
+        },
+        "restorationArtifact": {
+          "filename": "native-pre-fair-continued.sav.restoration.json",
+          "size": 5829,
+          "sha256": "556ad6df50bd19d3141e512686fd0f5f36f78701e985f49b4a6e18c073b4a349"
+        }
+      }
+    },
+    {
+      "name": "empty-native",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "ng-offer",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "native-pre-fair-continued.sav",
+          "size": 65536,
+          "sha256": "6ca0a0737aebe0cbb323ffa91af3668fe210543908acc8286bfcfd8bae7b36e6"
+        },
+        "restorationArtifact": {
+          "filename": "native-pre-fair-continued.sav.restoration.json",
+          "size": 4183,
+          "sha256": "314337943c095b7c53e6d47f5b6d31d5aa263bb4b4219bb4846968d2cd775a87"
+        }
+      }
+    },
+    {
+      "name": "ng-taken",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "native-pre-fair-continued.sav",
+          "size": 65536,
+          "sha256": "1b1989fa29640076ae2b1e40595a456dddfbf94105f8a7404e066891c07a60be"
+        },
+        "restorationArtifact": {
+          "filename": "native-pre-fair-continued.sav.restoration.json",
+          "size": 4183,
+          "sha256": "314337943c095b7c53e6d47f5b6d31d5aa263bb4b4219bb4846968d2cd775a87"
+        }
+      }
+    },
+    {
+      "name": "late-ds",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "baseline-continued.srm",
+          "size": 8192,
+          "sha256": "225ce8fd2359a1560bdf699fe8feabebb19d795d87215890054ff6481bfb638f"
+        },
+        "restorationArtifact": {
+          "filename": "baseline-continued.srm.restoration.json",
+          "size": 26396,
+          "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca"
+        }
+      }
+    },
+    {
+      "name": "reverse-keep-preview",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "return-restoration",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "baseline-continued.srm",
+          "size": 8192,
+          "sha256": "24fa755d28f4fb0290b2fbfcae5f4fb6b70e0d38b6582f064754c4f2d6979924"
+        },
+        "restorationArtifact": {
+          "filename": "baseline-continued.srm.restoration.json",
+          "size": 5397,
+          "sha256": "f276efae99d9a41ca98d333f8d7e0d712c651adf47447e9cadf1d30e7f25ce0e"
+        }
+      }
+    },
+    {
+      "name": "late-return-restoration",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "chrono-trigger.22851.raw-continued.sav",
+          "size": 262144,
+          "sha256": "aad76094f921875e20dac7f459984b8543d3221ad05b60bd0dfde692b2b4129c"
+        },
+        "restorationArtifact": {
+          "filename": "chrono-trigger.22851.raw-continued.sav.restoration.json",
+          "size": 4023,
+          "sha256": "90c4fca30566167e102c08320324771955a94418bd99552a6b99c1b172d6803d"
+        }
+      }
+    },
+    {
+      "name": "reverse-keep-story",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "baseline-continued.srm",
+          "size": 8192,
+          "sha256": "e8238bc9c737dd0c6397dd7dbe8e3866f316dacc423ff78966f3951f29e0e5a6"
+        },
+        "restorationArtifact": {
+          "filename": "baseline-continued.srm.restoration.json",
+          "size": 7161,
+          "sha256": "84009b8c9cebdb34577f4d78bab927d831b2aef0e662895874168366718cde91"
+        }
+      }
+    },
+    {
+      "name": "owner-forward",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "Chrono Trigger (USA) (En,Fr)-continued.sav",
+          "size": 65536,
+          "sha256": "573c6d9bd21faeb12840567a970086e83301a1b51f20418d462b25fadfec049a"
+        },
+        "restorationArtifact": {
+          "filename": "Chrono Trigger (USA) (En,Fr)-continued.sav.restoration.json",
+          "size": 3898,
+          "sha256": "d377f97aa32c7b5a76af9e8a72d792cd658b51ea016319c00f3a7ed46fbdc037"
+        }
+      }
+    },
+    {
+      "name": "owner-reverse",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true,
+        "text": true
+      },
+      "artifacts": {
+        "outputArtifact": {
+          "filename": "Chrono Trigger (USA)-continued.srm",
+          "size": 8192,
+          "sha256": "d0f807b98a5e377f85103c5f442a85ac090b82d48ce91146be63c465579ff553"
+        },
+        "restorationArtifact": {
+          "filename": "Chrono Trigger (USA)-continued.srm.restoration.json",
+          "size": 17517,
+          "sha256": "38cfeab0adb1fd3b98b21082f7381d96494b7def39cc72c9c7029e085313440b"
+        }
+      }
+    },
+    {
+      "name": "save-point",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "story-position",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "techniques",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    },
+    {
+      "name": "wrapper",
+      "checks": {
+        "status": true,
+        "refusal": true,
+        "outputArtifact": true,
+        "restorationArtifact": true
+      },
+      "artifacts": {}
+    }
+  ],
+  "allChecksPassed": true,
+  "consoleErrors": [],
+  "httpMethods": [
+    "GET"
+  ],
+  "requestCount": 12,
+  "refusalKindsVerified": [
+    "damaged_bag",
+    "ds_only_area",
+    "empty_slot",
+    "invalid_slot",
+    "restoration_file",
+    "same_platform",
+    "save_point",
+    "save_record",
+    "story_position",
+    "techniques",
+    "version",
+    "wrapper"
+  ],
+  "t0": {
+    "exitCode": 0,
+    "private": {
+      "passed": 4278,
+      "skipped": 5
+    },
+    "withoutPrivate": {
+      "passed": 2885,
+      "skipped": 1398
+    },
+    "statementCoverage": 100,
+    "branchCoverage": 100,
+    "log": "api-doc/t0-final.txt"
+  },
+  "release": {
+    "passed": true,
+    "complete": true,
+    "caseCount": 944,
+    "baseline": "shape/release-p2.json; freezes unchanged"
+  },
+  "scripts": {
+    "prepare.py": "65d4af28b9b9b483e786ac61eb9904adfa196c91dacab9c63b92b30d56478ccc",
+    "browser.mjs": "2b5e9d3ae1956778f8115fb881ebdaef07b87e46307d843d8b1fe4146ec27250",
+    "examples.py": "bb52f042aba5025b81fee5c9dba8d09cdf562d1a6d9e52d4514d1ae956dcb237",
+    "measure-load.mjs": "ac1bcb0851b215fa3b84b760b40eb7d6169a6a92c187a0c2e1763a13b2ef1b39"
+  },
+  "unverified": [
+    "Firefox",
+    "Safari",
+    "mobile devices",
+    "screen readers",
+    "gameplay",
+    "offline cold start",
+    "live deployment"
+  ],
+  "notes": [
+    "No public byte fixtures exist in web/; private replay scripts stay in ignored scratch.",
+    "Source/destination paths and raw bytes are excluded.",
+    "Save-point, story-position and technique refusals use labelled mutations of native corpus inputs.",
+    "Malformed .dsv case is a labelled non-save input.",
+    "CLI-only refusal examples are separately identified in the API reference; no claim they are browser-reachable."
+  ]
+}

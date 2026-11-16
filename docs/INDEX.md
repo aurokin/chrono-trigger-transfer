@@ -18,6 +18,9 @@ and dated evidence have separate homes.
 
 ## Build and maintain the converter
 
+- [Browser engine API](implementation/web-page.md): standalone page contract and real examples.
+- [Browser engine API proof](implementation/browser-engine-api-validation.md): built Pyodide/CLI byte parity.
+
 - [Scope and goals](overview/scope-and-goals.md): supported inputs and project boundaries.
 - [Roadmap](overview/roadmap.md): the strategy behind the milestones.
 - [Conversion strategy](overview/conversion-strategy.md): why templates, plans and owned writes are separate.

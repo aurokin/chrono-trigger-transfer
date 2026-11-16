@@ -5,9 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from saveconv.core.byte_diff import build_changed_ranges
-from saveconv.core.errors import PlanResolutionError, SaveconvError
+from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import (
-    AppliedDecision,
     BlockedFieldGroup,
     ConversionPlan,
     PlanIssue,
@@ -16,7 +15,6 @@ from saveconv.core.plans.conversion_plan import (
 from saveconv.core.plans.report import ConversionReport, build_conversion_report
 from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
-from saveconv.core.policies.decisions import DecisionOverride
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
 from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters.ds import (
@@ -299,8 +297,6 @@ class DsToSnesDirection:
         target_slot: int,
         profile: CapabilityProfile,
         policy: ConversionPolicy,
-        supplied_decisions: tuple[AppliedDecision, ...] = (),
-        cli_overrides: tuple[DecisionOverride, ...] = (),
         dry_run: bool = False,
         unlock_new_game_plus: bool = False,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
@@ -337,8 +333,8 @@ class DsToSnesDirection:
         resolved = resolve_conversion_plan(
             plan,
             policy=policy,
-            supplied_decisions=supplied_decisions,
-            cli_overrides=cli_overrides,
+
+
         )
         story = build_story_report(
             source_slot=source_slot_bytes,
@@ -353,11 +349,6 @@ class DsToSnesDirection:
             return DsToSnesExecution(
                 plan=resolved,
                 report=build_conversion_report(resolved, story=story),
-            )
-        if resolved.decision_requests:
-            unresolved_ids = ", ".join(item.decision_id for item in resolved.decision_requests)
-            raise PlanResolutionError(
-                f"cannot execute unresolved conversion plan: {unresolved_ids}"
             )
         output_bytes = self._writer.apply_plan(target_bytes, resolved)
         report = build_conversion_report(

@@ -141,7 +141,7 @@ def capture_played_return(
     a whole-slot restore after play. No file, container, key or global data is read.
     """
     exact = capture_exact_return(plan, original_slot, exported_slot)
-    if plan.decision_requests or error_summary(plan) is not None:
+    if error_summary(plan) is not None:
         raise SidecarError("Cannot capture an unresolved or error-level export")
     _, reproduced = _convert(
         original_slot,

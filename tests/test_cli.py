@@ -93,6 +93,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsExecution,
 )
+from saveconv.research_cli import main as research_main
 
 
 def _encode_ds_text(text: str) -> bytes:
@@ -366,7 +367,7 @@ def test_main_inspect_ds_raw_prints_json(
     raw_path = tmp_path / "fixture.sav"
     _write_ds_raw_fixture(raw_path)
 
-    assert main(["inspect-ds-raw", str(raw_path)]) == 0
+    assert research_main(["inspect-ds-raw", str(raw_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["path"] == str(raw_path)
@@ -535,7 +536,7 @@ def test_main_inspect_ds_raw_returns_error_for_invalid_input(
     raw_path = tmp_path / "invalid.sav"
     raw_path.write_bytes(b"\x00" * 8)
 
-    assert main(["inspect-ds-raw", str(raw_path)]) == 2
+    assert research_main(["inspect-ds-raw", str(raw_path)]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -595,13 +596,8 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
     raw_path = tmp_path / "fixture.sav"
     template_path = tmp_path / "template.srm"
     report_path = tmp_path / "report.json"
-    decisions_path = tmp_path / "decisions.json"
     _write_ds_raw_fixture(raw_path)
     _write_snes_fixture(template_path)
-    decisions_path.write_text(
-        '{"game": "chrono-trigger", "decisions": []}\n',
-        encoding="utf-8",
-    )
 
     assert (
         main(
@@ -708,7 +704,7 @@ def test_main_compare_ds_raw_prints_diff_json(
     after_path.write_bytes(before_path.read_bytes())
     _mutate_ds_raw_fixture(after_path)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["before"]["path"] == str(before_path)
@@ -782,7 +778,7 @@ def test_main_compare_ds_raw_returns_error_for_invalid_input(
     before_path.write_bytes(b"\x00" * 8)
     after_path.write_bytes(b"\x00" * 8)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 2
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -843,7 +839,7 @@ def test_main_summarize_ds_compare_reports_prints_corpus_summary(
     )
 
     assert (
-        main(
+        research_main(
             [
                 "summarize-ds-compare-reports",
                 str(first_path),
@@ -873,7 +869,7 @@ def test_main_validate_ds_runtime_crosswalk_predicts_slot_mirrors(
     raw_path = tmp_path / "fixture.sav"
     _write_ds_raw_fixture(raw_path)
 
-    assert main(["validate-ds-runtime-crosswalk", str(raw_path), "--ds-slot", "3"]) == 0
+    assert research_main(["validate-ds-runtime-crosswalk", str(raw_path), "--ds-slot", "3"]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["mode"] == "predict"
@@ -892,7 +888,7 @@ def test_main_validate_ds_runtime_crosswalk_returns_one_on_mismatch(
     ram_path.write_bytes(bytes(0x745C9))
 
     assert (
-        main(
+        research_main(
             [
                 "validate-ds-runtime-crosswalk",
                 str(raw_path),
@@ -912,7 +908,7 @@ def test_main_validate_ds_runtime_crosswalk_returns_one_on_mismatch(
 def test_main_validate_ds_runtime_crosswalk_reports_errors(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    assert main(["validate-ds-runtime-crosswalk", str(tmp_path / "missing.sav")]) == 2
+    assert research_main(["validate-ds-runtime-crosswalk", str(tmp_path / "missing.sav")]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -954,7 +950,7 @@ def test_main_summarize_ds_inspection_reports_prints_corpus_summary(
         encoding="utf-8",
     )
 
-    assert main(["summarize-ds-inspection-reports", str(path)]) == 0
+    assert research_main(["summarize-ds-inspection-reports", str(path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["report_count"] == 1
@@ -968,7 +964,7 @@ def test_main_summarize_ds_inspection_reports_returns_error_for_bad_input(
     bad_path = tmp_path / "bad.inspect.json"
     bad_path.write_text('{"slots": [1]}\n', encoding="utf-8")
 
-    assert main(["summarize-ds-inspection-reports", str(bad_path)]) == 2
+    assert research_main(["summarize-ds-inspection-reports", str(bad_path)]) == 2
 
     captured = capsys.readouterr()
     assert captured.out == ""
@@ -981,7 +977,7 @@ def test_main_snapshot_ds_raw_writes_default_snapshot(
     raw_path = tmp_path / "fixture.sav"
     _write_ds_raw_fixture(raw_path)
 
-    assert main(["snapshot-ds-raw", str(raw_path)]) == 0
+    assert research_main(["snapshot-ds-raw", str(raw_path)]) == 0
 
     output_path = Path(capsys.readouterr().out.strip())
     assert output_path == tmp_path / "fixture.inspect.json"
@@ -997,7 +993,7 @@ def test_main_snapshot_ds_raw_honors_custom_output(
     output_path = tmp_path / "custom.json"
     _write_ds_raw_fixture(raw_path)
 
-    assert main(["snapshot-ds-raw", str(raw_path), "--out", str(output_path)]) == 0
+    assert research_main(["snapshot-ds-raw", str(raw_path), "--out", str(output_path)]) == 0
 
     assert Path(capsys.readouterr().out.strip()) == output_path
     assert output_path.exists()
@@ -1012,7 +1008,7 @@ def test_main_compare_ds_raw_separates_diagnostic_changes_from_known_fields(
     after_path.write_bytes(before_path.read_bytes())
     _corrupt_ds_slot_checksum(after_path)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["known_field_changes"] == []
@@ -1044,7 +1040,7 @@ def test_main_compare_ds_raw_keeps_diagnostic_plus_header_changes_contaminated(
     raw[0] = 0xAA
     after_path.write_bytes(raw)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["known_field_changes"] == []
@@ -1073,7 +1069,7 @@ def test_main_compare_ds_raw_does_not_classify_identical_files_as_movement_bundl
     _write_ds_raw_fixture(before_path)
     after_path.write_bytes(before_path.read_bytes())
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["known_field_changes"] == []
@@ -1098,7 +1094,7 @@ def test_main_compare_ds_raw_reports_tail_and_epoch_changes(
     after_path.write_bytes(before_path.read_bytes())
     _mutate_ds_epoch_and_tail_fixture(after_path)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["changed_counts"]["tail"] == 2
@@ -1133,7 +1129,7 @@ def test_main_compare_ds_raw_marks_clean_candidate_for_isolated_epoch_change(
     after_path.write_bytes(before_path.read_bytes())
     _mutate_ds_epoch_fixture(after_path)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["known_field_changes"] == [
@@ -1166,7 +1162,7 @@ def test_main_compare_ds_raw_marks_clean_candidate_for_party_only_change(
     after_path.write_bytes(before_path.read_bytes())
     _mutate_ds_party_only_fixture(after_path)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert [change["field"] for change in report["known_field_changes"]] == [
@@ -1194,7 +1190,7 @@ def test_main_compare_ds_raw_marks_multiple_resource_changes_as_contaminated(
     after_path.write_bytes(before_path.read_bytes())
     _mutate_ds_resources_only_fixture(after_path)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["known_field_changes"] == [
@@ -1237,7 +1233,7 @@ def test_main_compare_ds_raw_recognizes_confirmed_timer_changes(
     after_path.write_bytes(before_path.read_bytes())
     _mutate_ds_timer_only_fixture(after_path)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["known_field_changes"] == [
@@ -1269,7 +1265,7 @@ def test_main_compare_ds_raw_recognizes_confirmed_map_and_position_changes(
     after_path.write_bytes(before_path.read_bytes())
     _mutate_ds_map_and_position_fixture(after_path)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["known_field_changes"] == [
@@ -1308,7 +1304,7 @@ def test_main_compare_ds_raw_keeps_multi_progress_plus_unknown_bytes_contaminate
     after_path.write_bytes(before_path.read_bytes())
     _mutate_ds_timer_map_and_unknown_fixture(after_path)
 
-    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+    assert research_main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["known_field_changes"] == [
@@ -1347,7 +1343,7 @@ def test_main_snapshot_ds_raw_returns_error_for_invalid_input(
     raw_path = tmp_path / "invalid.sav"
     raw_path.write_bytes(b"\x00" * 8)
 
-    assert main(["snapshot-ds-raw", str(raw_path)]) == 2
+    assert research_main(["snapshot-ds-raw", str(raw_path)]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -1357,7 +1353,7 @@ def test_main_inspect_snes_raw_prints_json(
     snes_path = tmp_path / "fixture.srm"
     _write_snes_fixture(snes_path)
 
-    assert main(["inspect-snes-raw", str(snes_path)]) == 0
+    assert research_main(["inspect-snes-raw", str(snes_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["path"] == str(snes_path)
@@ -1381,7 +1377,7 @@ def test_main_inspect_snes_raw_returns_error_for_invalid_input(
     snes_path = tmp_path / "invalid.srm"
     snes_path.write_bytes(b"\x00" * 8)
 
-    assert main(["inspect-snes-raw", str(snes_path)]) == 2
+    assert research_main(["inspect-snes-raw", str(snes_path)]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -1391,7 +1387,7 @@ def test_main_snapshot_snes_raw_writes_default_snapshot(
     snes_path = tmp_path / "fixture.srm"
     _write_snes_fixture(snes_path)
 
-    assert main(["snapshot-snes-raw", str(snes_path)]) == 0
+    assert research_main(["snapshot-snes-raw", str(snes_path)]) == 0
 
     output_path = Path(capsys.readouterr().out.strip())
     assert output_path == tmp_path / "fixture.inspect.json"
@@ -1407,7 +1403,7 @@ def test_main_snapshot_snes_raw_honors_custom_output(
     output_path = tmp_path / "custom.json"
     _write_snes_fixture(snes_path)
 
-    assert main(["snapshot-snes-raw", str(snes_path), "--out", str(output_path)]) == 0
+    assert research_main(["snapshot-snes-raw", str(snes_path), "--out", str(output_path)]) == 0
 
     assert Path(capsys.readouterr().out.strip()) == output_path
     assert output_path.exists()
@@ -1420,7 +1416,7 @@ def test_main_snapshot_snes_raw_rejects_output_collision(
     _write_snes_fixture(snes_path)
     before_bytes = snes_path.read_bytes()
 
-    assert main(["snapshot-snes-raw", str(snes_path), "--out", str(snes_path)]) == 2
+    assert research_main(["snapshot-snes-raw", str(snes_path), "--out", str(snes_path)]) == 2
 
     captured = capsys.readouterr()
     assert "must not reuse the same path as input" in captured.err
@@ -1434,7 +1430,7 @@ def test_main_snapshot_ds_raw_rejects_output_collision(
     _write_ds_raw_fixture(raw_path)
     before_bytes = raw_path.read_bytes()
 
-    assert main(["snapshot-ds-raw", str(raw_path), "--out", str(raw_path)]) == 2
+    assert research_main(["snapshot-ds-raw", str(raw_path), "--out", str(raw_path)]) == 2
 
     captured = capsys.readouterr()
     assert "must not reuse the same path as input" in captured.err
@@ -1501,7 +1497,7 @@ def test_main_snapshot_snes_raw_returns_error_for_invalid_input(
     snes_path = tmp_path / "invalid.srm"
     snes_path.write_bytes(b"\x00" * 8)
 
-    assert main(["snapshot-snes-raw", str(snes_path)]) == 2
+    assert research_main(["snapshot-snes-raw", str(snes_path)]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -1511,7 +1507,7 @@ def test_main_probe_fixture_reports_hash_and_detected_formats(
     snes_path = tmp_path / "fixture.srm"
     _write_snes_fixture(snes_path)
 
-    assert main(["probe-fixture", str(snes_path)]) == 0
+    assert research_main(["probe-fixture", str(snes_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["path"] == str(snes_path)
@@ -1528,7 +1524,7 @@ def test_main_index_fixture_corpus_reports_indexed_files(
     _write_ds_raw_fixture(ds_path)
     _write_snes_fixture(snes_path)
 
-    assert main(["index-fixture-corpus", str(tmp_path)]) == 0
+    assert research_main(["index-fixture-corpus", str(tmp_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["candidate_file_count"] == 2
@@ -1541,7 +1537,7 @@ def test_main_index_fixture_corpus_returns_error_for_missing_root(
 ) -> None:
     missing_path = tmp_path / "missing"
 
-    assert main(["index-fixture-corpus", str(missing_path)]) == 2
+    assert research_main(["index-fixture-corpus", str(missing_path)]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -1584,7 +1580,7 @@ def test_main_validate_fixture_manifest_reports_matching_local_fixture(
         encoding="utf-8",
     )
 
-    assert main(["validate-fixture-manifest", str(manifest_path)]) == 0
+    assert research_main(["validate-fixture-manifest", str(manifest_path)]) == 0
 
     report = json.loads(capsys.readouterr().out)
     assert report["fixture_count"] == 1
@@ -1631,7 +1627,7 @@ def test_main_validate_fixture_manifest_returns_error_for_hash_mismatch(
         encoding="utf-8",
     )
 
-    assert main(["validate-fixture-manifest", str(manifest_path)]) == 2
+    assert research_main(["validate-fixture-manifest", str(manifest_path)]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -1640,7 +1636,7 @@ def test_main_probe_fixture_returns_error_for_missing_input(
 ) -> None:
     missing_path = tmp_path / "missing.sav"
 
-    assert main(["probe-fixture", str(missing_path)]) == 2
+    assert research_main(["probe-fixture", str(missing_path)]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -1859,5 +1855,5 @@ def test_main_summarize_ds_compare_reports_rejects_bad_report(
 ) -> None:
     bad_report = tmp_path / "bad.json"
     bad_report.write_text('{"oops": true}\n', encoding="utf-8")
-    assert main(["summarize-ds-compare-reports", str(bad_report)]) == 2
+    assert research_main(["summarize-ds-compare-reports", str(bad_report)]) == 2
     assert "error:" in capsys.readouterr().err

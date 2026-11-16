@@ -38,6 +38,7 @@ from saveconv.games.chrono_trigger.adapters.ds_dsv import (
     wrap_dsv,
 )
 from saveconv.games.chrono_trigger.directions import ds_to_snes, snes_to_ds
+from saveconv.research_cli import main as research_main
 
 Format = Literal["ds-raw", "snes-raw"]
 
@@ -287,7 +288,7 @@ def test_inspect_reports_or_refuses_damaged_saves(
     path = tmp_path / "damaged.bin"
     path.write_bytes(damage.apply(_BASE[fmt], fmt, data.draw(_SLOTS)))
 
-    status = main([command, str(path)])
+    status = research_main([command, str(path)])
 
     out, err = capsys.readouterr()
     if status == 0:
@@ -421,7 +422,7 @@ def test_inspect_emits_utf8_json_through_a_legacy_code_page_stdout(
     stdout = io.TextIOWrapper(buffer, encoding="cp1252")
     monkeypatch.setattr(sys, "stdout", stdout)
 
-    assert main(["inspect-ds-raw", str(path)]) == 0
+    assert research_main(["inspect-ds-raw", str(path)]) == 0
 
     stdout.flush()
     report = json.loads(buffer.getvalue().decode("utf-8"))
@@ -434,7 +435,7 @@ def test_inspect_prints_into_a_redirected_text_stream(tmp_path: Path) -> None:
     stream = io.StringIO()
 
     with redirect_stdout(stream):
-        assert main(["inspect-ds-raw", str(path)]) == 0
+        assert research_main(["inspect-ds-raw", str(path)]) == 0
 
     assert json.loads(stream.getvalue())["slots"][0]["slot_number"] == 1
 

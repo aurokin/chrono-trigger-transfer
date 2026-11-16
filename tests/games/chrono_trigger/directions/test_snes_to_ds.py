@@ -8,10 +8,7 @@ import saveconv.games.chrono_trigger.directions.snes_to_ds as snes_to_ds_module
 from games.chrono_trigger.synthetic import ds_slot, initialize_save, snes_slot
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import (
-    ConversionPlan,
-    DecisionRequest,
     PatchWrite,
-    PlanMeta,
 )
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_CAMPAIGN,
@@ -914,45 +911,6 @@ def test_execute_conversion_preserves_noop_wrapped_output_bytes() -> None:
     assert execution.output_bytes == wrapped_template
     assert execution.report.byte_diff_summary is not None
     assert execution.report.byte_diff_summary["changed_byte_count"] == 0
-
-
-def test_execute_conversion_rejects_unresolved_plan_before_writer(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    direction = SnesToDsDirection()
-    unresolved_plan = ConversionPlan(
-        meta=PlanMeta(
-            game="chrono-trigger",
-            source_format="snes-raw",
-            target_format="ds-raw",
-            target_profile=MINIMAL_DS_PROFILE.profile_id,
-            source_slot=0,
-            target_slot=1,
-        ),
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.choice",
-                field="canonical.party.active",
-                reason="ambiguous",
-                options=({"id": "preserve"}, {"id": "drop"}),
-            ),
-        ),
-    )
-
-    def _mock_build_plan(**_: object) -> ConversionPlan:
-        return unresolved_plan
-
-    monkeypatch.setattr(direction, "build_plan", _mock_build_plan)
-
-    with pytest.raises(Exception, match="unresolved conversion plan"):
-        direction.execute_conversion(
-            source_bytes=_make_snes_raw_file(),
-            source_slot=0,
-            target_bytes=_make_ds_raw_file(),
-            target_slot=1,
-            profile=MINIMAL_DS_PROFILE,
-            policy=replace(compatible_policy(), interactive=True),
-        )
 
 
 def test_protocol_execute_requires_explicit_slots() -> None:

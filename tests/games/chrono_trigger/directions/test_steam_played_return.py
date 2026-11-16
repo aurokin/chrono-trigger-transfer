@@ -13,7 +13,7 @@ from games.chrono_trigger.directions.test_ds_to_steam_experimental import (
     source_slot,
     template,
 )
-from saveconv.core.plans.conversion_plan import DecisionRequest, PlanIssue
+from saveconv.core.plans.conversion_plan import PlanIssue
 from saveconv.core.sidecars.document import SidecarDocument, SidecarError, parse_sidecar_document
 from saveconv.games.chrono_trigger.adapters import ds
 from saveconv.games.chrono_trigger.adapters.steam import SteamPayloadAdapter
@@ -307,11 +307,10 @@ def test_legacy_and_malformed_sidecars_never_enable_played_snapshot_recovery() -
             )
 
 
-def test_capture_refuses_unresolved_and_nonreproducing_exports() -> None:
+def test_capture_refuses_errors_and_nonreproducing_exports() -> None:
     original = source()
     plan, exported = convert_ds_to_steam(original, template())
     plans = (
-        replace(plan, decision_requests=(DecisionRequest("x", "x", "x", ()),)),
         replace(plan, issues=(PlanIssue("x", "blocked", "error", "x"),)),
     )
     for blocked in plans:

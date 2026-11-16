@@ -20,8 +20,8 @@ DS_CORE=$L/tools/retroarch/cores/melondsds_libretro.dylib
 - **Templates.** Convert onto slot 1 of the earliest native templates, which hold no later
   story: DS `$L/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav`, SNES
   `$L/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm`. Use the default
-  (campaign) profile: `uv run ct-convert snes-to-ds --snes SRC --snes-slot N --ds-template
-  T --ds-slot 1 --out OUT`.
+  (campaign) profile: `uv run ct-convert SRC T --source-slot N
+  --destination-slot 1 --out OUT`.
 - **Sessions.** One directory per run under
   `local-data/runtime-probe/t3-story-20261017/<question>/`, one free UDP port each (agents
   get their range). DS sessions need `--nav-rom "$SNES_ROM"` for navigation:

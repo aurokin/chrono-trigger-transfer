@@ -124,3 +124,22 @@ Final stage (b2) T0: exit 0, `/tmp/shape-t0-b2-final.txt`; private 4,279 passed 
 five skipped, no-private 2,886 passed / 1,398 skipped, both 100% coverage.
 Leak scan and diff checks pass. Stage (b2) is complete; (b3), Steam fold-in,
 keep-story inventory changes and the final docs/Pyodide stage remain.
+
+Stage (b3) deletes decision requests/applied decisions, override and bundle loaders,
+interactive/fallback resolution, unused policy profiles/switches, report resolution
+status and their schemas/tests. No shipping planner produces decision requests.
+`ConversionPolicy` retains only loss refusal and restoration requirements: strict
+without restoration refuses losses; strict with restoration requires every field
+in a loss (including grouped losses) to have a capture. Capability profiles still
+bound planner writes; issues, assumptions, losses and preservation records still
+explain those writes. Concrete wrapper/bag ambiguity checks remain safety guards.
+
+Research handlers move intact to `uv run python -m saveconv.research_cli --help`.
+All eleven commands have callers in tests or documentation, so none is deleted.
+Runtime sessions retain their existing `runtime_cli` module. The playthrough guide
+now uses positional conversion. No research invocations were found in scripts/.
+Release: 944 passing cases, passed/complete true, no freeze changes. Corpus sweep
+JSON equals the baseline (212 rows, 209 conversions, three malformed bag refusals).
+
+Stage (b3) T0: real exit 0 (`/tmp/shape-t0-b3-final.txt`), 100% coverage
+with and without private data. Leak scan and diff checks pass.

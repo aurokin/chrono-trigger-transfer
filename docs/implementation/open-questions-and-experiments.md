@@ -77,9 +77,9 @@ contamination. Do not claim a single-variable pair when ordinary gameplay also
 changes rewards, timer, party or story state.
 
 ```bash
-uv run ct-convert inspect-ds-raw path/to/before.sav
-uv run ct-convert snapshot-ds-raw path/to/before.sav
-uv run ct-convert compare-ds-raw path/to/before.sav path/to/after.sav
+uv run python -m saveconv.research_cli inspect-ds-raw path/to/before.sav
+uv run python -m saveconv.research_cli snapshot-ds-raw path/to/before.sav
+uv run python -m saveconv.research_cli compare-ds-raw path/to/before.sav path/to/after.sav
 ```
 
 Record matching manifest `experiment` metadata for tracked pairs: shared

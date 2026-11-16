@@ -6,7 +6,6 @@ import pytest
 
 from games.chrono_trigger.synthetic import ds_slot, initialize_save
 from saveconv.core.errors import SaveconvError
-from saveconv.core.plans.conversion_plan import ConversionPlan, DecisionRequest, PlanMeta
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
     FILE_HEADER_MARKER_BYTES,
@@ -147,7 +146,7 @@ def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path
                 "canonical.resources.silver_points",
             ],
         },
-        "resolution_status": "resolved",
+
         "continuation_status": "unknown",
     }
     assert execution.output_bytes[0:SNES_SLOT_SIZE] == template_path.read_bytes()[0:SNES_SLOT_SIZE]
@@ -248,52 +247,6 @@ def test_build_plan_rejects_non_ir_source() -> None:
             target=None,
             target_slot=1,
             profile=get_default_target_profile(),
-            policy=compatible_policy(),
-        )
-
-
-def test_execute_conversion_rejects_unresolved_reverse_plan(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    raw_path = tmp_path / "fixture.sav"
-    template_path = tmp_path / "template.srm"
-    _write_ds_raw_fixture(raw_path)
-    _write_snes_fixture(template_path)
-
-    unresolved = ConversionPlan(
-        meta=PlanMeta(
-            game="chrono-trigger",
-            source_format="ds-raw",
-            target_format="snes-raw",
-            target_profile="chrono_trigger.snes.default",
-            source_slot=0,
-            target_slot=1,
-        ),
-        decision_requests=(
-            DecisionRequest(
-                decision_id="confirm.reverse.surface",
-                field="canonical.progress.timer",
-                reason="test",
-                options=(),
-            ),
-        ),
-    )
-
-    def _resolve_to_unresolved_plan(*_args: object, **_kwargs: object) -> ConversionPlan:
-        return unresolved
-
-    monkeypatch.setattr(
-        "saveconv.games.chrono_trigger.directions.ds_to_snes.resolve_conversion_plan",
-        _resolve_to_unresolved_plan,
-    )
-
-    with pytest.raises(SaveconvError, match="cannot execute unresolved conversion plan"):
-        DsToSnesDirection().execute_conversion(
-            source_bytes=raw_path.read_bytes(),
-            source_slot=0,
-            target_bytes=template_path.read_bytes(),
-            target_slot=1,
-            profile=get_write_target_profile("chrono_trigger.snes.default"),
             policy=compatible_policy(),
         )
 

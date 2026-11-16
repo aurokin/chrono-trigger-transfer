@@ -903,11 +903,11 @@ These commands inspect saves without changing them. `snapshot-ds-raw` writes a
 JSON inspection file next to the input unless `--out` is supplied:
 
 ```bash
-ct-convert inspect-ds-raw local-data/saves/chrono-trigger-ds/example.sav
-ct-convert snapshot-ds-raw local-data/saves/chrono-trigger-ds/example.sav
-ct-convert compare-ds-raw before.sav after.sav
-ct-convert summarize-ds-compare-reports local-data/**/*.compare.json
-ct-convert index-fixture-corpus local-data/saves
+python -m saveconv.research_cli inspect-ds-raw local-data/saves/chrono-trigger-ds/example.sav
+python -m saveconv.research_cli snapshot-ds-raw local-data/saves/chrono-trigger-ds/example.sav
+python -m saveconv.research_cli compare-ds-raw before.sav after.sav
+python -m saveconv.research_cli summarize-ds-compare-reports local-data/**/*.compare.json
+python -m saveconv.research_cli index-fixture-corpus local-data/saves
 ```
 
 To check a save before converting it, `inspect-ds-raw` and `inspect-snes-raw` show

@@ -5,7 +5,6 @@ import pytest
 from games.chrono_trigger.synthetic import ds_slot
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
-    DecisionRequest,
     PatchWrite,
     PlanIssue,
     PlanMeta,
@@ -268,35 +267,6 @@ def test_ds_slot_writer_is_noop_for_plan_without_writes() -> None:
     out = DsSlotWriter().apply_plan(raw, plan)
 
     assert out == raw
-
-
-def test_ds_slot_writer_rejects_unresolved_plan() -> None:
-    raw = _make_raw_file()
-    plan = ConversionPlan(
-        meta=PlanMeta(
-            game="chrono-trigger",
-            source_format="snes-raw",
-            target_format="ds-raw",
-            target_profile=MINIMAL_DS_PROFILE.profile_id,
-            source_slot=0,
-            target_slot=1,
-        ),
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.choice",
-                field="canonical.party.active",
-                reason="ambiguous",
-                options=({"id": "preserve"},),
-            ),
-        ),
-    )
-
-    try:
-        DsSlotWriter().apply_plan(raw, plan)
-    except DsSlotWriterError as exc:
-        assert "unresolved" in str(exc)
-    else:
-        raise AssertionError("expected DsSlotWriterError")
 
 
 def test_ds_slot_writer_rejects_invalid_u8_write_payload() -> None:

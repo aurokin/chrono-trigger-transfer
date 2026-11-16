@@ -55,7 +55,7 @@ def _validate_plan(plan: ConversionPlan) -> None:
         raise ValueError("Steam writer requires the experimental payload target/profile")
     if plan.meta.target_slot is None or not 0 <= plan.meta.target_slot < 21:
         raise ValueError("Steam writer requires a target slot in 0..20")
-    if plan.decision_requests or error_summary(plan) is not None:
+    if error_summary(plan) is not None:
         raise ValueError("Cannot apply unresolved or error-level Steam plan")
     if plan.writes and OWNERSHIP not in plan.owned_field_groups:
         raise ValueError("Steam edits require explicit experimental ownership")

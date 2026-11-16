@@ -391,7 +391,6 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 1)
     report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["meta"]["target_profile"] == "chrono_trigger.ds.default"
-    assert report["outcome_summary"]["resolution_status"] == "resolved"
     assert report["outcome_summary"]["continuation_status"] == "risky"
     assert (
         "canonical.inventory.consumable[0x4090]"

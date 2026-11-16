@@ -13,11 +13,9 @@ Classification = Literal[
     "defaulted",
     "preserve_target",
     "lossy",
-    "ambiguous",
     "blocked",
 ]
 Severity = Literal["info", "warning", "error"]
-AppliedDecisionSource = Literal["interactive", "policy_default", "decision_file", "cli_override"]
 SidecarValue = str | int
 SidecarRestorationStatus = Literal[
     "restored",
@@ -124,28 +122,6 @@ class PlanLoss:
 
 
 @dataclass(frozen=True, slots=True)
-class DecisionRequest:
-    """Ambiguous planner output that requires a human or policy decision."""
-
-    decision_id: str
-    field: str
-    reason: str
-    options: tuple[dict[str, object], ...]
-    field_group: str | None = None
-    fallback_behavior: str | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class AppliedDecision:
-    """A resolved decision attached to a conversion plan."""
-
-    decision_id: str
-    field: str
-    resolution: object
-    source: AppliedDecisionSource
-
-
-@dataclass(frozen=True, slots=True)
 class PreservedTargetFeature:
     """Target-only feature intentionally preserved instead of synthesized."""
 
@@ -218,8 +194,6 @@ class ConversionPlan:
     issues: tuple[PlanIssue, ...] = ()
     assumptions: tuple[PlanAssumption, ...] = ()
     losses: tuple[PlanLoss, ...] = ()
-    decision_requests: tuple[DecisionRequest, ...] = ()
-    applied_decisions: tuple[AppliedDecision, ...] = ()
     preserved_target_features: tuple[PreservedTargetFeature, ...] = ()
     sidecar: SidecarPlan | None = None
     sidecar_captures: tuple[SidecarCapture, ...] = ()
@@ -246,8 +220,8 @@ class ConversionPlan:
             "issues": [asdict(item) for item in self.issues],
             "assumptions": [item.to_dict() for item in self.assumptions],
             "losses": [item.to_dict() for item in self.losses],
-            "decision_requests": [asdict(item) for item in self.decision_requests],
-            "applied_decisions": [asdict(item) for item in self.applied_decisions],
+
+
             "preserved_target_features": [
                 item.to_dict() for item in self.preserved_target_features
             ],

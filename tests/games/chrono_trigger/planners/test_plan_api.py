@@ -41,7 +41,7 @@ def _assert_same_plan_and_output(
         target_slot=target_slot, profile=profile, policy=policy, dry_run=True,
     )
     assert resolved == execution.plan
-    if error_summary(resolved) is None and not resolved.decision_requests:
+    if error_summary(resolved) is None:
         execution = direction.execute_conversion(
             source_bytes=source, source_slot=source_slot, target_bytes=template,
             target_slot=target_slot, profile=profile, policy=policy,

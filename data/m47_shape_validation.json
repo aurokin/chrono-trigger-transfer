@@ -1,7 +1,7 @@
 {
   "milestone": "M47",
   "status": "in_progress",
-  "stage": "legacy_snes_ds_surface_removed",
+  "stage": "core_decisions_removed_research_separated",
   "old_to_new_surface": {
     "cli_player.player_summary": "player_summary.build_player_summary",
     "web._summary": "report.playerSummary",
@@ -348,6 +348,43 @@
         "skipped": 1398,
         "coverage_percent": 100
       }
+    }
+  },
+  "b3": {
+    "removed": [
+      "decision requests/applied decisions and report resolution status",
+      "CLI/file/policy overrides, interactive and fallback resolution",
+      "unused policy modes and assumption/clamp/truncate switches",
+      "decision bundle, resolution input and unused policy schemas",
+      "evidence dispatch from player command"
+    ],
+    "kept": {
+      "ConversionPolicy.on_lossy": "strict with restoration disabled refuses losses",
+      "ConversionPolicy.sidecar": "strict requires every lost field captured; off disables restoration IO",
+      "resolve_conversion_plan": "enforces those two loss checks before writes",
+      "capability profiles": "planner field ownership and conversion boundaries",
+      "issues/assumptions/losses/preserved features": "planner diagnostics, ownership and player summaries",
+      "wrapper/inventory ambiguity guards": "concrete format and bag safety checks, not policy decisions"
+    },
+    "research_entrypoint": "uv run python -m saveconv.research_cli",
+    "release": {
+      "cases": 944,
+      "passed": true,
+      "complete": true,
+      "freeze_changes": []
+    },
+    "sweep": {
+      "identical_to_baseline": true,
+      "rows": 212,
+      "conversions": 209,
+      "malformed_bag_refusals": 3
+    },
+    "t0": {
+      "exit": 0,
+      "log": "/tmp/shape-t0-b3-final.txt",
+      "private_passed": 4246,
+      "no_private_passed": 2853,
+      "coverage_percent": 100
     }
   }
 }

@@ -1,4 +1,4 @@
-"""Parse the JSON files users hand to the CLI: decisions, sidecars, manifests and reports."""
+"""Parse the JSON files users hand to the CLI: sidecars, manifests and reports."""
 
 from __future__ import annotations
 

@@ -690,7 +690,7 @@
       },
       "template": "jp_fair_pre:ds-raw, then native Japanese-language setting/save",
       "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2",
-      "played": "Converted End of Time: native English→Japanese switch, Robo dialogue and party UI; Japanese title-menu Arena introduction and room tour, walked to far-right save point, saved, and freshly loaded ordinary Adventure. Japanese names additionally survive native SNES and JP DS movement/save/reload and a separate full-name-record fresh reload.",
+      "played": "Converted End of Time: native English\u2192Japanese switch, Robo dialogue and party UI; Japanese title-menu Arena introduction and room tour, walked to far-right save point, saved, and freshly loaded ordinary Adventure. Japanese names additionally survive native SNES and JP DS movement/save/reload and a separate full-name-record fresh reload.",
       "result_save": {
         "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/frozen/japanese-arena.sav",
         "sha256": "035405ae4e2665a25e8929d51d8bffbd3346e055af1cad0411eb5a01ee394a40",
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "question": "M36 — Japanese Super Famicom qualification",
+      "question": "M36 \u2014 Japanese Super Famicom qualification",
       "date": "2026-10-25",
       "source": {
         "path": "local-data/runtime-probe/versions-20261025/m36/converted-usa/snes-return/frozen/smoke-save.srm",
@@ -903,7 +903,7 @@
       "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
       "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s01",
       "status": "incomplete",
-      "played": "One converted lineage from 6C through 7E: prior 6F stretch, Ioka contest, Ayla 78, Kino 7B, Reptite Lair/Nizbel, Gate Key and farewell 7D; Mystic Mountains return and End of Time 7E. No reconversion to advance play.",
+      "played": "One converted lineage from 6C through 7E: prior 6F stretch, Ioka contest, Ayla 78, Kino 7B, Reptite Lair/Nizbel, Gate Key and farewell 7D; Mystic Mountains return and End of Time 7E. No reconversion to advance play. Relay 3: Masamune repaired81, Frog joined84, Magic Cave opened87 and castle introduction88. No reconversion advanced the lineage.",
       "checks": {
         "forward_exit_code": 0,
         "forward_losses": [],
@@ -932,17 +932,12 @@
         "native_baseline": "Full raw event/player difference list retained in baseline-native-diff.json; unknown differences explicitly UNEXPLAINED.",
         "t0": {
           "exit_code": 0,
-          "private": {
-            "passed": 4631,
-            "skipped": 5,
-            "coverage": "100.00%"
-          },
-          "public": {
-            "passed": 3322,
-            "skipped": 1314,
-            "coverage": "100.00%"
-          },
-          "log": "local-data/runtime-probe/audit-20261115/play-long-ds/t0.txt"
+          "log": "relay3-t0.txt",
+          "private_passed": 4631,
+          "private_skipped": 5,
+          "public_passed": 3322,
+          "public_skipped": 1314,
+          "coverage": "100.00% both"
         },
         "operator_variance": [
           "Two letters accidentally typed on Ayla naming screen; deleted using B and visually confirmed Ayla before Start acceptance.",
@@ -977,7 +972,7 @@
           "primary_location": "saved50,90 vs native49,89: world movement during failed automatic save attempt; DS world working coordinates follow each location."
         },
         "owned_sessions_stopped": true,
-        "port_free": 56010,
+        "port_free": true,
         "failed_save_attempt": "Save count34 instead of35; manually saved and freeze accepted35.",
         "helper_interruption": "One subsequent input rejected for5 vs4 frames; stable paused status checked before resuming; logs retained.",
         "relay2": {
@@ -1086,29 +1081,397 @@
             "public_skipped": 1314,
             "coverage": "100.00% both"
           }
+        },
+        "relay3": {
+          "status": "complete_run_incomplete_campaign",
+          "session": null,
+          "checkpoints": [
+            {
+              "counter": "0x81",
+              "session": "s09",
+              "reload": "s10",
+              "checkpoint": "s09/frozen/checkpoint-81.sav",
+              "sha256": "9c06872a4c373726c58d828729ff0cde3e8874817648bb249f2c031bed40a951",
+              "return_exit": 0,
+              "return_losses": [],
+              "native_event_differences": [
+                {
+                  "offset": "0x004",
+                  "played": 1,
+                  "native": 129,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x011",
+                  "played": 0,
+                  "native": 7,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x013",
+                  "played": 0,
+                  "native": 24,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x051",
+                  "played": 1,
+                  "native": 3,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x054",
+                  "played": 13,
+                  "native": 14,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x055",
+                  "played": 132,
+                  "native": 180,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x058",
+                  "played": 5,
+                  "native": 37,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x0A4",
+                  "played": 97,
+                  "native": 65,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x1D1",
+                  "played": 0,
+                  "native": 16,
+                  "classification": "native Hunting Range route residue, reproduced by native-hunt01; both ROMs script8A/map123 write bit4"
+                }
+              ],
+              "canonical_player_differences": 74,
+              "return_bytes_changed": 34
+            },
+            {
+              "counter": "0x84",
+              "session": "s11",
+              "reload": "s12",
+              "checkpoint": "s11/frozen/checkpoint-84.sav",
+              "sha256": "7577db7426315c950cf4802b038f93a101bf29868a510a0d0b8faabbc3dadb2e",
+              "return_exit": 0,
+              "return_losses": [],
+              "native_event_differences": [
+                {
+                  "offset": "0x004",
+                  "played": 1,
+                  "native": 129,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x011",
+                  "played": 0,
+                  "native": 7,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x013",
+                  "played": 0,
+                  "native": 24,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x051",
+                  "played": 1,
+                  "native": 3,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x054",
+                  "played": 13,
+                  "native": 14,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x055",
+                  "played": 132,
+                  "native": 180,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x058",
+                  "played": 5,
+                  "native": 37,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x0A4",
+                  "played": 97,
+                  "native": 65,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x1D1",
+                  "played": 0,
+                  "native": 16,
+                  "classification": "native Hunting Range route residue, reproduced by native-hunt01; both ROMs script8A/map123 write bit4"
+                }
+              ],
+              "canonical_player_differences": 70,
+              "return_bytes_changed": 59
+            },
+            {
+              "counter": "0x87",
+              "session": "s12",
+              "reload": "s13",
+              "checkpoint": "s12/frozen/checkpoint-87.sav",
+              "sha256": "87d93b3011004aa47cca23a05f7b1eead6705e6d08ccbadc4d99ae4a3a630db9",
+              "return_exit": 0,
+              "return_losses": [],
+              "native_event_differences": [
+                {
+                  "offset": "0x004",
+                  "played": 1,
+                  "native": 129,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x011",
+                  "played": 0,
+                  "native": 7,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x013",
+                  "played": 0,
+                  "native": 24,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x051",
+                  "played": 1,
+                  "native": 3,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x054",
+                  "played": 13,
+                  "native": 14,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x055",
+                  "played": 132,
+                  "native": 180,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x058",
+                  "played": 5,
+                  "native": 37,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x0A4",
+                  "played": 97,
+                  "native": 65,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x1D1",
+                  "played": 0,
+                  "native": 16,
+                  "classification": "native Hunting Range route residue, reproduced by native-hunt01; both ROMs script8A/map123 write bit4"
+                },
+                {
+                  "offset": "0x1EE",
+                  "played": 7,
+                  "native": 0,
+                  "classification": "documented excluded battle-result scratch; story_state.EXCLUDED_EVENTS and docs/research/story-transport-design.md"
+                }
+              ],
+              "canonical_player_differences": 71,
+              "return_bytes_changed": 50
+            },
+            {
+              "counter": "0x88",
+              "session": "s13",
+              "reload": "s14",
+              "checkpoint": "s13/frozen/checkpoint-88.sav",
+              "sha256": "9bc73ad7f2376646470853d338fdf5d6ad4dac015d8d4d535a96dd4960debb04",
+              "return_exit": 0,
+              "return_losses": [],
+              "native_event_differences": [
+                {
+                  "offset": "0x004",
+                  "played": 1,
+                  "native": 129,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x011",
+                  "played": 0,
+                  "native": 7,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x013",
+                  "played": 0,
+                  "native": 24,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x051",
+                  "played": 1,
+                  "native": 3,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x054",
+                  "played": 13,
+                  "native": 14,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x055",
+                  "played": 132,
+                  "native": 180,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x058",
+                  "played": 5,
+                  "native": 37,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x0A4",
+                  "played": 97,
+                  "native": 65,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x1D1",
+                  "played": 0,
+                  "native": 16,
+                  "classification": "native Hunting Range route residue, reproduced by native-hunt01; both ROMs script8A/map123 write bit4"
+                },
+                {
+                  "offset": "0x1EE",
+                  "played": 7,
+                  "native": 0,
+                  "classification": "documented excluded battle-result scratch; story_state.EXCLUDED_EVENTS and docs/research/story-transport-design.md"
+                }
+              ],
+              "canonical_player_differences": 71,
+              "return_bytes_changed": 12
+            }
+          ],
+          "counter": "0x88",
+          "operator_variance": [
+            "s10 optional Cursed Woods Fangtooth/Edible Frog fight wiped with basic attacks; resumed accepted81 in s11, no save advanced on failed branch.",
+            "Party selector and bush entrance required live corrections.",
+            "s11 first woods fight won with Lightning and Fire, all alive; two return fights escaped."
+          ],
+          "played": [
+            "Medina gate and Melchior Dreamstone/Masamune repair81",
+            "Frog recruitment and Cyrus flashback84; all7 HP/MP restored",
+            "Magic Cave flashbacks, DS animated movie and rock opening87"
+          ],
+          "owned_sessions_stopped": true,
+          "required_checkpoints": [
+            "0x88"
+          ],
+          "extra_checkpoints": [
+            "0x81",
+            "0x84",
+            "0x87"
+          ],
+          "ending_and_ng_plus": false,
+          "battle_scratch": {
+            "offset": "0x1EE",
+            "played": 7,
+            "native": 0,
+            "classification": "documented excluded battle-result scratch",
+            "evidence": "src/saveconv/games/chrono_trigger/story_state.py EXCLUDED_EVENTS; docs/research/story-transport-design.md",
+            "native_control_attempt": "relay3-cave-control-result.json; inconclusive, not used as proof"
+          },
+          "wall_time_minutes": 75,
+          "return_story_checks": [
+            {
+              "counter": "0x81",
+              "canonical_shared_state_equal": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true
+              }
+            },
+            {
+              "counter": "0x84",
+              "canonical_shared_state_equal": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true
+              }
+            },
+            {
+              "counter": "0x87",
+              "canonical_shared_state_equal": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true
+              }
+            },
+            {
+              "counter": "0x88",
+              "canonical_shared_state_equal": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true
+              }
+            }
+          ],
+          "t0": {
+            "exit_code": 0,
+            "log": "relay3-t0.txt",
+            "private_passed": 4631,
+            "private_skipped": 5,
+            "public_passed": 3322,
+            "public_skipped": 1314,
+            "coverage": "100.00% both"
+          }
         }
       },
       "evidence": "docs/implementation/m43-play-long-ds-validation.md",
       "private_evidence": "local-data/runtime-probe/audit-20261115/play-long-ds/",
       "not_verified": [
-        "Full continuous route beyond 0x7E through ending and New Game+",
-        "Required remaining counters 88,9F,AB,BD,CF,D3,D5,D6 and NG+",
-        "Later party/story/vehicle/key-item consumers; Arena and bestiary/treasure menus",
-        "Meanings of baseline 011,013,A4 (unchanged source-pair differences)"
+        "Required remaining counters9F,AB,BD,CF,D3,D5,D6 and post-ending New Game+ world save",
+        "Final Lavos, ending and credits; complete continuous route",
+        "Frog magic grant and castle combat; later vehicle/key/story consumers",
+        "Arena, bestiary and treasure menus",
+        "Exact western encounter on native control; scratch classification instead follows existing documented contract"
       ],
       "result_save": {
-        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s07/frozen/checkpoint-7e.sav",
-        "sha256": "86fab60597e144cfbe31cf57a37e6ac191c5dcc1b0be021eb614ae8a72253756",
-        "counter": "0x7E",
-        "map": "0x1D0",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s13/frozen/checkpoint-88.sav",
+        "sha256": "9bc73ad7f2376646470853d338fdf5d6ad4dac015d8d4d535a96dd4960debb04",
+        "counter": "0x88",
+        "map": "0x1F1",
         "xy": [
-          24,
-          22
+          84,
+          59
         ],
-        "save_count": 39
+        "save_count": 43
       },
-      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s08",
-      "wall_time_minutes": 176
+      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s14",
+      "wall_time_minutes": 251
     }
   ]
 }

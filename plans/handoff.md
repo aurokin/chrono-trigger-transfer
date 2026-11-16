@@ -1,75 +1,76 @@
 # Handoff
 
-Updated November 15, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
+Updated November 16, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
 
 ## State
 
-- **1.1.0 released** (tag `v1.1.0`, Steam CLI); 1.0.0 before it. Closed: M1–M36, including M29 (manual CI run
-  40270190399 green on Linux, macOS and Windows; workflow disabled again). Further
-  publishing (e.g. a package index) is the user's call.
-- Records: `docs/implementation/{release-readiness,hardening,title-unlock,m18-late-play}-validation.md`,
-  `docs/implementation/web-page.md`, `docs/research/other-versions-evaluation.md`,
-  `docs/release-notes-1.0.0.md`, `CHANGELOG.md`, MIT `LICENSE`.
-- Defaults: campaign profiles (`chrono_trigger.{ds,snes}.campaign`); `*.default` keeps the
-  template's story. World and save-point saves through `D6`, New Game+ included. Opt-in
-  `--unlock-new-game-plus` (M30). Version guard warns on non-USA names (M35) and refuses unreadable SNES destination names.
-- Oct 25: SNES bag order (ordinary and key items) returns after SNES → DS → SNES (M34;
-  the owner's own save round-trips except sub-second frames and checksum). **European DS
-  (YQUP rev 0) supported** (M32, `docs/implementation/european-ds-validation.md`); the DS
-  name codec reads the full 16-byte record and the 47 French keyboard codes (fixes USA
-  French mode too); names the SNES cannot hold return exactly through the sidecar.
-  **Japanese Super Famicom supported** (M36, `--snes-version japan`; saves cannot say
-  which). **Japanese DS (YQUJ rev 0) supported** (M33, `docs/implementation/japanese-ds-validation.md`):
-  Japanese names keep the SNES target's names with a reported loss and return exactly;
-  the JP build restores language per slot (`0x2208`, template-owned).
-- **Browser page** (M31, `web/`, design by Claude Opus 5.5 high, engine by GPT-6.1-Sol):
-  live at <https://chrono-trigger-save-transport.vercel.app> (public, user OK), redeployed
-  Nov 15 with 1.1.0 (live check: Chromium and Firefox match CLI bytes). Redeploy steps
-  in `docs/implementation/web-page.md`; deploy folder `~/workspace/chrono-trigger-save-transport-deploy`
-  (outside git; keep the Vercel project disconnected from Git).
-- Owner assets: European DS, Japanese DS, Japanese SFC (and sample ROM), PlayStation FF
-  Chronicles images in ignored `local-data/roms/chrono-trigger/` (hashes in
-  `data/version_assets.json`, from Pluto via mander); the owner's own USA SNES and DS
-  saves are corpus entries `owner_snes_s1`, `owner_ds_s1`.
-- T0 green at 100% coverage with and without private data (run with real exit codes);
-  release check 1,040 pass, 0 fail, 0 unavailable, complete.
-- Herb (owner's CachyOS box) is approved for Linux work and tests: clone at
-  `~/code/chrono_trigger_transfer`; Linux T0 passed Oct 25. Oct 26: herb is free; Control runs
-  on haste under the same Steam account, so Steam on herb stays in offline mode (owner set
-  it; never restart or sign out the client). CT Cloud is ON; pre-test prefix backup
-  (archive SHA-256 5378581e…) and all Steam evidence are in `~/workspace/ct-m37/` on herb.
-- Orchestration: Sol 6.1 high agents via T3 `delegate_task`; web design by Opus 5.5 high only.
-  Briefs: `local-data/runtime-probe/*/brief-*.md`.
+- **1.1.0 is the published release** (tag `v1.1.0`); master is ahead of it and releases as
+  **1.2.0**. Round opened Nov 15 (project-completion "1.1.1 round, released as 1.2.0").
+  User (Nov 15): no outside consumers, so commands, flags, payload shapes and file names may
+  change freely.
+- Closed this round: M42 (DS-only gear return, DS-only-area refusal, technique admission, DS
+  gate and movie derivation, grouped losses, post-Vortex exports, DS clock cap), M44, M45,
+  M46 (settings travel), M47 (one command `ct-convert SOURCE DESTINATION`, restoration file
+  `<output>.restoration.json`, one result structure for CLI, `--report` and the browser
+  engine, research tools at `python -m saveconv.research_cli`), M48 (18 experimental profiles
+  retired; release check is now **944 cases**).
+- T0 (`scripts/check.sh`) green at 100% coverage with and without private data; release check
+  944/944 complete; leak scan (`scripts/leak_scan.py`) clean at `9c22aeb`.
+- Supported: USA SNES, Japanese Super Famicom (`--snes-version japan`), USA/European DS,
+  Japanese DS; world and save-point saves through `D6`, New Game+ included; opt-in
+  `--unlock-new-game-plus`. Steam is CLI-only (`--steam-exe`, build 11890051, gated).
+- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.1.0
+  (redeployed Nov 15). The design files on master do NOT work with the new engine API and are
+  being replaced (M49). Deploy folder `~/workspace/chrono-trigger-save-transport-deploy`
+  (outside git; keep the Vercel project disconnected from Git); steps in
+  `docs/implementation/web-page.md`. Deploying needs `with-secret vercel`; a stale session
+  needs the user's approval for `secrets-bootstrap`.
+- Owner assets (ignored `local-data/roms/chrono-trigger/`, hashes in
+  `data/version_assets.json`); the owner's own saves are corpus entries `owner_snes_s1`,
+  `owner_ds_s1`.
+- Herb (owner's CachyOS box): Steam stays OFFLINE, never restart or sign out; no display,
+  KDE or package changes; Steam evidence in `~/workspace/ct-m37/` on herb.
+- Orchestration: T3 `delegate_task`. Sol 6.1 high for play and fixes (Terra 6.1 for very
+  simple work), Opus 5.5 high as the only page designer. Agents finish about one stage per
+  run: relaunch from their `stop-note.md` in the same worktree (`isolation: shared`).
+  Briefs, reports and stop notes: `local-data/runtime-probe/audit-20261115/` (play, fixes)
+  and `local-data/runtime-probe/web-20261116/` (page).
 
-## Next
+## In flight
 
-1. **1.0.0 released Oct 26** (user approved): tag `v1.0.0` on `9ff9a70`, GitHub release with
-   wheel and sdist (private repo; no package index upload). CI green on all platforms (run
-   40390046434); release check 1,040/1,040; RCA found no blockers. Live page = same code.
-2. Steam CLI (`ds-to-steam`/`steam-to-ds`; not in the browser): M37–M39 and M41 closed; evidence
-   in `docs/implementation/steam-*-validation.md`; gate criteria in project-completion (M41).
-   Open: M40 online Cloud/Windows/Deck import (after the owner's Control work). **1.1.0 released
-   Oct 28**: tag `v1.1.0` on `e8bcdbb` (CI 40722714690 green on `7b2969f`), GitHub release with
-   wheel/sdist; page redeployed Nov 15 (wheel f0663de5…), live checks pass.
-3. Browser page: design rounds 1–7 and engine rounds 1–4 live.
-   Structured version signals; a DS → SNES destination with names unreadable in the chosen
-   `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.
-
-**Round opened Nov 15, in flight; releases as 1.2.0** (project-completion M42–M48; briefs,
-reports, stop notes in `local-data/runtime-probe/audit-20261115/`; T3 `delegate_task`, Sol 6.1
-high for play and fixes, Opus 5.5 high for page design). User (Nov 15): no outside consumers, so
-commands, flags, report/payload shapes and file names may change freely. Merged: M45, M46
-(settings travel), M42 (gear return verified in game, DS-only area refusal, tech admission, DS
-gate and movie derivation, grouped losses), M44 CLI (`convert`, `--force`), design round 8.
-Running: ENGINE5 (page payload fixes); play relays, each relaunched from its stop-note.md in the
-same worktree: PLAY-LONG-DS (at 7E) and PLAY-LONG-SNES (6C → ending), PLAY-OWNER-1 (owner SNES
-save on DS), PLAY-DSONLY-4. RETIRE (M48, approved). Next: M47 shape cleanup, then M49 a new page
-from scratch (user: current one looks generic; Opus 5.5 high), then release per `docs/implementation/release-checklist.md`. Page is live on 1.1.0 until then.
+1. **M49 new page.** User chose direction B, "Two Sides" (stage A report and mocks in
+   `web-20261116/design9/`). Build task WD9-B launched Nov 16 from `brief-design9b.md`
+   (own worktree; scratch `web-20261116/design9b/`; ports 56030–56039). Lead decisions in
+   the brief: platforms never swap sides; the page proposes which game continues from play
+   time and asks only when unclear; preview runs automatically; result re-inspects the
+   output; self-hosted Barlow Condensed and Source Sans 3. On completion: review the copy
+   table in `web/DESIGN.md`, run T0 and leak scan, merge, check the page myself in a browser.
+2. **M43 long continuous playthroughs** (`6C` to the ending and a New Game+ save), both in
+   Magus's Castle, evidence on their branches and not yet merged:
+   - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,
+     branch `t3/audit-long-ds-playthrough`, ports 56010–56019, scratch
+     `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. At `88`
+     (Slash, Flea defeated).
+   - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
+     branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,
+     relay brief `brief-play-long-snes-relay.md`. At `89` (Slash, Flea, Ozzie defeated).
+   No converter defect found by either so far. These worktrees keep the old command names.
+   Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
+3. **Release 1.2.0** after M49: `docs/implementation/release-checklist.md` (version bump in
+   pyproject, uv.lock, CHANGELOG, the README "1.1.0 is the published release" line, release
+   notes; T0; release check 944; leak scan of tree and artifacts; enable, dispatch and
+   disable the manual CI; tag; GitHub release with wheel, sdist and SHA256SUMS), then
+   rebuild and redeploy the page and run the live checks. Holding the release for the long
+   playthroughs is the user's call (offered, not yet answered).
+4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Control work.
 
 ## Known gaps to watch
 
 - No full-route native replay with identical inputs for the M18 routes.
 - Stored derived stats the source menu would not reproduce are carried as stored.
-- Browser page: physical devices, the Safari app and spoken screen-reader output untested.
-- Version guard: name clues only; a renamed party evades it; JP saves not yet produced in play.
+- DS-only bag order can change on a return trip; Arena flag `2137&02` is not carried; DS byte
+  `2167` bit 1 is unresolved; an inherited unfinished Sanctum quest reward is unproved.
+- Engine API: Firefox, Safari, phones and screen readers untested for this revision.
+- Version guard: name clues only; a renamed party evades it.
 - Reports record absolute file paths (user is fine with that for now).
+- Branch and worktree pruning is pending.

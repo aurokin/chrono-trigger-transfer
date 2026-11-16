@@ -461,11 +461,13 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   conversion in both directions; one converted save per direction plays continuously from
   `6C` to the ending; DS-only content opens from a SNES-origin `D5` save on a fresh and on a
   used DS template. Questions in [playthroughs.md](playthroughs.md).
-- [ ] **M44 CLI parity with the page.** Existing outputs are refused without `--force`; the
+- [x] **M44 CLI parity with the page.** Existing outputs are refused without `--force`; the
   CLI says whether a restoration file was used or not found; a detected-direction command,
   default source slot and output name; a readable summary instead of plan JSON; refusals lead
   with the cause and the fix; research commands leave the main help. Page follow-up by the
   designer (version preselect, the USA/Europe DS question, loss wording).
+  *Done (Nov 16):* the CLI items shipped with M47's one command
+  ([record](../docs/implementation/m44-validation.md)); the page follow-up moves to M49.
 - [x] **M47 Shape cleanup.** User decision (Nov 15): the project has no outside consumers, so
   command names, flags, report and page payload shapes and file names may change wherever that
   makes the tool better; the next release is 1.2.0. One player summary structure (moved, kept,
@@ -495,6 +497,9 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   its design and build a new one from scratch (Claude Opus 5.5 high, the only design owner),
   after M47 so it is built once on the final engine payload. Same function: both directions,
   files stay on the player's computer, byte-identical to the CLI, accessible.
+  *In progress (Nov 16):* three directions mocked; the user chose B, "Two Sides" (SNES always
+  left, DS right, the transfer drawn as a line between slots, what cannot cross left on its
+  own side). Build brief and stage A report in `local-data/runtime-probe/web-20261116/`.
 - [x] **M46 Game settings.** Played on the owner's saves (Nov 15): a converted save runs with
   the destination's options (battle and message speed, cursor memory), silently. Map the
   options on both platforms and carry the shared ones; report what stays the destination's.

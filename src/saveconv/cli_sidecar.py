@@ -80,6 +80,10 @@ def locate_sidecars(
 
     explicit = getattr(args, "sidecar_in", None)
     written = None if dry_run or output_path is None else sidecar_path_for(output_path)
+    if getattr(args, "positional_surface", False):
+        written = (
+            None if dry_run or output_path is None else Path(f"{output_path}.restoration.json")
+        )
     if mode is SidecarMode.OFF:
         if explicit is not None:
             raise SaveconvError("--sidecar-in cannot be combined with --sidecar off")
@@ -88,7 +92,9 @@ def locate_sidecars(
         return SidecarPaths(
             mode=mode, input_path=Path(explicit), input_origin="explicit", output_path=written
         )
-    discovered = sidecar_path_for(source_path)
+    discovered = Path(f"{source_path}.restoration.json")
+    if not discovered.exists():
+        discovered = sidecar_path_for(source_path)
     return SidecarPaths(
         mode=mode,
         input_path=discovered if discovered.exists() else None,
@@ -135,7 +141,12 @@ def _discover_bound(
         return None, ()
     exact: list[Path] = []
     possible: list[Path] = []
-    for candidate in sorted(paths.search_folder.glob("*.saveconv.sidecar.json")):
+    for candidate in sorted(
+        {
+            *paths.search_folder.glob("*.saveconv.sidecar.json"),
+            *paths.search_folder.glob("*.restoration.json"),
+        }
+    ):
         try:
             document = _read_document(candidate)
         except SidecarError:
@@ -157,12 +168,12 @@ def _discover_bound(
         print(f"Restoration file discovered by content: {exact[0]}", file=sys.stderr)
         return exact[0], ()
     if exact:
-        print("Multiple restoration files match; choose --sidecar-in PATH.", file=sys.stderr)
+        print("Multiple restoration files match; choose --restoration-file PATH.", file=sys.stderr)
     elif possible:
         names = ", ".join(str(path) for path in possible)
         print(
             f"A restoration file in this folder may belong to this save: {names}. "
-            "If it does, convert again with --sidecar-in PATH.",
+            "If it does, convert again with --restoration-file PATH.",
             file=sys.stderr,
         )
     return None, tuple(str(path) for path in (exact or possible))
@@ -204,7 +215,7 @@ def load_sidecar_input(
         if explicit or paths.mode is SidecarMode.REQUIRED:
             raise SaveconvError(
                 f"Restoration file {path} cannot be used: {exc}; "
-                "choose --sidecar-in PATH for this source slot"
+                "choose --restoration-file PATH for this source slot"
             ) from exc
         return _ignored_input(paths, path, str(exc))
     problem = sidecar_binding_problem(
@@ -219,7 +230,7 @@ def load_sidecar_input(
         if explicit:
             raise SaveconvError(
                 f"Restoration file {path} cannot be used: {problem}; "
-                "choose --sidecar-in PATH for this source slot"
+                "choose --restoration-file PATH for this source slot"
             )
         return _ignored_input(paths, path, problem)
     return SidecarInput(
@@ -277,6 +288,11 @@ def sidecar_file(
         return None
     if paths.mode is SidecarMode.OFF:
         _refuse_stale_pairing(path, report.meta, lineage)
+        if path.name.endswith(".restoration.json"):
+            legacy = path.with_name(
+                path.name.removesuffix(".restoration.json") + ".saveconv.sidecar.json"
+            )
+            _refuse_stale_pairing(legacy, report.meta, lineage)
         return None
     document = build_sidecar_document(report.meta, report.sidecar_captures, lineage, story)
     payload = json.dumps(document.to_dict(), ensure_ascii=False, indent=2) + "\n"

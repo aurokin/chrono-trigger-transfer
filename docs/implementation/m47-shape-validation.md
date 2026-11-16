@@ -18,9 +18,9 @@ post-retirement sweep: 209 entries convert, three malformed DS bags refuse, and 
 converted entry has a return-trip story, player, bag-content or shared-settings mismatch.
 These are byte and canonical-state checks; no gameplay was performed.
 
-The single command, renamed flags and restoration files, Steam
-fold-in, keep-story inventory change, player documentation rewrite, real-save command
-transcripts and Pyodide verification are still pending. The page design files have not
+Removal of the legacy command surface, Steam fold-in, keep-story inventory change,
+player documentation rewrite, the remaining real-save command transcripts and Pyodide
+verification are still pending. The page design files have not
 been edited. The current command surface remains available during this intermediate
 stage; this record does not claim M47 completion.
 
@@ -56,3 +56,37 @@ Built-wheel Pyodide execution is still unverified.
 Envelope-stage T0 exits 0: 4,306 passed / five skipped with private data; 2,913
 passed / 1,398 skipped without; both have 100% coverage. Log:
 `/tmp/shape-t0-envelope-commit.txt`. This does not verify Pyodide execution.
+
+Stage (b1) adds `ct-convert SOURCE DESTINATION` for SNES/DS, sharing the
+existing direction, selected-slot and atomic-write implementations. Options use
+`--preview`, `--report`, `--restoration-file`, `--no-restoration-file` and
+`--strict`. Preview writes no files, including a requested report. Strict permits
+restorable losses while refusing uncaptured ones; without a restoration file it
+refuses all losses. New outputs pair with `<output>.restoration.json`; discovery
+reads both suffixes without renaming historical evidence. `--out-format raw|dsv`
+retains the existing raw-export/wrapped-output use cases. Legacy commands remain
+only for the next migration stage. `shape/release-b1.json`: 944/944, complete, no
+changed freezes. New tests cover both directions, wrappers, force, preview and
+explicit restoration on the return trip.
+
+Real corpus CLI runs (arguments, exit codes and output in the machine record) use
+`fair-history-20260927/snes-runtime/baseline.srm` and
+`fair-history-20260927/ds-runtime/native-pre-fair.sav`. Both directions select
+slot 1 automatically. Each previews without writes, converts, refuses a repeated
+output, succeeds with `--force`, and returns using the adjacent restoration file.
+The 70 unique DS corpus files all classify as raw, with no ambiguous wrappers;
+wrapped detection and output overrides are covered by synthetic behavior tests.
+`shape/sweep-b1.json` exactly equals `shape/sweep-before.json` (212 rows).
+No gameplay or built-wheel Pyodide execution was performed.
+
+The suffix transition preserves the stale-pair refusal: even with `--force`,
+`--no-restoration-file` cannot replace a save while leaving a matching legacy
+restoration file beside it. A focused test exports, renames its restoration file
+to the legacy suffix, retries with those flags, and checks the output is unchanged.
+Wrapper overrides refuse a SNES destination rather than silently ignoring the flag.
+
+Stage (b1) T0 exits 0 (`/tmp/shape-t0-b1-final-safe.txt`): 4,316 passed / five
+skipped with private data; 2,923 passed / 1,398 skipped without it; both 100%
+coverage. All ten focused positional-command tests pass. Legacy command removal
+and the research/policy cleanup remain unimplemented, so this is a stage boundary,
+not completion of stage (b) or M47.

@@ -169,6 +169,8 @@ def _finish_defaults(
     source_slot: int,
     forward: bool,
 ) -> None:
+    if not forward and getattr(args, "out_format", None) is not None:
+        raise SaveconvError("--out-format applies only to a DS destination.")
     if forward:
         _ds_version(args, source, destination)
     if not getattr(args, "unlock_new_game_plus", False):

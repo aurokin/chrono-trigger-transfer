@@ -166,4 +166,4 @@ def test_main_rejects_future_resolution_flags_on_current_cli_surface(
         main(["--policy", "strict", "inspect-ds-raw", str(save_path)])
 
     assert exc_info.value.code == 2
-    assert "invalid choice" in capsys.readouterr().err
+    assert "unrecognized arguments" in capsys.readouterr().err

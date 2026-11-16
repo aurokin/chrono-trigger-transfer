@@ -17,7 +17,7 @@ from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
 
 
-def _inputs(tmp_path: Path, *, wrapped: bool = False) -> tuple[Path, Path]:
+def player_inputs(tmp_path: Path, *, wrapped: bool = False) -> tuple[Path, Path]:
     source, target = tmp_path / "source.srm", tmp_path / ("target.dsv" if wrapped else "target.sav")
     snes_raw = bytearray(save("snes-raw", 0).raw)
     snes_raw[snes.SLOT_SIZE : 3 * snes.SLOT_SIZE] = bytes(2 * snes.SLOT_SIZE)
@@ -41,7 +41,7 @@ def test_detected_conversion_defaults_and_short_preview(
     reverse: bool,
     wrapped: bool,
 ) -> None:
-    snes, ds = _inputs(tmp_path, wrapped=wrapped)
+    snes, ds = player_inputs(tmp_path, wrapped=wrapped)
     source, destination = (ds, snes) if reverse else (snes, ds)
     command = ["convert", str(source), str(destination)]
     assert main([*command, "--dry-run"]) == 0
@@ -50,7 +50,7 @@ def test_detected_conversion_defaults_and_short_preview(
     assert "Preview:" in preview.err and preview.out == ""
     assert "Source slot 1 was chosen" in preview.err
     assert "slot 1 is replaced in the new copy" in preview.err
-    assert "--sidecar-in PATH" in preview.err
+    assert "--restoration-file PATH" in preview.err
     output = destination.with_name(destination.stem + "-continued" + destination.suffix)
     assert not output.exists()
     assert main(command) == 0
@@ -66,7 +66,7 @@ def test_existing_artifacts_are_preserved_until_force(
     capsys: pytest.CaptureFixture[str],
     which: str,
 ) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     output, report = tmp_path / "result.sav", tmp_path / "report.json"
     existing = {"save": output, "report": report, "restoration": sidecar_path_for(output)}[which]
     existing.write_bytes(b"original")
@@ -89,7 +89,7 @@ def test_defaults_require_unique_usable_slots_and_explicit_slots_still_work(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     raw = bytearray(source.read_bytes())
     raw[0xA00:0x1400] = raw[:0xA00]
     from saveconv.games.chrono_trigger.adapters.snes import write_snes_checksums
@@ -106,7 +106,7 @@ def test_selected_unusable_slot_gets_actionable_refusal(
     capsys: pytest.CaptureFixture[str],
     invalid: str,
 ) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     raw = bytearray(source.read_bytes())
     if invalid == "empty":
         raw[:0xA00] = bytes(0xA00)
@@ -121,14 +121,14 @@ def test_selected_unusable_slot_gets_actionable_refusal(
 
 @pytest.mark.parametrize("bad", [b"not a save", b"broken wrapper"], ids=["invalid", "dsv"])
 def test_detected_command_rejects_unrecognized_files(tmp_path: Path, bad: bytes) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     source = source.with_suffix(".dsv")
     source.write_bytes(bad)
     assert main(["convert", str(source), str(destination), "--dry-run"]) == 2
 
 
 def test_keep_story_alias_and_explicit_plan_json(tmp_path: Path) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     report = tmp_path / "report.json"
     assert (
         main(
@@ -151,7 +151,7 @@ def test_keep_story_alias_and_explicit_plan_json(tmp_path: Path) -> None:
 
 
 def test_same_platform_refuses(tmp_path: Path) -> None:
-    source, _ = _inputs(tmp_path)
+    source, _ = player_inputs(tmp_path)
     assert main(["convert", str(source), str(source), "--dry-run"]) == 2
 
 
@@ -159,7 +159,7 @@ def test_renamed_restoration_discovered_by_binding_and_ambiguity_is_not_guessed(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    target, source = _inputs(tmp_path)
+    target, source = player_inputs(tmp_path)
     raw = bytearray(source.read_bytes())
     offset = ds.SLOT_BASE + ds.MONEY_OFFSET
     raw[offset : offset + 4] = (20_000_000).to_bytes(4, "little")
@@ -213,7 +213,7 @@ def test_omitted_japanese_encoding_is_selected_and_wrong_explicit_choice_refuses
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     source.write_bytes(japanese_save())
     args = [
         "convert",
@@ -237,7 +237,7 @@ def test_old_command_wrong_role_names_the_right_command(
     capsys: pytest.CaptureFixture[str],
     reverse: bool,
 ) -> None:
-    snes_path, ds_path = _inputs(tmp_path)
+    snes_path, ds_path = player_inputs(tmp_path)
     args = (
         ["ds-to-snes", "--ds", str(snes_path), "--snes-template", str(ds_path)]
         if reverse
@@ -248,7 +248,7 @@ def test_old_command_wrong_role_names_the_right_command(
 
 
 def test_explicit_reverse_rejects_malformed_dsv(tmp_path: Path) -> None:
-    destination, source = _inputs(tmp_path)
+    destination, source = player_inputs(tmp_path)
     broken = source.with_suffix(".dsv")
     broken.write_bytes(source.read_bytes() + b"broken")
     assert (
@@ -274,7 +274,7 @@ def test_ambiguous_ds_language_only_asks_for_version_when_kana_must_move(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     source.write_bytes(japanese_save())
     raw = bytearray(destination.read_bytes())
     raw[ds.SLOT_BASE + 0x2208 : ds.SLOT_BASE + 0x220C] = (1).to_bytes(4, "little")
@@ -289,7 +289,7 @@ def test_completed_source_announces_optional_title_unlock(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     source.write_bytes(save("snes-raw", 0, {0x1CF: 0x10}).raw)
     assert (
         main(
@@ -357,7 +357,7 @@ def test_field_save_off_a_save_point_names_the_next_step(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     source.write_bytes(save("snes-raw", 0, map_id=1).raw)
     assert (
         main(
@@ -387,7 +387,7 @@ def test_campaign_refusal_reports_the_underlying_player_state_cause(
     fault: str,
     reverse: bool,
 ) -> None:
-    source, destination = _inputs(tmp_path)
+    source, destination = player_inputs(tmp_path)
     if reverse:
         source, destination = destination, source
     adapter = ds if reverse else snes

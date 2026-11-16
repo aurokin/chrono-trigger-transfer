@@ -16,6 +16,7 @@ from functools import partial
 from pathlib import Path
 from typing import Any, Literal, cast
 
+from saveconv.cli_continue import build_parser as build_continue_parser
 from saveconv.cli_identity import report_input_identity, selected_identity_warnings
 from saveconv.cli_parser import add_resolution_args as add_resolution_args
 from saveconv.cli_parser import build_parser as _build_parser
@@ -110,6 +111,15 @@ def _base_policy_from_name(name: str) -> ConversionPolicy:
 def build_policy_from_args(args: argparse.Namespace) -> ConversionPolicy:
     """Build one conversion policy from parsed CLI arguments."""
 
+    if getattr(args, "positional_surface", False):
+        mode = SidecarMode.REQUIRED if args.strict else SidecarMode.AUTO
+        return replace(
+            compatible_policy(),
+            sidecar=SidecarMode.OFF if args.no_restoration_file else mode,
+            on_lossy=LossyBehavior.FAIL
+            if args.strict and args.no_restoration_file
+            else LossyBehavior.WARN,
+        )
     policy = _base_policy_from_name(getattr(args, "policy", PolicyMode.COMPATIBLE.value))
     return replace(
         policy,
@@ -170,6 +180,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _selected_output_wrapper(args: argparse.Namespace) -> Literal["match_input", "raw", "dsv"]:
+    if getattr(args, "out_format", None) is not None:
+        return cast(Literal["raw", "dsv"], args.out_format)
     if args.output_raw:
         return "raw"
     if args.output_dsv:
@@ -912,15 +924,39 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return an exit code."""
 
     _use_utf8_stdout()
-    parser = build_parser()
-    args = parser.parse_args(list(argv) if argv is not None else None)
-    if args.command in PLAYER_COMMANDS:
-        return _run_player_command(args)
-    handler = getattr(args, "handler", None)
-    if handler is None:
+    arguments = list(argv) if argv is not None else sys.argv[1:]
+    legacy = bool(
+        arguments
+        and arguments[0]
+        in {
+            "convert",
+            "snes-to-ds",
+            "ds-to-snes",
+            "ds-to-steam",
+            "steam-to-ds",
+            "inspect-ds-raw",
+            "snapshot-ds-raw",
+            "compare-ds-raw",
+            "validate-ds-runtime-crosswalk",
+            "summarize-ds-compare-reports",
+            "summarize-ds-inspection-reports",
+            "inspect-snes-raw",
+            "snapshot-snes-raw",
+            "probe-fixture",
+            "index-fixture-corpus",
+            "validate-fixture-manifest",
+        }
+    )
+    parser = build_parser() if legacy else build_continue_parser()
+    if not arguments:
         parser.print_help(sys.stderr)
         return 2
-    return handler(args)
+    args = parser.parse_args(arguments)
+    if getattr(args, "positional_surface", False) and args.dry_run:
+        args.json_report = None
+    if args.command in PLAYER_COMMANDS:
+        return _run_player_command(args)
+    return args.handler(args)
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -395,12 +395,12 @@ def player_summary(
         *loss_lines(report),
     ]
     if not enabled:
-        lines.append("Restoration files were ignored (--sidecar off).")
+        lines.append("Restoration files were ignored (--no-restoration-file).")
     elif used is None:
         lines.append(
             "No restoration file from an earlier conversion was found beside the source, so "
             "this is treated as a first trip. If this save came from the other version "
-            "before, convert again with --sidecar-in PATH."
+            "before, convert again with --restoration-file PATH."
         )
     elif applied:
         restored = sum(item.status == "restored" for item in report.sidecar_restorations)

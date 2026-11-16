@@ -1,54 +1,182 @@
 {
   "milestone": "M47",
   "status": "in_progress",
-  "stage": "public_result_envelope",
+  "stage": "positional_surface_added",
   "old_to_new_surface": {
     "cli_player.player_summary": "player_summary.build_player_summary",
     "web._summary": "report.playerSummary",
     "report.playerSummary": "report.technical.playerSummary; public fields at root",
     "web.output bytes": "web.outputArtifact; web.output is metadata",
-    "web._refusal / cli_player.explain_failure": "player_refusals.classify_refusal"
+    "web._refusal / cli_player.explain_failure": "player_refusals.classify_refusal",
+    "ct-convert convert SOURCE DESTINATION": "ct-convert SOURCE DESTINATION",
+    "--dry-run": "--preview (no files written)",
+    "--json-report": "--report",
+    "--sidecar-in": "--restoration-file",
+    "--sidecar off": "--no-restoration-file",
+    "*.saveconv.sidecar.json": "*.restoration.json (old names still read)"
   },
   "removed_machinery": [
     "browser summary reconstruction",
     "duplicate browser refusal classification"
   ],
   "changed_freezes": [],
-  "transcripts": [],
+  "transcripts": [
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav",
+        "--preview"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\nnote: Version check: source slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nPreview: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\nWrote a raw DS save to local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.restoration.json (keep it with the output)\nnote: Version check: source slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: Use a fresh output path; already exists: local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav. Use --force to replace it. The output already exists. Choose a fresh output path or use --force to replace it.\nSource slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav",
+        "--force"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\nWrote a raw DS save to local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.restoration.json (keep it with the output)\nnote: Version check: source slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-return.srm"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-return.srm\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-return.srm.restoration.json (keep it with the output)\nnote: Version check: destination slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nRestoration file used: local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.restoration.json; 1 values restored.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm",
+        "--preview"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\nnote: Version check: destination slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nPreview: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm.restoration.json (keep it with the output)\nnote: Version check: destination slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: Use a fresh output path; already exists: local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm. Use --force to replace it. The output already exists. Choose a fresh output path or use --force to replace it.\nSource slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm",
+        "--force"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm.restoration.json (keep it with the output)\nnote: Version check: destination slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-return.sav"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-return.sav\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\nWrote a raw DS save to local-data/runtime-probe/audit-20261115/shape/cli-b1-return.sav.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-return.sav.restoration.json (keep it with the output)\nnote: Version check: source slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nRestoration file used: local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm.restoration.json; 8 values restored.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    }
+  ],
   "release_check": {
     "passed": true,
     "complete": true,
     "cases": 944,
     "failed": 0,
     "unavailable": 0,
-    "rerun": "shape/release-envelope.json"
+    "rerun": "shape/release-b1.json"
   },
   "sweep_comparison": {
-    "baseline": "retire/sweep.json",
+    "baseline": "shape/sweep-before.json",
     "identical": true,
     "entries": 212,
     "converted": 209,
     "refused": 3,
     "return_state_mismatches": 0,
-    "rerun": "shape/sweep-envelope.json"
+    "rerun": "shape/sweep-b1.json"
   },
   "unverified": [
-    "new command and flags",
+    "old command/flag removal",
     "Steam fold-in",
     "keep-story exact inventory",
-    "real-save command transcripts",
+    "remaining real-save command transcripts (versions, refusals, Steam)",
     "Pyodide browser execution"
   ],
   "checks": {
-    "t0_log": "/tmp/shape-t0-envelope-commit.txt",
+    "t0_log": "/tmp/shape-t0-b1-final-safe.txt",
     "status": "passed",
-    "focused_cli_tests_passed": 106,
     "bridge_syntax": "node --check web/engine.js passed",
     "t0_exit_code": 0,
-    "private_passed": 4306,
+    "private_passed": 4316,
     "private_skipped": 5,
-    "without_private_passed": 2913,
+    "without_private_passed": 2923,
     "without_private_skipped": 1398,
-    "coverage_percent": 100
-  }
+    "coverage_percent": 100,
+    "focused_new_surface_tests_passed": 10
+  },
+  "wrapper_detection": {
+    "ds_unique_files": 70,
+    "not_dsv": 70,
+    "ambiguous": 0,
+    "wrapped_examples": "Synthetic wrapped saves exercise both directions and raw/dsv output overrides."
+  },
+  "transcript_path_basis": "Paths are shown relative to the main checkout; actual runs used absolute paths from the SHAPE worktree."
 }

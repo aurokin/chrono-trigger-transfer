@@ -1,80 +1,75 @@
-# M43 LONG-DS continuous play: through 88
+# M43 LONG-DS: continuous converted play through D4 (required targets through D3)
 
-November 15, 2026. **Incomplete; no ending or full-route pass.** Question
-`LONG-DS` in [playthroughs](../../plans/playthroughs.md). Conversion base
-`8e33727aaea6939a7a8f6455a621fe34f6e33090`; branch
-`t3/audit-long-ds-playthrough`. No conversion code changed.
+November 16, 2026. **Incomplete: ending and New Game+ unverified.**
+Question [LONG-DS](../../plans/playthroughs.md); full evidence index in the
+[JSON result](../../data/playthrough_results.json). Branch
+`t3/audit-long-ds-playthrough`, conversion base
+`8e33727aaea6939a7a8f6455a621fe34f6e33090`. No conversion code changed.
 
 Native SNES `mel6C` was converted once onto earliest DS `fair_pre`, slot 1,
-with default campaign/profile/policy and automatic sidecar handling. Play resumes
-only its game-written saves. Forward, baseline return and every checkpoint
-return exit 0 with no losses. All private saves, reports, sidecars and inputs remain
-under `local-data/runtime-probe/audit-20261115/play-long-ds/` in the main checkout.
+with default campaign/profile/policy and automatic sidecar handling. Game-written
+DS saves alone advance this lineage. Every checkpoint return uses the original
+SNES source and original conversion sidecar. Private inputs, saves, reports and
+sidecars remain in `local-data/runtime-probe/audit-20261115/play-long-ds/`.
+Earlier relays qualified 6F/78/7B/7E/88 and intermediate 7D/81/84/87.
 
-| Counter | Save SHA-256 prefix | Return exit / losses | Changed return-slot bytes |
+| Relay 5 target | Save SHA-256 prefix | Return exit / losses | Changed return-slot bytes |
 |---|---|---|---|
-| 6F (first runner) | 55ca84fe | 0 / none | 104 |
-| 78 | da113366 | 0 / none | 41 |
-| 7B | 41564af7 | 0 / none | 15 |
-| 7D | aba980a5 | 0 / none | 175 |
-| 7E | 86fab605 | 0 / none | 55 |
-| 81 | 9c06872a | 0 / none | 34 |
-| 84 | 7577db74 | 0 / none | 59 |
-| 87 | 87d93b30 | 0 / none | 50 |
-| 88 | 9bc73ad7 | 0 / none | 12 |
+| 9F | 80e76344 | 0 / none | 261 |
+| AB | 5db881a6 | 0 / none | 20 |
+| BD | 1185fb64 | 0 / none | 236 |
+| CF | b731cab0 | 0 / none | 251 |
+| D3 | 1f3ff1a9 | 0 / none | 243 |
 
-Each checkpoint is an in-game save, accepted freeze, fresh-process reload,
-and return onto the original SNES source with the original sidecar. Shared
-canonical events, all three locations, roster, joined mask and keys match each
-returned save. Relay 3 world reloads match every mapped region except the eight
-known DS character clears (7,26,27,94,95,103,122,123), checked individually.
-The first 7E field reload also clears five scene locals and copies primary(24,22)
-into tertiary; native first-save control `native-eot01` reproduced this exactly.
-Full hashes and diffs are in the [JSON result](../../data/playthrough_results.json).
+Each target has an in-game save, freeze, fresh-process reload, original-sidecar
+return and native comparison. Common player fields, normalized equipment, techs,
+inventory and resources match their returns. Shared story, three locations,
+roster, joined mask and keys match, with the platform stash qualification below.
+Game-written full-width Ayla normalizes to SNES ASCII; the sidecar captures the
+original. Fresh 9F/AB/D3 loads clear only the eight known character offsets
+7,26,27,94,95,103,122,123. BD additionally reproduces native local12 clearing and
+tertiary-location copying; CF matches native 24-local clearing and tertiary copying.
+All other mapped regions are exact.
 
-Relay 2 completed Ioka's feast, Ayla78, Kino7B, Nizbel, Gate Key recovery,
-Ayla's departure7D and the return to End of Time7E. Relay 3 completed Melchior's
-Dreamstone repair81, Frog's recruitment/Cyrus flashback84, Magic Cave's flashbacks
-and DS animated rock-opening sequence87, then Magus Castle's introduction88.
-Relay 3's four audited checkpoints include **one required target (88)** and three
-extra boundaries (81,84,87). The latest save is count 43, world1F1(84,59).
+Relay 5 recovered relay 4’s unsaved Slash/Flea by replaying 126,654 recorded frames:
+**all 12 captured region hashes match**, followed immediately by save/freeze 44.
+Ozzie, Magus, Nizbel II, Azala/Black Tyrano, Mud Imp/beasts (Imp fled), Giga Gaia and Zeal Dalton fell
+on first attempts; all were saved/frozen at their first reached saveable point.
+Frog received Water and learned Heal. Ayla, dactyls, Kino, pendant charging and
+exile behaved normally. The first Golem’s intended defeat advanced exile without
+retry. Sir Krawlie won first attempt with one Crono KO before Cure; save 61 preceded
+Shelter recovery. Epoch acquisition and the first-attempt40-point doll game worked.
 
-Relay 4 resumed the accepted 88 save in `s15`, with the same eight boot clears
-and all other mapped regions exact. Both Slash forms (3,200/5,200 HP), fake Flea
-and real Flea (4,120 HP) were defeated; Slasher was equipped. Marle was KO'd and
-revived once during Slash; all three survived both boss finishes. **No required
-target was reached in relay 4.** No intermediate save/freeze, new return conversion
-or native checkpoint audit was made. The accepted frozen save remains 88/count43.
-Unsaved progress is retained in 5,249 controller steps (126,654 frames) and the
-`relay4-stop` capture. The harness accepts the log, but fresh replay/capture
-equivalence is **unverified**; it must be checked before relying on that continuation.
-No new converter defect is established. Menu/readiness corrections and extra
-ordinary encounters are operator variance; full inputs remain private.
+Ocean ordinary encounters had no KOs. Golem Twins won first attempt after two
+opening Crono KOs were revived; all survived, immediately frozen 72. Intended
+Lavos defeat, sacrifice, collapse and Last Village followed normally. Blackbird
+restored all 12 gear pieces and gold42974 exactly. Ten interior encounters, wing
+Turret and King Dalton completed without KOs; Golem Boss fled its first encounter.
+Their forced flight chain had no intervening saveable field; the first landing
+was frozen 76. Magus joined after explicit refusal. D3/count 77 was frozen before
+Time Egg, doll retrieval, Nu or extra Epoch boarding.
 
-Through the last audited checkpoint (88), the eight original source/native event
-differences remained unchanged:
-004,011,013,051,054,055,058,A4. Meanings of011/013/A4 remain unassigned.
-The additional `1D1 & 10` is native Hunting Range route residue, reproduced by
-`native-hunt01` entry/wait without battle and retained after save/fresh reload.
-Both ROMs' script `8A` contains its writer; exact gameplay meaning remains unassigned.
-Relay 3 adds only`1EE = 07` versus native `00` after cave combat. This is already proven
-battle-result scratch, excluded by `story_state.EXCLUDED_EVENTS` and documented
-in [story transport design](../research/story-transport-design.md). The retained
-`native-cave01` attempt escaped a different group and did not reproduce the exact
-western fight; it is inconclusive and is not evidence for that classification.
-No new unexplained story residual or converter defect is established.
+Native residuals are classified individually in private checkpoint JSON. AB has
+the same 16 event offsets/values as 9F. Eight original source-pair offsets and
+Hunting Range residue1D1 remain unchanged. Additional 9F bytes concern skipped
+chests, castle NPC/battle/field flags and optional Magic Capsule. BD adds Silver Points
+and a skipped one-time Rubble. CF adds confiscated gear/gold, a sacrifice-scene
+coordinate residue and an optional Ocean encounter. CF/D3 stash bytes 0BB..0C6
+use different platform encodings: all 12 pieces independently match pre-capture
+gear and the SNES crosswalk; story identity is exact elsewhere. D3 adds Blackbird
+conveyor settings and optional encounter flags at D1/D3/D6/D7; other 24 residuals
+are unchanged. Primary ROM producers and game-written lineage support these
+classifications; new fresh native UI flag controls were not run. A3’s NPC identity
+and AD’s gameplay label remain unassigned. **No new converter defect established.**
 
-Player stats, gear, names, inventory and tech differences reflect independent
-histories and observed play; full diffs remain private. Blank/spaced names came
-from the SNES source. Operator variance includes navigation/menu retries, relay2's
-refused/double-save branch and Nizbel KO, and relay3's Cursed Woods wipe followed
-by replay from accepted81. The failed branch was retained. The retry used magic,
-won the woods fight, and escaped two return encounters. Cave Grimlings required
-magic after a bounded physical attempt. The DS minimap and animated scene looked
-normal; Frog's overnight scene restored all seven HP/MP, checked live.
-
-All owned relay/control sessions, including relay4 s15, are stopped; port 56010 is free. Relay4 T0 exited 0: private 4,631 passed/5 skipped, public 3,322 passed/1,314
-skipped; both 100% coverage. Release-check rerun is unnecessary because converter
-code is unchanged. 9F and later required targets, final Lavos/credits, New Game+,
-Frog magic preparation, castle completion, Arena and bestiary/treasure menus remain
-unverified. Private `stop-note.md`/`progress.json` contain exact resume instructions.
+After D3, Time Egg and Doppel Doll were acquired and frozen 78. Fifty Hi-Potions,
+20 Shelters and the deployed Nu helpers are durable in save 80, world 1F2(78,77),
+before Death Peak; active Marle/Ayla/Magus. This intermediate was not fully
+audited. DS maps/scenes looked normal; Bestiary displayed Gato and 75 discovered entries. Menu/navigation corrections,
+helper stops and rejected premature freezes are operator variance. Required D5/D6,
+final Lavos/credits, New Game+ and Arena/treasure menus remain unverified.
+Owned sessions are stopped and assigned ports free. Relay 5 T0 passed (exit 0):
+4,631 tests with private data and 3,322 without, with 100% coverage in both.
+The two publication candidates passed the leak scan; earlier relay checks remain
+historical.
+Private `progress.json` and `stop-note.md` identify the latest durable save and resume.

@@ -891,7 +891,7 @@
     },
     {
       "question": "M43 LONG-DS",
-      "date": "2026-11-15",
+      "date": "2026-11-16",
       "source": {
         "corpus": "mel6C:snes-raw",
         "counter": "0x6C",
@@ -901,9 +901,9 @@
       "template": "fair_pre:ds-raw",
       "profile": "chrono_trigger.ds.campaign",
       "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
-      "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s01",
+      "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s22",
       "status": "incomplete",
-      "played": "One converted lineage from 6C through 7E: prior 6F stretch, Ioka contest, Ayla 78, Kino 7B, Reptite Lair/Nizbel, Gate Key and farewell 7D; Mystic Mountains return and End of Time 7E. No reconversion to advance play. Relay 3: Masamune repaired81, Frog joined84, Magic Cave opened87 and castle introduction88. No reconversion advanced the lineage. Relay4 resumed accepted88, defeated both Slash forms and fake/real Flea, equipped Slasher, and cleared intervening groups. No required target reached; no new in-game save or freeze. Unsaved progress is preserved as controller inputs plus a capture; fresh replay equivalence remains unverified.",
+      "played": "One converted SNES mel6C lineage reached D4 without reconversion. Prior relays qualified 6F/78/7B/7E/88 and repaired the Masamune/recruited Frog. Relay 5 replayed 126654 unsaved Slash/Flea frames with all 12 captured regions identical, immediately froze save44, then qualified 9F/AB/BD/CF/D3. Mainline bosses and story continued through Blackbird, Magus refusal/recruitment, the Time Egg, the previously won Doppel Doll and the Keeper Dome Nu helpers. Every boss segment was frozen at its first reached saveable point; the forced Golem Boss/King Dalton flight chain was frozen at its first landing. Latest intermediate save80 has Marle/Ayla/Magus and 50 Hi-Potions/20 Shelters, before Death Peak.",
       "checks": {
         "forward_exit_code": 0,
         "forward_losses": [],
@@ -929,15 +929,16 @@
         "jit": "disabled",
         "port": 56010,
         "source_names": "Blank Crono and spaced Lucca inherited exactly from native SNES source; offline source control only.",
-        "native_baseline": "Full raw event/player difference list retained in baseline-native-diff.json; unknown differences explicitly UNEXPLAINED.",
+        "native_baseline": "Historical baseline-native-diff.json retained. Required9F/AB/BD/CF/D3 native differences individually classified in checkpoint-*-classified.json; no new converter defect established. Classification limits remain explicit.",
         "t0": {
           "exit_code": 0,
-          "log": "relay4-t0.txt",
+          "log": "relay5-t0.txt",
           "private_passed": 4631,
           "private_skipped": 5,
           "public_passed": 3322,
           "public_skipped": 1314,
-          "coverage": "100.00% both"
+          "coverage": "100.00% both",
+          "scope": "Final relay5 T0; no conversion code changed."
         },
         "operator_variance": [
           "Two letters accidentally typed on Ayla naming screen; deleted using B and visually confirmed Ayla before Start acceptance.",
@@ -947,10 +948,10 @@
         ],
         "checkpoint_return_exit_code": 0,
         "checkpoint_return_losses": [],
-        "checkpoint_return_story": "events, all locations, roster, joined mask and keys equal played DS save",
-        "return_vs_previous_checkpoint_changed_slot_bytes": 55,
+        "checkpoint_return_story": "Latest required D3: shared events exact outside platform-encoded confiscation stash; all12 stash pieces match pre-capture gear and SNES crosswalk. Locations, roster, joined, keys and common player fields exact with NFKC Ayla names.",
+        "return_vs_previous_checkpoint_changed_slot_bytes": 243,
         "fresh_reload_exit_code": 2,
-        "fresh_reload": "World checkpoints: documented eight character clears only. First 7E field reload: same clears plus five scene-local clears and primary-to-tertiary tuple copy, reproduced exactly by fresh native 7E control.",
+        "fresh_reload": "Latest audited D3: eight known character clears only, all other mapped regions exact. BD/CF native field-load normalizations retained in checkpoint records.",
         "native_6f": {
           "event_differences": 8,
           "all_already_present_at_6c": true,
@@ -1512,8 +1513,8 @@
           },
           "new_checkpoint_return_conversions": 0,
           "new_native_checkpoint_audits": 0,
-          "fresh_replay_verified": false,
-          "findings": "No converter defect established; no new checkpoint-native event or return audit was possible before9F. Replay equivalence is unverified.",
+          "fresh_replay_verified": true,
+          "findings": "At the relay4 stop, no converter defect was established and replay equivalence remained unverified. Relay5 subsequently replayed all recorded frames with all12 captured regions identical, then saved recovered progress44.",
           "input_replay": {
             "session": "s15",
             "input": "s13/frozen/checkpoint-88.sav",
@@ -1554,31 +1555,379 @@
             "exit_code": 0,
             "scope": "two publication candidates",
             "log": "relay4-leak-scan.json"
+          },
+          "replay_verification_followup": "Relay5 exact replay/capture equivalence; recovered progress saved44 before further play."
+        },
+        "relay5": {
+          "status": "incomplete_at_D4_pre_death_peak",
+          "sessions": [
+            "s16",
+            "s17",
+            "s18",
+            "s19",
+            "s20",
+            "s21",
+            "s22"
+          ],
+          "port": 56010,
+          "recovered_relay4": {
+            "frames": 126654,
+            "all_12_region_hashes_equal": true,
+            "saved_count": 44,
+            "proof": "relay5-replay-equivalence.json"
+          },
+          "checkpoints": [
+            {
+              "counter": "9F",
+              "session": "s17",
+              "reload": "s18",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s17/frozen/checkpoint-9f.sav",
+              "sha256": "80e763440e352bf0423b6637d1e72bc537a8b49b9b71499e8bad2691657417a0",
+              "save_count": 58,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 261,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "all_other_mapped_regions": "exact",
+              "return_story_identity": "exact",
+              "return_player_identity": "exact common fields; full-width Ayla name encoded with sidecar capture",
+              "native_event_difference_count": 16,
+              "new_event_difference_offsets": [
+                "0x00A",
+                "0x00B",
+                "0x01F",
+                "0x0A3",
+                "0x0AC",
+                "0x0AD",
+                "0x0D5"
+              ],
+              "classified": "checkpoint-9f-classified.json"
+            },
+            {
+              "counter": "AB",
+              "session": "s18",
+              "reload": "s19",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s18/frozen/checkpoint-ab.sav",
+              "sha256": "5db881a6416ffc0616514b71bd7addf2eaec5866d65c0eea59a984a93fb33f43",
+              "save_count": 59,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 20,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "all_other_mapped_regions": "exact",
+              "return_story_identity": "exact",
+              "return_player_identity": "exact common fields; Ayla name normalized and sidecar capture",
+              "native_event_difference_count": 16,
+              "new_event_difference_offsets": [],
+              "canonical_player_difference_count": 69,
+              "classified": "checkpoint-ab-classified.json"
+            },
+            {
+              "counter": "BD",
+              "session": "s19",
+              "reload": "s20",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s19/frozen/checkpoint-bd.sav",
+              "sha256": "1185fb64298d030385774218f7d8f64915bbbbf63bba995b8a355a9e08b6bf64",
+              "save_count": 69,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 236,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "native_field_reload_normalization": {
+                "local_clear": [
+                  12,
+                  244,
+                  0
+                ],
+                "tertiary_xy": [
+                  [
+                    8,
+                    11
+                  ],
+                  [
+                    10,
+                    23
+                  ]
+                ],
+                "evidence": "native s31/captures/fresh-load-confirmed; relay5-bd-boot-clears.json"
+              },
+              "all_other_mapped_regions": "exact",
+              "return_story_identity": "exact",
+              "return_player_identity": "exact commonfields; NFKC Ayla/capturedoriginalname",
+              "native_event_difference_count": 18,
+              "new_event_difference_offsets": [
+                "0x052",
+                "0x1A5"
+              ],
+              "canonical_player_difference_count": 100,
+              "classified": "checkpoint-bd-classified.json"
+            },
+            {
+              "counter": "CF",
+              "session": "s20",
+              "reload": "s21",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s20/frozen/checkpoint-cf.sav",
+              "sha256": "b731cab0c834a78d2c815a11e2a0266e5c14fdc9529d5ff2c7238d676bcf39b7",
+              "save_count": 74,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 251,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "native_field_reload_normalization": "24 local offsets clear to0, same set as native s34; tertiary copies primary location including facing; all other mapped regions exact.",
+              "return_story_identity": "Exact outside platform-encoded stash; all12 pieces match pre-capture gear and mapped SNES items.",
+              "return_player_identity": "Exact common fields, with empty equipment crosswalk and NFKC Ayla name qualification.",
+              "native_event_difference_count": 24,
+              "new_event_difference_offsets": [
+                "0x0BD",
+                "0x0C5",
+                "0x0CA",
+                "0x0CB",
+                "0x0FD",
+                "0x163"
+              ],
+              "canonical_player_difference_count": 83,
+              "classified": "checkpoint-cf-classified.json",
+              "new_converter_defect": false,
+              "limits": "No fresh native UI flag control; ROM producers and independent native game-written lineage used for new residual classification."
+            },
+            {
+              "counter": "D3",
+              "session": "s21",
+              "reload": "s22",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s21/frozen/checkpoint-d3.sav",
+              "sha256": "1f3ff1a97100fd634aae6b0a965981b305e70ed7a0284ad0076b5e693e42e5df",
+              "save_count": 77,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 243,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "all_other_mapped_reload_regions_exact": true,
+              "return_story_identity": "Exact outside platform-encoded stash; all12 pieces match pre-capture gear and mapped SNES items.",
+              "return_player_identity": "Exact common fields, equipment crosswalk and NFKC Ayla name qualification.",
+              "native_event_difference_count": 28,
+              "new_event_difference_offsets": [
+                "0x0D1",
+                "0x0D3",
+                "0x0D6",
+                "0x0D7"
+              ],
+              "canonical_player_difference_count": 69,
+              "classified": "checkpoint-d3-classified.json",
+              "new_converter_defect": false,
+              "limits": "Read-only primary SNES script producers plus recorded played route and native frozen lineage; no new fresh native UI flag control."
+            }
+          ],
+          "boss_freeze_evidence": "relay5-boss-checkpoints.json; relay5-krawlie-save.json",
+          "required_wins": "Ozzie, Magus, NizbelII, Azala/BlackTyrano, GigaGaia, ZealDalton and KingDalton won first attempts; MudImp/beasts cleared first attempt, Imp fled. GolemTwins first win with two opening Crono KOs revived. SirKrawlie first win with one Crono KO. Scripted Golem/Lavos defeats and GolemBoss flee followed native branches.",
+          "first_golem": "One normal defeat/exile branch, all three KO, no retry; first saveable world frozen59 at requiredAB",
+          "sir_krawlie": "First attempt won; Crono KO before Cure resolved, automatic1HP field return, Shelter restored3; frozen61 before rest",
+          "native_residuals": "AB same16 event offsets/values as9F; eight original source-pair offsets and1D1 HuntingRange residue unchanged. New9F seven bytes: skipped chests00A/00B/01F, castle NPC/battle/field flagsA3/AC/AD, optional MagicCapsuleD5. Producer tracing and nativeSNES variants retained. A3 NPC identity/AD gameplay label unassigned; no fresh native UI flag controls. No observed wrong gameplay/new converter defect.",
+          "name_encoding": "Game-written full-width Ayla name normalized for SNES and original captured in return sidecar; NFKC identity verified.",
+          "player_return_identity": "All common fields and shared story identity qualified at9F/AB/BD/CF/D3. CF/D3 use per-item stash crosswalk for all12 pieces, independently matched to pre-capture gear. Empty equipment and NFKC Ayla name normalized.",
+          "known_boot_clears": [
+            7,
+            26,
+            27,
+            94,
+            95,
+            103,
+            122,
+            123
+          ],
+          "all_other_checkpoint_reload_regions": "9F/AB/D3 exact outside eight character clears; BD local12 clearing and tertiary copy; CF native24-local clear set and tertiary copy; all other mapped regions exact.",
+          "frog_magic": "Water granted at Spekkio; Heal learned in ordinary castle combat",
+          "latest_intermediate_save": {
+            "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s22/frozen/relay5-death-peak-helpers.sav",
+            "sha256": "40d38aba91d214ee39291f2159fe18c9fe6df8b2992e7fd64e2eb5cf3fd1ab32",
+            "counter": "0xD4",
+            "map": "0x1F2",
+            "xy": [
+              78,
+              77
+            ],
+            "save_count": 80,
+            "required_checkpoint_paperwork": false,
+            "notes": "Nu helpers deployed; Time Egg/Doppel Doll acquired; 50 Hi-Potions/20 Shelters; active Marle/Ayla/Magus. No Death Peak boss attempted."
+          },
+          "operator_variance": "Navigation/menu corrections, bounded helper stops, two revived Twins Crono KOs, SirKrawlie Crono KO, and rejected premature freezes retained. Source blank Crono/space-padded Lucca names verified inherited; no observed gameplay corruption.",
+          "owned_sessions_stopped": true,
+          "port_free": true,
+          "t0": {
+            "exit_code": 0,
+            "log": "relay5-t0.txt",
+            "private_passed": 4631,
+            "private_skipped": 5,
+            "public_passed": 3322,
+            "public_skipped": 1314,
+            "coverage": "100.00% both",
+            "scope": "Final relay5 T0; no conversion code changed."
+          },
+          "epoch": "Both charged Keeper doors and five recordings completed; default Epoch name preserved; boarded/warped to12000BC; on-foot save62. Present-day Crono doll detour in progress.",
+          "crono_doll": "Three Gato wins:5->50 Silver Points. One 40-point Bekkler attempt,22 displayed poses acknowledged, Crono leader0. Doll flag5E01 verified,10points remaining; doll left at home and game-written save63 frozen.",
+          "mud_imp": {
+            "attempts": 1,
+            "KOs": 0,
+            "save_count": 65,
+            "sha256": "a6c2a6f35ed5bca54f30273c0cdd2c33632b910e0d6a563d33fcf5961fa373e9",
+            "outcome": "Both beasts defeated; isolated Imp fled; first Algetty save point frozen."
+          },
+          "giga_gaia": {
+            "attempts": 1,
+            "KOs": 0,
+            "save_count": 68,
+            "sha256": "dfae9ad33e57542a3c1db582646a49d46264bef717e8c6edad4e2949dd2340c1",
+            "outcome": "Forced rescue/collapse and Schala/Dalton aftermath; Ruby Knife BB, then first reached Algetty save point frozen.",
+            "party": "Crono28/Marle28/Ayla28; native route fights supplied levels and Ayla Boulder Toss/Falcon Strike.",
+            "boss_end_HP": [
+              293,
+              412,
+              270
+            ]
+          },
+          "zeal_dalton": {
+            "attempts": 1,
+            "KOs": 0,
+            "boss_end_HP": [
+              338,
+              316,
+              91
+            ],
+            "save_count": 69,
+            "first_save": "Ocean Palace lobby19410,23 beforeanyOceanencounter"
+          },
+          "native_residuals_bd": {
+            "event_count": 18,
+            "unchanged_since_AB": 16,
+            "new": [
+              {
+                "offset": "0x052",
+                "played": 10,
+                "native": 0,
+                "classification": "ordinaryfairSilverPoints history; threeGatowins/oneBekklerfee left10"
+              },
+              {
+                "offset": "0x1A5",
+                "played": 0,
+                "native": 1,
+                "classification": "one-timeMtWoeRubble57,56; nativeencountertaken/playedskipped",
+                "evidence": "pairedROMscript1FCobject1fn3 writer beforebattle; SNESobject11init testsflag andloads5F57,56; nativeMudImp->firstMtWoeSP0->1"
+              }
+            ],
+            "classified": "checkpoint-bd-classified.json"
+          },
+          "ocean_palace": "All encountered ordinary fights won without KOs; free Empyrean Blade obtained and equipped. Golem Twins first attempt won with two opening Crono KOs revived; all alive at finish. Immediate C9 save/freeze72 before Mammon/Lavos; scripted Lavos loss, Crono sacrifice, Last Village CD save/freeze73, then CF capture/save/freeze74.",
+          "native_residuals_cf": {
+            "count": 24,
+            "new_since_bd": [
+              "0x0BD",
+              "0x0C5",
+              "0x0CA",
+              "0x0CB",
+              "0x0FD",
+              "0x163"
+            ],
+            "classifications": "Marle/Lucca confiscated armor, stashed gold, sacrifice-scene actor-coordinate residue and optional Ocean Palace Battle10 flag. Eighteen BD residuals unchanged.",
+            "evidence": "checkpoint-cf-classified.json; relay5-cf-capture-context.json; relay5-cf-more-context.json; relay5-cf-newflag-functions.json; relay5-cf-fd-writers.json",
+            "limits": "ROM producers and independent native game-written history; no fresh native UI flag control."
+          },
+          "blackbird": "All5 recovery chests; all12 equipment pieces and gold42974 match pre-capture. Ten ordinary encounters, wing Turret and King Dalton first win without KOs. Golem Boss first fear/flee; forced flight chain saved at first available landing, count76.",
+          "d3": "North Cape fight explicitly refused; Magus joined, default name retained; checkpoint77 before TimeEgg/doll collection/Nu/extraEpoch boarding.",
+          "d3_new_residuals": "D1 conveyor switch settings; D3 optional interior encounters; D6 wing on-screen enemy flag; D7 sleeping gear-room guard skipped. Primary script producers and recorded route support classification; no new fresh native UI flag control.",
+          "after_d3": "Time Egg and previously won Doppel Doll acquired normally, durable78; active Marle/Ayla/Magus and Nu purchase50HiPotions20Shelters durable79. Bestiary Gato entry and75discovered observed; Arena/treasure menus remain unverified.",
+          "session": "s22",
+          "counter": "0xD4",
+          "latest_required_checkpoint": "D3",
+          "elapsed_wall_minutes_approx": 1110,
+          "elapsed_scope": "Relay5 only, approximately2026-11-16 03:45 through22:15 UTC; earlier relay durations not added.",
+          "bestiary": {
+            "entry": "Gato",
+            "discovered": 75,
+            "screenshot": "s22/screenshots/0220-game-261116-145546.png",
+            "scope": "One visible entry/count; no exhaustive bestiary validation."
+          },
+          "leak_scan": {
+            "exit_code": 0,
+            "scope": "two final publication candidates",
+            "log": "relay5-leak-scan.json"
           }
         }
       },
       "evidence": "docs/implementation/m43-play-long-ds-validation.md",
       "private_evidence": "local-data/runtime-probe/audit-20261115/play-long-ds/",
       "not_verified": [
-        "Required remaining counters9F,AB,BD,CF,D3,D5,D6 and post-ending New Game+ world save",
-        "Final Lavos, ending and credits; complete continuous route",
-        "Frog magic grant and castle combat; later vehicle/key/story consumers",
-        "Arena, bestiary and treasure menus",
-        "Exact western encounter on native control; scratch classification instead follows existing documented contract"
+        "Death Peak, Crono revival and required D5/D6 checkpoints",
+        "Final Lavos, complete ending and credits",
+        "New Game+ first world-map save",
+        "Arena prompt and treasure menus; Bestiary observed only at Gato entry/75 discovered"
       ],
       "result_save": {
-        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s13/frozen/checkpoint-88.sav",
-        "sha256": "9bc73ad7f2376646470853d338fdf5d6ad4dac015d8d4d535a96dd4960debb04",
-        "counter": "0x88",
-        "map": "0x1F1",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s21/frozen/checkpoint-d3.sav",
+        "sha256": "1f3ff1a97100fd634aae6b0a965981b305e70ed7a0284ad0076b5e693e42e5df",
+        "counter": "0xD3",
+        "map": "0x1F6",
         "xy": [
-          84,
-          59
+          145,
+          51
         ],
-        "save_count": 43
+        "save_count": 77
       },
-      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s14",
-      "wall_time_minutes": 251
+      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s22",
+      "counter_reached": "0xD4"
     }
   ]
 }

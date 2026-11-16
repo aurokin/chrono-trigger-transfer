@@ -161,15 +161,6 @@ def _discover_bound(
     if len(exact) == 1:
         print(f"Restoration file discovered by content: {exact[0]}", file=sys.stderr)
         return exact[0], ()
-    if exact:
-        print("Multiple restoration files match; choose --restoration-file PATH.", file=sys.stderr)
-    elif possible:
-        names = ", ".join(str(path) for path in possible)
-        print(
-            f"A restoration file in this folder may belong to this save: {names}. "
-            "If it does, convert again with --restoration-file PATH.",
-            file=sys.stderr,
-        )
     return None, tuple(str(path) for path in (exact or possible))
 
 

@@ -22,7 +22,6 @@ from saveconv.cli_player import (
     explain_failure,
     is_steam,
     prepare,
-    print_output_kind,
     refusal_cause,
     require_fresh,
 )
@@ -240,9 +239,6 @@ def _finalize_execution_output(
         staged_items.append((report_path, _json_bytes(payload)))
     pending_writes = _stage_pending_writes(staged_items)
     _commit_staged_writes(pending_writes)
-    print_output_kind(report, output_bytes, output_path)
-    if sidecar is not None:
-        print(f"Restoration file written: {sidecar[0]} (keep it with the output)", file=sys.stderr)
     print(payload["text"], file=sys.stderr)
     print(str(output_path))
     return 0
@@ -635,7 +631,7 @@ def _run_player_command(args: argparse.Namespace) -> int:
                     + "\n"
                     + "\n".join(getattr(args, "identity_warnings", ())),
                 )
-        lines.sort(key=lambda line: not line.startswith("error:"))
+        lines = [line for line in lines if line.startswith("error:")]
     else:
         lines.sort(key=_announcement_order)
     print("".join(lines), end="", file=sys.stderr)
@@ -655,7 +651,7 @@ def _announcement_order(line: str) -> int:
                 "DS destination",
                 "Note: USA SNES",
             ),
-            ("Output:", "Wrote a", "Restoration file"),
+            ("Wrote ", "Would write ", "Restoration file written:"),
         )
     ):
         if line.startswith(prefixes):

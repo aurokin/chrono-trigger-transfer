@@ -100,10 +100,26 @@ def _entries(entries: list[dict[str, object]]) -> list[dict[str, object]]:
             None,
         )
         if match is None:
-            result.append(clean)
+            result.append(
+                {
+                    **clean,
+                    **(
+                        {"items": [dict(i) for i in cast(list[dict[str, object]], clean["items"])]}
+                        if "items" in clean
+                        else {}
+                    ),
+                }
+            )
         elif "items" in clean:
             items = cast(list[object], match.setdefault("items", []))
-            items.extend(i for i in cast(list[object], clean["items"]) if i not in items)
+            for item in cast(list[dict[str, object]], clean["items"]):
+                existing = next(
+                    (i for i in cast(list[dict[str, object]], items) if i["id"] == item["id"]), None
+                )
+                if existing is None:
+                    items.append(dict(item))
+                else:
+                    existing["count"] = cast(int, existing["count"]) + cast(int, item["count"])
     return result
 
 
@@ -154,6 +170,46 @@ def input_facts(
     }
 
 
+def output_message(
+    report: ConversionReport, preview: bool, output_file: str | None, output_format: str
+) -> str:
+    label = (
+        "DeSmuME .dsv save"
+        if output_format == "dsv"
+        else "raw DS save"
+        if report.meta.target_format == "ds-raw"
+        else "SNES save"
+        if report.meta.target_format == "snes-raw"
+        else "Steam save"
+    )
+    output_line = (
+        f"Would write {output_file} ({label})." if preview else f"Wrote {output_file} ({label})."
+    )
+    if report.sidecar_written:
+        output_line += (
+            f"\nRestoration file written: {report.sidecar_output_path} "
+            "(needed to bring DS-only things back)."
+        )
+    return output_line
+
+
+def restorable_losses(
+    report: ConversionReport, summary: dict[str, object]
+) -> list[dict[str, object]]:
+    captures = {item.field for item in report.sidecar_captures}
+    return [
+        {
+            **loss,
+            "restorable": all(field in captures for field in cast(list[str], loss["captureFields"]))
+            or (
+                str(loss["field"]).startswith("native.inventory.arena.")
+                and "native.steam_exact_return.slot_v1" in captures
+            ),
+        }
+        for loss in cast(list[dict[str, object]], summary["losses"])
+    ]
+
+
 def build_result(
     report: ConversionReport,
     summary: dict[str, object],
@@ -166,18 +222,7 @@ def build_result(
     facts = facts or {}
     used = report.sidecar_input
     restored = sum(item.status == "restored" for item in report.sidecar_restorations)
-    captures = {item.field for item in report.sidecar_captures}
-    losses = [
-        {
-            **loss,
-            "restorable": all(field in captures for field in cast(list[str], loss["captureFields"]))
-            or (
-                str(loss["field"]).startswith("native.inventory.arena.")
-                and "native.steam_exact_return.slot_v1" in captures
-            ),
-        }
-        for loss in cast(list[dict[str, object]], summary["losses"])
-    ]
+    losses = restorable_losses(report, summary)
     unlock = cast(dict[str, object], summary["newGamePlus"])
     title_text = unlock["reason"]
     if facts.get("completionProven") and not facts.get("titleUnlocked") and not unlock["requested"]:
@@ -185,7 +230,7 @@ def build_result(
             "New Game+ title unlock was not carried. Add --unlock-new-game-plus "
             "to carry the completed game's unlock."
         )
-    text = str(summary["text"])
+    text = output_message(report, preview, output_file, output_format) + "\n" + str(summary["text"])
     if title_text != "Not requested." and str(title_text) not in text:
         text = str(title_text) + "\n" + text
     return cast(
@@ -213,10 +258,13 @@ def build_result(
                 "kept": _entries(cast(list[dict[str, object]], summary["kept"])),
                 "losses": _entries(losses),
                 "warnings": [
-                    {"kind": "input_warning", **warning}
+                    {"kind": "input_warning", "text": warning["text"]}
                     for warning in cast(list[dict[str, object]], summary["warnings"])
                 ],
-                "notes": summary["notes"],
+                "notes": [
+                    {"kind": n["kind"], "text": n["text"]}
+                    for n in cast(list[dict[str, object]], summary["notes"])
+                ],
                 "restorationFile": {
                     "written": bool(report.sidecar_written),
                     "used": {"file": used["path"], "restoredCount": restored}

@@ -404,7 +404,7 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
     )
     assert (
         "Kept from the destination:" in captured.err
-        and "Moved: names, gold and save counts, party, character stats" in captured.err
+        and "Moved: names, gold and save counts, character stats" in captured.err
     )
 
 

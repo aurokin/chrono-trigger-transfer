@@ -50,6 +50,13 @@ def restoration_reason(detail: str) -> str:
     return "It is not a readable restoration file from this converter."
 
 
+def same_platform_message(platform: str) -> str:
+    return (
+        f"Both files are {platform.upper()} saves. "
+        "Choose one SNES save and one DS save (or a Steam save with --steam-exe)."
+    )
+
+
 def classify_refusal(detail: str) -> Refusal:
     """Classify the underlying failure before considering incidental name warnings."""
     detail = detail.strip()
@@ -83,8 +90,8 @@ def classify_refusal(detail: str) -> Refusal:
         (
             ("different platforms", "choose a snes save and a ds save"),
             "same_platform",
-            "Choose a SNES save and a DS save.",
-            "Choose files from different platforms.",
+            "Choose one SNES save and one DS save (or a Steam save with --steam-exe).",
+            "Choose a file from another platform.",
         ),
         (
             ("already exists",),
@@ -197,8 +204,11 @@ def _choice_refusal(detail: str) -> Refusal | None:
             "nextStep": "Choose a fresh output path and keep your input files.",
         }
     if "DS save could not be read" in detail or "Choose --snes-version" in detail:
-        return {"kind": "version", "message": detail,
-                "nextStep": "Choose the matching game version and retry."}
+        return {
+            "kind": "version",
+            "message": detail,
+            "nextStep": "Choose the matching game version and retry.",
+        }
     if "These names use kana." in detail:
         return {
             "kind": "version",
@@ -210,6 +220,12 @@ def _choice_refusal(detail: str) -> Refusal | None:
             "kind": "strict_loss",
             "message": "This trip would lose values that cannot be restored.",
             "nextStep": "Keep restoration files enabled, or omit --strict after reviewing losses.",
+        }
+    if "Both files are " in detail or "both are Steam saves" in detail:
+        return {
+            "kind": "same_platform",
+            "message": detail,
+            "nextStep": "Choose a file from another platform.",
         }
     if detail.startswith("Choose --") and "usable slots" in detail:
         return {"kind": "invalid_slot", "message": detail, "nextStep": "Choose one saved slot."}

@@ -573,7 +573,7 @@ def test_main_ds_to_snes_writes_output_and_report(
 
     captured = capsys.readouterr()
     assert captured.out.strip() == str(out_path)
-    assert "Moved: names, gold and save counts, party, inventory, play time" in captured.err
+    assert "Moved: names, gold and save counts, inventory, play time" in captured.err
     report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["outcome_summary"]["transferred"] == [
         "names",

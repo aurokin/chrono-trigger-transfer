@@ -289,7 +289,7 @@ def _write(
             members[paths.slot.name] = output
             folder = paths.output
     write_fresh(files, folder=folder, members=members, force=args.force)
-    return summary
+    return payload
 
 
 def _run(args: argparse.Namespace, paths: _Paths) -> int:
@@ -319,12 +319,6 @@ def _run(args: argparse.Namespace, paths: _Paths) -> int:
         return 2
     if not args.dry_run:
         print(str(paths.output))
-        if report.sidecar_output_path is not None:
-            print(
-                f"Restoration file written: {report.sidecar_output_path} "
-                "(keep outside the Steam save folder)",
-                file=sys.stderr,
-            )
     print(summary["text"], file=sys.stderr)
     return 0
 

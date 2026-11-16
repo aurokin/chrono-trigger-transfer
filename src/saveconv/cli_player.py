@@ -15,6 +15,7 @@ from saveconv.player_refusals import (
 )
 from saveconv.player_refusals import (
     classify_refusal,
+    same_platform_message,
 )
 from saveconv.player_refusals import (
     damaged_bag_count as damaged_bag_count,
@@ -53,7 +54,7 @@ def _slot(info: dict[str, object], chosen: int | None, role: str, flag: str) -> 
         message = (
             f"Source slot {chosen} was chosen automatically."
             if role == "source"
-            else f"Destination slot {chosen} is replaced in the new copy."
+            else f"Destination slot {chosen} was chosen automatically."
         )
         print(message, file=sys.stderr)
     if not 1 <= chosen <= len(slots):
@@ -128,7 +129,7 @@ def _resolve_slots(
     source_info = _inspect(source, args.snes_version or "usa", "source")
     destination_info = _inspect(destination, args.snes_version or "usa", "destination")
     if source_info["platform"] == destination_info["platform"]:
-        raise SaveconvError("Choose a SNES save and a DS save to continue on.")
+        raise SaveconvError(same_platform_message(str(source_info["platform"])))
     print(
         f"Continuing your {str(source_info['platform']).upper()} save "
         f"on {str(destination_info['platform']).upper()}.",
@@ -155,7 +156,6 @@ def _finish_defaults(
         args.target_profile = f"chrono_trigger.{'ds' if forward else 'snes'}.default"
     if args.out is None:
         args.out = str(destination.with_name(f"{destination.stem}-continued{destination.suffix}"))
-        print(f"Output: {args.out}", file=sys.stderr)
 
 
 def require_fresh(paths: list[Path | None], force: bool) -> None:
@@ -167,15 +167,6 @@ def require_fresh(paths: list[Path | None], force: bool) -> None:
             raise SaveconvError(
                 f"Use a fresh output path; already exists: {path}. Use --force to replace it."
             )
-
-
-def print_output_kind(report: ConversionReport, output: bytes, path: Path) -> None:
-    if report.meta.target_format != "ds-raw" or len(output) < 0x8000:
-        return
-    from saveconv.games.chrono_trigger.adapters.ds_dsv import classify_dsv_candidate
-
-    kind = "DeSmuME .dsv wrapped" if classify_dsv_candidate(output) == "valid_dsv" else "raw DS"
-    print(f"Wrote a {kind} save to {path}.", file=sys.stderr)
 
 
 def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> None:
@@ -203,12 +194,6 @@ def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> No
             "or --ds-version usa (also Europe) to keep the destination names."
         )
     args.ds_version = "japan" if language == 0 else "usa"
-    label = {0: "Japanese", 1: "English", 3: "French"}.get(language, "unknown")
-    if language in {0, 1, 3}:
-        print(
-            f"DS destination language: {label}; USA and Europe share the same name rules.",
-            file=sys.stderr,
-        )
 
 
 def explain_failure(message: str) -> str:
@@ -220,7 +205,7 @@ def explain_failure(message: str) -> str:
         return refusal["message"]
     if refusal["kind"] == "version":
         return refusal["message"]
-    if refusal["kind"] in {"empty_slot", "invalid_slot", "steam_gate"}:
+    if refusal["kind"] in {"empty_slot", "invalid_slot", "steam_gate", "same_platform"}:
         return refusal["message"]
     return refusal["message"] + " " + refusal["nextStep"]
 
@@ -314,7 +299,6 @@ def _prepare_steam(args: argparse.Namespace) -> None:
             if all((parent / name).exists() for name in ("meta.bin", "common.bin")):
                 output = parent.parent / output.name
         args.out = str(output)
-        print(f"Output: {args.out}", file=sys.stderr)
     _announce_steam(to_steam)
 
 

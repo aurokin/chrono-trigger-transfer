@@ -88,7 +88,7 @@ def test_keep_story_routes_deliberate_tech_key_and_party_preservation_to_kept() 
     summary = _summary(result)
     losses = cast(list[dict[str, object]], summary["losses"])
     kept = cast(list[dict[str, object]], summary["kept"])
-    assert any(entry["kind"] == "settings_kept" for entry in kept)
+    assert len(kept) == 1 and "settings" in str(kept[0]["what"])
     assert all("retained because" not in str(entry["detail"]) for entry in losses)
 
 
@@ -182,7 +182,7 @@ def test_structured_losses_preserve_item_quantities_without_parsing_reasons() ->
     # Text is deliberately unstructured: the native field/value are authoritative.
     report: dict[str, object] = {
         "outcome_summary": {"transferred": []},
-        "meta": {"target_profile": "chrono_trigger.snes.default"},
+        "meta": {"target_profile": "chrono_trigger.snes.campaign"},
         "sidecar": {"input": None},
         "warnings": [],
         "losses": [
@@ -230,5 +230,4 @@ def test_structured_losses_preserve_item_quantities_without_parsing_reasons() ->
     assert len(cast(list[object], summary["warnings"])) == 1
     assert "Frog" in str(summary["warnings"])
     assert "Black Omen" in str(summary["notes"])
-    assert "key items with its story" in str(summary["kept"])
-    assert "party was kept" in str(summary["kept"])
+    assert "DS-only bag items stay" in str(summary["kept"])

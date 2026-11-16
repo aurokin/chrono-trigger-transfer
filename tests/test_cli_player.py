@@ -48,14 +48,20 @@ def test_detected_conversion_defaults_and_short_preview(
     assert len(preview.err.splitlines()) < 30
     assert "Preview:" in preview.err and preview.out == ""
     assert "Source slot 1 was chosen" in preview.err
-    assert "slot 1 is replaced in the new copy" in preview.err
+    assert "Destination slot 1 was chosen automatically" in preview.err
+    assert preview.err.count("Would write ") == 1
+    assert "DS destination language:" not in preview.err
     assert "--restoration-file PATH" in preview.err
     output = destination.with_name(destination.stem + "-continued" + destination.suffix)
     assert not output.exists()
     assert main(command) == 0
     assert output.exists()
+    written = capsys.readouterr().err
+    assert written.count("Wrote ") == 1 and "Output:" not in written
+    assert written.index("Wrote ") < written.index("Restoration file written:")
     assert main(command) == 2
-    assert "--force" in capsys.readouterr().err
+    refused = capsys.readouterr().err
+    assert "--force" in refused and "Continuing your" not in refused
     assert main([*command, "--force"]) == 0
 
 
@@ -161,12 +167,12 @@ def test_renamed_restoration_discovered_by_binding_and_ambiguity_is_not_guessed(
     # file for the player instead of applying it.
     exported_lineage = dict(lineage)
     lineage = {key: value + 1 for key, value in exported_lineage.items()}
-    assert load().report is None
-    assert "may belong to this save" in capsys.readouterr().err
+    candidate = load()
+    assert candidate.report is None and candidate.candidates == (str(renamed),)
     lineage = exported_lineage
     (tmp_path / "second.restoration.json").write_bytes(renamed.read_bytes())
-    assert load().report is None
-    assert "Multiple restoration files match" in capsys.readouterr().err
+    candidate = load()
+    assert candidate.report is None and len(candidate.candidates) == 2
 
 
 def test_omitted_japanese_encoding_is_selected_and_wrong_explicit_choice_refuses(

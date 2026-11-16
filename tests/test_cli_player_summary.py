@@ -42,7 +42,7 @@ def test_item_losses_are_one_line_with_names_and_history_reads_as_written() -> N
 
     assert len(lines) == 4
     assert lines[0].endswith("Items: " + ", ".join(f"Item {n}" for n in range(12)) + " and 2 more.")
-    assert lines[1] == "Loss: DS records: bestiary unavailable on SNES."
+    assert lines[1] == "Loss: DS records stay on DS; the restoration file brings them back."
     assert lines[2] == "Loss: The save count was limited to the destination game's maximum."
     assert lines[3] == "Loss: Names that cannot be represented were kept from the destination."
 
@@ -87,12 +87,16 @@ def test_deliberately_kept_techniques_and_keys_are_not_cli_losses() -> None:
                 "key items follow preserved DS template story state",
             ),
             ("canonical.party.active", "party membership retained"),
+            (
+                "canonical.inventory.key_item[0x5002]",
+                "key items follow preserved SNES template story state",
+            ),
         ],
         "ds-raw",
         "chrono_trigger.ds.default",
     )
     lines = player_summary.loss_lines(report)  # pyright: ignore[reportPrivateUsage]
-    assert len(lines) == 3 and all(line.startswith("Kept:") for line in lines)
+    assert lines == []
 
 
 @pytest.mark.parametrize(

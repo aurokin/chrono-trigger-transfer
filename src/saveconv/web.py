@@ -30,7 +30,11 @@ from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTrigg
 from saveconv.games.chrono_trigger.planners.title_unlock import completion_proofs
 from saveconv.games.chrono_trigger.slot_summary import story_summary
 from saveconv.games.chrono_trigger.story_state import StoryFormat
-from saveconv.player_refusals import classify_refusal, version_refusal_message
+from saveconv.player_refusals import (
+    classify_refusal,
+    same_platform_message,
+    version_refusal_message,
+)
 from saveconv.player_result import refused_result
 
 
@@ -390,7 +394,7 @@ def _arguments(
     _, source_format, _ = _load(source_bytes, source["filename"])
     _, target_format, _ = _load(target_bytes, destination["filename"])
     if source_format == target_format:
-        raise SaveconvError("Choose a source and destination from different platforms.")
+        raise SaveconvError(same_platform_message(source_format.removesuffix("-raw")))
     for selected in (source, destination):
         if type(selected["slot"]) is not int or not 1 <= selected["slot"] <= 3:
             raise SaveconvError("Choose a save slot from 1 to 3.")

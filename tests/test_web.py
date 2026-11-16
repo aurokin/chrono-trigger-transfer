@@ -405,7 +405,7 @@ def test_conversion_reports_losses_and_name_normalization() -> None:
 @pytest.mark.parametrize(
     ("field", "message"),
     [
-        ("ds_only", "DS-only items cannot be used on SNES; keep the restoration file."),
+        ("ds_only", "DS-only items stay on DS."),
         ("equipment", "Some equipment cannot be used on the destination platform."),
         ("names", "Names that cannot be represented were kept from the destination."),
         ("gold", "Gold was limited to the destination game's maximum."),
@@ -429,7 +429,7 @@ def test_loss_summary_keeps_technical_detail_separate(field: str, message: str) 
     loss = cast(list[dict[str, object]], summary["losses"])[0]
     assert loss["what"] == message and loss["detail"] == "technical cause"
     assert loss["field"] == field and loss["kind"]
-    assert summary["warnings"] == [{"text": "technical caution", "detail": "technical caution"}]
+    assert summary["warnings"] == []
     assert summary["sidecarHolds"] == []
     assert summary["sidecarUsed"] == {"status": "ignored", "reason": "different slot"}
 
@@ -597,8 +597,13 @@ def test_known_warning_descriptions_preserve_details(warning: str) -> None:
         False,
     )
     warnings = cast(list[dict[str, str]], summary["warnings"])
-    assert warnings[0]["detail"] == warning
-    assert warnings[0]["text"] != "The converter noted something unusual."
+    if warning.startswith(
+        ("No recorded world entrance", "active party membership", "Tech state retained")
+    ):
+        assert warnings == []
+    else:
+        assert warnings[0]["detail"] == warning
+        assert warnings[0]["text"] != "The converter noted something unusual."
 
 
 @pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])

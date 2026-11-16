@@ -52,7 +52,7 @@ Updated November 16, 2026. Overwrite each session; keep under 80 lines. Older: [
    Magus's Castle, evidence on their branches and not yet merged:
    - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,
      branch `t3/audit-long-ds-playthrough`, ports 56010–56019, scratch
-     `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. At `88`
+     `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. At `D4` (head `97821cc`; next Death Peak).
      (Slash, Flea defeated).
    - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
      branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,

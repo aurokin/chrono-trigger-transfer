@@ -52,6 +52,7 @@ def restoration_reason(detail: str) -> str:
 
 def classify_refusal(detail: str) -> Refusal:
     """Classify the underlying failure before considering incidental name warnings."""
+    detail = detail.strip()
     area = area_refusal(detail)
     if area:
         return {
@@ -68,6 +69,9 @@ def classify_refusal(detail: str) -> Refusal:
             "message": damaged_bag_message(count),
             "nextStep": "Use an undamaged in-game save.",
         }
+    choice = _choice_refusal(detail)
+    if choice is not None:
+        return choice
     lower = detail.lower()
     for keys, kind, message, action in (
         (
@@ -113,7 +117,7 @@ def classify_refusal(detail: str) -> Refusal:
             "Choose a supported campaign save.",
         ),
         (
-            ("marker",),
+            ("marker", "not a supported chrono trigger battery save"),
             "save_record",
             "This file does not contain a recognized Chrono Trigger save record.",
             "Choose a complete in-game battery save.",
@@ -183,3 +187,40 @@ def version_refusal_message(signal: dict[str, object]) -> str:
         "The names in this save could not be read in the selected version. "
         "Check its version and save again in a supported game."
     )
+
+
+def _choice_refusal(detail: str) -> Refusal | None:
+    if any(key in detail for key in ("must not reuse", "would pair with", "rollback failed")):
+        return {
+            "kind": "output_conflict",
+            "message": detail.replace("sidecar", "restoration file"),
+            "nextStep": "Choose a fresh output path and keep your input files.",
+        }
+    if "DS save could not be read" in detail or "Choose --snes-version" in detail:
+        return {"kind": "version", "message": detail,
+                "nextStep": "Choose the matching game version and retry."}
+    if "These names use kana." in detail:
+        return {
+            "kind": "version",
+            "message": detail,
+            "nextStep": "Choose --ds-version japan or usa, then retry.",
+        }
+    if "--strict" in detail or "lossy conversion" in detail.lower():
+        return {
+            "kind": "strict_loss",
+            "message": "This trip would lose values that cannot be restored.",
+            "nextStep": "Keep restoration files enabled, or omit --strict after reviewing losses.",
+        }
+    if detail.startswith("Choose --") and "usable slots" in detail:
+        return {"kind": "invalid_slot", "message": detail, "nextStep": "Choose one saved slot."}
+    if (
+        detail.startswith("The ")
+        and "slot" in detail
+        and ("is empty" in detail or "is unusable" in detail)
+    ):
+        return {
+            "kind": "empty_slot" if "is empty" in detail else "invalid_slot",
+            "message": detail,
+            "nextStep": "Choose a slot saved in the game.",
+        }
+    return None

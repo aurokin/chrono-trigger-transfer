@@ -18,7 +18,6 @@ from saveconv.cli import main
 from saveconv.cli_identity import selected_identity_warnings
 from saveconv.cli_player import (
     area_refusal,
-    completion_hint,
     damaged_bag_count,
     damaged_bag_message,
     restoration_reason,
@@ -552,6 +551,11 @@ def convert(
             with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
                 code = main(args)
             if code:
+                if report_path.exists():
+                    refused = cast(dict[str, object], json.loads(report_path.read_bytes()))
+                    raise SaveconvError(
+                        str(cast(dict[str, object], refused["technical"])["detail"])
+                    )
                 raise SaveconvError(stderr.getvalue().strip())
             report = cast(dict[str, object], json.loads(report_path.read_bytes()))
             restoration = output.with_name(output.name + ".restoration.json")
@@ -560,21 +564,12 @@ def convert(
             )
             for warning in cast(list[dict[str, object]], summary["warnings"]):
                 warning.update(version_warnings.get(str(warning["detail"]), {}))
+            title = cast(dict[str, object], report["newGamePlus"])
             summary["newGamePlusNotCarried"] = bool(
-                False
-                if unlockNewGamePlus
-                else completion_hint(
-                    Path(args[0]),
-                    source["slot"],
-                    Path(args[1]),
-                    (source if direction == "snes-to-ds" else destination).get("version", "usa"),
-                )
+                title["completionProven"] and not title["titleUnlocked"]
             )
             summary["newGamePlusNotCarriedText"] = (
-                "New Game + stays off on the new copy's title screen. Select the New Game + "
-                "unlock option to carry the completed game's unlock."
-                if summary["newGamePlusNotCarried"]
-                else None
+                title["text"] if summary["newGamePlusNotCarried"] else None
             )
             summary["dsVersionRequiredForKana"] = _kana_required(source, destination, direction)
             return {

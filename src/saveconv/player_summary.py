@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from importlib.resources import files
+from pathlib import Path
 from typing import cast
 
 from saveconv.cli_sidecar import SidecarInput
@@ -40,7 +41,7 @@ def _plain_warning(warning: str) -> str:
     if "technique data is unusual in this save" in warning:
         return warning
     if "SNES name encoding defaults to USA" in warning:
-        return "Choose the SNES game's version. USA is assumed until you choose."
+        return "USA SNES is assumed; for Japanese Super Famicom, add --snes-version japan."
     for prefix, text in (
         (
             "Version check:",
@@ -69,6 +70,25 @@ def _plain_warning(warning: str) -> str:
             "New Game+ unlock skipped:",
             "The source shows no completed game; converted without the unlock.",
         ),
+    ):
+        if warning.startswith(prefix):
+            return text
+    for prefix, text in (
+        (
+            "Experimental DS/Steam:",
+            "Steam transfer is limited to tested saves; unsupported locations are refused.",
+        ),
+        (
+            "Experimental Steam/DS",
+            "Steam transfer is limited to tested saves; unsupported locations are refused.",
+        ),
+        (
+            "Completed D6 field admission",
+            "Completed-game saves can carry New Game+ progress on this Steam trip.",
+        ),
+        ("DS glyph width", "Names use the destination game's text style."),
+        ("Save lineage,", "The destination keeps its platform-only history and save records."),
+        ("DS histories,", "The destination keeps its platform-only history and save records."),
     ):
         if warning.startswith(prefix):
             return text
@@ -158,6 +178,10 @@ def _loss_kind(field: str) -> str:
         ("timer", "play_time"),
         ("bag_order", "bag_order"),
         ("snes_", "bag_order"),
+        ("options", "settings_kept"),
+        ("tech", "techs"),
+        ("gold", "gold"),
+        ("inventory", "inventory"),
         ("party", "party_kept"),
         ("story", "story_kept"),
     ):
@@ -173,6 +197,7 @@ def _loss_entry(loss: dict[str, object]) -> dict[str, object]:
         "field": field,
         "what": plain_loss(field),
         "detail": reason,
+        "captureFields": loss.get("capture_fields") or [field],
     }
     if "ds_history" in field:
         result["what"] = reason
@@ -196,6 +221,8 @@ def _loss_entry(loss: dict[str, object]) -> dict[str, object]:
         result["items"] = [
             {"id": item, "name": names.get(f"0x{item:04X}", "Unknown item"), "count": count}
         ]
+    if result.get("detail") == result["what"]:
+        result.pop("detail")
     return result
 
 
@@ -229,7 +256,17 @@ def _report_notes(report: dict[str, object]) -> list[str]:
 
 
 def _kept_features(report: dict[str, object]) -> list[dict[str, object]]:
-    entries: list[dict[str, object]] = []
+    entries: list[dict[str, object]] = [
+        {"kind": "save_slots_kept", "what": "The destination keeps its other save slots."}
+    ]
+    meta = cast(dict[str, str], report["meta"])
+    if meta["target_profile"].endswith(".default"):
+        entries.append(
+            {
+                "kind": "story_kept",
+                "what": "The destination keeps its story, location and available party.",
+            }
+        )
     for feature in cast(list[dict[str, object]], report.get("preserved_target_features", [])):
         field = str(feature["field"])
         if field.startswith("canonical.options"):
@@ -249,7 +286,17 @@ def _kept_features(report: dict[str, object]) -> list[dict[str, object]]:
             "what": what,
             "detail": feature["reason"],
         }
-        if entry not in entries:
+        existing = next((e for e in entries if e["what"] == what), None)
+        if field.startswith("canonical.options"):
+            if existing is None:
+                entries.append(
+                    {"kind": "settings_kept", "what": what, "details": [feature["reason"]]}
+                )
+            else:
+                cast(list[object], existing["details"]).append(feature["reason"])
+        elif existing is None:
+            if entry["what"] == entry["detail"]:
+                entry.pop("detail")
             entries.append(entry)
     return entries
 
@@ -342,12 +389,8 @@ def loss_lines(report: ConversionReport) -> list[str]:
             shown = ", ".join(names[:_NAMES_SHOWN])
             more = f" and {len(names) - _NAMES_SHOWN} more" if len(names) > _NAMES_SHOWN else ""
             lines.append(f"Loss: {what} Items: {shown}{more}.")
-        elif reasons == [what]:
-            lines.append(f"Loss: {what}.")
-        elif len(reasons) == 1:
-            lines.append(f"Loss: {what} ({reasons[0]})")
         else:
-            lines.append(f"Loss: {what} ({len(reasons)} values; details are in the report)")
+            lines.append(f"Loss: {what.rstrip('.')}.")
     return lines
 
 
@@ -369,6 +412,7 @@ MOVE_LABELS = {
     "techs": "techniques",
     "campaign_story": "story and location",
     "options": "battle and message settings",
+    "native": "shared story and inventory",
 }
 
 
@@ -376,12 +420,13 @@ def player_summary(
     report: ConversionReport,
     restoration: SidecarInput,
     dry_run: bool,
-    enabled: bool = True,
+    enabled: bool,
+    summary: dict[str, object],
 ) -> str:
     """Explain the report's actual moves, losses and destination preservation."""
     outcome = report.to_dict()["outcome_summary"]
     assert isinstance(outcome, dict)
-    groups = cast(list[str], outcome["transferred"])
+    groups = [g for g in cast(list[str], outcome["transferred"]) if g != "title_unlock"]
     if any("names" in loss.field for loss in report.losses):
         groups = [group for group in groups if group != "names"]
     moved = ", ".join(MOVE_LABELS.get(group, group) for group in groups) or "no values"
@@ -404,25 +449,15 @@ def player_summary(
         )
     elif applied:
         restored = sum(item.status == "restored" for item in report.sidecar_restorations)
-        lines.append(f"Restoration file used: {used['path']}; {restored} values restored.")
+        noun = "value" if restored == 1 else "values"
+        lines.append(
+            f"Restoration file used: {Path(str(used['path'])).name}; {restored} {noun} restored."
+        )
     else:
         lines.append(f"Restoration file found but ignored: {used['reason']}")
-    lines.append(
-        f"Load slot {(report.meta.target_slot or 0) + 1}; "
-        "check your party and inventory, then save and reload in game."
-    )
-    lines.extend(_issue_notes(report))
+    lines.extend(_warning_lines(summary))
+    lines.append(_load_instruction(report, dry_run))
     return "\n".join(lines)
-
-
-def _issue_notes(report: ConversionReport) -> list[str]:
-    return [
-        f"Note: {issue.message}"
-        for issue in report.issues
-        if issue.severity == "warning"
-        and issue.classification != "lossy"
-        and issue.field_group != "title_unlock"
-    ]
 
 
 def build_player_summary(
@@ -430,8 +465,33 @@ def build_player_summary(
 ) -> dict[str, object]:
     """Build the player payload once, retaining detailed diagnostics separately."""
     requested = any(issue.field_group == "title_unlock" for issue in report.issues)
+    summary = summarize(report.to_dict(), requested)
+    text = player_summary(report, restoration, preview, enabled, summary)
+    title = cast(dict[str, object], summary["newGamePlus"])
+    if requested:
+        text = str(title["reason"]) + "\n" + text
     return {
-        **summarize(report.to_dict(), requested),
-        "text": player_summary(report, restoration, preview, enabled),
+        **summary,
+        "text": text,
         "restorationCandidates": list(restoration.candidates),
     }
+
+
+def _warning_lines(notes: dict[str, object]) -> list[str]:
+    return list(
+        dict.fromkeys(
+            f"Note: {w['text']}" for w in cast(list[dict[str, object]], notes["warnings"])
+        )
+    )
+
+
+def _load_instruction(report: ConversionReport, preview: bool) -> str:
+    prefix = (
+        "Preview only: no files written. Run again without --preview, then load slot "
+        if preview
+        else "Load slot "
+    )
+    return (
+        prefix + f"{(report.meta.target_slot or 0) + 1}; "
+        "check your party and inventory, then save and reload in game."
+    )

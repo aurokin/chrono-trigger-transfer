@@ -222,3 +222,45 @@ five skipped with private data; 2,872 passed / 1,398 skipped without it, both
 100% coverage. Leak scan and diff checks pass. Polish (all seven lead findings,
 version wording and transcripts) and final documentation/Pyodide proofs remain
 unimplemented. No page design files, gameplay or deployment were touched.
+
+## Stage p: player wording and result polish
+
+The player result now groups retained settings as one `settings_kept` entry with
+`details`, omits identical description/detail pairs, and groups losses without
+repeating item rows. Retained story and other slots have explicit entries. The
+single enumerated public kind list is `PlayerKind` in
+`src/saveconv/player_result.py` (`PLAYER_KINDS` is derived from it), covering move,
+kept, loss, warning, note and refusal entries. It adds `settings_kept`,
+`save_slots_kept`, `gold`, `native`, `techs`, `strict_loss` and `output_conflict` to
+the earlier documented kinds; `techs` classifies retained technique values too.
+
+Relative file arguments remain relative in JSON. Absolute file arguments become
+filenames, including in nested technical provenance; absolute Unix paths inside
+technical explanations are redacted too. Package metadata supplies `tool.version`
+(the development package remains 1.1.0; the lead owns the 1.2.0 release bump).
+
+CLI help describes every option and uses PATH for report/restoration arguments.
+Input detection precedes output/restoration announcements, then moves, retained
+state and losses, then the loading instruction. The USA assumption appears once
+in ordinary words. Preview says no files were written and tells the player to run
+again before loading. Damaged bags and restoration refusals no longer repeat
+technical diagnoses; JSON retains them. DS name refusals give DS advice. Steam
+scope warnings and New Game+ explanations come from the shared summary, including
+the browser's optional-unlock text. Grouped history losses are restorable only
+when all required captures exist.
+
+The scratch transcripts compare d867607 with stage p on the real corpus and the
+native Japanese SFC evidence save, including default output names, both Steam
+hops with the locally available pinned executable, and direct SNES/Steam refusals.
+29 reports were checked for enumerated kinds, duplicate rows, structured items
+and next steps, and absolute-path disclosure. Preview intentionally writes no
+report. No naturally unreadable names or saves off both the world map and a save
+point were found in the corpus; the real Japanese save with an incorrect USA
+selection exercises the version refusal, and synthetic unit fixtures cover
+unreadable names. Sixteen corresponding converted outputs are byte-identical to
+d867607. The release result equals stage d's complete JSON: 944 pass, no failures
+or unavailable cases. No freezes changed. Transcript text and final API examples
+are left to stage e; scratch paths and hashes are in the JSON evidence.
+
+Stage-p T0 exited 0: 4,268 passed / 5 skipped with private data, 2,875 passed /
+1,398 skipped without it; both runs reached 100% coverage. Leak and diff checks pass.

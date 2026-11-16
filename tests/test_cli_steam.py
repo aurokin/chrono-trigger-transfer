@@ -304,7 +304,7 @@ def test_scope_warning_names_bounded_cf_and_saved_arena(
 ) -> None:
     assert main([*inputs.command(), "--preview"]) == 0
     warning = capsys.readouterr().err
-    assert "bounded CF cell" in warning and "saved Arena training" in warning
+    assert "limited to tested saves" in warning and "unsupported locations are refused" in warning
 
 
 def test_resume_refusal_identifies_the_slot_and_manual_alternatives(

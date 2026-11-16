@@ -88,7 +88,7 @@ def test_keep_story_routes_deliberate_tech_key_and_party_preservation_to_kept() 
     summary = _summary(result)
     losses = cast(list[dict[str, object]], summary["losses"])
     kept = cast(list[dict[str, object]], summary["kept"])
-    assert any("options" in str(entry["field"]) for entry in kept)
+    assert any(entry["kind"] == "settings_kept" for entry in kept)
     assert all("retained because" not in str(entry["detail"]) for entry in losses)
 
 
@@ -138,7 +138,7 @@ def test_completion_signal_is_boolean_with_browser_text() -> None:
         web.convert(_selected(source.raw, "ds-raw"), _selected(bytes(target), "snes-raw"))
     )
     assert summary["newGamePlusNotCarried"] is True
-    assert "--" not in str(summary["newGamePlusNotCarriedText"])
+    assert "--unlock-new-game-plus" in str(summary["newGamePlusNotCarriedText"])
 
 
 @pytest.mark.parametrize(

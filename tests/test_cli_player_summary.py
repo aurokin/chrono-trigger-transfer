@@ -43,8 +43,8 @@ def test_item_losses_are_one_line_with_names_and_history_reads_as_written() -> N
     assert len(lines) == 4
     assert lines[0].endswith("Items: " + ", ".join(f"Item {n}" for n in range(12)) + " and 2 more.")
     assert lines[1] == "Loss: DS records: bestiary unavailable on SNES."
-    assert lines[2].endswith("(DS save count stops at 99)")
-    assert lines[3].endswith("(2 values; details are in the report)")
+    assert lines[2] == "Loss: The save count was limited to the destination game's maximum."
+    assert lines[3] == "Loss: Names that cannot be represented were kept from the destination."
 
 
 def test_destination_line_names_ds_content_only_when_it_is_inherited() -> None:

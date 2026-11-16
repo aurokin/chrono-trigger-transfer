@@ -122,10 +122,11 @@ def test_cli_and_browser_warn_on_selected_input(
         str(output_path),
     ]
     assert main(args) == 0
-    assert f"{role} slot {1 if role == 'source' else 3}:" in capsys.readouterr().err
+    assert "names outside the validated text formats" in capsys.readouterr().err
     report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     warnings = [w for w in report["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
     assert len(warnings) == 1
+    assert f"{role} slot {1 if role == 'source' else 3}:" in warnings[0]
     result = web.convert(
         {"bytes": source.raw, "filename": "source", "slot": 1, "version": "usa"},
         {"bytes": target.raw, "filename": "target", "slot": 3, "version": "usa"},
@@ -141,7 +142,7 @@ def test_cli_and_browser_warn_on_selected_input(
     assert bytes(cast(web.Artifact, result["outputArtifact"])["bytes"]) == output_path.read_bytes()
     # Preview emits the same warning without writing files.
     assert main([*args[:-2], "--preview", "--force"]) == 0
-    assert warnings[0] in capsys.readouterr().err
+    assert "names outside the validated text formats" in capsys.readouterr().err
 
 
 def test_corpus_has_no_version_warning() -> None:

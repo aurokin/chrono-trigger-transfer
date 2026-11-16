@@ -1745,7 +1745,7 @@ def test_empty_slot_refusal_names_role_slot_and_recovery(
     assert main(args + (["--preview"] if dry_run else [])) == 2
     captured = capsys.readouterr()
     assert captured.out == ""
-    assert captured.err == (
+    assert captured.err.startswith(
         f"error: The {role} slot {slot_number} is empty. Save again in the game, "
         f"then choose --{role}-slot N.\n"
     )
@@ -1801,11 +1801,11 @@ def test_conversion_report_identifies_exact_input_and_output_artifacts(
     report = public["technical"]
     jsonschema.validate(report, schema)
     assert report["meta"]["source_file"] == {
-        "path": str(source_path.resolve()),
+        "path": str(source_path),
         "sha256": hashlib.sha256(source_bytes).hexdigest(),
     }
     assert report["meta"]["template_file"] == {
-        "path": str(template_path.resolve()),
+        "path": str(template_path),
         "sha256": hashlib.sha256(template_bytes).hexdigest(),
     }
     if dry_run:
@@ -1813,7 +1813,7 @@ def test_conversion_report_identifies_exact_input_and_output_artifacts(
         assert not Path("output.save").exists()
     else:
         assert report["meta"]["output_file"] == {
-            "path": str(Path("output.save").resolve()),
+            "path": "output.save",
             "sha256": hashlib.sha256(Path("output.save").read_bytes()).hexdigest(),
         }
     assert source_path.read_bytes() == source_bytes
@@ -1843,7 +1843,7 @@ def test_output_provenance_names_replaced_symlink_not_its_old_target(
     capsys.readouterr()
     report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["meta"]["output_file"] == {
-        "path": str(output),
+        "path": output.name,
         "sha256": hashlib.sha256(b"new save").hexdigest(),
     }
     assert output.read_bytes() == b"new save"

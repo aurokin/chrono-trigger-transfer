@@ -85,7 +85,7 @@ def _paths(args: argparse.Namespace) -> _Paths:
 
 
 def _provenance(path: Path, raw: bytes) -> FileProvenance:
-    return FileProvenance(str(path.absolute()), sha256(raw).hexdigest())
+    return FileProvenance(str(path), sha256(raw).hexdigest())
 
 
 def _json_bytes(value: object) -> bytes:
@@ -246,10 +246,15 @@ def _write(
         report, SidecarInput(report=report.sidecar_input), args.dry_run, args.sidecar != "off"
     )
     payload = build_result(
-        report, summary, args.dry_run, str(paths.output),
-        "steam-folder" if members is not None else "steam" if paths.to_steam else (
-            "dsv" if classify_dsv_candidate(output or b"") == "valid_dsv" else "raw"
-        ),
+        report,
+        summary,
+        args.dry_run,
+        str(paths.output),
+        "steam-folder"
+        if members is not None
+        else "steam"
+        if paths.to_steam
+        else ("dsv" if classify_dsv_candidate(output or b"") == "valid_dsv" else "raw"),
     )
     if output is None:
         payload.update(status="refused", refusal=classify_refusal(report.issues[0].message))
@@ -260,8 +265,11 @@ def _write(
         "manual_slot": args.steam_slot,
         "slot_file": paths.slot.name,
         "companions": "preserved unchanged" if members is not None else "not written",
-        "preserved_file_sha256": {} if members is None else {
-            name: sha256(raw).hexdigest() for name, raw in members.items()
+        "preserved_file_sha256": {}
+        if members is None
+        else {
+            name: sha256(raw).hexdigest()
+            for name, raw in members.items()
             if name != paths.slot.name
         },
         "default_slot": "unchanged; explicitly select the imported manual slot through Load",
@@ -290,8 +298,8 @@ def _run(args: argparse.Namespace, paths: _Paths) -> int:
     ds_raw, steam_raw = paths.ds.read_bytes(), paths.slot.read_bytes()
     plan, execution, output, ignored = _attempt(args, paths, ds_raw, steam_raw)
     if args.sidecar == "off" and any(
-        path.exists() for path in (sidecar_path_for(paths.output),
-                                   Path(f"{paths.output}.restoration.json"))
+        path.exists()
+        for path in (sidecar_path_for(paths.output), Path(f"{paths.output}.restoration.json"))
     ):
         raise SaveconvError("Remove the stale restoration file before replacing this Steam output.")
     report = _report(
@@ -309,7 +317,6 @@ def _run(args: argparse.Namespace, paths: _Paths) -> int:
     if output is None:
         print(f"error: {plan.issues[0].message}", file=sys.stderr)
         return 2
-    print(summary["text"], file=sys.stderr)
     if not args.dry_run:
         print(str(paths.output))
         if report.sidecar_output_path is not None:
@@ -318,8 +325,7 @@ def _run(args: argparse.Namespace, paths: _Paths) -> int:
                 "(keep outside the Steam save folder)",
                 file=sys.stderr,
             )
-    for warning in report.warnings:
-        print(f"warning: {warning}", file=sys.stderr)
+    print(summary["text"], file=sys.stderr)
     return 0
 
 

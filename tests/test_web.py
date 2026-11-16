@@ -200,7 +200,7 @@ def test_name_refusals_have_actionable_message_and_separate_detail(reverse: bool
         assert web.convert(source, _selected(save("ds-raw", 0).raw, "ds-raw"))["ok"] is True
     assert "names" in str(result["detail"])
     if reverse:
-        assert "Some source names cannot be read" in str(result["detail"])
+        assert "The names in this DS save could not be read" in str(result["detail"])
 
 
 def test_empty_party_and_capped_timer() -> None:
@@ -282,6 +282,7 @@ def test_convert_matches_cli_and_return_sidecar(
         "--report",
         str(report_path),
     ]
+    args += ["--snes-version", "usa"]
     if keep_story:
         args += ["--keep-destination-story"]
     assert main(args) == 0
@@ -847,7 +848,7 @@ def test_version_clues_do_not_override_checksum_refusal() -> None:
         _selected(save("ds-raw", 0).raw, "ds-raw"), _selected(bytes(target), "snes-raw")
     )
     assert result["ok"] is False
-    assert "No usable save" in str(result["error"])
+    assert "invalid checksum" in str(result["error"])
     assert "kind" not in result
     assert result["versionSignals"]
 

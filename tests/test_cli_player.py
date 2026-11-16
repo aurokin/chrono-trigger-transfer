@@ -76,7 +76,7 @@ def test_existing_artifacts_are_preserved_until_force(
     args = [str(source), str(destination), "--out", str(output), "--report", str(report)]
     assert main(args) == 2
     assert existing.read_bytes() == b"original"
-    assert "Use a fresh output path" in capsys.readouterr().err
+    assert "Choose a fresh output path" in capsys.readouterr().err
     assert main([*args, "--force"]) == 0
 
 
@@ -343,7 +343,7 @@ def test_campaign_refusal_reports_the_underlying_player_state_cause(
     args = [str(source), str(destination), "--source-slot", "1", "--destination-slot", "1"]
     assert main([*args, *(["--preview"] if dry_run else [])]) == 2
     text = capsys.readouterr().err
-    assert ("Technique data is inconsistent" if fault == "tech" else "Some source names") in text
+    assert ("Technique data is inconsistent" if fault == "tech" else "names") in text
     assert "--target-profile" not in text
     if fault == "names":
         assert "Technique data is inconsistent" not in text

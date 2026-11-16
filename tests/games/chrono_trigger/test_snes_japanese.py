@@ -214,7 +214,7 @@ def test_omitted_version_warns_without_claiming_detection(
         )
         == 0
     )
-    assert "defaults to USA" in capsys.readouterr().err
+    assert "USA SNES is assumed" in capsys.readouterr().err
     assert not report.exists()
     result = web.convert(
         {"bytes": source.read_bytes(), "filename": "source", "slot": 1},
@@ -222,7 +222,7 @@ def test_omitted_version_warns_without_claiming_detection(
     )
     assert result["ok"] is True
     warnings = cast(list[dict[str, str]], cast(dict[str, object], result["summary"])["warnings"])
-    assert any("Choose the SNES" in warning["text"] for warning in warnings)
+    assert any("USA SNES is assumed" in warning["text"] for warning in warnings)
 
 
 def test_ds_origin_names_return_into_a_different_template_and_retained_bytes_stay_exact() -> None:

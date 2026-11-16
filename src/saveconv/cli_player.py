@@ -118,7 +118,6 @@ def prepare(args: argparse.Namespace) -> None:
     )
     _finish_defaults(args, source, destination, source_slot, forward)
     args.command = command
-    print(f"Detected direction: {command}.", file=sys.stderr)
 
 
 def _resolve_slots(
@@ -130,6 +129,11 @@ def _resolve_slots(
     destination_info = _inspect(destination, args.snes_version or "usa", "destination")
     if source_info["platform"] == destination_info["platform"]:
         raise SaveconvError("Choose a SNES save and a DS save to continue on.")
+    print(
+        f"Continuing your {str(source_info['platform']).upper()} save "
+        f"on {str(destination_info['platform']).upper()}.",
+        file=sys.stderr,
+    )
     return (
         _slot(source_info, args.source_slot, "source", "--source-slot"),
         _slot(destination_info, args.destination_slot, "destination", "--destination-slot"),
@@ -147,10 +151,6 @@ def _finish_defaults(
         raise SaveconvError("--out-format applies only to a DS destination.")
     if forward:
         _ds_version(args, source, destination)
-    if not getattr(args, "unlock_new_game_plus", False):
-        hint = completion_hint(source, source_slot, destination, args.snes_version or "usa")
-        if hint:
-            print(hint, file=sys.stderr)
     if args.keep_destination_story:
         args.target_profile = f"chrono_trigger.{'ds' if forward else 'snes'}.default"
     if args.out is None:
@@ -176,19 +176,6 @@ def print_output_kind(report: ConversionReport, output: bytes, path: Path) -> No
 
     kind = "DeSmuME .dsv wrapped" if classify_dsv_candidate(output) == "valid_dsv" else "raw DS"
     print(f"Wrote a {kind} save to {path}.", file=sys.stderr)
-
-
-def completion_hint(source: Path, slot: int, destination: Path, version: str) -> str | None:
-    # Both callers have already inspected the selected inputs.
-    source_info = _inspect(source, version, "source")
-    destination_info = _inspect(destination, version, "destination")
-    selected = cast(list[dict[str, object]], source_info["slots"])[slot - 1]
-    if selected.get("completionProven") and not destination_info["titleNewGamePlusUnlocked"]:
-        return (
-            "New Game+ title unlock was not carried. Add --unlock-new-game-plus "
-            "to carry the completed game's unlock."
-        )
-    return None
 
 
 def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> None:
@@ -231,11 +218,11 @@ def explain_failure(message: str) -> str:
         return refusal["message"]
     if refusal["kind"] == "conversion":
         return refusal["message"]
-    if refusal["kind"] == "damaged_bag":
-        return refusal["message"] + " " + message.removeprefix(refusal["message"]).lstrip()
     if refusal["kind"] == "version":
-        return refusal["message"] + " " + message
-    return message + " " + refusal["message"] + " " + refusal["nextStep"]
+        return refusal["message"]
+    if refusal["kind"] in {"empty_slot", "invalid_slot", "steam_gate"}:
+        return refusal["message"]
+    return refusal["message"] + " " + refusal["nextStep"]
 
 
 def refusal_cause(report: ConversionReport) -> str | None:
@@ -249,6 +236,11 @@ def refusal_cause(report: ConversionReport) -> str | None:
         if issue.field == "canonical.techs" and "invalid or inconsistent" in issue.message:
             return "Technique data is inconsistent. Save again in the source game, then retry."
         if issue.field_group == "names" and "source names are not confirmed" in issue.message:
+            if report.meta.source_format == "ds-raw":
+                return (
+                    "The names in this DS save could not be read. "
+                    "Save again in a supported DS game, then retry."
+                )
             return (
                 "Some source names cannot be read. Check --snes-version usa or japan, "
                 "then save again in the source game and retry."
@@ -264,12 +256,11 @@ def is_steam(path: Path) -> bool:
 def _steam_manual_slot(path: Path, chosen: int | None, role: str) -> int:
     from saveconv.games.chrono_trigger.steam_common import slot_filename
 
-    available = [
-        index + 1 for index in range(20)
-        if (path / slot_filename(index)).is_file()
-    ] if path.is_dir() else [
-        index + 1 for index in range(20) if path.name == slot_filename(index)
-    ]
+    available = (
+        [index + 1 for index in range(20) if (path / slot_filename(index)).is_file()]
+        if path.is_dir()
+        else [index + 1 for index in range(20) if path.name == slot_filename(index)]
+    )
     if chosen is None:
         if len(available) != 1:
             raise SaveconvError(
@@ -301,13 +292,17 @@ def _prepare_steam(args: argparse.Namespace) -> None:
             "and wrapper overrides are unavailable for this pair."
         )
     role = "source" if to_steam else "destination"
-    args.ds_slot = _slot(_inspect(ds, "usa", role),
-                         args.source_slot if to_steam else args.destination_slot,
-                         role, f"--{role}-slot")
+    args.ds_slot = _slot(
+        _inspect(ds, "usa", role),
+        args.source_slot if to_steam else args.destination_slot,
+        role,
+        f"--{role}-slot",
+    )
     steam = destination if to_steam else source
     role = "destination" if to_steam else "source"
-    args.steam_slot = _steam_manual_slot(steam,
-                                 args.destination_slot if to_steam else args.source_slot, role)
+    args.steam_slot = _steam_manual_slot(
+        steam, args.destination_slot if to_steam else args.source_slot, role
+    )
     args.ds, args.ds_template = str(ds), str(ds)
     args.steam, args.steam_template = str(steam), str(steam)
     args.command = "ds-to-steam" if to_steam else "steam-to-ds"
@@ -320,4 +315,9 @@ def _prepare_steam(args: argparse.Namespace) -> None:
                 output = parent.parent / output.name
         args.out = str(output)
         print(f"Output: {args.out}", file=sys.stderr)
-    print(f"Detected direction: {args.command}.", file=sys.stderr)
+    _announce_steam(to_steam)
+
+
+def _announce_steam(to_steam: bool) -> None:
+    source, destination = ("DS", "Steam") if to_steam else ("Steam", "DS")
+    print(f"Continuing your {source} save on {destination}.", file=sys.stderr)

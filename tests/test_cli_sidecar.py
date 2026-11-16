@@ -153,7 +153,7 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
     }
     export_report = _json(report_path)
     assert export_report["sidecar_written"] is True
-    assert export_report["sidecar"]["output_path"] == str(sidecar_path)
+    assert export_report["sidecar"]["output_path"] == sidecar_path.name
     assert export_report["sidecar_recommendation"]["payload_keys"] == ["entries"]
 
     code, back, back_report = _return(tmp_path, played, "2")
@@ -164,7 +164,7 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
     assert canonical["resources"]["gold"] == 20_000_000
     report = _json(back_report)
     assert report["sidecar"]["input"] == {
-        "path": str(sidecar_path),
+        "path": sidecar_path.name,
         "origin": "discovered",
         "status": "applied",
         "reason": None,
@@ -292,7 +292,7 @@ def test_explicit_mismatched_sidecar_is_rejected(
     code, back, _ = _return(tmp_path, played, "1", "--restoration-file", str(explicit))
 
     assert code == 2
-    assert "cannot be used" in capsys.readouterr().err
+    assert "could not be used" in capsys.readouterr().err
     assert not back.exists()
 
 
@@ -304,7 +304,7 @@ def test_unreadable_discovered_sidecar_is_ignored_unless_required(
 
     code, back, _ = _return(tmp_path, played, "2", "--strict")
     assert code == 2
-    assert "cannot be used" in capsys.readouterr().err
+    assert "could not be used" in capsys.readouterr().err
     assert not back.exists()
 
     code, back, report_path = _return(tmp_path, played, "2")
@@ -357,7 +357,7 @@ def test_lossless_rewrite_supersedes_a_stale_output_sidecar(tmp_path: Path) -> N
     assert [entry["field"] for entry in _json(stale)["entries"]] == [
         "canonical.inventory.snes_full_bag_order"
     ]
-    assert _json(report_path)["sidecar"]["output_path"] == str(stale)
+    assert _json(report_path)["sidecar"]["output_path"] == stale.name
 
 
 def test_report_may_not_alias_the_output_sidecar(
@@ -490,7 +490,7 @@ raise SystemExit(cli.main(sys.argv[2:]))
     assert recovered_sidecar.read_bytes() == expected_sidecar.read_bytes()
     report = _json(recovered.with_suffix(".report.json"))
     assert report["sidecar_written"] is True
-    assert report["sidecar"]["output_path"] == str(recovered_sidecar)
+    assert report["sidecar"]["output_path"] == recovered_sidecar.name
     expected_report = _json(expected.with_suffix(".report.json"))
     assert report["sidecar"]["captures"] == expected_report["sidecar"]["captures"]
     assert all(path.read_bytes() == payload for path, payload in inputs.items())
@@ -548,10 +548,10 @@ def test_malformed_discovered_payload_warns_or_refuses_by_mode(
     assert code == (2 if required else 0)
     assert back.exists() is not required
     stderr = capsys.readouterr().err
-    assert message in stderr
+    assert ("could not be used" if required else message) in stderr
     assert "Traceback" not in stderr
     if required:
-        assert "cannot be used" in stderr
+        assert "could not be used" in stderr
     else:
         assert "ignored" in stderr
         assert _json(report_path)["sidecar"]["input"]["status"] == "ignored"

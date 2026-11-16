@@ -605,5 +605,328 @@
       "no_private_skipped": 1398,
       "coverage_percent": 100
     }
+  },
+  "stage_p": {
+    "scope": "player wording and structured report polish",
+    "transcripts": {
+      "before": {
+        "path": "local-data/runtime-probe/audit-20261115/shape/transcripts-before.txt",
+        "sha256": "0fac98fbbf352a231870114e1889cfd6496c1eea8e1505c05ff50c33e2427769"
+      },
+      "after": {
+        "path": "local-data/runtime-probe/audit-20261115/shape/transcripts-after.txt",
+        "sha256": "cef755a121d8899f36e479ee0e6f75230c81671b9bf41c7ad7d80ec74542b671"
+      }
+    },
+    "report_shape": {
+      "checked": [
+        {
+          "name": "forward",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "reverse",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "existing",
+          "status": "refused",
+          "kind": "output_exists"
+        },
+        {
+          "name": "force",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "return-found",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "return-missing",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "return-candidate",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "keep-story",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "strict",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "ds-only",
+          "status": "refused",
+          "kind": "ds_only_area"
+        },
+        {
+          "name": "damaged",
+          "status": "refused",
+          "kind": "damaged_bag"
+        },
+        {
+          "name": "wrong-restoration",
+          "status": "refused",
+          "kind": "restoration_file"
+        },
+        {
+          "name": "empty",
+          "status": "refused",
+          "kind": "invalid_slot"
+        },
+        {
+          "name": "same-platform",
+          "status": "refused",
+          "kind": "same_platform"
+        },
+        {
+          "name": "not-save",
+          "status": "refused",
+          "kind": "save_record"
+        },
+        {
+          "name": "japanese",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "kana-choice",
+          "status": "refused",
+          "kind": "version"
+        },
+        {
+          "name": "unreadable-version",
+          "status": "refused",
+          "kind": "version"
+        },
+        {
+          "name": "kana-non-jp",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "empty-native",
+          "status": "refused",
+          "kind": "empty_slot"
+        },
+        {
+          "name": "strict-refusal",
+          "status": "refused",
+          "kind": "strict_loss"
+        },
+        {
+          "name": "ng-offer",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "ng-taken",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "snes-steam",
+          "status": "refused",
+          "kind": "steam_gate"
+        },
+        {
+          "name": "steam-snes",
+          "status": "refused",
+          "kind": "steam_gate"
+        },
+        {
+          "name": "ds-steam",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "steam-ds",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "default-forward",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "default-reverse",
+          "status": "converted",
+          "kind": null
+        }
+      ],
+      "report_count": 29,
+      "no_report": [
+        "preview (writes no files)",
+        "unreadable (no naturally unreadable corpus names; real Japan/USA version refusal exercised)",
+        "not-savepoint (none in complete corpus; all usable except 3 damaged bags)"
+      ],
+      "kind_values": [
+        "names",
+        "resources",
+        "party",
+        "characters",
+        "inventory",
+        "progress",
+        "techs",
+        "options",
+        "story",
+        "campaign_story",
+        "native",
+        "arena",
+        "ds_areas",
+        "ds_records",
+        "ds_only_item",
+        "equipment",
+        "name_kept",
+        "save_count",
+        "play_time",
+        "gold",
+        "bag_order",
+        "party_kept",
+        "story_kept",
+        "settings_kept",
+        "other",
+        "input_warning",
+        "ds_gates",
+        "ds_only_area",
+        "damaged_bag",
+        "restoration_file",
+        "same_platform",
+        "output_exists",
+        "empty_slot",
+        "invalid_slot",
+        "save_point",
+        "story_position",
+        "save_record",
+        "wrapper",
+        "steam_gate",
+        "techniques",
+        "version",
+        "conversion",
+        "output_conflict",
+        "strict_loss",
+        "save_slots_kept"
+      ],
+      "transcripts": {
+        "before": "0fac98fbbf352a231870114e1889cfd6496c1eea8e1505c05ff50c33e2427769",
+        "after": "cef755a121d8899f36e479ee0e6f75230c81671b9bf41c7ad7d80ec74542b671"
+      }
+    },
+    "byte_parity": [
+      {
+        "case": "forward",
+        "sha256": "15fb801071a055b368eee17f83495cd352960573157ea9bf43cfe2ce6c0115db",
+        "identical": true
+      },
+      {
+        "case": "reverse",
+        "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211",
+        "identical": true
+      },
+      {
+        "case": "force",
+        "sha256": "15fb801071a055b368eee17f83495cd352960573157ea9bf43cfe2ce6c0115db",
+        "identical": true
+      },
+      {
+        "case": "return-found",
+        "sha256": "24fa755d28f4fb0290b2fbfcae5f4fb6b70e0d38b6582f064754c4f2d6979924",
+        "identical": true
+      },
+      {
+        "case": "return-missing",
+        "sha256": "24fa755d28f4fb0290b2fbfcae5f4fb6b70e0d38b6582f064754c4f2d6979924",
+        "identical": true
+      },
+      {
+        "case": "return-candidate",
+        "sha256": "24fa755d28f4fb0290b2fbfcae5f4fb6b70e0d38b6582f064754c4f2d6979924",
+        "identical": true
+      },
+      {
+        "case": "keep-story",
+        "sha256": "3c5f8c454aa6e6be641b909fc75f400a9ed85b92602e5960b4737cf8df18951f",
+        "identical": true
+      },
+      {
+        "case": "strict",
+        "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211",
+        "identical": true
+      },
+      {
+        "case": "japanese",
+        "sha256": "6b1c03e9c32163c7d7db1a7b5a579455977490d15264dfe820da2582c5ac18aa",
+        "identical": true
+      },
+      {
+        "case": "kana-non-jp",
+        "sha256": "5c4142afe8b0e0655de3666a28871f664de6c748e1163ceb5f2bdd8c0156e03a",
+        "identical": true
+      },
+      {
+        "case": "ng-offer",
+        "sha256": "6ca0a0737aebe0cbb323ffa91af3668fe210543908acc8286bfcfd8bae7b36e6",
+        "identical": true
+      },
+      {
+        "case": "ng-taken",
+        "sha256": "1b1989fa29640076ae2b1e40595a456dddfbf94105f8a7404e066891c07a60be",
+        "identical": true
+      },
+      {
+        "case": "ds-steam",
+        "sha256": "503908de000df11b8efd65cdc7a94b7a82427dd2d2fc1645d32c552b81e50102",
+        "identical": true
+      },
+      {
+        "case": "steam-ds",
+        "sha256": "79305039da5d84145b2a4a66e4ed7272c12fbc034ea071352284118d566f64e3",
+        "identical": true
+      },
+      {
+        "case": "default-forward",
+        "sha256": "15fb801071a055b368eee17f83495cd352960573157ea9bf43cfe2ce6c0115db",
+        "identical": true
+      },
+      {
+        "case": "default-reverse",
+        "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211",
+        "identical": true
+      }
+    ],
+    "release": {
+      "passed": true,
+      "complete": true,
+      "cases": 944,
+      "identical_to_stage_d": true,
+      "changed_freezes": []
+    },
+    "remaining": "Stage e documentation, final evidence, sweep and built-engine Pyodide CLI parity; no gameplay in stage p.",
+    "t0": {
+      "exit_code": 0,
+      "log": "/tmp/shape-t0-p-stable.txt",
+      "with_private": {
+        "passed": 4268,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "without_private": {
+        "passed": 2875,
+        "skipped": 1398,
+        "coverage_percent": 100
+      }
+    }
   }
 }

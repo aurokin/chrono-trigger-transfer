@@ -258,8 +258,8 @@ def _check_cli_result(
     }
     assert out.read_bytes()[gate] == expected[mode]
     messages = {
-        "already": "already unlocked",
-        "proof": "0x1CF",
+        "already": "already offers New Game +",
+        "proof": "title screen now offers New Game +",
         "off": "Moved:",
         "no-proof": "Moved:",
     }

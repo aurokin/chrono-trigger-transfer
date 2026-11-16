@@ -487,7 +487,7 @@ def test_main_snes_to_ds_rejects_structured_invalid_footer_tail_for_sav_path(
         )
         == 2
     )
-    assert "not a supported Chrono Trigger battery save" in capsys.readouterr().err
+    assert "does not contain a recognized Chrono Trigger save record" in capsys.readouterr().err
 
 
 def test_main_snes_to_ds_rejects_malformed_dsv_for_dsv_path(
@@ -521,7 +521,7 @@ def test_main_snes_to_ds_rejects_malformed_dsv_for_dsv_path(
         )
         == 2
     )
-    assert "not a supported Chrono Trigger battery save" in capsys.readouterr().err
+    assert "does not contain a recognized Chrono Trigger save record" in capsys.readouterr().err
 
 
 def test_main_snes_to_ds_rejects_zero_padded_size_dsv_for_dsv_path(
@@ -555,7 +555,7 @@ def test_main_snes_to_ds_rejects_zero_padded_size_dsv_for_dsv_path(
         )
         == 2
     )
-    assert "not a supported Chrono Trigger battery save" in capsys.readouterr().err
+    assert "does not contain a recognized Chrono Trigger save record" in capsys.readouterr().err
 
 
 def test_main_snes_to_ds_rejects_malformed_dsv_renamed_to_sav_path(
@@ -589,7 +589,7 @@ def test_main_snes_to_ds_rejects_malformed_dsv_renamed_to_sav_path(
         )
         == 2
     )
-    assert "not a supported Chrono Trigger battery save" in capsys.readouterr().err
+    assert "does not contain a recognized Chrono Trigger save record" in capsys.readouterr().err
 
 
 def test_main_snes_to_ds_rejects_output_and_report_path_collisions(

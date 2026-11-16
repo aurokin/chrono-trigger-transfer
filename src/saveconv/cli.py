@@ -56,7 +56,6 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirectionSpec,
     get_target_profile,
 )
-from saveconv.games.chrono_trigger.planners.title_unlock import TITLE_GROUP
 from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
 from saveconv.player_refusals import classify_refusal
 from saveconv.player_result import build_result, input_facts, refused_result
@@ -136,27 +135,15 @@ def _file_provenance(path: Path, payload: bytes) -> FileProvenance:
     Staged writes replace the named artifact, including a pre-existing symlink.
     """
 
-    return FileProvenance(path=str(path.absolute()), sha256=hashlib.sha256(payload).hexdigest())
+    return FileProvenance(path=str(path), sha256=hashlib.sha256(payload).hexdigest())
 
 
 def _print_input_identity(
     raw: bytes, fmt: str, slot: int, role: str, snes_version: SnesVersion | None = "usa"
-) -> None:
+) -> tuple[str, ...]:
     # Emit before execution: campaign admission may already refuse a lossy name.
-    for warning in selected_identity_warnings(raw, fmt, slot, role, snes_version or "usa"):
-        print(f"warning: {warning}", file=sys.stderr)
-
-
-def _print_conversion_warnings(report: ConversionReport) -> None:
-    for issue in report.issues:
-        if issue.field_group == TITLE_GROUP:
-            print(f"{issue.severity}: {issue.message}", file=sys.stderr)
-
-
-def _print_version_assumptions(report: ConversionReport) -> None:
-    for warning in report.warnings:
-        if "SNES name encoding defaults to USA" in warning:
-            print(f"note: {warning}", file=sys.stderr)
+    warnings = selected_identity_warnings(raw, fmt, slot, role, snes_version or "usa")
+    return warnings
 
 
 def _output_format(raw: bytes | None, facts: dict[str, object] | None) -> str:
@@ -193,7 +180,6 @@ def _finalize_execution_output(
     plan = cast(ConversionPlan, dynamic_execution.plan)
     report = cast(ConversionReport, dynamic_execution.report)
     output_bytes = cast(bytes | None, dynamic_execution.output_bytes)
-    _print_conversion_warnings(report)
     require_fresh(
         [output_path if not dry_run else None, sidecar_paths.output_path, report_path], force
     )
@@ -220,8 +206,7 @@ def _finalize_execution_output(
                 file=sys.stderr,
             )
             return 2
-        _print_version_assumptions(report)
-        print(summary["text"], file=sys.stderr)
+        print(payload["text"], file=sys.stderr)
         return 0
     if output_path is None:
         raise SaveconvError("--out is required unless --preview is used")
@@ -255,12 +240,11 @@ def _finalize_execution_output(
         staged_items.append((report_path, _json_bytes(payload)))
     pending_writes = _stage_pending_writes(staged_items)
     _commit_staged_writes(pending_writes)
-    print(str(output_path))
     print_output_kind(report, output_bytes, output_path)
     if sidecar is not None:
         print(f"Restoration file written: {sidecar[0]} (keep it with the output)", file=sys.stderr)
-    _print_version_assumptions(report)
-    print(summary["text"], file=sys.stderr)
+    print(payload["text"], file=sys.stderr)
+    print(str(output_path))
     return 0
 
 
@@ -416,10 +400,12 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
         )
         profile = get_target_profile(getattr(args, "target_profile", None))
         template_bytes = template_path.read_bytes()
-        _print_input_identity(
+        args.identity_warnings = _print_input_identity(
             source_bytes, "snes-raw", args.snes_slot - 1, "source", args.snes_version
         )
-        _print_input_identity(template_bytes, "ds-raw", args.ds_slot - 1, "destination")
+        args.identity_warnings += _print_input_identity(
+            template_bytes, "ds-raw", args.ds_slot - 1, "destination"
+        )
         execute = partial(
             direction.execute_conversion,
             source_bytes=source_bytes,
@@ -453,6 +439,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             ),
         )
     except (OSError, SaveconvError) as exc:
+        args.refusal_detail = str(exc)
         print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
         return 2
     try:
@@ -475,6 +462,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
         )
         return result
     except (OSError, SaveconvError) as exc:
+        args.refusal_detail = str(exc)
         print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
         return 2
 
@@ -514,8 +502,10 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
         )
         profile = get_write_target_profile(getattr(args, "target_profile", None))
         template_bytes = template_path.read_bytes()
-        _print_input_identity(source_bytes, "ds-raw", args.ds_slot - 1, "source")
-        _print_input_identity(
+        args.identity_warnings = _print_input_identity(
+            source_bytes, "ds-raw", args.ds_slot - 1, "source"
+        )
+        args.identity_warnings += _print_input_identity(
             template_bytes, "snes-raw", args.snes_slot - 1, "destination", args.snes_version
         )
         execute = partial(
@@ -549,6 +539,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             ),
         )
     except (OSError, SaveconvError) as exc:
+        args.refusal_detail = str(exc)
         print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
         return 2
     try:
@@ -570,6 +561,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
         )
         return result
     except (OSError, SaveconvError) as exc:
+        args.refusal_detail = str(exc)
         print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
         return 2
 
@@ -626,7 +618,8 @@ def _run_player_command(args: argparse.Namespace) -> int:
             handler = run_snes_to_ds if args.command == "snes-to-ds" else run_ds_to_snes
             result = run_steam(args) if "steam" in args.command else handler(args)
         except (OSError, SaveconvError) as exc:
-            print(f"error: {exc}", file=sys.stderr)
+            args.refusal_detail = str(exc)
+            print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
             result = 2
     lines = messages.getvalue().splitlines(keepends=True)
     if result:
@@ -636,10 +629,38 @@ def _run_player_command(args: argparse.Namespace) -> int:
         if detail and not (args.json_report is not None and Path(args.json_report).exists()):
             # Preserve the original cause; report-path collisions must never mask it.
             with suppress(SaveconvError, OSError):
-                _write_refusal_report(args, detail.strip())
+                _write_refusal_report(
+                    args,
+                    getattr(args, "refusal_detail", detail.strip())
+                    + "\n"
+                    + "\n".join(getattr(args, "identity_warnings", ())),
+                )
         lines.sort(key=lambda line: not line.startswith("error:"))
+    else:
+        lines.sort(key=_announcement_order)
     print("".join(lines), end="", file=sys.stderr)
     return result
+
+
+def _announcement_order(line: str) -> int:
+    for rank, prefixes in enumerate(
+        (
+            ("Continuing your",),
+            (
+                "Source slot",
+                "Destination slot",
+                "Steam source",
+                "Steam destination",
+                "SNES names",
+                "DS destination",
+                "Note: USA SNES",
+            ),
+            ("Output:", "Wrote a", "Restoration file"),
+        )
+    ):
+        if line.startswith(prefixes):
+            return rank
+    return 4 if line.startswith("Load slot") else 3
 
 
 def main(argv: Sequence[str] | None = None) -> int:

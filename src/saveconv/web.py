@@ -8,15 +8,23 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import tempfile
 import unicodedata
 from contextlib import redirect_stderr, redirect_stdout
+from importlib.resources import files
 from pathlib import Path
 from typing import Literal, NotRequired, TypedDict, cast
 
 from saveconv.cli import main
 from saveconv.cli_identity import selected_identity_warnings
-from saveconv.cli_player import completion_hint
+from saveconv.cli_player import (
+    area_refusal,
+    completion_hint,
+    damaged_bag_count,
+    damaged_bag_message,
+    restoration_reason,
+)
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter, classify_dsv_candidate
@@ -159,12 +167,17 @@ def _version_check(
         else []
     )
     return {
+        "namesContainKana": fmt == "snes-raw"
+        and any(
+            "\u3040" <= char <= "\u30ff"
+            for name in snes.decode_slot_names(data, version=version)
+            for char in name
+        ),
         "suggestedVersion": readable[0] if len(readable) == 1 else suggested,
         "readableVersions": readable,
         "dsLanguage": {0: "japanese", 1: "english", 3: "french"}.get(language)
         if language is not None
         else None,
-        "dsVersionRequiredForKana": fmt == "ds-raw" and language != 0,
         "signals": signals,
         "ok": not details,
         "problems": [_plain_name_problem(detail) for detail in details],
@@ -259,10 +272,7 @@ def _slot(
             "finishedGame": bool(story["new_game_plus"])
             or (fmt == "ds-raw" and int.from_bytes(data[0xD54:0xD56], "little") > 0),
             "completionProven": bool(completion_proofs(save.raw_bytes, data, fmt)),
-            "campaignSource": {
-                "ok": story["campaign_source"],
-                "problems": story["campaign_problems"],
-            },
+            "campaignSource": _campaign_check(story),
             # The default profiles do not admit or transport the source's story.
             # Player values and destination-dependent constraints are checked at conversion.
             "keepStorySource": {"ok": True, "problems": []},
@@ -270,6 +280,30 @@ def _slot(
         }
     )
     return result
+
+
+def _campaign_check(story: dict[str, object]) -> dict[str, object]:
+    problems = list(cast(list[str], story["campaign_problems"]))
+    if int(str(story["map_id"]), 16) >= 0x1F8:
+        problems.insert(
+            0,
+            "This save was made inside a DS-only area (Arena of the Ages, Lost "
+            "Sanctum or Dimensional Vortex). Leave the area, save on the world "
+            "map or at another save point, and convert that save.",
+        )
+    detail = "\n".join(problems)
+    count = damaged_bag_count(detail)
+    if count:
+        return {
+            "ok": False,
+            "kind": "damaged_bag",
+            "count": count,
+            "problems": [damaged_bag_message(count)],
+            "detail": detail,
+        }
+    if problems and "DS-only area" in problems[0]:
+        return {"ok": False, "kind": "ds_only_area", "problems": problems, "detail": detail}
+    return {"ok": not problems, "problems": problems}
 
 
 def inspect(
@@ -338,6 +372,8 @@ _plain_loss = plain_loss
 
 
 def _plain_warning(warning: str) -> str:
+    if "technique data is unusual in this save" in warning:
+        return warning
     if "SNES name encoding defaults to USA" in warning:
         return "Choose the SNES game's version. USA is assumed until you choose."
     for prefix, text in (
@@ -357,13 +393,21 @@ def _plain_warning(warning: str) -> str:
         ("Experimental Silver Points transfer:", "Only tested early fair saves transfer points."),
         ("Fair history bytes", "The destination keeps its fair history and trial choices."),
         (
+            "active party membership differs",
+            "The destination keeps its party members with its story.",
+        ),
+        (
+            "Tech state retained because",
+            "The destination keeps technique values to match its story.",
+        ),
+        (
             "New Game+ unlock skipped:",
             "The source shows no completed game; converted without the unlock.",
         ),
     ):
         if warning.startswith(prefix):
             return text
-    return "The converter noted something unusual."
+    return warning
 
 
 _HISTORY_LABELS = {
@@ -436,6 +480,128 @@ def _title_unlock_summary(report: dict[str, object], requested: bool) -> dict[st
     return {"requested": True, "applied": applied, "reason": reason, "detail": detail}
 
 
+def _loss_kind(field: str) -> str:
+    for key, kind in (
+        ("ds_history.arena", "arena"),
+        ("ds_history.ds_areas", "ds_areas"),
+        ("ds_history", "ds_records"),
+        ("ds_only", "ds_only_item"),
+        ("equipment", "equipment"),
+        ("blackbird_stash", "equipment"),
+        ("names", "name_kept"),
+        ("save_count", "save_count"),
+        ("timer", "play_time"),
+        ("bag_order", "bag_order"),
+        ("snes_", "bag_order"),
+        ("party", "party_kept"),
+        ("story", "story_kept"),
+    ):
+        if key in field:
+            return kind
+    return "other"
+
+
+def _loss_entry(loss: dict[str, object]) -> dict[str, object]:
+    field, reason = str(loss["field"]), str(loss["reason"])
+    result: dict[str, object] = {
+        "kind": _loss_kind(field),
+        "field": field,
+        "what": plain_loss(field),
+        "detail": reason,
+    }
+    if "ds_history" in field:
+        result["what"] = reason
+    match = (
+        re.search(r"\[0x([0-9A-Fa-f]+)\]", field)
+        if field.startswith("canonical.inventory.")
+        else None
+    )
+    value = loss.get("source_value")
+    item = int(match[1], 16) if match else value if result["kind"] == "equipment" else None
+    if isinstance(item, int):
+        names = cast(
+            dict[str, str],
+            json.loads(
+                files("saveconv.data").joinpath("item_names.json").read_text(encoding="utf-8")
+            ),
+        )
+        count = value if isinstance(value, int) and result["kind"] != "equipment" else 1
+        if isinstance(value, dict):
+            count = cast(dict[str, object], value).get("count", 1)
+        result["items"] = [
+            {"id": item, "name": names.get(f"0x{item:04X}", "Unknown item"), "count": count}
+        ]
+    return result
+
+
+def kept_loss(loss: dict[str, object]) -> bool:
+    return any(
+        text in str(loss["reason"])
+        for text in (
+            "retained because",
+            "preserved DS template story",
+            "party membership",
+        )
+    ) or _loss_kind(str(loss["field"])) in {"party_kept", "story_kept"}
+
+
+def kept_description(field: str) -> str:
+    if "party" in field:
+        return plain_loss(field)
+    if "key_item" in field:
+        return "The destination keeps its key items with its story."
+    return "The destination keeps these technique values to match its story."
+
+
+def _report_notes(report: dict[str, object]) -> list[str]:
+    notes = list(cast(list[str], report["warnings"]))
+    notes.extend(
+        str(issue["message"])
+        for issue in cast(list[dict[str, object]], report.get("issues", []))
+        if issue["severity"] == "warning" and issue.get("classification") != "lossy"
+    )
+    return list(dict.fromkeys(notes))
+
+
+def _kept_features(report: dict[str, object]) -> list[dict[str, object]]:
+    entries: list[dict[str, object]] = []
+    for feature in cast(list[dict[str, object]], report.get("preserved_target_features", [])):
+        field = str(feature["field"])
+        if field.startswith("canonical.options"):
+            what = "The destination keeps its button layout and platform-only settings."
+        elif field == "canonical.ds_history":
+            what = str(feature["reason"])
+        elif field == "canonical.inventory.ds_only":
+            what = (
+                "The destination's DS-only bag items stay. DS-only equipment displaced "
+                "by the incoming equipment moves to the bag."
+            )
+        else:
+            continue
+        entry = {
+            "kind": _loss_kind(field),
+            "field": field,
+            "what": what,
+            "detail": feature["reason"],
+        }
+        if entry not in entries:
+            entries.append(entry)
+    return entries
+
+
+def _derived_notes(report: dict[str, object]) -> list[dict[str, str]]:
+    return [
+        {
+            "kind": "ds_gates",
+            "text": "DS bonus areas open as the shared story reaches "
+            "the Black Omen. The destination keeps its bonus-area quest and chest progress.",
+            "detail": str(entry["reason"]),
+        }
+        for entry in cast(list[dict[str, object]], report.get("assumptions", []))
+        if str(entry["reason"]).startswith("DS unlock rule:")
+    ]
+
+
 def _summary(
     report: dict[str, object],
     unlock: bool,
@@ -445,7 +611,7 @@ def _summary(
     sidecar = cast(dict[str, object], report["sidecar"])
     used = cast(dict[str, object] | None, sidecar["input"])
     losses = cast(list[dict[str, object]], report["losses"])
-    warnings = cast(list[str], report["warnings"])
+    warnings = _report_notes(report)
     # The title unlock is reported through newGamePlus, not as moved playthrough state.
     transferred = [g for g in cast(list[str], outcome["transferred"]) if g != "title_unlock"]
     meta = cast(dict[str, str], report["meta"])
@@ -459,9 +625,19 @@ def _summary(
         "keptDestinationStory": meta["target_profile"].endswith(".default"),
         "restorationNote": "No restoration file was used." if used is None else None,
         "transferred": transferred,
-        "losses": [
-            {"what": plain_loss(str(loss["field"])), "detail": loss["reason"]} for loss in losses
+        "losses": [_loss_entry(loss) for loss in losses if not kept_loss(loss)],
+        "kept": [
+            *_kept_features(report),
+            *[
+                {
+                    **_loss_entry(loss),
+                    "what": kept_description(str(loss["field"])),
+                }
+                for loss in losses
+                if kept_loss(loss)
+            ],
         ],
+        "notes": _derived_notes(report),
         "warnings": [
             {
                 "text": _plain_warning(warning),
@@ -568,8 +744,14 @@ def _arguments(
 
 
 def _refusal(detail: str) -> str | None:
+    area = area_refusal(detail)
+    if area:
+        return area
+    count = damaged_bag_count(detail)
+    if count:
+        return damaged_bag_message(count)
     if "sidecar" in detail or "restoration file" in detail.lower():
-        return "The restoration file could not be used: " + detail.removeprefix("error: ")
+        return "The restoration file could not be used. " + restoration_reason(detail)
     if "tech" in detail.lower() and ("inconsistent" in detail or "invalid" in detail):
         return "The technique data is inconsistent. Save again in the source game and retry."
     for key, message in (
@@ -685,6 +867,20 @@ def _failure(
     }
 
 
+def _kana_required(source: SelectedFile, destination: SelectedFile, direction: str) -> bool:
+    if direction != "snes-to-ds":
+        return False
+    raw, _, _ = _load(bytes(destination["bytes"]), destination["filename"])
+    data = ds.DsSaveAdapter().parse(raw).slots[destination["slot"] - 1].data
+    names = snes.decode_slot_names(
+        snes.SnesSaveAdapter().parse(bytes(source["bytes"])).slots[source["slot"] - 1].data,
+        version=cast(snes.SnesVersion, source.get("version", "usa")),
+    )
+    return int.from_bytes(data[0x2208:0x220C], "little") != 0 and any(
+        "\u3040" <= char <= "\u30ff" for name in names for char in name
+    )
+
+
 def convert(
     source: SelectedFile,
     destination: SelectedFile,
@@ -719,8 +915,8 @@ def convert(
             report = cast(dict[str, object], json.loads(report_path.read_bytes()))
             restoration = output.with_name(output.name + ".saveconv.sidecar.json")
             summary = _summary(report, unlockNewGamePlus, version_warnings)
-            summary["newGamePlusNotCarried"] = (
-                None
+            summary["newGamePlusNotCarried"] = bool(
+                False
                 if unlockNewGamePlus
                 else completion_hint(
                     Path(args[2]),
@@ -729,6 +925,13 @@ def convert(
                     (source if direction == "snes-to-ds" else destination).get("version", "usa"),
                 )
             )
+            summary["newGamePlusNotCarriedText"] = (
+                "New Game + stays off on the new copy's title screen. Select the New Game + "
+                "unlock option to carry the completed game's unlock."
+                if summary["newGamePlusNotCarried"]
+                else None
+            )
+            summary["dsVersionRequiredForKana"] = _kana_required(source, destination, direction)
             return {
                 "ok": True,
                 "direction": direction,
@@ -747,4 +950,21 @@ def convert(
             "versionSignals": [exc.signal],
         }
     except (SaveconvError, OSError) as exc:
-        return _failure(str(exc), list(version_warnings.values()))
+        failure = _failure(str(exc), list(version_warnings.values()))
+        detail = str(exc)
+        if sidecar is not None and ("sidecar" in detail or "restoration file" in detail.lower()):
+            failure.update(
+                kind="restoration_file",
+                filename=_name(sidecar["filename"]),
+                reason=restoration_reason(detail),
+                detail=(
+                    detail.split("cannot be used:")[-1].split("; choose --sidecar-in")[0].strip()
+                ),
+                error=f"The restoration file '{_name(sidecar['filename'])}' could not "
+                f"be used. {restoration_reason(detail)}",
+            )
+        elif area_refusal(detail):
+            failure["kind"] = "ds_only_area"
+        elif count := damaged_bag_count(detail):
+            failure.update(kind="damaged_bag", count=count)
+        return failure

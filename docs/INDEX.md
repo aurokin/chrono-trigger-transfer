@@ -168,3 +168,5 @@ they cannot be mistaken for live results.
 - [M42 small fixes and corpus census](implementation/m42-small-validation.md): late movies, campaign diagnostics, DS reload padding and full bound returns.
 
 - [M43 owner DS to SNES gameplay continuation](implementation/m43-owner2-validation.md): Cathedral through prison `2D`, all seven trial votes, classified residuals and checkpoint returns.
+
+- [M44 CLI and browser engine signals](implementation/m44-validation.md): engine round 5, structured refusals, losses, kept state and designer wiring.

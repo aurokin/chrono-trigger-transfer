@@ -66,6 +66,26 @@ def test_refusal_inside_a_ds_only_area_is_only_the_player_instruction() -> None:
 
     assert explained.startswith("This save was made inside a DS-only area")
     assert explained.endswith("and convert that save.")
-    assert cli_player.explain_failure(
-        "cannot apply conversion plan with error-level issues: canonical.x.y: plain cause"
-    ) == "plain cause"
+    assert (
+        cli_player.explain_failure(
+            "cannot apply conversion plan with error-level issues: canonical.x.y: plain cause"
+        )
+        == "plain cause"
+    )
+
+
+def test_deliberately_kept_techniques_and_keys_are_not_cli_losses() -> None:
+    report = _report(
+        [
+            ("canonical.techs.counts", "Tech state retained because magic access differs"),
+            (
+                "canonical.inventory.key_item[0x5001]",
+                "key items follow preserved DS template story state",
+            ),
+            ("canonical.party.active", "party membership retained"),
+        ],
+        "ds-raw",
+        "chrono_trigger.ds.default",
+    )
+    lines = cli_player._loss_lines(report)  # pyright: ignore[reportPrivateUsage]
+    assert len(lines) == 3 and all(line.startswith("Kept:") for line in lines)

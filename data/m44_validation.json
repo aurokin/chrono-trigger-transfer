@@ -553,5 +553,161 @@
       "pytest with private data",
       "pytest without private data"
     ]
+  },
+  "engine_round_5": {
+    "agent": "ENGINE5",
+    "date": "2026-11-15",
+    "scope": "Browser/CLI presentation only; conversion writes and frozen cases unchanged",
+    "evidence_root": "local-data/runtime-probe/audit-20261115/engine5",
+    "reproductions": [
+      "sanctum-village-saved.sav slot 1",
+      "chrono-trigger.18394.raw.sav slot 1",
+      "frog-ds/native-at-point.sav slot 1",
+      "chrono-trigger.22851.raw.sav slot 1",
+      "owner SNES/DS keep destination story",
+      "wrong restoration upload",
+      "completed EU DS to locked SNES",
+      "Japanese SFC kana and Latin/digit source controls"
+    ],
+    "payload_examples": {
+      "area": {
+        "kind": "ds_only_area",
+        "error": "This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum or Dimensional Vortex). Leave the area, save on the world map or at another save point, and convert that save."
+      },
+      "damaged_bag": {
+        "kind": "damaged_bag",
+        "error": "The item bag in this save is damaged: 173 entries have a missing item or a quantity outside 1-99. The game itself does not produce this.",
+        "count": 173
+      },
+      "restoration": {
+        "kind": "restoration_file",
+        "error": "The restoration file 'my-return.json' could not be used. It is not a readable restoration file from this converter.",
+        "filename": "my-return.json",
+        "reason": "It is not a readable restoration file from this converter.",
+        "detail": "sidecar schema must be 'saveconv.restoration-sidecar'"
+      },
+      "tech_warning": [
+        {
+          "text": "Frog's technique data is unusual in this save; it is carried as it is",
+          "detail": "Frog's technique data is unusual in this save; it is carried as it is"
+        }
+      ],
+      "item_loss": {
+        "kind": "equipment",
+        "field": "canonical.characters.Crono.equipment.helmet",
+        "what": "Some equipment cannot be used on the destination platform.",
+        "detail": "Master's Crown (0x201B): DS-only gear unequipped on SNES; kept in the restoration sidecar",
+        "items": [
+          {
+            "id": 8219,
+            "name": "Master's Crown",
+            "count": 1
+          }
+        ]
+      },
+      "kana_required": true,
+      "latin_requires_kana": false,
+      "new_game_plus_not_carried": true,
+      "kept_tech_warning": [
+        {
+          "text": "The destination keeps its party members with its story.",
+          "detail": "active party membership differs or contains duplicates; preserve target because reserve roster and joined flags are not owned"
+        },
+        {
+          "text": "The destination keeps technique values to match its story.",
+          "detail": "Tech state retained because magic access differs from the target's story"
+        }
+      ],
+      "restoration_binding_controls": {
+        "wrongDirection": {
+          "ok": false,
+          "error": "The restoration file 'Chrono Trigger (USA) (En,Fr)-continued.sav.saveconv.sidecar.json' could not be used. It belongs to the other conversion direction.",
+          "detail": "sidecar describes a ds-raw export, not a snes-raw source",
+          "versionSignals": [],
+          "kind": "restoration_file",
+          "filename": "Chrono Trigger (USA) (En,Fr)-continued.sav.saveconv.sidecar.json",
+          "reason": "It belongs to the other conversion direction."
+        },
+        "wrongSlot": {
+          "ok": false,
+          "error": "The restoration file 'other-slot.json' could not be used. It belongs to a different save or slot.",
+          "detail": "sidecar describes exported slot 2, not source slot 1",
+          "versionSignals": [],
+          "kind": "restoration_file",
+          "filename": "other-slot.json",
+          "reason": "It belongs to a different save or slot."
+        }
+      }
+    },
+    "browser": {
+      "base": "http://127.0.0.1:8785",
+      "engine_probe": "tools/engine-probe.mjs",
+      "e2e": "tools/e2e.mjs (lead original retained; design8 adaptation copied)",
+      "byte_parity": {
+        "a": true,
+        "b": true,
+        "forward": true,
+        "reverse": true,
+        "ask": true,
+        "ngplus": true
+      },
+      "console_errors": [],
+      "non_get_requests": [],
+      "wheel_sha256": "4ae37418a8a2cfa71881c792b18424fdbbd5c5d8008bc2c76f09700c0eeb6265"
+    },
+    "release_check": {
+      "passed": true,
+      "complete": true,
+      "totals": {
+        "manifests": {
+          "pass": 58,
+          "fail": 0,
+          "unavailable": 0
+        },
+        "cases": {
+          "pass": 1040,
+          "fail": 0,
+          "unavailable": 0
+        }
+      }
+    },
+    "frozen_cases_changed": [],
+    "designer_handoff": "docs/implementation/m44-validation.md#engine-round-5--november-15-audit",
+    "limitations": [
+      "No new gameplay or emulator load/save/reload.",
+      "Chromium headless only; no Firefox, Safari, physical devices or spoken screen readers.",
+      "New payload fields require designer wiring; design files were not changed."
+    ],
+    "cli_probes": {
+      "record": "cli-probes.json",
+      "area": 2,
+      "damaged_bag": 2,
+      "technique_warning": 0,
+      "keep_story": 0,
+      "wrong_restoration": 2
+    },
+    "branch": "t3/runtime-probe-audit-1",
+    "t0": {
+      "status": "passed",
+      "exit_code": 0,
+      "log": "/tmp/engine5-t0-final.txt",
+      "private": {
+        "passed": 4846,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "without_private": {
+        "passed": 3451,
+        "skipped": 1400,
+        "coverage_percent": 100
+      },
+      "checks": [
+        "ruff",
+        "basedpyright",
+        "xenon",
+        "pytest with private data",
+        "pytest without private data"
+      ]
+    }
   }
 }

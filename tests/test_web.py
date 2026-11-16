@@ -415,9 +415,11 @@ def test_loss_summary_keeps_technical_detail_separate(field: str, message: str) 
         },
         False,
     )
-    assert summary["losses"] == [{"what": message, "detail": "technical cause"}]
+    loss = cast(list[dict[str, object]], summary["losses"])[0]
+    assert loss["what"] == message and loss["detail"] == "technical cause"
+    assert loss["field"] == field and loss["kind"]
     assert summary["warnings"] == [
-        {"text": "The converter noted something unusual.", "detail": "technical caution"}
+        {"text": "technical caution", "detail": "technical caution"}
     ]
     assert summary["sidecarHolds"] == []
     assert summary["sidecarUsed"] == {"status": "ignored", "reason": "different slot"}
@@ -567,6 +569,8 @@ def test_capture_descriptions(field: str, expected: str) -> None:
         "Experimental household transfer details",
         "Experimental Silver Points transfer: details",
         "Fair history bytes details",
+        "active party membership differs or contains duplicates",
+        "Tech state retained because magic access differs",
         "New Game+ unlock skipped: the source shows no completed game",
     ],
 )

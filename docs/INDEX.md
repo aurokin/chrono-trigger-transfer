@@ -153,4 +153,4 @@ they cannot be mistaken for live results.
 
 - [Release checklist](implementation/release-checklist.md).
 
-- [M43 owner DS to SNES gameplay continuation](implementation/m43-owner2-validation.md): incomplete Cathedral play, menu observations and checkpoint returns.
+- [M43 owner DS to SNES gameplay continuation](implementation/m43-owner2-validation.md): Cathedral through prison `2D`, all seven trial votes, classified residuals and checkpoint returns.

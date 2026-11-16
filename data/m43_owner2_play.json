@@ -1,5 +1,5 @@
 {
-  "status": "incomplete",
+  "status": "complete: primary reached2D with three story-change checkpoints and classified residuals; secondary optional continuation not played",
   "question": "M43 OWNER-2",
   "branch": "t3/play-converted-game",
   "base_commit": "c1f5a18",
@@ -807,13 +807,13 @@
             "offset": 4,
             "native": 0,
             "played": 24,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: owner already opened Truce Canyon chests 27 (map070 tile6,5) and28 (tile17,15); admission-table chest bits08/10"
           },
           {
             "offset": 82,
             "native": 5,
             "played": 15,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: owner fair Silver Points15 versus independent native5; admission table0x052"
           },
           {
             "offset": 84,
@@ -831,13 +831,13 @@
             "offset": 169,
             "native": 0,
             "played": 32,
-            "classification": "UNEXPLAINED"
+            "classification": "finding: inherited owner DS event0x0A9 bit20 has no decoded meaning in the admission table; unchanged before relay, no converter fault established"
           },
           {
             "offset": 324,
             "native": 0,
             "played": 40,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: Truce Inn NPC conversations, flags08/20; admitted history table0x144"
           },
           {
             "offset": 358,
@@ -867,7 +867,7 @@
             "offset": 463,
             "native": 0,
             "played": 128,
-            "classification": "UNEXPLAINED"
+            "classification": "known encoding difference: save-point scene flag80 for Cathedral HQ field save versus00 on native world save; campaign field-save contract"
           }
         ],
         "player_differences": [
@@ -875,139 +875,139 @@
             "field": ".characters.Crono.current_hp",
             "before": 41,
             "after": 96,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Crono.current_mp",
             "before": 8,
             "after": 12,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Crono.exp",
             "before": 70,
             "after": 83,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Crono.next_level_exp",
             "before": 60,
             "after": 47,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Crono.next_tech_tp",
             "before": 77,
             "after": 71,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Crono.total_tp",
             "before": 16,
             "after": 22,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Lucca.current_hp",
             "before": 49,
             "after": 88,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Lucca.current_mp",
             "before": 14,
             "after": 16,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Marle.base_max_hp",
             "before": 76,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.current_hp",
             "before": 28,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.current_mp",
             "before": 12,
             "after": 16,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.exp",
             "before": 53,
             "after": 63,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.level",
             "before": 2,
             "after": 3,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.max_hp",
             "before": 76,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.max_mp",
             "before": 14,
             "after": 16,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.next_level_exp",
             "before": 10,
             "after": 70,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.base_magdef",
             "before": 9,
             "after": 11,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.base_magic",
             "before": 8,
             "after": 9,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.base_stamina",
             "before": 6,
             "after": 7,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_defense",
             "before": 14,
             "after": 15,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_magdef",
             "before": 9,
             "after": 11,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_magic",
             "before": 8,
             "after": 9,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_stamina",
             "before": 6,
             "after": 7,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".inventory.native_items",
@@ -1047,31 +1047,31 @@
                 "count": 1
               }
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different source stock, primary purchase67Tonics and Iron Blade plus battle drops; secondary no shop purchase; native different purchases/use"
           },
           {
             "field": ".names.characters.Crono",
             "before": "",
             "after": "MEOW",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".names.characters.Frog",
             "before": "Frog",
             "after": "FALK",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".names.characters.Lucca",
             "before": "   ca",
             "after": "MIX",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".names.characters.Marle",
             "before": "Marle",
             "after": "DENO",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".party.active",
@@ -1085,49 +1085,49 @@
               "Frog",
               "Lucca"
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS active order Crono/Frog/Lucca inherited versus native Crono/Lucca/Frog"
           },
           {
             "field": ".progress.position.x",
             "before": 25,
             "after": 17,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: HQ save point instead of native post-organ world location"
           },
           {
             "field": ".progress.position.y",
             "before": 35,
             "after": 41,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: HQ save point instead of native post-organ world location"
           },
           {
             "field": ".progress.timer.seconds",
             "before": 2789,
             "after": 3709,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: independent source elapsed time/save history plus recorded play and checkpoints"
           },
           {
             "field": ".progress.world.map_id",
             "before": 497,
             "after": 131,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: HQ save point instead of native post-organ world location"
           },
           {
             "field": ".resources.gold",
             "before": 350,
             "after": 5,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner starts1035; primary inn10+IronBlade350+67Tonics670, later battle rewards; secondary inn10 and battle rewards"
           },
           {
             "field": ".resources.save_count",
             "before": 8,
             "after": 5,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: independent source elapsed time/save history plus recorded play and checkpoints"
           },
           {
             "field": ".resources.silver_points",
             "before": 5,
             "after": 15,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inherited owner fair total15 versus native5"
           }
         ]
       },
@@ -1158,7 +1158,7 @@
         true
       ],
       "save_count": 5,
-      "reload_classification": "known field tertiary entrance tuple vs save-point tuple; exact offsets retained"
+      "reload_classification": "known encoding: native field save-point reload refreshes tertiary entrance tuple; inspect exact offsets retained"
     },
     {
       "variant": "owner",
@@ -1184,13 +1184,13 @@
             "offset": 4,
             "native": 0,
             "played": 24,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: owner already opened Truce Canyon chests 27 (map070 tile6,5) and28 (tile17,15); admission-table chest bits08/10"
           },
           {
             "offset": 82,
             "native": 5,
             "played": 15,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: owner fair Silver Points15 versus independent native5; admission table0x052"
           },
           {
             "offset": 84,
@@ -1208,13 +1208,13 @@
             "offset": 169,
             "native": 0,
             "played": 32,
-            "classification": "UNEXPLAINED"
+            "classification": "finding: inherited owner DS event0x0A9 bit20 has no decoded meaning in the admission table; unchanged before relay, no converter fault established"
           },
           {
             "offset": 254,
             "native": 0,
             "played": 8,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: Cathedral encounter progression, absent at native post-organ before dungeon; matched earlier native post_organ->pre_yakra interval sets08"
           },
           {
             "offset": 255,
@@ -1226,7 +1226,7 @@
             "offset": 324,
             "native": 0,
             "played": 40,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: Truce Inn NPC conversations, flags08/20; admitted history table0x144"
           },
           {
             "offset": 358,
@@ -1256,7 +1256,7 @@
             "offset": 463,
             "native": 0,
             "played": 128,
-            "classification": "UNEXPLAINED"
+            "classification": "known encoding difference: save-point scene flag80 for Cathedral HQ field save versus00 on native world save; campaign field-save contract"
           }
         ],
         "player_differences": [
@@ -1264,193 +1264,193 @@
             "field": ".characters.Crono.current_hp",
             "before": 41,
             "after": 76,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Crono.current_mp",
             "before": 8,
             "after": 10,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Crono.exp",
             "before": 70,
             "after": 109,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Crono.next_level_exp",
             "before": 60,
             "after": 21,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Crono.next_tech_tp",
             "before": 77,
             "after": 68,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Crono.total_tp",
             "before": 16,
             "after": 25,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Frog.current_hp",
             "before": 128,
             "after": 114,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Frog.exp",
             "before": 240,
             "after": 266,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Frog.next_level_exp",
             "before": 160,
             "after": 134,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Frog.next_tech_tp",
             "before": 15,
             "after": 12,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Frog.total_tp",
             "before": 12,
             "after": 15,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Lucca.current_hp",
             "before": 49,
             "after": 79,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Lucca.current_mp",
             "before": 14,
             "after": 16,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Lucca.exp",
             "before": 61,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Lucca.next_level_exp",
             "before": 69,
             "after": 43,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Lucca.next_tech_tp",
             "before": 3,
             "after": 57,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Lucca.total_tp",
             "before": 7,
             "after": 10,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Marle.base_max_hp",
             "before": 76,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.current_hp",
             "before": 28,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.current_mp",
             "before": 12,
             "after": 16,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.exp",
             "before": 53,
             "after": 82,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.level",
             "before": 2,
             "after": 3,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.max_hp",
             "before": 76,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.max_mp",
             "before": 14,
             "after": 16,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.next_level_exp",
             "before": 10,
             "after": 51,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.base_magdef",
             "before": 9,
             "after": 11,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.base_magic",
             "before": 8,
             "after": 9,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.base_stamina",
             "before": 6,
             "after": 7,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_defense",
             "before": 14,
             "after": 15,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_magdef",
             "before": 9,
             "after": 11,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_magic",
             "before": 8,
             "after": 9,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_stamina",
             "before": 6,
             "after": 7,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".inventory.native_items",
@@ -1490,31 +1490,31 @@
                 "count": 1
               }
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different source stock, primary purchase67Tonics and Iron Blade plus battle drops; secondary no shop purchase; native different purchases/use"
           },
           {
             "field": ".names.characters.Crono",
             "before": "",
             "after": "MEOW",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".names.characters.Frog",
             "before": "Frog",
             "after": "FALK",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".names.characters.Lucca",
             "before": "   ca",
             "after": "MIX",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".names.characters.Marle",
             "before": "Marle",
             "after": "DENO",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".party.active",
@@ -1528,49 +1528,49 @@
               "Frog",
               "Lucca"
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS active order Crono/Frog/Lucca inherited versus native Crono/Lucca/Frog"
           },
           {
             "field": ".progress.position.x",
             "before": 25,
             "after": 17,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: HQ save point instead of native post-organ world location"
           },
           {
             "field": ".progress.position.y",
             "before": 35,
             "after": 41,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: HQ save point instead of native post-organ world location"
           },
           {
             "field": ".progress.timer.seconds",
             "before": 2789,
             "after": 3937,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: independent source elapsed time/save history plus recorded play and checkpoints"
           },
           {
             "field": ".progress.world.map_id",
             "before": 497,
             "after": 131,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: HQ save point instead of native post-organ world location"
           },
           {
             "field": ".resources.gold",
             "before": 350,
             "after": 200,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner starts1035; primary inn10+IronBlade350+67Tonics670, later battle rewards; secondary inn10 and battle rewards"
           },
           {
             "field": ".resources.save_count",
             "before": 8,
             "after": 6,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: independent source elapsed time/save history plus recorded play and checkpoints"
           },
           {
             "field": ".resources.silver_points",
             "before": 5,
             "after": 15,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inherited owner fair total15 versus native5"
           },
           {
             "field": ".techs.counts",
@@ -1592,7 +1592,7 @@
               0,
               3
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: Lucca learned Flame Toss after dungeon TP and Fire Whirl unlocked alongside Crono Cyclone"
           },
           {
             "field": ".techs.dual_masks",
@@ -1630,7 +1630,7 @@
               0,
               0
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: Lucca learned Flame Toss after dungeon TP and Fire Whirl unlocked alongside Crono Cyclone"
           },
           {
             "field": ".techs.single_masks",
@@ -1652,7 +1652,7 @@
               0,
               224
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: Lucca learned Flame Toss after dungeon TP and Fire Whirl unlocked alongside Crono Cyclone"
           }
         ]
       },
@@ -1688,13 +1688,13 @@
             "offset": 4,
             "native": 0,
             "played": 24,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: owner already opened Truce Canyon chests 27 (map070 tile6,5) and28 (tile17,15); admission-table chest bits08/10"
           },
           {
             "offset": 82,
             "native": 5,
             "played": 15,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: owner fair Silver Points15 versus independent native5; admission table0x052"
           },
           {
             "offset": 84,
@@ -1712,13 +1712,13 @@
             "offset": 169,
             "native": 0,
             "played": 32,
-            "classification": "UNEXPLAINED"
+            "classification": "finding: inherited owner DS event0x0A9 bit20 has no decoded meaning in the admission table; unchanged before relay, no converter fault established"
           },
           {
             "offset": 254,
             "native": 0,
             "played": 8,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: Cathedral encounter progression, absent at native post-organ before dungeon; matched earlier native post_organ->pre_yakra interval sets08"
           },
           {
             "offset": 255,
@@ -1730,7 +1730,7 @@
             "offset": 324,
             "native": 0,
             "played": 40,
-            "classification": "UNEXPLAINED"
+            "classification": "player variance: Truce Inn NPC conversations, flags08/20; admitted history table0x144"
           },
           {
             "offset": 358,
@@ -1760,7 +1760,7 @@
             "offset": 463,
             "native": 0,
             "played": 128,
-            "classification": "UNEXPLAINED"
+            "classification": "known encoding difference: save-point scene flag80 for Cathedral HQ field save versus00 on native world save; campaign field-save contract"
           }
         ],
         "player_differences": [
@@ -1768,205 +1768,205 @@
             "field": ".characters.Crono.current_hp",
             "before": 41,
             "after": 66,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Crono.current_mp",
             "before": 8,
             "after": 12,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Crono.equipment.weapon",
             "before": 2,
             "after": 1,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: secondary retained owner Wood Sword1; native reference purchased/equipped Iron Blade2; primary Iron Blade is shown in relay screenshot0020"
           },
           {
             "field": ".characters.Crono.exp",
             "before": 70,
             "after": 126,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Crono.next_level_exp",
             "before": 60,
             "after": 4,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Crono.next_tech_tp",
             "before": 77,
             "after": 66,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Crono.stats.current_attack",
             "before": 13,
             "after": 11,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: secondary retained owner Wood Sword1; native reference purchased/equipped Iron Blade2; primary Iron Blade is shown in relay screenshot0020"
           },
           {
             "field": ".characters.Crono.total_tp",
             "before": 16,
             "after": 27,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Frog.current_hp",
             "before": 128,
             "after": 116,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Frog.exp",
             "before": 240,
             "after": 283,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Frog.next_level_exp",
             "before": 160,
             "after": 117,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Frog.next_tech_tp",
             "before": 15,
             "after": 10,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Frog.total_tp",
             "before": 12,
             "after": 17,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Lucca.current_hp",
             "before": 49,
             "after": 79,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Lucca.current_mp",
             "before": 14,
             "after": 16,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inn refill, dungeon damage, Cyclone MP and battle rewards; different battle route from native post-organ"
           },
           {
             "field": ".characters.Lucca.exp",
             "before": 61,
             "after": 104,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Lucca.next_level_exp",
             "before": 69,
             "after": 26,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Lucca.next_tech_tp",
             "before": 3,
             "after": 55,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Lucca.total_tp",
             "before": 7,
             "after": 12,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different battle history: inherited owner EXP/TP plus Cathedral victories; native reference precedes HQ battles"
           },
           {
             "field": ".characters.Marle.base_max_hp",
             "before": 76,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.current_hp",
             "before": 28,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.current_mp",
             "before": 12,
             "after": 16,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.exp",
             "before": 53,
             "after": 94,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.level",
             "before": 2,
             "after": 3,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.max_hp",
             "before": 76,
             "after": 87,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.max_mp",
             "before": 14,
             "after": 16,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.next_level_exp",
             "before": 10,
             "after": 39,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.base_magdef",
             "before": 9,
             "after": 11,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.base_magic",
             "before": 8,
             "after": 9,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.base_stamina",
             "before": 6,
             "after": 7,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_defense",
             "before": 14,
             "after": 15,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_magdef",
             "before": 9,
             "after": 11,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_magic",
             "before": 8,
             "after": 9,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".characters.Marle.stats.current_stamina",
             "before": 6,
             "after": 7,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS Marle level3 versus native level2, inherited EXP/level growth and HP/MP; subsequent reserve battle EXP"
           },
           {
             "field": ".inventory.native_items",
@@ -2002,31 +2002,31 @@
                 "count": 1
               }
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: different source stock, primary purchase67Tonics and Iron Blade plus battle drops; secondary no shop purchase; native different purchases/use"
           },
           {
             "field": ".names.characters.Crono",
             "before": "",
             "after": "MEOW",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".names.characters.Frog",
             "before": "Frog",
             "after": "FALK",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".names.characters.Lucca",
             "before": "   ca",
             "after": "MIX",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".names.characters.Marle",
             "before": "Marle",
             "after": "DENO",
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS custom character names inherited; native reference independent naming"
           },
           {
             "field": ".party.active",
@@ -2040,49 +2040,49 @@
               "Frog",
               "Lucca"
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner DS active order Crono/Frog/Lucca inherited versus native Crono/Lucca/Frog"
           },
           {
             "field": ".progress.position.x",
             "before": 25,
             "after": 17,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: HQ save point instead of native post-organ world location"
           },
           {
             "field": ".progress.position.y",
             "before": 35,
             "after": 41,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: HQ save point instead of native post-organ world location"
           },
           {
             "field": ".progress.timer.seconds",
             "before": 2789,
             "after": 3905,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: independent source elapsed time/save history plus recorded play and checkpoints"
           },
           {
             "field": ".progress.world.map_id",
             "before": 497,
             "after": 131,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: HQ save point instead of native post-organ world location"
           },
           {
             "field": ".resources.gold",
             "before": 350,
             "after": 1430,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: owner starts1035; primary inn10+IronBlade350+67Tonics670, later battle rewards; secondary inn10 and battle rewards"
           },
           {
             "field": ".resources.save_count",
             "before": 8,
             "after": 5,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: independent source elapsed time/save history plus recorded play and checkpoints"
           },
           {
             "field": ".resources.silver_points",
             "before": 5,
             "after": 15,
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: inherited owner fair total15 versus native5"
           },
           {
             "field": ".techs.counts",
@@ -2104,7 +2104,7 @@
               0,
               3
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: Lucca learned Flame Toss after dungeon TP and Fire Whirl unlocked alongside Crono Cyclone"
           },
           {
             "field": ".techs.dual_masks",
@@ -2142,7 +2142,7 @@
               0,
               0
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: Lucca learned Flame Toss after dungeon TP and Fire Whirl unlocked alongside Crono Cyclone"
           },
           {
             "field": ".techs.single_masks",
@@ -2164,7 +2164,7 @@
               0,
               224
             ],
-            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+            "classification": "player variance: Lucca learned Flame Toss after dungeon TP and Fire Whirl unlocked alongside Crono Cyclone"
           }
         ]
       },
@@ -2195,7 +2195,1885 @@
         true
       ],
       "save_count": 5,
-      "reload_classification": "known field tertiary entrance tuple vs save-point tuple; exact offsets retained"
+      "reload_classification": "known encoding: native field save-point reload refreshes tertiary entrance tuple; inspect exact offsets retained"
+    },
+    {
+      "variant": "owner",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1",
+      "label": "rescue-1c",
+      "frozen": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1/frozen/rescue-1c.srm",
+      "sha256": "0ebd6bf726ccc211fa094063d2b2116c98df85f44e42ece44f9b4112e04171ea",
+      "counter": "1C",
+      "reload": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload",
+      "reload_exit": 0,
+      "return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-return.sav",
+      "return_sha256": "a5a74049b7d62d843746d41311df8459ab7decbdee72cdada5d3c8b56d7e78dd",
+      "return_exit": 0,
+      "losses": [],
+      "previous_return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-reload-postbattle-return.sav",
+      "diff": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-return.diff.json",
+      "byte_diff_count": 119,
+      "sidecar_in": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/ds-to-snes-owner.srm.saveconv.sidecar.json",
+      "native_same_counter": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm",
+        "events": [
+          {
+            "offset": 4,
+            "native": 0,
+            "played": 24,
+            "classification": "player variance: owner Truce Canyon chests27/28"
+          },
+          {
+            "offset": 82,
+            "native": 5,
+            "played": 15,
+            "classification": "player variance: owner15SilverPoints vs native5"
+          },
+          {
+            "offset": 84,
+            "native": 13,
+            "played": 8,
+            "classification": "player variance: inherited owner fair cat/lunch flags"
+          },
+          {
+            "offset": 85,
+            "native": 132,
+            "played": 179,
+            "classification": "player variance: inherited owner fair collision/pendant/candy flags"
+          },
+          {
+            "offset": 161,
+            "native": 35,
+            "played": 3,
+            "classification": "player variance: checkpoint preceded Frog farewell; re-entry scene subsequently set03->23"
+          },
+          {
+            "offset": 169,
+            "native": 0,
+            "played": 32,
+            "classification": "finding: inherited ownerDS0xA9&20 remains undecoded; present in original source, no converter defect established"
+          },
+          {
+            "offset": 324,
+            "native": 0,
+            "played": 40,
+            "classification": "player variance: inherited owner TruceInn NPC flags08/20"
+          },
+          {
+            "offset": 358,
+            "native": 0,
+            "played": 117,
+            "classification": "player variance: TruceInn visit"
+          },
+          {
+            "offset": 360,
+            "native": 0,
+            "played": 39,
+            "classification": "player variance: TruceInn visit"
+          },
+          {
+            "offset": 362,
+            "native": 0,
+            "played": 12,
+            "classification": "player variance: TruceInn visit"
+          },
+          {
+            "offset": 364,
+            "native": 0,
+            "played": 1,
+            "classification": "player variance: TruceInn visit"
+          }
+        ],
+        "player_differences": [
+          {
+            "field": ".characters.Crono.base_max_hp",
+            "before": 135,
+            "after": 122,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.current_hp",
+            "before": 52,
+            "after": 30,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.current_mp",
+            "before": 0,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.exp",
+            "before": 441,
+            "after": 250,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.level",
+            "before": 6,
+            "after": 5,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.max_hp",
+            "before": 135,
+            "after": 122,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.max_mp",
+            "before": 18,
+            "after": 16,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.next_level_exp",
+            "before": 179,
+            "after": 150,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.next_tech_tp",
+            "before": 37,
+            "after": 54,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_magdef",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_magic",
+            "before": 7,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_power",
+            "before": 12,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_stamina",
+            "before": 16,
+            "after": 14,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_attack",
+            "before": 19,
+            "after": 17,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_defense",
+            "before": 24,
+            "after": 22,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_magdef",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_magic",
+            "before": 7,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_power",
+            "before": 12,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_stamina",
+            "before": 16,
+            "after": 14,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.total_tp",
+            "before": 56,
+            "after": 39,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.current_hp",
+            "before": 65,
+            "after": 113,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.current_mp",
+            "before": 3,
+            "after": 17,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.exp",
+            "before": 611,
+            "after": 407,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.next_level_exp",
+            "before": 9,
+            "after": 213,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.total_tp",
+            "before": 52,
+            "after": 29,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.base_max_hp",
+            "before": 127,
+            "after": 101,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.current_hp",
+            "before": 47,
+            "after": 1,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.current_mp",
+            "before": 16,
+            "after": 14,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.exp",
+            "before": 432,
+            "after": 178,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.level",
+            "before": 6,
+            "after": 4,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.max_hp",
+            "before": 127,
+            "after": 101,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.max_mp",
+            "before": 22,
+            "after": 18,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.next_level_exp",
+            "before": 188,
+            "after": 62,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.next_tech_tp",
+            "before": 20,
+            "after": 48,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_evade",
+            "before": 8,
+            "after": 7,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_hit",
+            "before": 10,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_magdef",
+            "before": 15,
+            "after": 12,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_magic",
+            "before": 13,
+            "after": 11,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_stamina",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_attack",
+            "before": 10,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_defense",
+            "before": 23,
+            "after": 21,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_evade",
+            "before": 8,
+            "after": 7,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_hit",
+            "before": 10,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_magdef",
+            "before": 15,
+            "after": 12,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_magic",
+            "before": 13,
+            "after": 11,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_stamina",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.total_tp",
+            "before": 47,
+            "after": 19,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.base_max_hp",
+            "before": 109,
+            "after": 98,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.current_hp",
+            "before": 28,
+            "after": 87,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.current_mp",
+            "before": 12,
+            "after": 16,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.exp",
+            "before": 327,
+            "after": 186,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.level",
+            "before": 5,
+            "after": 4,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.max_hp",
+            "before": 109,
+            "after": 98,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.max_mp",
+            "before": 20,
+            "after": 18,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.next_level_exp",
+            "before": 95,
+            "after": 73,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_hit",
+            "before": 9,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magdef",
+            "before": 14,
+            "after": 13,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magic",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_attack",
+            "before": 9,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_hit",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magdef",
+            "before": 14,
+            "after": 13,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magic",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".inventory.native_items",
+            "before": [
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 189,
+                "count": 1
+              },
+              {
+                "snes_id": 200,
+                "count": 1
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              },
+              {
+                "snes_id": 199,
+                "count": 3
+              }
+            ],
+            "after": [
+              {
+                "snes_id": 189,
+                "count": 50
+              },
+              {
+                "snes_id": 198,
+                "count": 1
+              },
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 151,
+                "count": 1
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              }
+            ],
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Crono",
+            "before": "",
+            "after": "MEOW",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Frog",
+            "before": "Frog",
+            "after": "FALK",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Lucca",
+            "before": "   ca",
+            "after": "MIX",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Marle",
+            "before": "Marle",
+            "after": "DENO",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".progress.timer.seconds",
+            "before": 4025,
+            "after": 4699,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".resources.gold",
+            "before": 3715,
+            "after": 1755,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".resources.save_count",
+            "before": 10,
+            "after": 7,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".resources.silver_points",
+            "before": 5,
+            "after": 15,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          }
+        ]
+      },
+      "reload_differences": [],
+      "reload_classification": "exact"
+    },
+    {
+      "variant": "owner",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload",
+      "label": "marle21",
+      "frozen": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload/frozen/marle21.srm",
+      "sha256": "f94c7d17a1579f6f6212e4c4ce1b3d07ffe44136d87e30e3fbe65bf0309d1873",
+      "counter": "21",
+      "reload": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-reload",
+      "reload_exit": 0,
+      "return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-return.sav",
+      "return_sha256": "c09d8cea30d63653f6cc356c0b20de5317e2e3f645c6e26bade503d00dd958bf",
+      "return_exit": 0,
+      "losses": [],
+      "previous_return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-return.sav",
+      "diff": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-return.diff.json",
+      "byte_diff_count": 14,
+      "sidecar_in": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/ds-to-snes-owner.srm.saveconv.sidecar.json",
+      "native_same_counter": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "events": [
+          {
+            "offset": 4,
+            "native": 0,
+            "played": 24,
+            "classification": "player variance: owner Truce Canyon chests27/28"
+          },
+          {
+            "offset": 82,
+            "native": 5,
+            "played": 15,
+            "classification": "player variance: owner15SilverPoints vs native5"
+          },
+          {
+            "offset": 84,
+            "native": 13,
+            "played": 8,
+            "classification": "player variance: inherited owner fair cat/lunch flags"
+          },
+          {
+            "offset": 85,
+            "native": 132,
+            "played": 179,
+            "classification": "player variance: inherited owner fair collision/pendant/candy flags"
+          },
+          {
+            "offset": 169,
+            "native": 0,
+            "played": 32,
+            "classification": "finding: inherited ownerDS0xA9&20 remains undecoded; present in original source, no converter defect established"
+          },
+          {
+            "offset": 324,
+            "native": 0,
+            "played": 40,
+            "classification": "player variance: inherited owner TruceInn NPC flags08/20"
+          },
+          {
+            "offset": 358,
+            "native": 0,
+            "played": 117,
+            "classification": "player variance: TruceInn visit"
+          },
+          {
+            "offset": 360,
+            "native": 0,
+            "played": 39,
+            "classification": "player variance: TruceInn visit"
+          },
+          {
+            "offset": 362,
+            "native": 0,
+            "played": 12,
+            "classification": "player variance: TruceInn visit"
+          },
+          {
+            "offset": 364,
+            "native": 0,
+            "played": 1,
+            "classification": "player variance: TruceInn visit"
+          }
+        ],
+        "player_differences": [
+          {
+            "field": ".characters.Crono.base_max_hp",
+            "before": 135,
+            "after": 122,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.current_hp",
+            "before": 52,
+            "after": 30,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.current_mp",
+            "before": 0,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.exp",
+            "before": 441,
+            "after": 250,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.level",
+            "before": 6,
+            "after": 5,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.max_hp",
+            "before": 135,
+            "after": 122,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.max_mp",
+            "before": 18,
+            "after": 16,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.next_level_exp",
+            "before": 179,
+            "after": 150,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.next_tech_tp",
+            "before": 37,
+            "after": 54,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_magdef",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_magic",
+            "before": 7,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_power",
+            "before": 12,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_stamina",
+            "before": 16,
+            "after": 14,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_attack",
+            "before": 19,
+            "after": 17,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_defense",
+            "before": 24,
+            "after": 22,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_magdef",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_magic",
+            "before": 7,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_power",
+            "before": 12,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_stamina",
+            "before": 16,
+            "after": 14,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.total_tp",
+            "before": 56,
+            "after": 39,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.current_hp",
+            "before": 65,
+            "after": 113,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.current_mp",
+            "before": 3,
+            "after": 17,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.exp",
+            "before": 611,
+            "after": 407,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.next_level_exp",
+            "before": 9,
+            "after": 213,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.total_tp",
+            "before": 52,
+            "after": 29,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.base_max_hp",
+            "before": 127,
+            "after": 101,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.current_hp",
+            "before": 47,
+            "after": 1,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.current_mp",
+            "before": 16,
+            "after": 14,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.exp",
+            "before": 432,
+            "after": 178,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.level",
+            "before": 6,
+            "after": 4,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.max_hp",
+            "before": 127,
+            "after": 101,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.max_mp",
+            "before": 22,
+            "after": 18,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.next_level_exp",
+            "before": 188,
+            "after": 62,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.next_tech_tp",
+            "before": 20,
+            "after": 48,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_evade",
+            "before": 8,
+            "after": 7,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_hit",
+            "before": 10,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_magdef",
+            "before": 15,
+            "after": 12,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_magic",
+            "before": 13,
+            "after": 11,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_stamina",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_attack",
+            "before": 10,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_defense",
+            "before": 23,
+            "after": 21,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_evade",
+            "before": 8,
+            "after": 7,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_hit",
+            "before": 10,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_magdef",
+            "before": 15,
+            "after": 12,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_magic",
+            "before": 13,
+            "after": 11,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_stamina",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.total_tp",
+            "before": 47,
+            "after": 19,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.base_max_hp",
+            "before": 109,
+            "after": 98,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.current_hp",
+            "before": 28,
+            "after": 87,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.current_mp",
+            "before": 12,
+            "after": 16,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.exp",
+            "before": 327,
+            "after": 186,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.level",
+            "before": 5,
+            "after": 4,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.max_hp",
+            "before": 109,
+            "after": 98,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.max_mp",
+            "before": 20,
+            "after": 18,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.next_level_exp",
+            "before": 95,
+            "after": 73,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_hit",
+            "before": 9,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magdef",
+            "before": 14,
+            "after": 13,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magic",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_attack",
+            "before": 9,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_hit",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magdef",
+            "before": 14,
+            "after": 13,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magic",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".inventory.native_items",
+            "before": [
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 189,
+                "count": 1
+              },
+              {
+                "snes_id": 200,
+                "count": 1
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              },
+              {
+                "snes_id": 199,
+                "count": 3
+              }
+            ],
+            "after": [
+              {
+                "snes_id": 189,
+                "count": 50
+              },
+              {
+                "snes_id": 198,
+                "count": 1
+              },
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 151,
+                "count": 1
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              }
+            ],
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Crono",
+            "before": "",
+            "after": "MEOW",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Frog",
+            "before": "Frog",
+            "after": "FALK",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Lucca",
+            "before": "   ca",
+            "after": "MIX",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Marle",
+            "before": "Marle",
+            "after": "DENO",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".progress.timer.seconds",
+            "before": 4177,
+            "after": 4887,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".resources.gold",
+            "before": 3715,
+            "after": 1755,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".resources.save_count",
+            "before": 11,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".resources.silver_points",
+            "before": 5,
+            "after": 15,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          }
+        ]
+      },
+      "reload_differences": [],
+      "reload_classification": "exact"
+    },
+    {
+      "variant": "owner",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-reload",
+      "label": "prison2d",
+      "frozen": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-reload/frozen/prison2d.srm",
+      "sha256": "c5f343a1068431f4e16e9e8030def0c1cb1f25885ecc47c7d88d5ffc1f450bc5",
+      "counter": "2D",
+      "reload": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-reload-prison2d-reload",
+      "reload_exit": 2,
+      "return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-reload-prison2d-return.sav",
+      "return_sha256": "3ecd300ff6fcc65211a679756f4c1fefb7cc4093213339a56ba6c3cd77c992a3",
+      "return_exit": 0,
+      "losses": [],
+      "previous_return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-return.sav",
+      "diff": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-reload-prison2d-return.diff.json",
+      "byte_diff_count": 69,
+      "sidecar_in": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/ds-to-snes-owner.srm.saveconv.sidecar.json",
+      "native_same_counter": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm",
+        "events": [
+          {
+            "offset": 4,
+            "native": 0,
+            "played": 24,
+            "classification": "player variance: owner Truce Canyon chests27/28"
+          },
+          {
+            "offset": 81,
+            "native": 1,
+            "played": 4,
+            "classification": "player variance: owner fair choices produced G/G/G/G/N/N/N, tally04; native independent route tally01. Answers50=00 in both; random cat juror guilty in this run."
+          },
+          {
+            "offset": 82,
+            "native": 5,
+            "played": 15,
+            "classification": "player variance: owner15SilverPoints vs native5"
+          },
+          {
+            "offset": 84,
+            "native": 13,
+            "played": 8,
+            "classification": "player variance: inherited owner fair cat/lunch flags"
+          },
+          {
+            "offset": 85,
+            "native": 132,
+            "played": 179,
+            "classification": "player variance: inherited owner fair collision/pendant/candy flags"
+          },
+          {
+            "offset": 169,
+            "native": 0,
+            "played": 32,
+            "classification": "finding: inherited ownerDS0xA9&20 remains undecoded; present in original source, no converter defect established"
+          },
+          {
+            "offset": 324,
+            "native": 0,
+            "played": 40,
+            "classification": "player variance: inherited owner TruceInn NPC flags08/20"
+          },
+          {
+            "offset": 358,
+            "native": 0,
+            "played": 117,
+            "classification": "player variance: TruceInn visit"
+          },
+          {
+            "offset": 360,
+            "native": 0,
+            "played": 39,
+            "classification": "player variance: TruceInn visit"
+          },
+          {
+            "offset": 362,
+            "native": 0,
+            "played": 12,
+            "classification": "player variance: TruceInn visit"
+          },
+          {
+            "offset": 364,
+            "native": 0,
+            "played": 1,
+            "classification": "player variance: TruceInn visit"
+          }
+        ],
+        "player_differences": [
+          {
+            "field": ".characters.Crono.base_max_hp",
+            "before": 135,
+            "after": 122,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.current_hp",
+            "before": 100,
+            "after": 88,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.current_mp",
+            "before": 18,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.exp",
+            "before": 486,
+            "after": 279,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.level",
+            "before": 6,
+            "after": 5,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.max_hp",
+            "before": 135,
+            "after": 122,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.max_mp",
+            "before": 18,
+            "after": 16,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.next_level_exp",
+            "before": 134,
+            "after": 121,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.next_tech_tp",
+            "before": 22,
+            "after": 45,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_magdef",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_magic",
+            "before": 7,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_power",
+            "before": 12,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.base_stamina",
+            "before": 16,
+            "after": 14,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_attack",
+            "before": 19,
+            "after": 17,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_defense",
+            "before": 24,
+            "after": 22,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_magdef",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_magic",
+            "before": 7,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_power",
+            "before": 12,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.stats.current_stamina",
+            "before": 16,
+            "after": 14,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Crono.total_tp",
+            "before": 71,
+            "after": 48,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.base_max_hp",
+            "before": 152,
+            "after": 140,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.current_hp",
+            "before": 65,
+            "after": 113,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.current_mp",
+            "before": 3,
+            "after": 17,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.exp",
+            "before": 643,
+            "after": 427,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.level",
+            "before": 7,
+            "after": 6,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.max_hp",
+            "before": 152,
+            "after": 140,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.max_mp",
+            "before": 21,
+            "after": 19,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.next_level_exp",
+            "before": 279,
+            "after": 193,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.base_magdef",
+            "before": 12,
+            "after": 11,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.base_magic",
+            "before": 9,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.base_power",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.base_stamina",
+            "before": 17,
+            "after": 16,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.current_attack",
+            "before": 20,
+            "after": 19,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.current_defense",
+            "before": 41,
+            "after": 40,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.current_magdef",
+            "before": 12,
+            "after": 11,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.current_magic",
+            "before": 9,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.current_power",
+            "before": 13,
+            "after": 12,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.stats.current_stamina",
+            "before": 17,
+            "after": 16,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Frog.total_tp",
+            "before": 52,
+            "after": 29,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.base_max_hp",
+            "before": 127,
+            "after": 101,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.current_hp",
+            "before": 105,
+            "after": 62,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.current_mp",
+            "before": 22,
+            "after": 14,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.exp",
+            "before": 474,
+            "after": 207,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.level",
+            "before": 6,
+            "after": 4,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.max_hp",
+            "before": 127,
+            "after": 101,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.max_mp",
+            "before": 22,
+            "after": 18,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.next_level_exp",
+            "before": 146,
+            "after": 33,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.next_tech_tp",
+            "before": 8,
+            "after": 39,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_evade",
+            "before": 8,
+            "after": 7,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_hit",
+            "before": 10,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_magdef",
+            "before": 15,
+            "after": 12,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_magic",
+            "before": 13,
+            "after": 11,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.base_stamina",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_attack",
+            "before": 10,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_defense",
+            "before": 23,
+            "after": 21,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_evade",
+            "before": 8,
+            "after": 7,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_hit",
+            "before": 10,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_magdef",
+            "before": 15,
+            "after": 12,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_magic",
+            "before": 13,
+            "after": 11,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.stats.current_stamina",
+            "before": 10,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Lucca.total_tp",
+            "before": 59,
+            "after": 28,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.base_max_hp",
+            "before": 109,
+            "after": 98,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.current_hp",
+            "before": 96,
+            "after": 80,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.current_mp",
+            "before": 20,
+            "after": 16,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.exp",
+            "before": 372,
+            "after": 215,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.level",
+            "before": 5,
+            "after": 4,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.max_hp",
+            "before": 109,
+            "after": 98,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.max_mp",
+            "before": 20,
+            "after": 18,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.next_level_exp",
+            "before": 50,
+            "after": 44,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.next_tech_tp",
+            "before": 41,
+            "after": 47,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_hit",
+            "before": 9,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magdef",
+            "before": 14,
+            "after": 13,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magic",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.base_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_attack",
+            "before": 9,
+            "after": 8,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_hit",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magdef",
+            "before": 14,
+            "after": 13,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magic",
+            "before": 11,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.stats.current_power",
+            "before": 3,
+            "after": 2,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".characters.Marle.total_tp",
+            "before": 16,
+            "after": 10,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".inventory.native_items",
+            "before": [
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 189,
+                "count": 3
+              },
+              {
+                "snes_id": 192,
+                "count": 1
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              },
+              {
+                "snes_id": 199,
+                "count": 3
+              },
+              {
+                "snes_id": 215,
+                "count": 1
+              }
+            ],
+            "after": [
+              {
+                "snes_id": 189,
+                "count": 47
+              },
+              {
+                "snes_id": 198,
+                "count": 2
+              },
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 151,
+                "count": 1
+              },
+              {
+                "snes_id": 192,
+                "count": 1
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              },
+              {
+                "snes_id": 215,
+                "count": 1
+              }
+            ],
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Crono",
+            "before": "",
+            "after": "MEOW",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Frog",
+            "before": "Frog",
+            "after": "FALK",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Lucca",
+            "before": "   ca",
+            "after": "MIX",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".names.characters.Marle",
+            "before": "Marle",
+            "after": "DENO",
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".progress.timer.seconds",
+            "before": 5052,
+            "after": 5607,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".resources.gold",
+            "before": 4017,
+            "after": 1974,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".resources.save_count",
+            "before": 13,
+            "after": 9,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          },
+          {
+            "field": ".resources.silver_points",
+            "before": 5,
+            "after": 15,
+            "classification": "player variance: independent owner source levels/names/party and recorded Cathedral battles, KO, tech use, Tonics, inn/shop, elapsed time, saves and route location; not a matched-action native control"
+          }
+        ]
+      },
+      "reload_differences": [
+        {
+          "region": "location",
+          "differences": [
+            {
+              "offset": 12,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 13,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 2
+            }
+          ]
+        }
+      ],
+      "reload_classification": "known encoding: native field save-point reload refreshes tertiary entrance tuple; inspect exact offsets retained"
     }
   ],
   "sessions": [
@@ -2234,41 +4112,108 @@
       "platform": "snes",
       "port": 56003,
       "input_save_sha256": "9fbb6ca36c628881c32515f34e0c2b1aa53ae4fce62ae61bd6e8345663b39922"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1",
+      "platform": "snes",
+      "port": 56002,
+      "input_save_sha256": "d6a3bf616744b7595ae42c31ce24281d6f9926bab57d47c7da3e005d16e22824",
+      "harness": {
+        "commit": "18ab97c59dcd831e737a0e26f635fa6910d67071",
+        "dirty": false
+      }
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload",
+      "platform": "snes",
+      "port": 56002,
+      "input_save_sha256": "0ebd6bf726ccc211fa094063d2b2116c98df85f44e42ece44f9b4112e04171ea",
+      "harness": {
+        "commit": "18ab97c59dcd831e737a0e26f635fa6910d67071",
+        "dirty": true
+      }
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-reload",
+      "platform": "snes",
+      "port": 56002,
+      "input_save_sha256": "f94c7d17a1579f6f6212e4c4ce1b3d07ffe44136d87e30e3fbe65bf0309d1873",
+      "harness": {
+        "commit": "18ab97c59dcd831e737a0e26f635fa6910d67071",
+        "dirty": true
+      }
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-reload-prison2d-reload",
+      "platform": "snes",
+      "port": 56002,
+      "input_save_sha256": "c5f343a1068431f4e16e9e8030def0c1cb1f25885ecc47c7d88d5ffc1f450bc5",
+      "harness": {
+        "commit": "18ab97c59dcd831e737a0e26f635fa6910d67071",
+        "dirty": true
+      }
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/relay-prison-native-ds",
+      "platform": "ds",
+      "port": 56005,
+      "input_save_sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c",
+      "harness": {
+        "commit": "18ab97c59dcd831e737a0e26f635fa6910d67071",
+        "dirty": true
+      }
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/relay-prison-return-ds",
+      "platform": "ds",
+      "port": 56005,
+      "input_save_sha256": "3ecd300ff6fcc65211a679756f4c1fefb7cc4093213339a56ba6c3cd77c992a3",
+      "harness": {
+        "commit": "18ab97c59dcd831e737a0e26f635fa6910d67071",
+        "dirty": true
+      }
     }
   ],
   "findings": [
     {
-      "severity": "validation_gap",
-      "summary": "Rescue/trial route incomplete; no story counter change from 15; three story-change checkpoints not earned."
-    },
-    {
       "severity": "observation",
-      "summary": "SNES battle/message speeds 1 differ from native owner DS settings 5. Not established as a converter defect; full options ownership not decoded."
+      "summary": "Inherited ownerDS event0x0A9 bit20 remains semantically undecoded; present before conversion and unchanged in primary play. Classified as finding, no converter defect established.",
+      "evidence": "original ownerDS source, all checkpoint native_same_counter records"
     },
     {
-      "severity": "harness_navigation",
-      "summary": "HQ stair routing repeatedly stuck; own route CLI interrupted once during read-only path search. No emulator or save memory patched."
+      "severity": "scope",
+      "summary": "SNES battle/message speeds1 versus DS5 remain observed; full options mapping/ownership not independently audited."
+    },
+    {
+      "severity": "operator",
+      "summary": "Late/misdirected Yakra healing caused one LuccaKO; menu Save attempts refused until actual game count advanced; all operator actions retained."
     }
   ],
   "not_verified": [
-    "Yakra, Queen rescue, Marle recovery, return to 1000 AD, trial and prison 2D",
-    "three story-counter checkpoints",
-    "inaccessible characters/reserve stats, full dual/triple list, independent native MP-cost comparison",
-    "full options comparison and settings ownership",
-    "boots of returned DS checkpoint saves",
-    "matched-action native dungeon/battle replay",
-    "all player-state differences against native corpus explained"
+    "secondary lineage beyond inherited counter15 HQ checkpoint",
+    "full unavailable roster/reserve, dual/triple tech list and independent source MP costs",
+    "full options mapping/ownership",
+    "identical-input native replay of entire route",
+    "boots of earlier returned DS checkpoint files",
+    "semantic meaning of inherited0xA9&20"
   ],
   "t0": {
     "exit": 0,
-    "log": "/tmp/play-owner2-t0.txt",
+    "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/relay-t0.txt",
+    "private": {
+      "passed": 4627,
+      "skipped": 5,
+      "coverage_percent": 100
+    },
+    "public": {
+      "passed": 3318,
+      "skipped": 1314,
+      "coverage_percent": 100
+    },
+    "lint_types_complexity": "passed",
+    "leak_scan_exit": 0,
     "conversion_code_changed": false,
-    "private_passed": 4627,
-    "private_skipped": 5,
-    "public_passed": 3318,
-    "public_skipped": 1314,
-    "coverage_private_percent": 100,
-    "coverage_public_percent": 100
+    "release_check": "not required; no conversion code changed"
   },
   "original_source": {
     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/owner-saves/Chrono Trigger (USA) (En,Fr).sav",
@@ -2277,7 +4222,7 @@
   "gameplay": {
     "primary": {
       "counter_start": "15",
-      "counter_end": "15",
+      "counter_end": "2D",
       "inn_gold": 10,
       "purchases": {
         "Iron Blade": 1,
@@ -2285,7 +4230,7 @@
       },
       "purchase_input_error": "quantity up increments ten; purchased67 instead of intended10",
       "equipped": "Iron Blade",
-      "won_battles": 1,
+      "won_battles": 7,
       "tech_used": {
         "Cyclone": {
           "mp_before": 12,
@@ -2294,9 +4239,26 @@
       },
       "story_actions": [
         "organ FF00->10",
-        "east skull FF10->12"
+        "east skull FF10->12",
+        "HQ organFF12->16",
+        "Leene rescue1C",
+        "Frog farewellA103->23",
+        "Marle recovery21",
+        "GateKey and1000return",
+        "trial4guilty votes",
+        "prison cell2D"
       ],
-      "optional_encounters": "escaped with L+R"
+      "optional_encounters": "escaped with L+R",
+      "inherited_counter_end": "15",
+      "inherited_won_battles": 1,
+      "relay_battles": [
+        "HQ centre",
+        "north hall",
+        "Yakra",
+        "forest3BlueEaglets",
+        "lower canyon Imps/Poly",
+        "upper canyon Poly/Imp"
+      ]
     },
     "secondary": {
       "counter_start": "15",
@@ -2308,6 +4270,18 @@
         "east skull FF10->12"
       ],
       "optional_encounters": "escaped with L+R"
+    },
+    "relay": {
+      "primary_session": "primary-relay1",
+      "route": "HQ central battle; Fire Whirl;5fieldTonics;organFF16;northhallbattle;4fieldTonics;Yakra won first attempt, LuccaKO from late targeting;realChancellor freed;Leene return;1B->1C;world checkpoint",
+      "dual_tech": "Fire Whirl executed in central battle and on Yakra;initial MP Crono10->8,Lucca16->15",
+      "operator_slips": [
+        "one Tonic healed Crono instead of Lucca in Yakra fight",
+        "late healing led LuccaKO",
+        "first rescue save refused count unchanged;manual Save tab then succeeded",
+        "field HP guard read prebattle buffer, not battle HUD;not qualified as HP guard"
+      ],
+      "completed_after_rescue": "Frogfarewell re-entry03->23; Marle21;5fieldTonics;3BlueEaglets, lowercanyon and upperPoly/Imp wins;GateKey;1000return;castle arrest;all7votes;prison2D;no parcel or escape."
     }
   },
   "native_control": {
@@ -2326,7 +4300,9 @@
     "artifact": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/final-statuses.json",
     "all_sessions_running": false,
     "all_ports_free": true,
-    "note": "stop exit1 on already-stopped parents; status confirms stopped/free"
+    "note": "stop exit1 on already-stopped parents; status confirms stopped/free",
+    "relay_statuses": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/relay-final-statuses.json",
+    "relay_all_stopped": true
   },
   "unresolved_runtime_observations": [
     {
@@ -2338,5 +4314,321 @@
       "summary": "HQ routing repeatedly stuck below stairs; direct inner lane worked. Controller inputs and escapes retained.",
       "working_route": "from west lane7,34.5: down160 right64 up176 right176 ->22,33.5"
     }
-  ]
+  ],
+  "trial": {
+    "source_events": {
+      "50": "00",
+      "54": "08",
+      "55": "B3"
+    },
+    "before_verdict_events": {
+      "50": "00",
+      "51": "04",
+      "54": "08",
+      "55": "B3",
+      "59": "0F"
+    },
+    "observed_votes": [
+      "guilty",
+      "guilty",
+      "guilty",
+      "guilty",
+      "not guilty",
+      "not guilty",
+      "not guilty"
+    ],
+    "vote_screenshot_prefixes": [
+      131,
+      135,
+      140,
+      144,
+      150,
+      154,
+      159
+    ],
+    "session": "primary-relay1-rescue-1c-reload-marle21-reload",
+    "answers": [
+      {
+        "question": "Who started this mess?",
+        "selected": "I did",
+        "screenshots": [
+          67,
+          68
+        ]
+      },
+      {
+        "question": "Her fortune tempted you?",
+        "selected": "No",
+        "screenshot": 95
+      },
+      {
+        "question": "Really not tempted?",
+        "selected": "Not at all",
+        "screenshot": 97
+      }
+    ],
+    "testimony": [
+      {
+        "fact": "pendant picked up before checking Princess",
+        "source_mask": "55&02",
+        "screenshots": [
+          107,
+          108,
+          109,
+          110,
+          111
+        ]
+      },
+      {
+        "fact": "attempted pendant sale to Melchior",
+        "source_mask": "55&01",
+        "screenshots": [
+          113,
+          114,
+          115,
+          116,
+          117
+        ]
+      },
+      {
+        "fact": "dragging during candy wait",
+        "source_mask": "55&20",
+        "screenshots": [
+          120,
+          121,
+          122
+        ]
+      }
+    ],
+    "predicate_reference": "docs/implementation/fair-history-validation.md#direct-trial-dependencies",
+    "classification": "source fair history read correctly: jurors17/19/20 guilty from55 bits01/20/02; juror18 random guilty with54 low bits0;21/22/23 innocent from unset55&40,54&04,50&01. Tally4 matches displayed votes. Random draw itself not independently traced.",
+    "verdict": "guilty; confinement pending execution in3days",
+    "counter_reached": "2D",
+    "prison_save": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-relay1-rescue-1c-reload-marle21-reload/frozen/prison2d.srm"
+  },
+  "story_change_checkpoints": [
+    "1C",
+    "21",
+    "2D"
+  ],
+  "final_ds_boot": {
+    "sessions": {
+      "relay-prison-return-ds": {
+        "boot_exit": 2,
+        "identity": "events, primary/secondary location, roster/joined, inventory, gold, names and techs exact; screenshot inspected",
+        "differences": [
+          {
+            "region": "locals",
+            "actual_differences": [
+              {
+                "offset": 12,
+                "saved": 8,
+                "runtime": 0
+              },
+              {
+                "offset": 14,
+                "saved": 29,
+                "runtime": 0
+              },
+              {
+                "offset": 16,
+                "saved": 1,
+                "runtime": 2
+              },
+              {
+                "offset": 18,
+                "saved": 241,
+                "runtime": 17
+              },
+              {
+                "offset": 19,
+                "saved": 1,
+                "runtime": 0
+              },
+              {
+                "offset": 20,
+                "saved": 4,
+                "runtime": 32
+              },
+              {
+                "offset": 22,
+                "saved": 4,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 1,
+                "runtime": 0
+              },
+              {
+                "offset": 200,
+                "saved": 107,
+                "runtime": 0
+              },
+              {
+                "offset": 510,
+                "saved": 3,
+                "runtime": 0
+              }
+            ]
+          },
+          {
+            "region": "location_tertiary",
+            "actual_differences": [
+              {
+                "offset": 2,
+                "saved": 20,
+                "runtime": 17
+              },
+              {
+                "offset": 3,
+                "saved": 31,
+                "runtime": 32
+              },
+              {
+                "offset": 4,
+                "saved": 1,
+                "runtime": 2
+              }
+            ]
+          },
+          {
+            "region": "characters",
+            "actual_differences": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          }
+        ]
+      },
+      "relay-prison-native-ds": {
+        "boot_exit": 2,
+        "identity": "events, primary/secondary location, roster/joined, inventory, gold, names and techs exact; screenshot inspected",
+        "differences": [
+          {
+            "region": "locals",
+            "actual_differences": [
+              {
+                "offset": 50,
+                "saved": 4,
+                "runtime": 0
+              },
+              {
+                "offset": 52,
+                "saved": 3,
+                "runtime": 0
+              }
+            ]
+          },
+          {
+            "region": "location_tertiary",
+            "actual_differences": [
+              {
+                "offset": 2,
+                "saved": 20,
+                "runtime": 17
+              },
+              {
+                "offset": 3,
+                "saved": 31,
+                "runtime": 32
+              },
+              {
+                "offset": 4,
+                "saved": 1,
+                "runtime": 0
+              }
+            ]
+          },
+          {
+            "region": "characters",
+            "actual_differences": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "classification": "known native field-loader rewrites: eight zeroed character bytes; primary copied to tertiary; scene locals recomputed. Nine of ten returned changed-local values equal native runtime, tenth is facing2 vs native0 (StoryLocation.facing), a route/player difference. Boot raw comparison exit2 is not claimed exact.",
+    "local_control": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/ds-return-native-local-control.json",
+    "reference": "docs/implementation/campaign-differential-validation.md: field-load tuple/local rewrite contract; story_state.Location names facing."
+  },
+  "relay_harness_commit": "18ab97c59dcd831e737a0e26f635fa6910d67071"
 }

@@ -1,7 +1,7 @@
 {
   "question": "DSONLY-1",
   "date": "2026-11-15",
-  "status": "incomplete overall; gear-return matrix and fresh Extras menus completed",
+  "status": "incomplete overall; fresh two quests and exact returns passed; Vortex export blockers; inherited new reward unproved",
   "base_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
   "branch": "t3/play-ds-only",
   "evidence_root": "local-data/runtime-probe/audit-20261115/play-dsonly",
@@ -2863,5 +2863,339 @@
       "qualification": "No new in-game save; read-only menus. Fresh Arena reload still has locals/tertiary/character residuals; no blanket reload pass."
     },
     "control_output_equals_original_file": true
-  }
+  },
+  "continuation_play_dsonly4": {
+    "agent": "PLAY-DSONLY-4",
+    "base_commit": "3cba43922c0842739098998e33c23a2f4ce0a3d0",
+    "branch": "t3/play-lost-sanctum-vortex",
+    "status": "incomplete: original used-template new quest reward unproved; two high Vortex export blockers; fresh quests and residual classification completed",
+    "evidence_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly4",
+    "fresh_source": "srm_side_quests2_s1",
+    "template": "fair_pre",
+    "played": [
+      "600 AD first-visit refusal scene",
+      "Prehistoric entrance 28D and village247",
+      "Millennia Wood24B: five encounters won (3 Ogans; Ogan and two imps; six enemies; Youth/Chieftain pair; four Ogans)",
+      "Reptite reveal and Dragon\u2019s Tear reward",
+      "Dragon\u2019s Tear equipped on Crono, saved outside",
+      "Medieval Millennia Wood24D: five encounters won after loading first returned quest lineage",
+      "Megalixir awarded; quest stage1->2->3; second original-bound round trip exact",
+      "D6 SNES-origin: defeated both Lavos phases, watched ending, saved clear data; Vortex notice and native clear gate",
+      "Future Vortex295,27F,280,282,281,284,297: eleven encounters won; inside and outside saves and fresh reloads",
+      "Original used Sanctum village: elder, bridge, blacksmith, normalcy, bridge-guardian and inn branches; unconverted native shop/bridge dialogue controls",
+      "Native SNES600AD Robo animation observation; game save49 and fresh reload all10regions exact"
+    ],
+    "reward_screenshot": "coast-reload/screenshots/0091-game-261115-174711.png",
+    "equipped_screenshot": "coast-reload/screenshots/0098-game-261115-174907.png",
+    "checkpoint": "coast-reload/frozen/tear-outside.sav",
+    "checkpoint_count": 50,
+    "roundtrip_record": "tear-roundtrip.json",
+    "roundtrip_conversions_exit_codes": [
+      0,
+      0
+    ],
+    "history_masks_exact": true,
+    "inventory_exact": true,
+    "worn_accessory_before_and_after": "0x302A",
+    "native_differential": "native-differential.json: fresh D5 independent-native117 residuals,116 unchanged from forward source,1F2 animationphase; full inventory/confirmed players retained. vortex-native-differential.json: D6 native98..101 residuals; locally changed AA/AB are Lavos-arrival cleanup and Epoch departure,1CF savekind; native-independent remaining route/player variance not semantically decoded.",
+    "residual_trace_record": "event-sites.json; event-traces.json",
+    "unverified": [
+      "Original used-template unfinished quest to a new reward: inspected medieval branches and prehistoric elder/first giver acknowledge completed work; no new quest/reward obtained. Whole quest availability not exhaustively established.",
+      "Original-bound Vortex round trip remains refused; converter fixes outside test-agent scope",
+      "Full Sanctum/Vortex completion, terminal shadows/Dream Devourer, every independent-native event meaning"
+    ],
+    "original_reload": "tear-reload: every mapped region exact except characters; not full comparator acceptance",
+    "returned_gear_menu": "tear-return-play/screenshots/0000-game-261115-175459.png",
+    "restored_quest_play": "tear-return-play/screenshots/0008-game-261115-175849.png: medieval village now has Reptites instead of the first-visit monster refusal",
+    "medieval_progress": {
+      "session": "tear-return-play",
+      "map": "0x24D",
+      "won_encounters": [
+        "four imps (22 TP)",
+        "four imps (800 EXP)",
+        "Ogan Youth/Chieftain (380 G)",
+        "imps/Jackpots (23 TP)",
+        "four imps (800 EXP)"
+      ],
+      "reward_pending": false,
+      "status": "quest complete; rewarded and outside save51 returned exactly",
+      "reward": "Megalixir 0 -> 1, in bag screenshot0089",
+      "stage": "1 -> 2 after five flags, 2 -> 3 after reward",
+      "checkpoint": "tear-return-play/frozen/twoquest-outside.sav",
+      "checkpoint_count": 51,
+      "roundtrip_record": "twoquest-roundtrip.json",
+      "history_masks_exact": true,
+      "inventory_exact": true
+    },
+    "reload_character_differences": {
+      "offsets": [
+        7,
+        26,
+        27,
+        94,
+        95,
+        103,
+        122,
+        123
+      ],
+      "runtime_value": 0,
+      "other_regions": "exact",
+      "comparator_unmodified_passed": false
+    },
+    "return_event_deltas": [
+      {
+        "return": "coast-back.srm",
+        "changes": {
+          "1F2": [
+            24,
+            4
+          ]
+        }
+      },
+      {
+        "return": "tear-back.srm",
+        "changes": {}
+      },
+      {
+        "return": "twoquest-back.srm",
+        "changes": {
+          "1F2": [
+            4,
+            28
+          ]
+        }
+      }
+    ],
+    "vortex": {
+      "status": "SNES-origin unlock/entry/play/inside and outside checkpoints executed; two export blockers found",
+      "early_ngplus_source": "enhasa_finalbattle_s3",
+      "early_location": "world1F0 (53,28)",
+      "early_without_and_with_title_flag": "1FB45,clearcount0; Vortex visible in both; early slot has no Epoch; no entry claimed",
+      "early_screenshots": [
+        "vortex-default/screenshots/0000-game-261115-185322.png",
+        "vortex-unlock/screenshots/0000-game-261115-190027.png"
+      ],
+      "late_source": "enhasa_finalbattle_s1",
+      "late_without_and_with_title_flag": "1FB0A,clearcount0",
+      "late_gate": "vortex-d6-gates.json: world1F0 extra80 disabled, destination253, entrance60,32",
+      "completion_proof_limit": "SNES file title gate proves some completed game; selected late slot has no NG+ latch, so a selected-slot clear is not independently established",
+      "control": "vortex-clear: replay from same D6 conversion, defeat Lavos with controller inputs, save clear data and recheck gate",
+      "native_clear_checkpoint": "vortex-clear/frozen/clear-data.sav",
+      "native_clear_save_count": 12,
+      "native_clear_sha256": "1ec52534f75812938ec1eb64c112d8dba0dcb20c0fb058452194b8db45aaa1b4",
+      "native_clear_values_record": "clear-data-values.json",
+      "native_clear_values": {
+        "1FB_before": "0A",
+        "1FB_after": "4F",
+        "clear_count_before": 0,
+        "clear_count_after": 1,
+        "ending_registry_before": "000000",
+        "ending_registry_after": "010000"
+      },
+      "clear_notice": "vortex-clear/captures/completion-vortex-notice; screenshots0156..0162",
+      "clear_export": {
+        "exit_code": 0,
+        "shared_events_locations_keys_exact_vs_source": true,
+        "report": "vortex-clear-back.report.json",
+        "diff": "clear-back-diff.json"
+      },
+      "clear_reload": "events/player identity exact; raw comparator false at locals/tertiary/characters",
+      "native_reload_control": "clear-native-control boot-1; same tertiary rewrite and eight character zeroes, different local-byte pattern; clear-reload-native-comparison-qualified.json",
+      "future_gate": "vortex-cleared-reload-gates.json: all four extras20..23 enabled, destination295",
+      "entered_maps": [
+        "0x295",
+        "0x27F",
+        "0x280",
+        "0x282",
+        "0x281",
+        "0x284",
+        "0x297"
+      ],
+      "first_battle": "vortex-forest-battle1.txt: won with 58 A presses",
+      "clear_reload_qualification": "clear-local-party-qualification.json: five local-byte changes are party2/3 IDs, native spawn11,60, and scene latch1; DS map1DA script initializes them. Tertiary rewrites and eight character zeroes match native control. Raw comparator remains false.",
+      "title_flag_qualification": "title-unlock-output-differences.json: with/without --unlock-new-game-plus only file offsets7828/7859 differ; all three slot payloads identical in both early NG+ and late D6 pairs. The tested Vortex visibility was unchanged by the title flag.",
+      "encounters_won": 11,
+      "inside_checkpoint": "vortex-cleared-reload/frozen/vortex-inside.sav",
+      "inside_save_count": 13,
+      "inside_area_only_export_exit_code": 2,
+      "inside_area_message_correct": true,
+      "inside_bound_export_exit_code": 2,
+      "outside_checkpoint": "vortex-inside-reload/frozen/vortex-outside.sav",
+      "outside_save_count": 14,
+      "outside_bound_export_exit_code": 2,
+      "outside_area_only_export_exit_code": 2,
+      "after_shared_checkpoint": "vortex-outside-reload/frozen/vortex-after-shared-field.sav",
+      "after_shared_save_count": 15,
+      "after_shared_default_export_exit_code": 0,
+      "after_shared_original_bound_export_exit_code": 2,
+      "diagnostic_roundtrip": "vortex-diagnostic-roundtrip.json: new export/return, allhistory masks/inventory/confirmedcharacters/clearcount exact; NOT original-bound-lineage pass",
+      "inside_sha256": "07ae97b2ea922a5d053c97b4f2c1cb4514b435c8c3b256ca6744d71232c5eb41",
+      "outside_sha256": "216edd4d44451d29315bdd88d51ac122249e5c8e71306aa577a38e6db28a3c3a",
+      "after_shared_sha256": "4e58ba0473d1b4ef3b5a719d2f2be3c8aac1144af9a9178699d2776ed5ae51db"
+    },
+    "fresh_player_roundtrip": "fresh-character-roundtrip-qualified.json: all confirmed character fields across all seven characters, names and active party exact on both tear and twoquest returns",
+    "findings": [
+      {
+        "id": "DSONLY4-native-world-mode80",
+        "severity": "high",
+        "summary": "Campaign rejects a game-written post-Vortex world save retaining2129=80",
+        "source": "vortex-inside-reload/frozen/vortex-outside.sav",
+        "sha256": "216edd4d44451d29315bdd88d51ac122249e5c8e71306aa577a38e6db28a3c3a",
+        "map": "1F2 (142,86)",
+        "save_count": 14,
+        "observed": "Default auto-sidecar export exit2: DS0x2129 is128,not0or1",
+        "native_control": "native-vortex-exit-control/frozen/native-post-vortex-world2.sav",
+        "native_sha256": "ad11b114d53a9cf36b73a193d2824504d83a33454d05a5f5ad827c251c058caa",
+        "native_result": "Unconverted M14 native cave298 -> return portal -> world1F6; 2129=80,1CF0,clock114543->114600; default export same exit2; fresh world reload exact except documented character zeroes",
+        "evidence": [
+          "vortex-checkpoint-mode-timer-values.json",
+          "native-vortex-mode-control-values.json",
+          "vortex-outside-area-back.stdout.txt",
+          "native-post-vortex-export.stdout.txt",
+          "native-post-vortex-reload.txt"
+        ],
+        "workaround_test": "After world reload,GenoDomeF8 visit/exit and world save15,2129=0 and default diagnostic export0; this sequence does not isolate which step clears it",
+        "reproduction_arguments": [
+          "ds-to-snes",
+          "--ds",
+          "vortex-inside-reload/frozen/vortex-outside.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "enhasa_finalbattle_s1 original file",
+          "--snes-slot",
+          "1",
+          "--out",
+          "new.srm"
+        ]
+      },
+      {
+        "id": "DSONLY4-capped-timer-binding",
+        "severity": "high",
+        "summary": "SNES maximum timer drops to native DS cap on game resave and original restoration binding refuses legitimate continuation",
+        "source": "vortex-d6-unlock.sav -> vortex-cleared-reload/frozen/vortex-inside.sav",
+        "canonical_timer_seconds": [
+          359999,
+          359940
+        ],
+        "inside_save_count": [
+          12,
+          13
+        ],
+        "outside_save_count": 14,
+        "observed": "Explicit original restoration file exits2 before area admission because359940 < exported359999; still refuses after shared-field world save15",
+        "evidence": [
+          "vortex-inside-refused.stdout.txt",
+          "vortex-outside-bound.stdout.txt",
+          "vortex-after-shared-bound.stdout.txt",
+          "vortex-checkpoint-mode-timer-values.json"
+        ],
+        "native_cap_evidence": "Existing M42 DS ARM9 producer0202C95C/getter0202CA08 cap0x57E04=359940; ordinary unconverted DS control timer114543->114600 is monotonic",
+        "limit": "No independently game-produced DS maximum-time sample in corpus; capped behavior is supported by ROM producer/getter plus this game-written resave. No converter edits or clock/save edits.",
+        "reproduction_arguments": [
+          "ds-to-snes",
+          "--ds",
+          "vortex-cleared-reload/frozen/vortex-inside.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "enhasa_finalbattle_s1 original file",
+          "--snes-slot",
+          "1",
+          "--sidecar-in",
+          "vortex-d6-unlock.sav.saveconv.sidecar.json",
+          "--out",
+          "new.srm"
+        ]
+      }
+    ],
+    "residuals": {
+      "0x05B": "shared arrival/scene latch: Arena29B object14 writes1 atA9B/B91; EOT11B object14 consumes and clears atE34/E39",
+      "0x0CD": "shared portal/arrival selector: EOT writes6/5; shared engine clears on special arrivals",
+      "0x1F2": "observed changed middle mask3C is Robo reforestation overworld animation phase; nine writer blocks match both ROMs; native on-foot stationary phase0->3, Robo visibly working; other bits separately scoped",
+      "evidence": [
+        "event-sites.json",
+        "event-traces.json",
+        "robo-phase-proof-notes.json",
+        "robo-phase-rom-comparison-qualified.json",
+        "robo-phase-native-control.json",
+        "robo-phase-reload.txt"
+      ]
+    },
+    "used_medieval_checkpoint": {
+      "path": "used-quest02/frozen/used-medieval-world.sav",
+      "sha256": "239e5bbde5228c2f1b31120bb1bcf1f7baadd923545e26064a9e8ab29a56dfcd",
+      "save_count": 51,
+      "export_and_return_exit_codes": [
+        0,
+        0
+      ],
+      "history_inventory_confirmed_characters_exact": true,
+      "shared_events_vs_previous_used_return_exact": true,
+      "reload": "used-world-reload boot1 all mapped except documented8characterzeroes exact",
+      "record": "used-medieval-roundtrip.json",
+      "returned_runtime": "used-return-play boot0: all mapped regions except documented character zeroes exact"
+    },
+    "used_lineage": {
+      "original_source": "play-dsonly2/used-01/frozen/sanctum-village-saved.sav",
+      "sessions": [
+        "used-quest01",
+        "used-quest02",
+        "used-world-reload"
+      ],
+      "observations": "used-medieval-observations.json; used-native-progress-comparison.json",
+      "medieval": "elder idols; bridge exploration; crafted piece delivered; normalcy restored; bridge guardian; normal inn; Nu Master actor hidden behind completed flag",
+      "native_control": "original unconverted M14 source-22851 slot1, identity exact; shop and bridge dialogue acknowledge completion",
+      "prehistoric": "first giver thanks for transforming village (screenshot0024); elder promises deeds become legend (0031); no new offer/reward obtained",
+      "checkpoint": "used-medieval-roundtrip.json; used-final-roundtrip.json",
+      "same_counter_comparison": "used-native-shared-differential.json:129 independent-native residuals; changed1CF field/world savekind; confirmed players unchanged from village baseline",
+      "interpretation_limit": "Observed completed branches are coherent. This does not establish an unfinished inherited quest can complete or that every possible quest is already complete. A native template with a documented unfinished quest is the next targeted test."
+    },
+    "validation": {
+      "T0_exit_code": 0,
+      "T0_log": "/tmp/play-dsonly4-t0.txt",
+      "with_private": {
+        "passed": 4804,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "without_private": {
+        "passed": 3413,
+        "skipped": 1396,
+        "coverage_percent": 100
+      },
+      "leak_scan_exit_code": 0,
+      "leak_scan_log": "/tmp/play-dsonly4-leak-final.txt",
+      "release_check": "not required/run: no conversion code changed",
+      "scope": "checks passing do not prove missing inherited quest reward or repair either observed Vortex refusal"
+    },
+    "used_final_checkpoint": {
+      "path": "used-world-reload/frozen/used-both-villages-world.sav",
+      "sha256": "a374e38edb0f81cd0ef8ade018001e5fceeaaa019813a3d3f59c0ffdfbf04016",
+      "map": "world1F3(132,26)",
+      "save_count": 52,
+      "original_bound_export_and_return_exit_codes": [
+        0,
+        0
+      ],
+      "all_captured_history_inventory_names_confirmed_characters_exact": true,
+      "player_fields_unchanged_vs_initial_used_village": true,
+      "shared_event_change_vs_medieval_return": "1F2:0C->04, classified Robo animation phase",
+      "reload": "used-final-world-reload, all mapped except documented8characterzeroes exact",
+      "record": "used-final-roundtrip.json"
+    },
+    "cleanup": {
+      "record": "cleanup.json",
+      "owned_sessions": 27,
+      "all_running_false": true,
+      "all_ports_free": true,
+      "ports_used": [
+        56030,
+        56031,
+        56032
+      ],
+      "preserved_all_sessions": true
+    }
+  },
+  "latest_runner": "continuation_play_dsonly4"
 }

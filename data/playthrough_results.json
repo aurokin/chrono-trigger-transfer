@@ -938,6 +938,30 @@
         "Proven consumers of events5B/CD/1F2; full same-counter native player/event classification",
         "Extras movie playback, audible music and every registry entry; menu access only tested"
       ]
+    },
+    {
+      "question": "OWNER-1",
+      "date": "2026-11-15",
+      "source": "owner_snes_s1",
+      "direction": "snes-to-ds",
+      "status": "incomplete",
+      "passed": false,
+      "evidence": "data/m43_owner_validation.json",
+      "checks": "Both target templates converted, loaded, saved in game, frozen, fresh-reloaded and converted back with zero losses and unchanged events. No-play round trips canonical-exact; unselected slots byte-identical.",
+      "played": "Initial menus, small field movement and save only; no story progression.",
+      "not_verified": "Requested story route, battles, service/vehicle interactions and exhaustive menu comparison remain open. See evidence record and scratch stop-note.md."
+    },
+    {
+      "question": "OWNER-2",
+      "date": "2026-11-15",
+      "source": "owner_ds_s1",
+      "direction": "ds-to-snes",
+      "status": "incomplete",
+      "passed": false,
+      "evidence": "data/m43_owner_validation.json",
+      "checks": "Both target templates converted, loaded, saved in game, frozen, fresh-reloaded and converted back with zero losses and unchanged events. No-play round trips canonical-exact; unselected slots byte-identical.",
+      "played": "Initial menus, small field movement and save only; no story progression.",
+      "not_verified": "Requested story route, battles, service/vehicle interactions and exhaustive menu comparison remain open. See evidence record and scratch stop-note.md."
     }
   ]
 }

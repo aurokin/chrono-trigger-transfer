@@ -52,6 +52,7 @@ and dated evidence have separate homes.
 - [Steam cleanup](implementation/cleanup4-validation.md): behavior-preserving refactor, output fingerprints and documentation checks.
 - [M17 review fixes](implementation/m17-review-fixes.md): confirmed findings, regressions and reproduction outcomes.
 - [M18 late play](implementation/m18-late-play-validation.md): the late pairs smoked and played after conversion.
+- [M43 owner saves](implementation/m43-owner-validation.md): initial load/save/reload and round trips; story routes remain open.
 - [M18 native replay](implementation/m18-native-replay-validation.md): identical-input segments for #5, #6, #7 and #9; full-route replay remains unverified.
 - [M18 matched-party full replay](implementation/m18-full-replay-validation.md): all four routes remain incomplete; retained checkpoints, synchronization and unresolved differences.
 - [Time Egg divergence](implementation/time-egg-divergence-validation.md): party-controlled Gaspar replay, award predicates, native recovery and both conversion directions.
@@ -165,3 +166,5 @@ they cannot be mistaken for live results.
 - [M42 DS gates](implementation/m42-dsgates-validation.md): Black Omen gate derivation, native controls, release freeze changes and remaining static research.
 
 - [M42 small fixes and corpus census](implementation/m42-small-validation.md): late movies, campaign diagnostics, DS reload padding and full bound returns.
+
+- [M43 owner DS to SNES gameplay continuation](implementation/m43-owner2-validation.md): Cathedral through prison `2D`, all seven trial votes, classified residuals and checkpoint returns.

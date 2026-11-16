@@ -121,6 +121,8 @@ SAVE_COUNT_OFFSET: Final[int] = 0x0D48
 # The game stops counting saves at 99: a save at 99 writes 99 again, and late public native
 # saves hold exactly 99 (data/campaign_smoke_results.json, public DS corpus).
 SAVE_COUNT_MAX: Final[int] = 99
+# Native ARM9 increment/getter saturate at 99:59:00 (M42 ROM evidence).
+TIMER_MAX_SECONDS: Final[int] = 359_940
 TIMER_OFFSET: Final[int] = 0x0D4C
 TIMER_MIRROR_OFFSET: Final[int] = 0x21E8
 MAP_ID_OFFSET: Final[int] = 0x0428

@@ -157,21 +157,20 @@ def test_world_save_test_names_each_failed_condition() -> None:
     assert world_save_problems(ds_record) == (
         "DS 0x2052 is 8, not 280",
         "DS 0x204A is 3, not 5",
-        "DS 0x2129 is 128, not 0 or 1",
     )
 
 
 @pytest.mark.parametrize(
-    ("value", "passes"), [(0x00, True), (0x01, True), (0x06, False), (0x81, False)]
+    ("value", "passes"), [(0x00, True), (0x01, True), (0x06, False), (0x80, True), (0x81, True)]
 )
 def test_ds_world_save_test_accepts_only_the_observed_0x2129_values(
     value: int, passes: bool
 ) -> None:
-    """Census world saves hold 0x00, public-corpus world saves 0x01; field saves set bit 7."""
+    """World saves may retain the script input latch after a Vortex exit."""
 
     record = extract_story_record(_ds_slot(modes=(5, 0, value)), "ds-raw")
 
-    expected = () if passes else (f"DS 0x2129 is {value}, not 0 or 1",)
+    expected = () if passes else (f"DS 0x2129 is {value}, not 0 or 1 or 128 or 129",)
     assert world_save_problems(record) == expected
 
 
@@ -199,7 +198,7 @@ def test_ds_world_flags_accept_only_the_two_native_saved_values(value: int) -> N
         (0x2052, 0, "DS 0x2052 is 256, not 280"),
         (0x2054, 0, "DS 0x2054 is 0, not 208"),
         (0x204A, 3, "DS 0x204A is 3, not 5"),
-        (0x2129, 0x80, "DS 0x2129 is 128, not 0 or 1"),
+        (0x2129, 0x40, "DS 0x2129 is 64, not 0 or 1 or 128 or 129"),
     ],
 )
 def test_ds_world_flag_two_keeps_the_coupled_checkpoint_guards(

@@ -29,10 +29,9 @@ EXCLUDED_EVENTS: Final[frozenset[int]] = frozenset((0x14C, 0x1EC, 0x1EE))
 # Field-save latch, song latch and prison countdown: 0 in every census world save.
 WORLD_SAVE_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED, 0x197)
 WORLD_MAP_IDS: Final[range] = range(0x1F0, 0x200)
-# DS world working copies (entrance X*8, Y*8 as u16le) and mode bytes with the values a
-# world save may hold; the entrance copies follow the primary tile. 0x2129 has bit 7 set at
-# field saves, and bit 0 in New Game+ saves (it follows event 0x1CF&10); first-cycle world
-# saves hold 0x00 and New Game+ world saves 0x01, so exactly those two values pass.
+# DS world working copies follow the primary tile. 0x2129 bit 7 is a retained
+# DS script/input handshake latch, including after Vortex exits; it has no SNES
+# save equivalent. Bit 0 is New Game+. Other bits remain unqualified.
 # 0x2050 holds native world flags: bit 0 refreshes coordinates and bit 1 suppresses
 # matcher reset. The native summit world endpoint 25ea7b4e and two fresh reloads qualify
 # 0x02 alongside the census 0x00. Keep 0 first: the field -> world writer uses it.
@@ -40,7 +39,7 @@ DS_ENTRANCE_OFFSET: Final[int] = 0x2052
 DS_MODE_BYTES: Final[tuple[tuple[int, tuple[int, ...]], ...]] = (
     (0x204A, (5,)),
     (0x2050, (0, 2)),
-    (0x2129, (0x00, 0x01)),
+    (0x2129, (0x00, 0x01, 0x80, 0x81)),
 )
 DS_WORLD_SIZE: Final[int] = 4 + len(DS_MODE_BYTES)
 class _Layout(NamedTuple):

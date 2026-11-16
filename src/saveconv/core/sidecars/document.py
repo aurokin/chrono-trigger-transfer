@@ -334,10 +334,16 @@ def _identity_problem(
 
 
 def _lineage_problem(
-    exported: Mapping[str, int], returning: Mapping[str, int], *, snes_count_wrap: bool
+    exported: Mapping[str, int], returning: Mapping[str, int], *,
+    snes_count_wrap: bool, timer_cap: int | None,
 ) -> str | None:
     if not exported:
         return "sidecar records no lineage markers, so descent cannot be checked"
+    # Older exports could exceed a native clock cap; the game normalizes them
+    # on save. Normalize only this marker, retaining every other lineage guard.
+    timer = "canonical.progress.timer"
+    if timer_cap is not None and returning.get(timer) == timer_cap:
+        exported = {**exported, timer: min(exported.get(timer, timer_cap), timer_cap)}
     for marker, value in exported.items():
         current = returning.get(marker)
         if current is None:
@@ -391,5 +397,7 @@ def sidecar_binding_problem(
         source_slot=source_slot,
     ) or _lineage_problem(
         document.lineage, source_lineage,
+        timer_cap=({"ds": 359_940, "snes": 359_999}.get(_platform(source_format))
+                   if game == "chrono-trigger" else None),
         snes_count_wrap=game == "chrono-trigger" and _platform(source_format) == "snes",
     )

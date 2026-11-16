@@ -41,6 +41,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     TIMER_MAX_SECONDS,
     SnesSaveAdapter,
     encode_snes_name,
+    encode_timer_seconds,
     write_snes_checksums,
 )
 from saveconv.games.chrono_trigger.adapters.snes import PARTY_OFFSET as SNES_PARTY_OFFSET
@@ -403,3 +404,25 @@ def test_unrepresentable_names_preserve_snes_target_and_return_exactly(name: str
     )
     assert next(item for item in returned.report.sidecar_restorations
                 if item.field == captured.field).status == "restored"
+
+
+def test_snes_capped_clock_returns_with_restoration_after_native_ds_resave() -> None:
+    source = bytearray(_snes_save())
+    source[0x5E3:0x5EA] = encode_timer_seconds(359999)
+    forward = SnesToDsDirection().execute_conversion(
+        source_bytes=write_snes_checksums(bytes(source)), source_slot=0,
+        target_bytes=_ds_save(seconds=5), target_slot=0,
+        profile=CHRONO_TRIGGER_DS_DEFAULT, policy=compatible_policy(),
+    )
+    assert forward.output_bytes is not None
+    assert int.from_bytes(_ds_slot(forward.output_bytes, 0)[TIMER_OFFSET:TIMER_OFFSET+4],
+                          "little") == 359940
+    reverse = DsToSnesDirection().execute_conversion(
+        source_bytes=forward.output_bytes, source_slot=0, target_bytes=_snes_save(),
+        target_slot=0, profile=get_write_target_profile("chrono_trigger.snes.default"),
+        policy=compatible_policy(), sidecar_entries=forward.report.sidecar_captures,
+    )
+    assert reverse.output_bytes is not None
+    adapter = SnesSaveAdapter()
+    assert adapter.extract_ir(adapter.parse(reverse.output_bytes), 0).canonical[
+        "progress"]["timer"] == {"seconds": 359999}

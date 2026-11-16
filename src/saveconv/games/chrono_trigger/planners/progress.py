@@ -7,16 +7,21 @@ from saveconv.core.plans.conversion_plan import (
     PatchWrite,
     PlanAssumption,
     PlanIssue,
+    PlanLoss,
     PreservedTargetFeature,
+    SidecarCapture,
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
 from saveconv.games.chrono_trigger.adapters.ds import (
+    TIMER_MAX_SECONDS,
     TIMER_MIRROR_OFFSET,
     TIMER_OFFSET,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_meta
+
+DS_CLOCK_REASON = "DS play clock stops at 99:59:00; restoration file retains excess seconds"
 
 
 class ProgressPlanner:
@@ -58,11 +63,14 @@ class ProgressPlanner:
         preserved: list[PreservedTargetFeature] = []
         issues: list[PlanIssue] = []
 
+        losses: tuple[PlanLoss, ...] = ()
+        captures: tuple[SidecarCapture, ...] = ()
+
         # Timer -> u32 LE seconds at two offsets
         timer = progress.get("timer")
         timer_seconds = timer.get("seconds") if timer is not None else None
         if isinstance(timer_seconds, int):
-            seconds = timer_seconds
+            seconds, losses, captures = _native_timer(timer_seconds)
             writes.append(PatchWrite(
                 space="slot",
                 field="canonical.progress.timer",
@@ -153,6 +161,8 @@ class ProgressPlanner:
                 meta=meta,
                 owned_field_groups=(self.field_group,),
                 writes=tuple(writes),
+                losses=tuple(losses),
+                sidecar_captures=tuple(captures),
                 assumptions=tuple(assumptions),
                 preserved_target_features=tuple(preserved),
                 issues=tuple(issues),
@@ -162,3 +172,15 @@ class ProgressPlanner:
             preserved_target_features=tuple(preserved),
             issues=tuple(issues),
         )
+
+
+def _native_timer(seconds: int) -> tuple[int, tuple[PlanLoss, ...], tuple[SidecarCapture, ...]]:
+    written = min(seconds, TIMER_MAX_SECONDS)
+    if seconds == written:
+        return written, (), ()
+    reason = DS_CLOCK_REASON
+    return written, (PlanLoss(
+        "canonical.progress.timer", "lossy", reason, seconds, written,
+    ),), (SidecarCapture(
+        "canonical.progress.timer", seconds, written, reason,
+    ),)

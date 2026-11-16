@@ -1070,3 +1070,14 @@ def test_late_movies_follow_epoch_departure_and_ocean_palace(
     template[0x20AD] = history
     values = ds_derived_bytes(extract_story_record(source, "snes-raw"), bytes(template))
     assert values[0x20AD] == history | expected
+
+
+@pytest.mark.parametrize("mode", [0x80, 0x81])
+def test_post_vortex_world_latch_exports_without_copying_ds_mode(mode: int) -> None:
+    source = patch(save("ds-raw", SOURCE_SLOT, {0x1CF: (mode & 1) << 4}), {0x2129: mode})
+    template = save("snes-raw", TEMPLATE_SLOT)
+    output = write_checked(_plan(source, template), template)
+    slot = snes.extract_slots(output)[TEMPLATE_SLOT].data
+    assert slot[0x5F3:0x5F7] == source.slot[0x428:0x42C]
+    inside = patch(source, {0x428: 0x98, 0x429: 2})
+    assert "Dimensional Vortex" in _error(_plan(inside, template))

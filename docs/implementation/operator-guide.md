@@ -112,6 +112,12 @@ Omen/movie gates. The destination keeps its DS-only history on a first trip;
 that is inherited history, not proof that the source played those areas.
 Campaign saves made inside the Arena of the Ages, Lost Sanctum or Dimensional
 Vortex are refused: leave and save on the world map or at another save point.
+A normal world save after leaving a Vortex is supported, including its retained DS input latch.
+
+The DS play clock stops at 99:59:00; SNES stops at 99:59:59. Moving the
+last 59 seconds to DS reports a loss and keeps them in the restoration file for
+the return trip. A clock stopped at the native cap still permits restoration,
+including with restoration files written before this correction.
 A stale return-location tuple from an area does not by itself block an outside save.
 
 `Loss:` names something the destination cannot store; read whether it is

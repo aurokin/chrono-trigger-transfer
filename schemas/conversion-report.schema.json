@@ -785,9 +785,10 @@
           "type": "string",
           "enum": [
             "join",
-            "delta"
+            "delta",
+            "campaign"
           ],
-          "description": "delta when a bound sidecar supplied a story ancestor, otherwise join (first hop)."
+          "description": "campaign for campaign profiles (the conversion plan governs); otherwise delta when a bound sidecar supplied a story ancestor, or join (first hop)."
         },
         "world_save": {
           "description": "The world-save test of each record. Reports of the retired story-crossing stages (3a, 2e and 3b) applied a save-point test instead to a record on the End of Time save point. The join and the delta apply the same test.",
@@ -948,7 +949,8 @@
               "enum": [
                 "no_ancestor",
                 "unreadable",
-                "computed"
+                "computed",
+                "not_applicable"
               ]
             },
             "reason": {

@@ -112,16 +112,17 @@ _COUNTER: Final[int] = 0x000
 # DS-only story bytes, derived per bit from the condition under which the DS ROM sets it
 # (docs/implementation/campaign-differential-validation.md, "Derived DS bytes"). Every rule
 # reads state the SNES save also holds: the story counter, the joined mask, shared events and
-# the primary map. The movie rule is checked against all 66 native DS corpus saves.
+# the primary map. The movie rules are checked against every native DS corpus entry.
 #
 # 0xD5A/0xD5B: the name-entry mask; 0x20AE: the Extras character unlocks the join path sets
-# (bit 7 untraced, the template's); 0x20AC: the watched-movie log, OR-merged with
-# story-proven movies (bits 3..7). (offset, report field)
+# (bit 7 untraced, the template's); 0x20AC..0x20AD: the movie log, OR-merged with
+# story-proven movies (bits 3..9). (offset, report field)
 _DS_JOIN_BYTES: Final[tuple[tuple[int, str], ...]] = (
     (0xD5A, "canonical.party.ds_name_entry_mask"),
     (0xD5B, "canonical.party.ds_name_entry_mask_high"),
     (0x20AE, "canonical.party.ds_extras_unlock[0]"),
     (0x20AC, "canonical.party.ds_join_extra"),
+    (0x20AD, "canonical.party.ds_movie_history_high"),
 )
 _DS_ERA_MASK: Final[int] = 0x2138
 _DS_SCRIPT_FLAGS: Final[int] = 0x2166
@@ -547,6 +548,10 @@ def _join_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
         0xD5B: 0x01 | _bits((0x02, marle)),
         0x20AE: (template_slot[0x20AE] & 0x80) | (members & 0x7F),
         0x20AC: template_slot[0x20AC] | _movie_bits(counter),
+        # First Epoch departure sets EF&10 before the movie-triggering warp.
+        # CF is the first saveable post-Ocean-Palace counter (movie 9).
+        0x20AD: template_slot[0x20AD]
+        | _bits((0x01, bool(events[0x0EF] & 0x10)), (0x02, counter >= 0xCF)),
     }
 
 

@@ -163,3 +163,5 @@ they cannot be mistaken for live results.
   settings transfer, native controls, retained platform preferences and reviewed freeze changes.
 
 - [M42 DS gates](implementation/m42-dsgates-validation.md): Black Omen gate derivation, native controls, release freeze changes and remaining static research.
+
+- [M42 small fixes and corpus census](implementation/m42-small-validation.md): late movies, campaign diagnostics, DS reload padding and full bound returns.

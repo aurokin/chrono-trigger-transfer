@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "date": "2026-10-20",
-  "description": "Writers and exact set conditions of the DS-only bytes the campaign planner derives (0xD5A, 0xD5B, 0x20AC, 0x20AE, 0x2138, 0x2166), from static analysis of the US DS ROM (arm9, overlays and a decoder over every Atel script). Implemented in planners/campaign_story.py (ds_derived_bytes); record: docs/implementation/campaign-differential-validation.md#derived-ds-bytes.",
+  "description": "Writers and exact set conditions of the DS-only bytes the campaign planner derives (0xD5A, 0xD5B, 0x20AC, 0x20AE, 0x2138, 0x2166), from static analysis of the US DS ROM (arm9, overlays and a decoder over every Atel script). Implemented in planners/campaign_story.py (ds_derived_bytes); record: docs/implementation/campaign-differential-validation.md#derived-ds-bytes. High byte 0x20AD qualified by M42 small validation; see data/m42_small_validation.json.",
   "slot_to_runtime": {
     "0xD5A..0xD5B": "game+0x118A u16 name-entered mask (struct game+0x10C8 +0xC2)",
     "0x20AC..0x20AD": "game+0x2486 movie-seen bits",
@@ -54,7 +54,11 @@
         "trigger": "table 0x021151A8: map 0x127 -> destination 0x1F3; Atel_0382 obj01.fn2 sets counter 0x93 at 0x02E3, then E0 warp to 0x1F3 at 0x02E5 (Dactyl takeoff)",
         "predicate": "counter >= 0x93"
       },
-      "high_byte_0x20AD": "Movie 8: map 0x0F3 ->0x1B0 (table 0x021151AE); movie 9: map 0x1A7 text 0xC3 (table 0x021151E4). Not part of this low-byte change; preserve existing template ownership. Bits 10..15 have no scene record in these trigger tables; remain template-owned."
+      "high_byte_0x20AD": {
+        "bit0": "Movie 8: transition table 0x021151AE map 0x0F3 -> 0x1B0. Atel_0163 obj10.fn4..7 at 0x079B sets shared EF bit4 before the first warp at 0x07A2; subsequent departures may replay the movie. Predicate EF&10, independent of counter.",
+        "bit1": "Movie 9: table 0x021151E4 map 0x1A7 text C3; Atel_0230 obj14.fn0 at 0x0F9C, Ocean Palace scene. Guaranteed by post-scene save counter CF; no intermediate in-scene save instant qualified.",
+        "other_bits": "No shared-story predicate proven; preserve template and captured history."
+      }
     },
     "x2138": {
       "bit0": "map 0x1D0 obj00.fn1 every entry",
@@ -83,7 +87,8 @@
     "0x20AE": "(template & 0x80) | (rev(J) & 0x7F)  [optionally | template&0x7F for Extras carried from earlier cycles]",
     "0x20AC": "template | (0x08 if counter>=0x3C) | (0x10 if counter>=0x6F) | (0x20 if counter>=0x87) | (0x40 if counter>=0x8A) | (0x80 if counter>=0x93); OR every bit, never clear template history; bits0..2 not derived",
     "0x2138": "bit0 counter>=0x48; bit1 counter>=0x0C; bit2 counter>=0x33; bit3 counter>=0x6F (0x6C: set iff located in 65M BC); bit4 counter>=0x9F; bits5-7 0",
-    "0x2166": "bit0 counter>=0x0C or on world 0x1F1; bit1 counter>=0x33 or on 0x1F2; bit2 ev[0x199]&0x04 or ev[0x0A8]&0x40; bit3 counter>=0xA2 or on world 0x1F4 (0x9F otherwise ambiguous); bit4 ev[0x0AF]&0x20; bit5 ev[0x1A3]&0x80; bits6-7 0"
+    "0x2166": "bit0 counter>=0x0C or on world 0x1F1; bit1 counter>=0x33 or on 0x1F2; bit2 ev[0x199]&0x04 or ev[0x0A8]&0x40; bit3 counter>=0xA2 or on world 0x1F4 (0x9F otherwise ambiguous); bit4 ev[0x0AF]&0x20; bit5 ev[0x1A3]&0x80; bits6-7 0",
+    "0x20AD": "template | (1 if ev[0x0EF]&0x10) | (2 if counter>=0xCF); preserve all other movie history"
   },
   "native_corpus_check": {
     "scope": "All 66 native DS corpus entries: original 58 (39 first-cycle + 19 public New Game+) plus eight M15 first-cycle saves through 0xBD. Movie rule checked on every cycle: additions subset of native, and native template never changed; blank template equals native exactly on all 47 first-cycle saves. Other counts below record the original October 17 checks.",
@@ -151,5 +156,6 @@
     "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
     "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
     "analysis": "local-data/rom-analysis/m15-t1-fixes/ (movies.py, movies.txt, movie_refs.py, movie_refs.txt, movie_ctx.py, movie_ctx_arm.py, more.py)"
-  }
+  },
+  "late_movie_update": "2026-11-15"
 }

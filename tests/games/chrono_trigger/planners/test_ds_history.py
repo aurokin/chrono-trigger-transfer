@@ -213,3 +213,12 @@ def test_bound_marker_replaces_template_and_cross_cycle_history(
     cycle_restorations = [r for r in plan.sidecar_restorations if "adopted" in r.reason]
     assert bool(cycle_restorations) is not same_cycle
     assert all(r.status == "restored" for r in cycle_restorations)
+
+
+def test_late_movie_history_merges_with_story_derived_bits() -> None:
+    source, template = _slot(o20AD=0x80), _slot(o20AD=1)
+    derived = PatchWrite(
+        "slot", "canonical.party.ds_movie_history_high", 0x20AD, 1, "u8", "campaign_story", 3,
+    )
+    plan = ds_history.merge(_plan(derived), template, ds_history.capture(source))
+    assert next(write.value_preview for write in plan.writes if write.offset == 0x20AD) == 0x83

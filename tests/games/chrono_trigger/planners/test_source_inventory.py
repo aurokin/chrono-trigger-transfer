@@ -7,8 +7,8 @@ import pytest
 from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import (
-    CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
-    CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
+    CHRONO_TRIGGER_DS_CAMPAIGN,
+    CHRONO_TRIGGER_SNES_CAMPAIGN,
     CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
@@ -78,9 +78,9 @@ def _fixture(fmt: str, *, source: bool) -> tuple[bytes, ChronoTriggerIr]:
 
 def _profile(fmt: str) -> CapabilityProfile:
     return (
-        CHRONO_TRIGGER_DS_SOURCE_INVENTORY
+        CHRONO_TRIGGER_DS_CAMPAIGN
         if fmt == "ds-raw"
-        else CHRONO_TRIGGER_SNES_SOURCE_INVENTORY
+        else CHRONO_TRIGGER_SNES_CAMPAIGN
     )
 
 
@@ -316,7 +316,7 @@ def test_strict_inventory_requires_verified_matching_save_pair_and_profile(
 
 def test_source_inventory_rejects_non_ir_source() -> None:
     with pytest.raises(TypeError, match="ChronoTriggerIr source"):
-        _plan(object(), None, CHRONO_TRIGGER_DS_SOURCE_INVENTORY)
+        _plan(object(), None, CHRONO_TRIGGER_DS_CAMPAIGN)
 
 
 @pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])

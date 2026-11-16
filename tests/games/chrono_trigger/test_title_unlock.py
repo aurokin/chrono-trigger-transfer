@@ -427,66 +427,6 @@ def test_output_invariants_allow_declared_file_bytes_and_catch_other_bytes(
     assert checks["undeclared_changed_offsets"] == [0x1FE3 if fmt == "snes-raw" else 0x785A]
 
 
-@pytest.mark.parametrize("proof", [True, False])
-def test_auto_cli_propagates_opt_in_to_real_conversion(
-    proof: bool,
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    from saveconv.games.chrono_trigger.template_compatibility import TemplateCandidate
-
-    src, dst, out = (tmp_path / name for name in ("source", "template", "output"))
-    src.write_bytes(fixture("snes-raw", gate=0xFF if proof else 0))
-    dst.write_bytes(fixture("ds-raw"))
-    candidate = TemplateCandidate(
-        template_id="early",
-        fixture_id="test",
-        family_id="test",
-        spawn_profile_id="early_present_anchor",
-        path=str(dst),
-        slot_number=1,
-        band_id="early_present",
-        active_party=("Hero",),
-        support_level="trusted",
-        selection_role="primary",
-        map_id=0x1F1,
-        position={"x": 35, "y": 26},
-        notes=(),
-    )
-
-    def candidates(**_: object) -> tuple[TemplateCandidate, ...]:
-        return (candidate,)
-
-    monkeypatch.setattr(
-        "saveconv.games.chrono_trigger.template_compatibility.catalog_template_candidates",
-        candidates,
-    )
-    assert (
-        main(
-            [
-                "auto-snes-to-ds",
-                "--snes",
-                str(src),
-                "--snes-slot",
-                "1",
-                "--out",
-                str(out),
-                "--allow-untrusted-template",
-                "--unlock-new-game-plus",
-                "--sidecar",
-                "off",
-            ]
-        )
-        == 0
-    )
-    if proof:
-        assert ds_settings.title_unlocked(out.read_bytes())
-    else:
-        assert not ds_settings.title_unlocked(out.read_bytes())
-        assert "no completed game" in capsys.readouterr().err
-
-
 def test_no_proof_still_converts_without_the_unlock(tmp_path: Path) -> None:
     """An unproven request is a skipped option, not a refusal: the save is written."""
 

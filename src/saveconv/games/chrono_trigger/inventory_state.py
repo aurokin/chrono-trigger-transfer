@@ -123,31 +123,3 @@ def ds_exclusive(item_id: int, category: str | None) -> bool:
         return False
     prefix, shared_last, last = _DS_ONLY_RANGE[category]
     return item_id >> 12 == prefix and shared_last < (item_id & 0xFF) <= last
-
-
-def mask_ordinary_inventory(
-    masked: bytearray,
-    format_id: str,
-    state: InventoryState,
-) -> None:
-    """Normalize only validated inventory, retaining exact ordered key state.
-
-    Native SNES sorting moves keys across ordinary items. Pack the ordered key
-    projection into the same fixed-width ID/count arrays for hashing only.
-    DS arrays have separate keys; retain their bytes and every opaque fourth byte.
-    """
-
-    if state["errors"] or state["ds_only"]:
-        return
-    if format_id == "snes-raw":
-        masked[:0x200] = bytes(0x200)
-        for index, key in enumerate(state["keys"]):
-            masked[index] = key["item_id"]
-            masked[0x100 + index] = key["count"]
-    else:
-        for category, base, capacity in INVENTORY_LAYOUT:
-            if category == "key_item":
-                continue
-            for index in range(capacity):
-                offset = base + index * 4
-                masked[offset : offset + 3] = bytes(3)

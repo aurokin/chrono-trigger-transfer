@@ -9,7 +9,7 @@ Optional case fields are checked against the decoded output: ``expected_first_tw
 ``expected_dual_group0`` (the transported 0xE0 bits of the first dual-tech mask),
 ``strength_contract`` (the named character's permanent strength baseline and Power Tab
 quantity, which must match in source and template and carry the source values into the
-output), ``expected_household`` (output fair household events 53/5D/5E/5F) and
+output), and
 ``expected_output_sha256`` (the whole output file, byte-exact). ``sidecar`` is a
 ``{path, sha256}`` restoration sidecar bound and applied exactly as ``ct-convert --sidecar-in``
 does; a declared sidecar that does not bind fails the case. ``ancestry``
@@ -37,7 +37,6 @@ from saveconv.core.policies.mismatch_policy import SidecarMode, compatible_polic
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes_to_ds_item
 from saveconv.games.chrono_trigger.directions import ds_to_snes, snes_to_ds
-from saveconv.games.chrono_trigger.household_state import HouseholdState
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.title_unlock import file_owned_offsets
 
@@ -46,7 +45,6 @@ from saveconv.games.chrono_trigger.planners.title_unlock import file_owned_offse
 STRENGTH_ITEM = "205"
 # The tech planner transports only these bits of each dual-tech mask.
 DUAL_OWNED_MASK = 0xE0
-HOUSEHOLD_KEYS = ("53", "5D", "5E", "5F")
 ANCESTRY_KEYS = frozenset(("direct_case", "kind", "source_kind", "source_reload_case", "endpoint"))
 
 
@@ -89,7 +87,6 @@ class TransportCase:
     expected_first_two_characters: tuple[TechState, TechState] | None = None
     expected_dual_group0: int | None = None
     strength_contract: StrengthContract | None = None
-    expected_household: dict[str, int] | None = None
     expected_output_sha256: str | None = None
     ancestry: dict[str, str] | None = None
     sidecar: SidecarFixture | None = None
@@ -193,11 +190,6 @@ def _strength_contract(value: object) -> StrengthContract:
     )
 
 
-def _household(value: object) -> dict[str, int]:
-    raw = _exact(value, HOUSEHOLD_KEYS, "expected_household")
-    return {key: _int(raw[key], 0xFF, f"expected_household {key}") for key in HOUSEHOLD_KEYS}
-
-
 def _ancestry(value: object) -> dict[str, str]:
     raw = _object(value)
     if "direct_case" not in raw or not raw.keys() <= ANCESTRY_KEYS:
@@ -225,7 +217,6 @@ def _case(raw: dict[str, object]) -> TransportCase:
         _optional(raw, "expected_first_two_characters", _first_two),
         _optional(raw, "expected_dual_group0", _dual_group0),
         _optional(raw, "strength_contract", _strength_contract),
-        _optional(raw, "expected_household", _household),
         _optional(raw, "expected_output_sha256", _sha256),
         _optional(raw, "ancestry", _ancestry),
         _optional(raw, "sidecar", _sidecar),
@@ -386,12 +377,6 @@ def _field_checks(
         passed, strength = _strength_check(case, case.strength_contract, inputs, output)
         checks["strength_contract"] = passed
         actual["actual_strength"] = strength
-    if case.expected_household is not None:
-        native = output.ir.native["source"]["format_specific"]
-        state = cast(HouseholdState, native["household_state"])
-        household = dict(zip(HOUSEHOLD_KEYS, state["household"], strict=True))
-        checks["household"] = household == case.expected_household
-        actual["actual_household"] = household
     return checks, actual
 
 

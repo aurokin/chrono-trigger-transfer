@@ -30,14 +30,11 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     encode_snes_name,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.cat_candy import apply_cat_candy_history
-from saveconv.games.chrono_trigger.planners.checkpoint import apply_cathedral_checkpoint
 from saveconv.games.chrono_trigger.planners.common import (
     blocked_plan,
     exact_write_plan,
     planner_meta,
 )
-from saveconv.games.chrono_trigger.planners.household import apply_household
 from saveconv.games.chrono_trigger.planners.options import apply_options
 from saveconv.games.chrono_trigger.planners.party_state import (
     active_party_writes,
@@ -45,7 +42,6 @@ from saveconv.games.chrono_trigger.planners.party_state import (
 )
 from saveconv.games.chrono_trigger.planners.reverse_characters import ReverseCharactersPlanner
 from saveconv.games.chrono_trigger.planners.reverse_inventory import ReverseInventoryPlanner
-from saveconv.games.chrono_trigger.planners.silver_points import apply_silver_points
 from saveconv.games.chrono_trigger.planners.source_inventory import SourceInventoryPlanner
 from saveconv.games.chrono_trigger.verified_party import PARTY_NAME_TO_ID
 
@@ -609,14 +605,7 @@ def build_ds_to_snes_plan(
         for planner in planners
     )
     meta = plans[0].meta
-    plan = apply_cathedral_checkpoint(
-        merge_plans(meta, *plans),
-        source=source,
-        target=target,
-        profile=profile,
-    )
+    plan = merge_plans(meta, *plans)
 
     plan = apply_options(plan, source=source, target=target, profile=profile)
-    plan = apply_cat_candy_history(plan, source=source, target=target, profile=profile)
-    plan = apply_silver_points(plan, source=source, target=target, profile=profile)
-    return apply_household(plan, source=source, target=target, profile=profile)
+    return plan

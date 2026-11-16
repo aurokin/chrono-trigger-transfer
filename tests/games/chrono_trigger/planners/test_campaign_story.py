@@ -26,8 +26,8 @@ from saveconv.core.plans.conversion_plan import (
     SidecarCapture,
 )
 from saveconv.core.policies.capability_profiles import (
-    CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL,
-    CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL,
+    CHRONO_TRIGGER_DS_CAMPAIGN,
+    CHRONO_TRIGGER_SNES_CAMPAIGN,
     CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
@@ -57,8 +57,8 @@ from saveconv.games.chrono_trigger.story_state import (
 )
 
 _CAMPAIGN: dict[StoryFormat, CapabilityProfile] = {
-    "ds-raw": CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL,
-    "snes-raw": CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL,
+    "ds-raw": CHRONO_TRIGGER_DS_CAMPAIGN,
+    "snes-raw": CHRONO_TRIGGER_SNES_CAMPAIGN,
 }
 # Crono, Robo and Lucca active: Robo is a new active member against the template's roster.
 _ROBO_ROSTER = bytes.fromhex("00 03 02 81 84 80 80 80 80")
@@ -305,19 +305,6 @@ def test_campaign_refuses_an_ambiguous_bag(fmt: StoryFormat) -> None:
     message = _error(_plan(patch(source, duplicate), template))
 
     assert "campaign source inventory is ambiguous" in message
-
-
-@pytest.mark.parametrize("fmt", FORMATS)
-def test_campaign_refuses_other_history_groups(fmt: StoryFormat) -> None:
-    source, template = _pair(fmt)
-    profile = _CAMPAIGN[fmt]
-    combined = replace(
-        profile, write_enabled_field_groups=profile.write_enabled_field_groups | {"household"}
-    )
-
-    message = _error(_plan(source, template, profile=combined))
-
-    assert "cannot be combined" in message
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -586,7 +573,6 @@ def test_campaign_carries_a_save_count_clamped_to_the_ds_maximum() -> None:
     assert [(loss.source_value, loss.written_value) for loss in clamp] == [(150, 99)]
 
 
-
 @pytest.mark.parametrize(
     ("map_id", "modes", "copies", "warned"),
     [
@@ -641,7 +627,6 @@ def test_campaign_carries_a_save_point_field_save_to_snes() -> None:
 
     record = extract_story_record(slot, "snes-raw")
     assert (record.locations[0].map_id, record.events[0x1CF]) == (0x031, 0x80)
-
 
 
 # One party slot's stash: SNES helmet Iron Helm 7C, armor Hide Tunic 5B, weapon Wood Sword 01,
@@ -710,7 +695,6 @@ def test_campaign_refuses_an_unused_stashed_item_on_snes() -> None:
     stashed = patch(source, {events + 0x0BA: 0x01, 0x216D: 0x56})  # unused weapon ID 0056
 
     assert "has no SNES equivalent" in _error(_plan(stashed, template))
-
 
 
 @pytest.mark.parametrize("fmt", FORMATS)

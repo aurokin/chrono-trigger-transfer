@@ -104,7 +104,7 @@ def _full_bag(raw: bytes) -> list[tuple[int, int]]:
     return [(slot[index], slot[0x100 + index]) for index in range(256) if slot[index]]
 
 
-@pytest.mark.parametrize("profile", ["campaign", "default", "source_inventory"])
+@pytest.mark.parametrize("profile", ["campaign", "default"])
 @pytest.mark.parametrize("played", [False, True])
 def test_round_trip_keeps_order_and_uses_returning_counts_and_membership(
     profile: str, played: bool

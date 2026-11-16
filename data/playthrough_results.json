@@ -962,6 +962,28 @@
       "checks": "Both target templates converted, loaded, saved in game, frozen, fresh-reloaded and converted back with zero losses and unchanged events. No-play round trips canonical-exact; unselected slots byte-identical.",
       "played": "Initial menus, small field movement and save only; no story progression.",
       "not_verified": "Requested story route, battles, service/vehicle interactions and exhaustive menu comparison remain open. See evidence record and scratch stop-note.md."
+    },
+    {
+      "question": "DSONLY-1",
+      "agent": "PLAY-DSONLY-4",
+      "date": "2026-11-15",
+      "base_commit": "3cba43922c0842739098998e33c23a2f4ce0a3d0",
+      "branch": "t3/play-lost-sanctum-vortex",
+      "result": "incomplete: inherited new quest reward unproved; two Vortex export blockers",
+      "passed": false,
+      "record": "data/m43_play_dsonly_validation.json",
+      "played": "Fresh SNES-origin Lost Sanctum: both gates, ten battle wins across two quests, Dragon Tear equipped and Megalixir rewarded; two original-bound exact DS/SNES/DS returns. D6 converted lineage: Lavos defeated, ending/clear save, Future Vortex entry and eleven battle wins, inside/outside/shared-field saves and fresh reloads; native Vortex-exit control. Original used Sanctum completed-branch dialogue checks in both eras, outside saves51/52 and returns exact; native dialogue controls. Both-ROM residual traces plus native Robo animation save/fresh reload.",
+      "findings": [
+        "High: valid post-Vortex native world save retainsDS2129=80 and default export refuses; unconverted native control reproduces",
+        "High: original restoration binding rejects nativeDS timer cap359999->359940 after legitimate continued play"
+      ],
+      "not_verified": [
+        "A new reward from an unfinished quest in the original heavily completed used template",
+        "Original-bound Vortex round trip; refused on native capped timer even after mode cleared",
+        "Full Sanctum/Vortex completion and terminal shadows/Dream Devourer",
+        "Every pre-existing independent-native event meaning; no blanket input-matched T1 equality",
+        "Extras movie/audio playback and exhaustive registries (prior runner checked menu access only)"
+      ]
     }
   ]
 }

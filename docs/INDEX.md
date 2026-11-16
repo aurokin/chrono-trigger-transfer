@@ -49,6 +49,7 @@ Use the [player guide](implementation/operator-guide.md) for current commands.
 - [M47 command and summary consolidation](implementation/m47-shape-validation.md) (one command, shared summary, final 944-case check).
 
 - [M43 DS-only gear returns, Sanctum access and location refusals](implementation/m43-play-dsonly-validation.md) (partial; DSONLY-1 open).
+- [M43 Sanctum quests, Vortex play and export blockers](implementation/m43-play-dsonly-validation.md) (partial; DSONLY-1 open).
 
 - [Working process](../plans/process.md): evidence tiers, gameplay, hygiene and definition of done. Binding.
 - [Completion milestones](../plans/project-completion.md): the checklist that defines done.

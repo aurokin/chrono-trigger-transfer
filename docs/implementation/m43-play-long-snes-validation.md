@@ -40,7 +40,7 @@ Frog joined after the Cyrus flashback (`84`), Magic Cave opened (`87`), one cave
 fight and Frog’s magic dialogue passed, then the castle approach reached `88`.
 Two canyon fights and one woods fight won; one woods encounter escaped. No KOs
 or item consumption. A dialogue batch entered the party selector; cancellation
-retained Crono/Frog/Marle. Frog has not visited Spekkio for Water yet.
+retained Crono/Frog/Marle. Frog had not visited Spekkio for Water at the relay3 stop.
 
 
 ## Classified differences and limitations
@@ -73,11 +73,27 @@ retained first-cycle native DS88, returned events differ only at template-owned
 platforms. Public consumables, gear, names and Jerky reflect independent history;
 castle entrance tuples reflect the walked path. No demonstrated converter defect.
 
-Owned sessions are stopped and UDP56020 is free. Resume from `s07/frozen/checkpoint-88.srm`;
-exact commands and next route are in scratch `stop-note.md`. Later requested counters,
-Lavos, ending/credits, New Game+, identical-input native replay and returned-DS
-play remain unverified. This does not close LONG-SNES or M43.
+Relay4 learned Frog's Water (`1E0:47→57`; single count2→3), healed at EOT,
+restocked in Truce and completed both castle-wing visits, Ozzie's introduction,
+three castle formations and both Slash forms (3200/5200 HP), then collected
+Slasher. Multiple Crono/Frog KOs, five Revives and two Tonics in the second form
+are player variance; no wipe or reload retry. One Ether was consumed; helper item
+labels do not prove a consumption count. One Shelter restored the party afterward.
 
-Relay2 T0 exit0: 4,631 tests with private data and 3,322 without; both coverage runs100%.
-Relay3 T0 exit0: 4,631 tests with private data and 3,322 without; both coverage runs100%.
-Relay3 stopped at the context limit after one requested checkpoint; the four-checkpoint aim was not met.
+Save43 (`s12/frozen/checkpoint-88-slasher.srm`) SHA-256
+`e5dfcf8854ad60fe1f086bdb538bd38f166ffdb0e9f0c72bd86cff86f18e2cc2`
+fresh-reloads with all ten regions exact. Every relay4 return exits0/losses[] with
+the original sidecar. Save40's raw reload remains false for tertiary31,16→24,22:
+the native EOT reset behavior, with different starting coordinates; other regions
+exact. Save41/42/43 are all exact. Final progression matches retained native DS
+`s23/frozen/m15-88-slasher.sav`; residual004 is inherited source history,
+14C/1EE template-owned and1D1 known route residue. Public residuals are unchanged
+from88 apart from native-matched progression and battle scratch. No demonstrated
+converter defect. Controller helper initialization, target and pending-heal issues
+are retained in the logs; ineffective magic was corrected to physical attacks.
+
+**Relay4 did not reach any next requested counter; the three-checkpoint aim was
+not met.** Stop is still88, after Slash. Flea, later counters, Lavos, ending/credits,
+New Game+, identical-input native replay and returned-DS play remain unverified.
+Resume from save43 using scratch `stop-note.md`. All owned sessions are stopped.
+T0 results are recorded in the JSON evidence. This does not close LONG-SNES/M43.

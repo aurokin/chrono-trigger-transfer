@@ -2,7 +2,7 @@
   "version": 1,
   "question": "M43 LONG-SNES",
   "date": "2026-11-15",
-  "status": "incomplete; resumable at 88",
+  "status": "incomplete: reached88; both Slash forms defeated; Slasher collected",
   "passed": false,
   "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
   "branch": "t3/play-long-snes",
@@ -31,7 +31,12 @@
     "s05",
     "s06",
     "s07",
-    "s08"
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13"
   ],
   "port": 56020,
   "played": "One continuous export from DS6C: Medina/EOT/Mystic6F (prior runner), festival/Dreamstone/theft/Ayla78, Kino7B, one forest and six cave fights, Nizbel defeated without KO or Revive, GateKey recovered, Chief farewell7D/Ayla leaves/Lucca returns, three mountain encounters escaped, gate jump7E, EOT heal/save. Returned DS never advances lineage.",
@@ -43,7 +48,7 @@
     "Relay2: Nizbel controller policy adjusted to periodic lightning and MP reserve10. One post-victory heal attempt stopped tech-not-executed with Nizbel HP0; victory/level-up then verified. No KO or Revive.",
     "Relay2 supplies: one MidTonic before festival; one MidEther and one MidTonic before Nizbel; two Ethers and three MidTonics in Nizbel. Chief rest and EOT healing used."
   ],
-  "checkpoint": {
+  "relay3_checkpoint": {
     "counter": "0x88",
     "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s07/frozen/checkpoint-88.srm",
     "save_count": 39,
@@ -802,39 +807,8 @@
     "Native control with identical controller inputs; reference is the independent native corpus run",
     "Long play after the return DS conversion"
   ],
-  "cleanup": {
-    "s01": {
-      "running": false,
-      "record": null,
-      "port_free": true
-    },
-    "s02": {
-      "running": false,
-      "record": null,
-      "port_free": true
-    },
-    "s03": {
-      "running": false,
-      "record": null,
-      "port_free": true
-    },
-    "s04": {
-      "running": false,
-      "record": null,
-      "port_free": true
-    },
-    "s05": {
-      "running": false,
-      "record": null,
-      "port_free": true
-    },
-    "s06": {
-      "running": false,
-      "record": null,
-      "port_free": true
-    }
-  },
-  "next": "Continue latest frozen SNES lineage; see scratch stop-note.md and progress.json. Original export sidecar and original mel6C DS template for every return.",
+  "cleanup": "s01-s13 stopped; UDP56020 free",
+  "next": "Flea, inner keep/Ozzie/Magus, prehistory/Tyrano to9F, thenAB/BD and ending",
   "diagnostic_note": {
     "path": "return-6f.report.json:story.delta",
     "verdict": "rejected",
@@ -3678,6 +3652,35 @@
         "ds_return": true
       },
       "native_location_classification": "Primary world84,59 exact; castle entrance/field tuples differ by walked path."
+    },
+    {
+      "counter": "0x88",
+      "label": "88-slasher",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s12/frozen/checkpoint-88-slasher.srm",
+      "save_count": 43,
+      "save_sha256": "e5dfcf8854ad60fe1f086bdb538bd38f166ffdb0e9f0c72bd86cff86f18e2cc2",
+      "fresh_reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s13",
+        "capture": "boot-0",
+        "regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "passed": true
+      },
+      "return_exit": 0,
+      "losses": [],
+      "audit": "local-data/runtime-probe/audit-20261115/play-long-snes/audit-88-slasher.json",
+      "native_reference": "local-data/runtime-probe/m15-native-ds/s23/frozen/m15-88-slasher.sav",
+      "classification": "004 source history unchanged since6C;14C/1EE template-owned;1D1 known route residue. Pre-pickup88-slash additionally lacks AE bit08, corrected in88-slasher."
     }
   ],
   "relay2_checkpoints": [
@@ -3708,5 +3711,61 @@
     ],
     "sessions_stopped": true,
     "four_checkpoint_aim_met": false
+  },
+  "checkpoint": {
+    "counter": "0x88",
+    "label": "88-slasher",
+    "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s12/frozen/checkpoint-88-slasher.srm",
+    "save_count": 43,
+    "save_sha256": "e5dfcf8854ad60fe1f086bdb538bd38f166ffdb0e9f0c72bd86cff86f18e2cc2",
+    "fresh_reload": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s13",
+      "capture": "boot-0",
+      "regions": {
+        "location": "exact",
+        "inventory": "exact",
+        "characters": "exact",
+        "roster": "exact",
+        "joined": "exact",
+        "events": "exact",
+        "gold": "exact",
+        "names": "exact",
+        "techs": "exact",
+        "save_count": "exact"
+      },
+      "passed": true
+    },
+    "return_exit": 0,
+    "losses": [],
+    "audit": "local-data/runtime-probe/audit-20261115/play-long-snes/audit-88-slasher.json",
+    "native_reference": "local-data/runtime-probe/m15-native-ds/s23/frozen/m15-88-slasher.sav",
+    "classification": "004 source history unchanged since6C;14C/1EE template-owned;1D1 known route residue. Pre-pickup88-slash additionally lacks AE bit08, corrected in88-slasher."
+  },
+  "played_relay4": "Relay4: resumed frozen88, learned Frog Water from Spekkio, healed at EOT, won two outward canyon encounters; escaped one return encounter and won the other after failed escape attempts. Bought41 Tonics/11 Heals/11 Revives/12 Shelters. Visited both castle wings, completed Ozzie introduction, won hall/corridor/room formations and both Slash forms, collected Slasher, used one Shelter, saved43. No reconversion advanced the lineage. Flea and later story remain unplayed.",
+  "relay4_validation": {
+    "story_checkpoints_this_run": [],
+    "requested_three_checkpoint_aim_met": false,
+    "additional_saves": [
+      40,
+      41,
+      42,
+      43
+    ],
+    "fresh_final_reload": "all ten regions exact",
+    "returns": "all four exit0, losses[]; original DS6C template and sidecar",
+    "native_diff": "New progression matches native post-Slasher DS save. Remaining004 source history,14C/1EE template-owned,1D1 route residue. Public residuals unchanged from88 except native-matched progression and scratch.",
+    "prep_reload": "save40 raw false: tertiary31,16->24,22; same native EOT coordinate reset behavior, different original values; nine other regions exact. Save41/42/43 all ten exact.",
+    "battle_variance": "Multiple Crono/Frog KOs; five Revives and two Tonics consumed during Slash second form. One Ether initially present was consumed; helper item-selection labels are not a consumption count. One Shelter after Slash. No wipe/reload retry.",
+    "helper_limitations": "Premature win while Slash battle initialized; corrected by live HP read. Ineffective magic against caster/Slash; retargeted. Pending-heal priorities prolonged second Slash fight; final physical strike completed it.",
+    "sessions_stopped": true,
+    "t0_exit": 0,
+    "unselected_slots_exact": {
+      "snes": true,
+      "ds_return": true
+    },
+    "t0_log": "/tmp/play-long-snes-r4-t0.txt",
+    "with_private_passed": 4631,
+    "without_private_passed": 3322,
+    "coverage_both": "100%"
   }
 }

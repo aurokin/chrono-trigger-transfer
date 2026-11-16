@@ -193,7 +193,7 @@ def test_omitted_japanese_encoding_is_selected_and_wrong_explicit_choice_refuses
     assert main(args) == 0
     assert "using --snes-version japan" in capsys.readouterr().err
     assert main([*args, "--snes-version", "usa"]) == 2
-    assert "Choose --snes-version japan" in capsys.readouterr().err
+    assert "add --snes-version japan" in capsys.readouterr().err
 
 
 def test_explicit_reverse_rejects_malformed_dsv(tmp_path: Path) -> None:
@@ -227,7 +227,7 @@ def test_ambiguous_ds_language_only_asks_for_version_when_kana_must_move(
     destination.write_bytes(ds.write_ds_slot_checksum(bytes(raw), 0))
     args = [str(source), str(destination), "--source-slot", "1", "--preview"]
     assert main(args) == 2
-    assert "Choose --ds-version japan" in capsys.readouterr().err
+    assert "--ds-version japan" in capsys.readouterr().err
     assert main([*args, "--ds-version", "japan"]) == 0
 
 

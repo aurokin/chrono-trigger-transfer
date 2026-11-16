@@ -102,7 +102,7 @@
         const publicResult = Object.fromEntries([
           "tool", "status", "direction", "source", "destination", "output", "moved", "kept",
           "losses", "warnings", "notes", "restorationFile", "newGamePlus", "refusal", "text",
-          "technical", "versionSignals",
+          "actions", "versionSignals",
         ].filter(key => key in result).map(key => [key, result[key]]));
         return { ...publicResult, outputArtifact: result.outputArtifact ?? null,
           restorationArtifact: result.sidecar ?? null, reportArtifact: result.report ?? null };

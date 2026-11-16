@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import unicodedata
 from pathlib import Path
 from typing import Literal, cast
@@ -215,7 +216,7 @@ def test_omitted_version_warns_without_claiming_detection(
         == 0
     )
     assert "USA SNES is assumed" in capsys.readouterr().err
-    assert not report.exists()
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "preview"
     result = web.convert(
         {"bytes": source.read_bytes(), "filename": "source", "slot": 1},
         {"bytes": template.read_bytes(), "filename": "template", "slot": 1},

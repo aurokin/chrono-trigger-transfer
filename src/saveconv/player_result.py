@@ -86,11 +86,7 @@ def _entries(entries: list[dict[str, object]]) -> list[dict[str, object]]:
     """Group player entries; retain per-field diagnostics only under technical."""
     result: list[dict[str, object]] = []
     for entry in entries:
-        clean = {
-            k: v
-            for k, v in entry.items()
-            if k in {"kind", "what", "items", "restorable", "details"}
-        }
+        clean = {k: v for k, v in entry.items() if k in {"kind", "what", "items", "restorable"}}
         match = next(
             (
                 r
@@ -210,6 +206,32 @@ def restorable_losses(
     ]
 
 
+def restoration_actions(
+    used: object | None, summary: dict[str, object]
+) -> list[dict[str, object]]:
+    if not summary["restorationEnabled"]:
+        return [{"kind": "enable_restoration_files"}]
+    return (
+        [{"kind": "add_restoration_file", "candidates": summary["restorationCandidates"]}]
+        if used is None
+        else []
+    )
+
+
+def _restoration_result(report: ConversionReport, summary: dict[str, object]) -> dict[str, object]:
+    used = report.sidecar_input
+    restored = sum(item.status == "restored" for item in report.sidecar_restorations)
+    return {
+        "written": bool(report.sidecar_written),
+        "used": {"file": used["path"], "restoredCount": restored}
+        if used is not None and used["status"] == "applied"
+        else None,
+        "candidates": summary["restorationCandidates"],
+        "note": summary["restorationNote"],
+        "actions": restoration_actions(used, summary),
+    }
+
+
 def build_result(
     report: ConversionReport,
     summary: dict[str, object],
@@ -220,15 +242,15 @@ def build_result(
 ) -> dict[str, object]:
     """Publish one summary while keeping the complete diagnostic report available."""
     facts = facts or {}
-    used = report.sidecar_input
-    restored = sum(item.status == "restored" for item in report.sidecar_restorations)
     losses = restorable_losses(report, summary)
     unlock = cast(dict[str, object], summary["newGamePlus"])
     title_text = unlock["reason"]
-    if facts.get("completionProven") and not facts.get("titleUnlocked") and not unlock["requested"]:
+    offer_unlock = bool(
+        facts.get("completionProven") and not facts.get("titleUnlocked") and not unlock["requested"]
+    )
+    if offer_unlock:
         title_text = (
-            "New Game+ title unlock was not carried. Add --unlock-new-game-plus "
-            "to carry the completed game's unlock."
+            "New Game+ title unlock was not carried. You can carry the completed game's unlock."
         )
     text = output_message(report, preview, output_file, output_format) + "\n" + str(summary["text"])
     if title_text != "Not requested." and str(title_text) not in text:
@@ -257,27 +279,28 @@ def build_result(
                 ],
                 "kept": _entries(cast(list[dict[str, object]], summary["kept"])),
                 "losses": _entries(losses),
+                "actions": [{"kind": "run_without_preview"}] if preview else [],
                 "warnings": [
-                    {"kind": "input_warning", "text": warning["text"]}
+                    {
+                        "kind": "input_warning",
+                        "text": warning["text"],
+                        "actions": [{"kind": "choose_snes_version", "value": "japan"}]
+                        if "USA SNES is assumed" in str(warning["text"])
+                        else [],
+                    }
                     for warning in cast(list[dict[str, object]], summary["warnings"])
                 ],
                 "notes": [
                     {"kind": n["kind"], "text": n["text"]}
                     for n in cast(list[dict[str, object]], summary["notes"])
                 ],
-                "restorationFile": {
-                    "written": bool(report.sidecar_written),
-                    "used": {"file": used["path"], "restoredCount": restored}
-                    if used is not None and used["status"] == "applied"
-                    else None,
-                    "candidates": summary["restorationCandidates"],
-                    "note": summary["restorationNote"],
-                },
+                "restorationFile": _restoration_result(report, summary),
                 "newGamePlus": {
                     "completionProven": facts.get("completionProven"),
                     "titleUnlocked": bool(unlock["applied"]) or facts.get("titleUnlocked"),
                     "carried": unlock["applied"],
                     "text": title_text,
+                    "actions": [{"kind": "enable_new_game_plus_unlock"}] if offer_unlock else [],
                 },
                 "refusal": None,
                 "text": text,

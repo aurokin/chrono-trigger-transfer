@@ -31,6 +31,7 @@ from saveconv.games.chrono_trigger.planners.steam_to_ds import PROFILE as DS_PRO
 from saveconv.games.chrono_trigger.steam_common import slot_filename
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
 from saveconv.games.chrono_trigger.steam_story import STORY_PROFILE
+from saveconv.player_actions import cli_result_text
 from saveconv.player_refusals import classify_refusal
 from saveconv.player_result import build_result
 from saveconv.player_summary import build_player_summary
@@ -275,7 +276,7 @@ def _write(
         "default_slot": "unchanged; explicitly select the imported manual slot through Load",
     }
     files: list[tuple[Path, bytes]] = []
-    if paths.report is not None and not args.dry_run:
+    if paths.report is not None:
         files.append((paths.report, _json_bytes(payload)))
     folder = None
     if output is not None and not args.dry_run:
@@ -319,7 +320,7 @@ def _run(args: argparse.Namespace, paths: _Paths) -> int:
         return 2
     if not args.dry_run:
         print(str(paths.output))
-    print(summary["text"], file=sys.stderr)
+    print(cli_result_text(summary), file=sys.stderr)
     return 0
 
 

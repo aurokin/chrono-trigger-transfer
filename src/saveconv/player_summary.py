@@ -42,7 +42,7 @@ def _plain_warning(warning: str) -> str | None:
     if "technique data is unusual in this save" in warning:
         return warning
     if "SNES name encoding defaults to USA" in warning:
-        return "USA SNES is assumed; for Japanese Super Famicom, add --snes-version japan."
+        return "USA SNES is assumed. Choose Japan for a Japanese Super Famicom save."
     for prefix, text in (
         (
             "Version check:",
@@ -427,21 +427,23 @@ MOVE_LABELS = {
 def restoration_message(report: ConversionReport, restoration: SidecarInput, enabled: bool) -> str:
     used = restoration.report
     if not enabled:
-        return "Restoration files were ignored (--no-restoration-file)."
+        return "Restoration files were ignored."
     if used is None:
         if restoration.candidates:
             return (
                 "No restoration file was applied. Possible matches in this folder: "
                 + ", ".join(Path(p).name for p in restoration.candidates)
-                + ". Choose --restoration-file PATH if one belongs to this save."
+                + ". Choose a restoration file if one belongs to this save."
             )
         return (
             "No restoration file from an earlier conversion was found beside the source, so "
             "this is treated as a first trip. If this save came from the other version "
-            "before, convert again with --restoration-file PATH."
+            "before, add its restoration file and convert again."
         )
     if used["status"] == "applied":
         restored = sum(item.status == "restored" for item in report.sidecar_restorations)
+        if not restored:
+            return "Restoration file checked; no values needed restoring."
         noun = "value" if restored == 1 else "values"
         return f"Restoration file used: {Path(str(used['path'])).name}; {restored} {noun} restored."
     return f"Restoration file found but ignored: {used['reason']}"
@@ -488,6 +490,7 @@ def build_player_summary(
         **summary,
         "text": text,
         "restorationCandidates": list(restoration.candidates),
+        "restorationEnabled": enabled,
         "restorationNote": next(
             (
                 line
@@ -509,7 +512,7 @@ def _warning_lines(notes: dict[str, object]) -> list[str]:
 
 def _load_instruction(report: ConversionReport, preview: bool) -> str:
     prefix = (
-        "Preview only: no files written. Run again without --preview, then load slot "
+        "Preview only: no save or restoration file written. Convert to a new copy, then load slot "
         if preview
         else "Load slot "
     )

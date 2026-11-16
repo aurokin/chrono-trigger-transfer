@@ -10,6 +10,7 @@ from typing import Literal, cast
 
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.report import ConversionReport
+from saveconv.player_actions import cli_hints
 from saveconv.player_refusals import (
     area_refusal as area_refusal,
 )
@@ -199,15 +200,19 @@ def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> No
 def explain_failure(message: str) -> str:
     """Lead known conversion refusals with the action the player can take."""
     refusal = classify_refusal(message)
+    if refusal["kind"] == "conversion":
+        return re.sub(
+            r"cannot apply conversion plan with error-level issues: (canonical\.[\w.\[\]]+: )?",
+            "",
+            message,
+        )
+    if refusal["kind"] in {
+        "output_conflict",
+    }:
+        return message
     if refusal["kind"] == "ds_only_area":
         return refusal["message"]
-    if refusal["kind"] == "conversion":
-        return refusal["message"]
-    if refusal["kind"] == "version":
-        return refusal["message"]
-    if refusal["kind"] in {"empty_slot", "invalid_slot", "steam_gate", "same_platform"}:
-        return refusal["message"]
-    return refusal["message"] + " " + refusal["nextStep"]
+    return " ".join([refusal["message"], refusal["nextStep"], *cli_hints(dict(refusal))])
 
 
 def refusal_cause(report: ConversionReport) -> str | None:

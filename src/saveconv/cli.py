@@ -56,6 +56,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     get_target_profile,
 )
 from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
+from saveconv.player_actions import cli_result_text
 from saveconv.player_refusals import classify_refusal
 from saveconv.player_result import build_result, input_facts, refused_result
 from saveconv.player_summary import build_player_summary
@@ -207,7 +208,7 @@ def _finalize_execution_output(
                 file=sys.stderr,
             )
             return 2
-        print(payload["text"], file=sys.stderr)
+        print(cli_result_text(payload), file=sys.stderr)
         return 0
     if output_path is None:
         raise SaveconvError("--out is required unless --preview is used")
@@ -241,7 +242,7 @@ def _finalize_execution_output(
         staged_items.append((report_path, _json_bytes(payload)))
     pending_writes = _stage_pending_writes(staged_items)
     _commit_staged_writes(pending_writes)
-    print(payload["text"], file=sys.stderr)
+    print(cli_result_text(payload), file=sys.stderr)
     print(str(output_path))
     return 0
 
@@ -671,8 +672,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.print_help(sys.stderr)
         return 2
     args = parser.parse_args(arguments)
-    if getattr(args, "positional_surface", False) and args.dry_run:
-        args.json_report = None
     return _run_player_command(args)
 
 

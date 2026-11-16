@@ -111,9 +111,8 @@ def test_inspect_version_check_reads_every_name_in_each_slot(
     check = cast(dict[str, object], slots[1]["versionCheck"])
     assert check["ok"] is False
     assert check["problems"] and "Some names cannot be read" in str(check["problems"])
-    label = "Epoch" if name_index == 7 else snes.CHARACTER_NAMES[name_index]
-    assert label in str(check["detail"])
-    assert "Version check:" in str(check["detail"])
+    assert "Some names cannot be read" in str(check["detail"])
+    assert "names cannot be read" in str(check["detail"])
     if name_index:
         assert slots[1]["party"] == ["Hero"]
     before = cast(list[dict[str, object]], web.inspect(original.raw, "save")["slots"])
@@ -130,7 +129,7 @@ def test_japanese_names_flagged_even_when_active_party_looks_latin() -> None:
     check = cast(dict[str, object], wrong["versionCheck"])
     assert check["ok"] is False
     assert "choose Japan" in str(check["problems"])
-    assert "Epoch" in str(check["detail"]) and "Lucca" in str(check["detail"])
+    assert "Some names cannot be read" in str(check["detail"])
     correct = cast(
         list[dict[str, object]], web.inspect(source, "jp.srm", snesVersion="japan")["slots"]
     )[0]
@@ -455,7 +454,7 @@ def test_version_warning_does_not_hide_unrelated_refusal() -> None:
         "error: unsupported story counter"
     )
     assert web._refusal(detail) == (  # pyright: ignore[reportPrivateUsage]
-        "This story position is beyond the supported campaign."
+        "This story position is beyond the supported adventure."
     )
 
 
@@ -853,7 +852,7 @@ def test_version_clues_do_not_override_checksum_refusal() -> None:
         _selected(save("ds-raw", 0).raw, "ds-raw"), _selected(bytes(target), "snes-raw")
     )
     assert result["ok"] is False
-    assert "invalid checksum" in str(result["error"])
+    assert "destination slot 1 is unusable" in str(result["error"])
     assert "kind" not in result
     assert result["versionSignals"]
 

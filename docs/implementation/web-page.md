@@ -128,7 +128,7 @@ Each `Slot` has these fields (all present unless explicitly stated):
 
 `Check` is `{ok: boolean, problems: string[]}`. It may additionally contain
 `kind: 'damaged_bag' | 'ds_only_area'`, `count: number` for a damaged bag,
-and `detail: string` with technical diagnostics. A false check explains why that
+and `detail: string` with a player explanation. A false check explains why that
 role/mode is unavailable; an empty or invalid slot has false checks in all modes.
 For a saved slot, `destination.ok` is structural only: an unreadable SNES destination
 name block can still refuse conversion. A saved keep-story source has `ok: true`;
@@ -216,7 +216,7 @@ Offer the New Game+ checkbox when the selected source's `completionProven` is tr
 and the destination file's `titleNewGamePlusUnlocked` is false. A title gate alone
 is not source completion proof. Conversion returns authoritative `newGamePlus`:
 `completionProven: boolean|null`, `titleUnlocked: boolean|null`, `carried: boolean`,
-`text: string|null`. `carried` means this request applied the unlock; an already
+`text: string|null`, `actions: Action[]` on successful/preview results. `carried` means this request applied the unlock; an already
 unlocked destination can have `titleUnlocked: true, carried: false`. A request
 without completion proof converts without unlocking and explains the skipped unlock.
 
@@ -236,22 +236,21 @@ and `versionSignals`. The former `summary`, `sidecar`, `ok`, `error`, `detail` a
 | `moved` | Entry[], always | Groups with explicit writes; does not promise every value moved. |
 | `kept` | Entry[], always | State retained from the destination. |
 | `losses` | Loss[], always | Values unavailable/adjusted in this version; inspect `restorable`. |
-| `warnings`, `notes` | `{kind: string, text: string}[]`, always | Display supplied sentences. |
+| `warnings`, `notes` | `{kind: string, text: string, actions?: Action[]}[]`, always | Display supplied sentences. |
 | `restorationFile` | RestorationState, always | Described below. |
 | `newGamePlus` | object, always | Described above; unknown facts are null on early refusal. |
-| `refusal` | `{kind: string, message: string, nextStep: string}` \| null | Non-null on refusal. Use the kind for recovery and supplied text for display. |
-| `text` | string, success/preview only | Complete shared player summary; matches CLI sentences including filenames. Render as plain text with line breaks. |
-| `technical` | object, always | Opaque debug report. On early refusal `{detail: string}`; otherwise plan/issues/provenance/ownership and internal summary. Not a UI contract; do not rebuild player text from it. |
+| `refusal` | `{kind: string, message: string, nextStep: string, actions: Action[]}` \| null | Non-null on refusal. Use the kind for recovery and supplied text for display. |
+| `text` | string, success/preview only | Complete shared player summary; matches CLI sentences including filenames, before CLI-only action hints. Render as plain text with line breaks. |
+| `actions` | Action[], success/preview | Top-level actions; preview offers `run_without_preview`. |
 | `versionSignals` | VersionSignal[], always | Selected-file preflight clues, in source then destination order. May coexist with a non-version refusal. |
 | `outputArtifact` | Artifact \| null, always | New save bytes on conversion only. |
 | `restorationArtifact` | Artifact \| null, always | Return-trip file bytes on conversion when written. |
 | `reportArtifact` | Artifact \| null, always | UTF-8 shared report JSON; preview can supply a report, early refusals do not. |
 
-`Entry` is `{kind: string, what: string, items?: Item[], details?: string[]}`.
+`Entry` is `{kind: string, what: string, items?: Item[]}`.
 `Loss` adds required `restorable: boolean`. `Item` is `{name: string, id: number,
 count: number}`; quantities aggregate by item ID, equipment losses count pieces.
-Optional `details` are technical retained-setting reasons; do not display them as
-player sentences. Do not deduplicate solely by kind: the same kind may describe
+Technical retained-setting reasons stay in the downloadable report. Do not deduplicate solely by kind: the same kind may describe
 several distinct items/history sections. Arrays can be empty.
 
 `Artifact` is `{filename: string, bytes: Uint8Array}`. The filename is a basename,
@@ -280,7 +279,7 @@ empty arrays. Render `refusal` first whenever status is refused.
 ### Restoration flow in both directions
 
 `RestorationState` is `{written: boolean, used: {file: string, restoredCount: number}
-|null, candidates: string[], note: string|null}`. `written` describes this call's
+|null, candidates: string[], note: string|null, actions?: Action[]}`. `written` describes this call's
 new restoration artifact. `used` describes the earlier uploaded restoration file;
 these are distinct. `restoredCount` counts restored values, not bag quantities.
 The browser cannot discover neighboring disk files, so `candidates` is normally
@@ -297,6 +296,38 @@ show `refusal.message` and ask for the matching file, or let the player delibera
 remove it and review a fresh preview's losses. Restoration after play is guarded;
 its presence is not a promise to restore every discarded value. Use each loss's
 `restorable`, and never claim a byte-exact full-save round trip after gameplay.
+
+## Structured actions
+
+Player sentences never contain command-line flags, internal policy terms or filesystem
+paths. Filenames are basenames. The page renders sentences verbatim and uses `actions`
+to offer controls. The CLI appends flag hints from the same actions. Debug information
+is available only in `reportArtifact` (its JSON includes `technical`), not page fields.
+Inspection's `campaignSource` is an eligibility field name, not player copy.
+
+`Action.kind` is one of the following values. All actions are plain objects; omitted
+`actions` means none. Refusals always have an array, including an empty one.
+
+| Kind | Additional fields | Page control / occurrence |
+|---|---|---|
+| `choose_snes_version` | `value: "usa" | "japan"` or `values: ["usa", "japan"]` | Version picker; assumed-USA warning or unreadable-name refusal. |
+| `choose_ds_version` | `values: ["japan", "usa"]` | Ask Japanese DS versus USA/Europe DS for kana names; version refusal. |
+| `enable_new_game_plus_unlock` | none | Offer the title-unlock checkbox; `newGamePlus.actions` when completion is proven and the destination title is locked. |
+| `add_restoration_file` | `candidates: string[]` | File picker; `restorationFile.actions` if no earlier file was used, or restoration refusal. Browser candidates are empty because neighboring files cannot be discovered. |
+| `choose_slot` | `role: "source"` or `"destination"` | Select a saved slot in the named file; empty/invalid-slot refusal. |
+| `run_without_preview` | none | Convert/download button; top-level preview actions. |
+| `replace_output` | none | CLI-only existing-output refusal; browser uses downloads. |
+| `provide_steam_executable` | none | CLI-only Steam refusal; never in browser results. |
+| `enable_restoration_files` | none | CLI-only disabled-restoration/strict-loss result; browser always enables them. |
+| `allow_losses` | none | CLI-only strict-loss refusal after reviewing losses. |
+
+Success and preview carry actions on `warnings[]`, `restorationFile`, and
+`newGamePlus` as appropriate; `notes[]` currently carry none. The shared refusal
+uses `refusal.actions`. See the real JSON below for every browser-reachable action:
+forward (assumed SNES and add-restoration), preview (convert), kana-choice (DS
+version), unreadable-version (SNES version), empty_slot (slot), ng-offer (unlock).
+CLI-only examples cover replace, enable restoration, allow losses and executable.
+Actions are suggestions; taking one should rerun inspection/preview before conversion.
 
 ## Enumerated player kinds
 
@@ -324,7 +355,7 @@ A label is not a promise that every value in a group transferred.
 | Kind | Supplied player sentence(s) | Suggested presentation |
 |---|---|---|
 | `save_slots_kept` | The destination keeps its other save slots. | Kept list. |
-| `settings_kept` | The destination keeps its button layout and platform-only settings. | Kept list; details collapsible. |
+| `settings_kept` | The destination keeps its button layout and platform-only settings. | Kept list. |
 | `story_kept` | Kept from the destination: its story, location, available party and their techniques, key items, button layout and platform-only settings, and other save slots. | One consolidated keep-story row. |
 | `party_kept` | The destination's party was kept with its story. | Retention, not an item loss. |
 | `ds_records` | DS records stay on DS; the restoration file brings them back. | Loss row with restoration badge. Kept rows can instead carry a more specific destination-history sentence. |
@@ -355,7 +386,7 @@ particular fixture produces no rows of that kind.
 `warnings[].kind` is always `input_warning`; its `text` is one of the following
 families. These are informative, not a second refusal classification:
 
-- “USA SNES is assumed; for Japanese Super Famicom, add --snes-version japan.”
+- “USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.”
 - “A selected save has names outside the validated text formats. USA/Japan SNES and USA/Europe/Japan DS are validated; its region is unconfirmed.”
 - “This checkpoint transfer has limited validation.”
 - “Only the tested cat and candy history transfers.”
@@ -380,16 +411,16 @@ Unknown planner messages remain technical and are not automatically shown.
 | `ds_only_area` | This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum or Dimensional Vortex). Leave the area, save on the world map or at another save point, and convert that save. | Ask for a new save outside the area. |
 | `damaged_bag` | The item bag in this save is damaged: N entries have a missing item or a quantity outside 1-99. The game itself does not produce this. | Choose an undamaged save. |
 | `restoration_file` | The restoration file could not be used. [binding reason] | Choose the matching earlier file, or explicitly remove it and preview again. Reasons: other direction; different save/slot; unmatched history; unreadable file. |
-| `same_platform` | Both files are SNES/DS saves. Choose one SNES save and one DS save (or a Steam save with --steam-exe). | Replace one file. Steam wording is shared with CLI; browser supports only SNES/DS. |
-| `empty_slot` | The source/destination slot N is empty. Save again in the game, then choose --source-slot/--destination-slot N. | Choose a saved slot. Generic early form: The selected slot is empty. |
+| `same_platform` | Both files are from the same platform. Choose one SNES save and one DS save. | Replace one file. Browser supports only SNES/DS. |
+| `empty_slot` | The selected slot is empty. | Choose a saved slot. Generic early form: The selected slot is empty. |
 | `invalid_slot` | No usable save in this slot (never saved, or unreadable). Or a role/slot-specific unusable/checksum sentence. | Save again in game; choose a saved slot 1–3. |
 | `save_point` | Save on the world map or at an in-game save point before converting. | Ask for that save. |
-| `story_position` | This story position is beyond the supported campaign. | Use a supported save or deliberately preview keep-destination-story. |
+| `story_position` | This story position is beyond the supported adventure. | Use a supported save or deliberately preview keep-destination-story. |
 | `save_record` | This file does not contain a recognized Chrono Trigger save record. | Choose a complete battery save. |
 | `wrapper` | Export a raw battery save from the emulator before converting. | Export raw, or choose a valid `.dsv`. |
 | `techniques` | Technique data is inconsistent. Save again in the source game, then retry. | New in-game source save. |
 | `version` | Supplied version/name or kana-choice explanation; names the matching version and required choice. | Use inspection's suggested version or ask the kana destination question; preview again. |
-| `conversion` | Cleaned underlying error; no fixed sentence. | Show message and optional technical details; preserve inputs. |
+| `conversion` | The conversion could not be completed with these files and choices. | Show the message and preserve inputs. |
 
 The shared envelope also reserves CLI-only `output_exists`, `output_conflict`,
 `strict_loss`, `steam_gate`. They are **unreachable through the documented browser
@@ -397,11 +428,9 @@ options**: each call has fresh virtual output paths, no strict option, and no
 Steam adapter. Their messages respectively say “The output already exists.”,
 name the path conflict, “This trip would lose values that cannot be restored.”,
 or explain the particular Steam gate. Never add a browser overwrite question for
-these identifiers. `nextStep` is supplied even when a shared sentence mentions a
-CLI option; the page can associate that kind with its corresponding control.
+these identifiers. `nextStep` and `actions` describe recovery without CLI syntax.
 Do not replace supplied sentences with a divergent page-only translation of the
-conversion rules. CLI option names in shared sentences are intentional current
-wording, not additional browser option keys.
+conversion rules. Command-line hints are added only by the CLI renderer.
 
 ## Real response examples
 
@@ -626,20 +655,20 @@ needed to build a page.
     },
     {
       "kind": "settings_kept",
-      "what": "The destination keeps its button layout and platform-only settings.",
-      "details": [
-        "button assignments (platform action sets differ)",
-        "battle gauge/status-bar layout (different platform choices)",
-        "sound output, movement and other platform-specific flags",
-        "DS control mode, shortcuts, movies, help, game mode and language"
-      ]
+      "what": "The destination keeps its button layout and platform-only settings."
     }
   ],
   "losses": [],
   "warnings": [
     {
       "kind": "input_warning",
-      "text": "USA SNES is assumed; for Japanese Super Famicom, add --snes-version japan."
+      "text": "USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.",
+      "actions": [
+        {
+          "kind": "choose_snes_version",
+          "value": "japan"
+        }
+      ]
     }
   ],
   "notes": [
@@ -652,16 +681,24 @@ needed to build a page.
     "written": true,
     "used": null,
     "candidates": [],
-    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH."
+    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
+    "actions": [
+      {
+        "kind": "add_restoration_file",
+        "candidates": []
+      }
+    ]
   },
   "newGamePlus": {
     "completionProven": false,
     "titleUnlocked": false,
     "carried": false,
-    "text": "Not requested."
+    "text": "Not requested.",
+    "actions": []
   },
   "refusal": null,
-  "text": "Wrote native-pre-fair-continued.sav (raw DS save).\nRestoration file written: native-pre-fair-continued.sav.restoration.json (it holds what this version cannot store, for the return trip).\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nNote: USA SNES is assumed; for Japanese Super Famicom, add --snes-version japan.\nLoad slot 1; check your party and inventory, then save and reload in game.",
+  "text": "Wrote native-pre-fair-continued.sav (raw DS save).\nRestoration file written: native-pre-fair-continued.sav.restoration.json (it holds what this version cannot store, for the return trip).\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.\nNote: USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.\nLoad slot 1; check your party and inventory, then save and reload in game.",
+  "actions": [],
   "versionSignals": [
     {
       "kind": "version",
@@ -683,7 +720,7 @@ needed to build a page.
   },
   "reportArtifact": {
     "filename": "native-pre-fair-continued.sav.report.json",
-    "byteLength": 67709
+    "byteLength": 67674
   }
 }
 ```
@@ -698,12 +735,12 @@ needed to build a page.
     "format": "raw",
     "loadSlot": 1
   },
-  "text": "Would write native-pre-fair-continued.sav (raw DS save).\nPreview: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nNote: USA SNES is assumed; for Japanese Super Famicom, add --snes-version japan.\nPreview only: no files written. Run again without --preview, then load slot 1; check your party and inventory, then save and reload in game.",
+  "text": "Would write native-pre-fair-continued.sav (raw DS save).\nPreview: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.\nNote: USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.\nPreview only: no save or restoration file written. Convert to a new copy, then load slot 1; check your party and inventory, then save and reload in game.",
   "outputArtifact": null,
   "restorationArtifact": null,
   "reportArtifact": {
     "filename": "native-pre-fair-continued.sav.report.json",
-    "byteLength": 58158
+    "byteLength": 58200
   }
 }
 ```
@@ -716,7 +753,8 @@ needed to build a page.
   "refusal": {
     "kind": "ds_only_area",
     "message": "This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum or Dimensional Vortex). Leave the area, save on the world map or at another save point, and convert that save.",
-    "nextStep": "Leave the DS-only area and save on the world map or at another save point."
+    "nextStep": "Leave the DS-only area and save on the world map or at another save point.",
+    "actions": []
   },
   "versionSignals": [
     {
@@ -740,7 +778,8 @@ needed to build a page.
   "refusal": {
     "kind": "damaged_bag",
     "message": "The item bag in this save is damaged: 173 entries have a missing item or a quantity outside 1-99. The game itself does not produce this.",
-    "nextStep": "Use an undamaged in-game save."
+    "nextStep": "Use an undamaged in-game save.",
+    "actions": []
   },
   "versionSignals": [
     {
@@ -764,7 +803,13 @@ needed to build a page.
   "refusal": {
     "kind": "restoration_file",
     "message": "The restoration file could not be used. It belongs to the other conversion direction.",
-    "nextStep": "Choose the restoration file from this save's earlier conversion."
+    "nextStep": "Choose the restoration file from this save's earlier conversion.",
+    "actions": [
+      {
+        "kind": "add_restoration_file",
+        "candidates": []
+      }
+    ]
   },
   "versionSignals": [
     {
@@ -787,8 +832,14 @@ needed to build a page.
   "status": "refused",
   "refusal": {
     "kind": "invalid_slot",
-    "message": "The source slot 3 is unusable (invalid checksum or record). Save again in the game, then choose --source-slot N.",
-    "nextStep": "Choose a slot saved in the game."
+    "message": "The source slot 3 is unusable.",
+    "nextStep": "Save again in the game, then choose a saved slot.",
+    "actions": [
+      {
+        "kind": "choose_slot",
+        "role": "source"
+      }
+    ]
   },
   "versionSignals": [
     {
@@ -820,8 +871,9 @@ needed to build a page.
   "status": "refused",
   "refusal": {
     "kind": "same_platform",
-    "message": "Both files are SNES saves. Choose one SNES save and one DS save (or a Steam save with --steam-exe).",
-    "nextStep": "Choose a file from another platform."
+    "message": "Both files are from the same platform. Choose one SNES save and one DS save.",
+    "nextStep": "Choose a file from another platform.",
+    "actions": []
   },
   "versionSignals": []
 }
@@ -835,7 +887,8 @@ needed to build a page.
   "refusal": {
     "kind": "save_record",
     "message": "This file does not contain a recognized Chrono Trigger save record.",
-    "nextStep": "Choose a complete in-game battery save."
+    "nextStep": "Choose a complete in-game battery save.",
+    "actions": []
   },
   "versionSignals": []
 }
@@ -848,8 +901,17 @@ needed to build a page.
   "status": "refused",
   "refusal": {
     "kind": "version",
-    "message": "These names use kana. Choose --ds-version japan for Japanese DS, or --ds-version usa (also Europe) to keep the destination names.",
-    "nextStep": "Choose --ds-version japan or usa, then retry."
+    "message": "These names use kana. Choose Japanese DS to carry them, or USA/Europe DS to keep the destination names.",
+    "nextStep": "Choose the matching game version and retry.",
+    "actions": [
+      {
+        "kind": "choose_ds_version",
+        "values": [
+          "japan",
+          "usa"
+        ]
+      }
+    ]
   },
   "versionSignals": [
     {
@@ -881,8 +943,14 @@ needed to build a page.
   "status": "refused",
   "refusal": {
     "kind": "empty_slot",
-    "message": "The source slot 2 is empty. Save again in the game, then choose --source-slot N.",
-    "nextStep": "Choose a slot saved in the game."
+    "message": "The source slot 2 is empty.",
+    "nextStep": "Save again in the game, then choose a saved slot.",
+    "actions": [
+      {
+        "kind": "choose_slot",
+        "role": "source"
+      }
+    ]
   },
   "versionSignals": []
 }
@@ -896,7 +964,8 @@ needed to build a page.
   "refusal": {
     "kind": "save_point",
     "message": "Save on the world map or at an in-game save point before converting.",
-    "nextStep": "Save on the world map or at an in-game save point, then retry."
+    "nextStep": "Save on the world map or at an in-game save point, then retry.",
+    "actions": []
   },
   "versionSignals": [
     {
@@ -919,8 +988,9 @@ needed to build a page.
   "status": "refused",
   "refusal": {
     "kind": "story_position",
-    "message": "This story position is beyond the supported campaign.",
-    "nextStep": "Choose a supported campaign save."
+    "message": "This story position is beyond the supported adventure.",
+    "nextStep": "Choose a save from a supported story position.",
+    "actions": []
   },
   "versionSignals": [
     {
@@ -944,7 +1014,8 @@ needed to build a page.
   "refusal": {
     "kind": "techniques",
     "message": "Technique data is inconsistent. Save again in the source game, then retry.",
-    "nextStep": "Save again in the source game, then retry."
+    "nextStep": "Save again in the source game, then retry.",
+    "actions": []
   },
   "versionSignals": [
     {
@@ -968,7 +1039,8 @@ needed to build a page.
   "refusal": {
     "kind": "wrapper",
     "message": "Export a raw battery save from the emulator before converting.",
-    "nextStep": "Export a complete raw battery save."
+    "nextStep": "Export a complete raw battery save.",
+    "actions": []
   },
   "versionSignals": []
 }
@@ -982,7 +1054,12 @@ needed to build a page.
   "refusal": {
     "kind": "output_exists",
     "message": "The output already exists.",
-    "nextStep": "Choose a fresh output path or use --force to replace it."
+    "nextStep": "Choose a fresh output path or replace the existing output.",
+    "actions": [
+      {
+        "kind": "replace_output"
+      }
+    ]
   }
 }
 ```
@@ -995,7 +1072,15 @@ needed to build a page.
   "refusal": {
     "kind": "strict_loss",
     "message": "This trip would lose values that cannot be restored.",
-    "nextStep": "Keep restoration files enabled, or omit --strict after reviewing losses."
+    "nextStep": "Enable restoration files, or allow losses after reviewing them.",
+    "actions": [
+      {
+        "kind": "enable_restoration_files"
+      },
+      {
+        "kind": "allow_losses"
+      }
+    ]
   }
 }
 ```
@@ -1007,8 +1092,13 @@ needed to build a page.
   "status": "refused",
   "refusal": {
     "kind": "steam_gate",
-    "message": "SNES <-> Steam requires two steps through a real DS save: convert SNES <-> DS first, then DS <-> Steam with --steam-exe PATH.",
-    "nextStep": "Use a real DS save for the intermediate trip and provide --steam-exe PATH for Steam conversions."
+    "message": "Steam conversions require a real DS save and your own supported game executable.",
+    "nextStep": "Use a DS save for the intermediate trip.",
+    "actions": [
+      {
+        "kind": "provide_steam_executable"
+      }
+    ]
   }
 }
 ```
@@ -1020,8 +1110,9 @@ needed to build a page.
   "status": "refused",
   "refusal": {
     "kind": "output_conflict",
-    "message": "--out must not reuse the same path as SOURCE",
-    "nextStep": "Choose a fresh output path and keep your input files."
+    "message": "The output conflicts with an input or another output.",
+    "nextStep": "Choose a fresh output path and keep your input files.",
+    "actions": []
   }
 }
 ```
@@ -1033,8 +1124,9 @@ needed to build a page.
   "status": "refused",
   "refusal": {
     "kind": "conversion",
-    "message": "Choose SNES version usa or japan.",
-    "nextStep": "Check the detailed report and choose a supported in-game save."
+    "message": "The conversion could not be completed with these files and choices.",
+    "nextStep": "Check the detailed report and choose a supported in-game save.",
+    "actions": []
   }
 }
 ```
@@ -1046,8 +1138,17 @@ needed to build a page.
   "status": "refused",
   "refusal": {
     "kind": "version",
-    "message": "These names use kana. Choose --ds-version japan for Japanese DS, or --ds-version usa (also Europe) to keep the destination names.",
-    "nextStep": "Choose --ds-version japan or usa, then retry."
+    "message": "These names use kana. Choose Japanese DS to carry them, or USA/Europe DS to keep the destination names.",
+    "nextStep": "Choose the matching game version and retry.",
+    "actions": [
+      {
+        "kind": "choose_ds_version",
+        "values": [
+          "japan",
+          "usa"
+        ]
+      }
+    ]
   },
   "losses": [],
   "restorationFile": {
@@ -1082,13 +1183,59 @@ needed to build a page.
     "written": true,
     "used": null,
     "candidates": [],
-    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH."
+    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
+    "actions": [
+      {
+        "kind": "add_restoration_file",
+        "candidates": []
+      }
+    ]
   },
   "newGamePlus": {
     "completionProven": false,
     "titleUnlocked": false,
     "carried": false,
-    "text": "Not requested."
+    "text": "Not requested.",
+    "actions": []
+  }
+}
+```
+
+### ng-offer
+
+```json
+{
+  "status": "converted",
+  "refusal": null,
+  "losses": [
+    {
+      "kind": "save_count",
+      "what": "The save count was limited to the destination game's maximum.",
+      "restorable": true
+    }
+  ],
+  "restorationFile": {
+    "written": true,
+    "used": null,
+    "candidates": [],
+    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
+    "actions": [
+      {
+        "kind": "add_restoration_file",
+        "candidates": []
+      }
+    ]
+  },
+  "newGamePlus": {
+    "completionProven": true,
+    "titleUnlocked": false,
+    "carried": false,
+    "text": "New Game+ title unlock was not carried. You can carry the completed game's unlock.",
+    "actions": [
+      {
+        "kind": "enable_new_game_plus_unlock"
+      }
+    ]
   }
 }
 ```
@@ -1110,13 +1257,20 @@ needed to build a page.
     "written": true,
     "used": null,
     "candidates": [],
-    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH."
+    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
+    "actions": [
+      {
+        "kind": "add_restoration_file",
+        "candidates": []
+      }
+    ]
   },
   "newGamePlus": {
     "completionProven": true,
     "titleUnlocked": true,
     "carried": true,
-    "text": "The game was finished, so this file's title screen now offers New Game +."
+    "text": "The game was finished, so this file's title screen now offers New Game +.",
+    "actions": []
   }
 }
 ```
@@ -1135,13 +1289,15 @@ needed to build a page.
       "restoredCount": 1
     },
     "candidates": [],
-    "note": "Restoration file used: native-pre-fair-continued.sav.restoration.json; 1 value restored."
+    "note": "Restoration file used: native-pre-fair-continued.sav.restoration.json; 1 value restored.",
+    "actions": []
   },
   "newGamePlus": {
     "completionProven": false,
     "titleUnlocked": false,
     "carried": false,
-    "text": "Not requested."
+    "text": "Not requested.",
+    "actions": []
   }
 }
 ```

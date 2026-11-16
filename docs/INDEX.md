@@ -181,3 +181,5 @@ they cannot be mistaken for live results.
 - [M44 CLI and browser engine signals](implementation/m44-validation.md): engine round 5, structured refusals, losses, kept state and designer wiring.
 
 - [M48 profile retirement](implementation/m48-retirement-validation.md): retained case hashes, identical corpus sweep, removed surfaces and boundaries.
+
+- [M47 final actions and preview-report validation](implementation/final-pass-validation.md)

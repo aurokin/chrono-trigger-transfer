@@ -2,7 +2,7 @@
   "version": 1,
   "question": "M43 LONG-SNES",
   "date": "2026-11-15",
-  "status": "incomplete: reached88; both Slash forms defeated; Slasher collected",
+  "status": "incomplete: reached89; Flea and Ozzie defeated; Magus onward unverified",
   "passed": false,
   "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
   "branch": "t3/play-long-snes",
@@ -36,7 +36,10 @@
     "s10",
     "s11",
     "s12",
-    "s13"
+    "s13",
+    "s14",
+    "s15",
+    "s16"
   ],
   "port": 56020,
   "played": "One continuous export from DS6C: Medina/EOT/Mystic6F (prior runner), festival/Dreamstone/theft/Ayla78, Kino7B, one forest and six cave fights, Nizbel defeated without KO or Revive, GateKey recovered, Chief farewell7D/Ayla leaves/Lucca returns, three mountain encounters escaped, gate jump7E, EOT heal/save. Returned DS never advances lineage.",
@@ -802,13 +805,13 @@
   },
   "defects": [],
   "not_verified": [
-    "88, 9F, AB, BD, CF, D3, D5, D6",
-    "Lavos victory, ending through credits, New Game+ first world save",
-    "Native control with identical controller inputs; reference is the independent native corpus run",
-    "Long play after the return DS conversion"
+    "Magus and subsequent story",
+    "9F, AB, BD, CF, D3, D5, D6",
+    "Lavos, ending/credits and New Game+ world save",
+    "Returned-DS play and identical-input native full-route replay"
   ],
-  "cleanup": "s01-s13 stopped; UDP56020 free",
-  "next": "Flea, inner keep/Ozzie/Magus, prehistory/Tyrano to9F, thenAB/BD and ending",
+  "cleanup": "s14/s15/s16 stopped; all status records running false and port_free true",
+  "next": "Resume s15/frozen/checkpoint-89-ozzie.srm in a new session s17; Magus then9F/AB/BD and later targets. Inspect equipment and healing stock before Magus; no Mid Tonics. Never reconvert lineage.",
   "diagnostic_note": {
     "path": "return-6f.report.json:story.delta",
     "verdict": "rejected",
@@ -3712,35 +3715,7 @@
     "sessions_stopped": true,
     "four_checkpoint_aim_met": false
   },
-  "checkpoint": {
-    "counter": "0x88",
-    "label": "88-slasher",
-    "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s12/frozen/checkpoint-88-slasher.srm",
-    "save_count": 43,
-    "save_sha256": "e5dfcf8854ad60fe1f086bdb538bd38f166ffdb0e9f0c72bd86cff86f18e2cc2",
-    "fresh_reload": {
-      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s13",
-      "capture": "boot-0",
-      "regions": {
-        "location": "exact",
-        "inventory": "exact",
-        "characters": "exact",
-        "roster": "exact",
-        "joined": "exact",
-        "events": "exact",
-        "gold": "exact",
-        "names": "exact",
-        "techs": "exact",
-        "save_count": "exact"
-      },
-      "passed": true
-    },
-    "return_exit": 0,
-    "losses": [],
-    "audit": "local-data/runtime-probe/audit-20261115/play-long-snes/audit-88-slasher.json",
-    "native_reference": "local-data/runtime-probe/m15-native-ds/s23/frozen/m15-88-slasher.sav",
-    "classification": "004 source history unchanged since6C;14C/1EE template-owned;1D1 known route residue. Pre-pickup88-slash additionally lacks AE bit08, corrected in88-slasher."
-  },
+  "checkpoint": "89",
   "played_relay4": "Relay4: resumed frozen88, learned Frog Water from Spekkio, healed at EOT, won two outward canyon encounters; escaped one return encounter and won the other after failed escape attempts. Bought41 Tonics/11 Heals/11 Revives/12 Shelters. Visited both castle wings, completed Ozzie introduction, won hall/corridor/room formations and both Slash forms, collected Slasher, used one Shelter, saved43. No reconversion advanced the lineage. Flea and later story remain unplayed.",
   "relay4_validation": {
     "story_checkpoints_this_run": [],
@@ -3764,6 +3739,58 @@
       "ds_return": true
     },
     "t0_log": "/tmp/play-long-snes-r4-t0.txt",
+    "with_private_passed": 4631,
+    "without_private_passed": 3322,
+    "coverage_both": "100%"
+  },
+  "played_relay5": "Relay5: resumed save43 without reconversion. Equipped Slasher and Iron Suit, retained Masamune; cleared two return left-wing encounters, Flea and three right-wing illusions. Cleared inner hall, conveyors, stairs, one trap fall/prison, collected Mid Ether/Barrier/Shield/Shelter, took eastern return warp and eastern trap bypass, cleared upper stairs, horde and statue halls, then all four Ozzie switches and fall scene. No KOs, Revives, wipes or reload retries. One extra statue fight was triggered by an A batch; ordinary operator variance. Two Shelters and one Mid Ether consumed; other consumption is recorded from final inventory. Safety saves44/45 only; original lineage retained.",
+  "relay5_validation": {
+    "story_checkpoints_this_run": [],
+    "required_9f_ab_aim_met": false,
+    "additional_saves": [
+      44,
+      45
+    ],
+    "flea": {
+      "counter": "88",
+      "save": 44,
+      "session": "s14",
+      "sha256": "c38acaf70093df9e468063b3f4b30fc74fab7c14e2e45b4798952c29c494ece8",
+      "fresh_reload": "all ten regions exact",
+      "return_exit": 0,
+      "losses": []
+    },
+    "ozzie": {
+      "counter": "89",
+      "save": 45,
+      "session": "s15",
+      "sha256": "a1d4675f289a62d5c677905a6bb74c746f108982b03e40faf494418d08f8c7f5",
+      "fresh_reload_raw_passed": false,
+      "fresh_reload_qualification": "Nine exact regions; only tertiary location AE(53,61,0) becomes primary AE(56,52,1). Documented native field-load primary-to-tertiary copy: docs/implementation/campaign-differential-validation.md, M8 field saves. Raw report retained.",
+      "return_exit": 0,
+      "losses": []
+    },
+    "native_comparison": "Flea new A3/D5 values match native DS s25. Ozzie native DS s27 residual004 inherited history;00A/00B optional castle chests;01E/01F prison pickups;AD/AE/D0 trap route;14C/1EE template-owned;1D1 known route residue. Categories supported by retained M18 native-89-classification.json and story-classification.json. No demonstrated converter defect.",
+    "unselected_slots_exact": {
+      "snes": true,
+      "ds_return": true
+    },
+    "operator_variance": "Extra statue fight after A batch; initially ineffective magic/physical choices corrected. Interrupted controller loops sometimes left a one-frame advance reported by the next command; logs retained. No RAM/save edits or emulator states.",
+    "final_party": "Crono21/Frog20/Marle21, HP352/328/312 and MP48/47/52, fully rested.",
+    "final_inventory": {
+      "tonic": 43,
+      "mid_tonic": 0,
+      "ether": 2,
+      "mid_ether": 5,
+      "heal": 11,
+      "revive": 9,
+      "shelter": 10,
+      "barrier": 1,
+      "shield": 1
+    },
+    "sessions_stopped": true,
+    "t0_exit": 0,
+    "t0_log": "/tmp/play-long-snes-r5-t0.txt",
     "with_private_passed": 4631,
     "without_private_passed": 3322,
     "coverage_both": "100%"

@@ -900,22 +900,22 @@
       "template": "fair_pre:snes-raw",
       "profile": "chrono_trigger.snes.campaign",
       "record": "data/m43_play_long_snes_validation.json",
-      "played": "One continuous export from DS6C: Medina/EOT/Mystic6F (prior runner), festival/Dreamstone/theft/Ayla78, Kino7B, one forest and six cave fights, Nizbel defeated without KO or Revive, GateKey recovered, Chief farewell7D/Ayla leaves/Lucca returns, three mountain encounters escaped, gate jump7E, EOT heal/save. Returned DS never advances lineage. Relay3: Melchior repair81, Frog recruitment84, Magic Cave opening87 and castle approach88; two canyon wins, one woods win/one escape, one cave win; no KO/items. Original played lineage retained. Relay4: resumed frozen88, learned Frog Water from Spekkio, healed at EOT, won two outward canyon encounters; escaped one return encounter and won the other after failed escape attempts. Bought41 Tonics/11 Heals/11 Revives/12 Shelters. Visited both castle wings, completed Ozzie introduction, won hall/corridor/room formations and both Slash forms, collected Slasher, used one Shelter, saved43. No reconversion advanced the lineage. Flea and later story remain unplayed.",
-      "result_save": "local-data/runtime-probe/audit-20261115/play-long-snes/s12/frozen/checkpoint-88-slasher.srm",
+      "played": "One continuous export from DS6C: Medina/EOT/Mystic6F (prior runner), festival/Dreamstone/theft/Ayla78, Kino7B, one forest and six cave fights, Nizbel defeated without KO or Revive, GateKey recovered, Chief farewell7D/Ayla leaves/Lucca returns, three mountain encounters escaped, gate jump7E, EOT heal/save. Returned DS never advances lineage. Relay3: Melchior repair81, Frog recruitment84, Magic Cave opening87 and castle approach88; two canyon wins, one woods win/one escape, one cave win; no KO/items. Original played lineage retained. Relay4: resumed frozen88, learned Frog Water from Spekkio, healed at EOT, won two outward canyon encounters; escaped one return encounter and won the other after failed escape attempts. Bought41 Tonics/11 Heals/11 Revives/12 Shelters. Visited both castle wings, completed Ozzie introduction, won hall/corridor/room formations and both Slash forms, collected Slasher, used one Shelter, saved43. No reconversion advanced the lineage.  Relay5: resumed save43 without reconversion. Equipped Slasher and Iron Suit, retained Masamune; cleared two return left-wing encounters, Flea and three right-wing illusions. Cleared inner hall, conveyors, stairs, one trap fall/prison, collected Mid Ether/Barrier/Shield/Shelter, took eastern return warp and eastern trap bypass, cleared upper stairs, horde and statue halls, then all four Ozzie switches and fall scene. No KOs, Revives, wipes or reload retries. One extra statue fight was triggered by an A batch; ordinary operator variance. Two Shelters and one Mid Ether consumed; other consumption is recorded from final inventory. Safety saves44/45 only; original lineage retained.",
+      "result_save": "local-data/runtime-probe/audit-20261115/play-long-snes/s15/frozen/checkpoint-89-ozzie.srm",
       "checks": {
         "boot": "all ten regions exact",
-        "checkpoint": "78/7B all10 exact; 7E raw false for native-qualified tertiary12,12->24,22; 88 all10 exact; relay4 save43 all ten regions exact",
+        "checkpoint": "78/7B all10 exact; 7E raw false for native-qualified tertiary12,12->24,22; 88 all10 exact; relay4 save43 all ten regions exact; relay5 save44 all ten exact;45 nine exact plus documented field-load tertiary copy (raw false retained)",
         "return": "exit 0, no losses, explicit original sidecar applied",
-        "native_diff": "88 public-reference differences classified against unchanged export and native DS88: owned events match except known route residue1D1; template-owned14C/1EE retained. Roster/joined and primary world location match; no unexplained event residual. Post-Slasher new flags match native DS s23; remaining source004, template14C/1EE and route1D1 classified.",
-        "unselected_slots": "SNES and returned DS slots2/3 exact through88"
+        "native_diff": "88 public-reference differences classified against unchanged export and native DS88: owned events match except known route residue1D1; template-owned14C/1EE retained. Roster/joined and primary world location match; no unexplained event residual. Post-Slasher new flags match native DS s23; remaining source004, template14C/1EE and route1D1 classified. Relay5 new progression and residual categories match retained native/M18 records; loot/trap variance classified.",
+        "unselected_slots": "SNES and returned DS slots2/3 exact through89"
       },
       "passed": false,
-      "status": "incomplete; resumable at88 after Slash/Slasher",
+      "status": "incomplete; resumable at89 after Ozzie;9F/AB aim not met",
       "not_verified": [
+        "Magus and subsequent story",
         "9F, AB, BD, CF, D3, D5, D6",
-        "Lavos victory, ending through credits, New Game+ first world save",
-        "Native control with identical controller inputs; reference is the independent native corpus run",
-        "Long play after the return DS conversion"
+        "Lavos, ending/credits and New Game+ world save",
+        "Returned-DS play and identical-input native full-route replay"
       ]
     }
   ]

@@ -1,0 +1,23 @@
+Complete — M43 OWNER-1 relay (November 15–16, 2026)
+
+The owner's converted SNES save reached **Crono’s revival (`D5`) and Cyrus’s Masamune reward** through ordinary controller play on DS, JIT off. Initial conversion: `8e33727`; relay harness base: `9f56931`, with no converter changes. [Machine-readable evidence](../../data/m43_owner1_play.json) retains the predecessor and relay results. Private saves, inputs, screenshots and comparisons are under `local-data/runtime-probe/audit-20261115/play-owner1/` in the main checkout.
+
+| Menu audit | Result |
+|---|---|
+| Initial party; five selectable characters’ levels, HP/MP, EXP, current stats and four equipment slots | Source matches inspected displays; initial screenshots 0012–0017 |
+| Bag/keys; gold/time | All 42 source entries and counts match; 79,996 G exact; 18:09 display consistent with 18:08:49 plus elapsed frames |
+| Learned single techs | All 40 learned techs of six available characters inspected with MP costs; JSON lists every cost. Magus unavailable |
+| Revived Crono | Original gear/learned techs retained; Lv43→44 and EXP 161,548→171,885 reflect logged combat. Native SNES reserve-EXP routine grants recruited reserves 75% EXP, including absent Crono (`C1F9EB–C1FA5E`) |
+| Options | Four pages, controls and default-shortcut tutorial inspected. Source speed/message 1/1 and saved cursor differ from primary DS 5/5 and Actions; secondary uses Wait versus source Active. Config transport remains unqualified |
+
+Primary route: Truce inn (10 G), two Gato wins, Bekkler’s 40-point game lost and doll purchased (60,000 G), mother’s permission/Doppel Doll, Keeper’s Dome Nu/helpers, Death Peak tree/wind/ice/shell route, **all three Lavos Spawns won**, Time Egg/Doppel Doll exchange and Marle reunion. After revival: Crono/Frog/Marle party, Gaspar dialogue, Spekkio visit/practice, **Frost Arc** in battle (4/4/8 MP), tools obtained in 1000 AD and lent in 600 AD, three Sentry encounters won, 2,000 G repairs, Cyrus scene. Awakened Masamune (`42`) equipped automatically; Rune Blade returned to bag. Final gold 33,291, active HP/MP full after Shelter. Quest masks match native DS 18490 slot 3; other flag bits were already present in the owner's source.
+
+Five relay checkpoints supplement the predecessor’s Omen-exit save: clone, first Death Peak save, before third Spawn, revival, quest reward. Each was saved, frozen, fresh-loaded and returned onto the **original SNES file with its original sidecar**: exit 0, zero losses, other slots unchanged. Successive return diffs: 53/63/148/99/142 bytes. Final DS SHA-256 `d0a6cfb0178915975f785976b07057d2c73a7834a94be270a8d270185ad4bec8`; fresh load differs only at eight native-qualified character clears. The final SNES return boots with **every compared RAM region exact**. Earlier field reloads also regenerate previous-location copies; one earlier local 510 change remains semantically unqualified, with no adverse symptom observed.
+
+The three original event residuals are **player variance**: `073&01`, first Nu Escape dialogue (shared script 0AD, setter 0482); `1A7&04`, Black Omen lift position/landing state (shared scripts 1C5/1C8; secondary play reproduced 08→04 after its lift battle); `1CF&80`, leaving the save-point tile for a world save (documented standing latch). Independent native SNES `D5` comparison (`srm_side_quests1_s2`) separates inherited owner/native variance from logged route changes; zero unexplained event residuals. It is not an identical-input combat control.
+
+Retained findings: config mismatches above; `scripts/play.py fight` can report `over` after a wipe. Relay operator errors include era-selection detours, wind falls, an initial Spawn shell hit, menu timing and battle-cursor corrections. Spekkio practice ended in three KOs and his normal restoration; Death Peak and Cyrus battles ended alive. No converter defect established.
+
+Secondary: earliest-template lineage won the lift battle (all alive), bought a Mid-Potion (32→33; −100 G), used Nu Escape and completed its brief five-character gear/tech and all-entry bag/key audit. Its world checkpoint fresh-loaded with only the eight documented character clears. The return exited 0 with zero losses and unchanged other slots; 76 bytes differ from its initial return. The same three event residuals have the causes above. Not verified: Magus’s unavailable UI, exhaustive dual/triple-tech menus, and an identical-input native replay of the full route.
+
+T0 exit **0**: private 4,627 passed / 5 skipped; public 3,318 passed / 1,314 skipped; both 100% coverage. Leak scan passed. All owned sessions stopped; assigned ports free. No converter code changed.

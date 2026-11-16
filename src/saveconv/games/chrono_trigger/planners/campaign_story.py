@@ -100,12 +100,6 @@ STASH_DS_ONLY_REASON: Final[str] = (
 )
 # Reported, sidecar-captured losses of things the target platform cannot hold.
 _PLATFORM_LIMIT_REASONS: Final[frozenset[str]] = frozenset({DS_ONLY_REASON, DS_ONLY_GEAR_REASON})
-_EXCLUSIVE_GROUPS: Final[tuple[str, ...]] = (
-    "checkpoint",
-    "fair_history",
-    "silver_points",
-    "household",
-)
 _LENGTHS: Final[dict[str, int]] = {"u8": 1, "u16le": 2}
 _COUNTER: Final[int] = 0x000
 
@@ -232,8 +226,6 @@ def apply_campaign_story(
     )
     player = player_transfer_failure(
         guarded,
-        target,
-        profile,
         "Campaign story",
         allow_captured_names=(source_format == "ds-raw" and template_format == "snes-raw")
         or source_ir.meta["source"]["region"] == "Japan",
@@ -300,11 +292,6 @@ def _input_failures(
     source: StoryRecord, template: StoryRecord, profile: CapabilityProfile
 ) -> list[str]:
     reasons: list[str] = []
-    if profile.checkpoint_policy != "none" or any(map(profile.can_write, _EXCLUSIVE_GROUPS)):
-        reasons.append(
-            "campaign story cannot be combined with checkpoint, cat/candy, Silver Points or "
-            "household transfer"
-        )
     # Field init refreshes the secondary tuple (C00B86). Tertiary consumers
     # C00CB4/C03B85 follow transition writers C03AC8/C03B58/C03BB5; saved
     # tertiary residue cannot select a map. Only the primary tuple is loaded.

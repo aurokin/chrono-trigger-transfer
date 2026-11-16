@@ -1,3 +1,5 @@
+> Historical record: `source_inventory` profiles were retired on November 15, 2026; the campaign profiles supersede them.
+
 # Evidence guide
 
 [Current status](../overview/project-status.md) summarizes acceptance; this catalog

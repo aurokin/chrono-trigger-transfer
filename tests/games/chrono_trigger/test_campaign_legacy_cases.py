@@ -5,7 +5,7 @@ Each recorded transport case of a legacy profile (story history and crossing, th
 summit and Hero Medal returns, Cathedral and rescue checkpoints, cat/candy, Silver Points
 and household) converts under the campaign profile of its direction. The output carries the
 source's story record and the case's recorded ordinary counts. Cases skip when their private
-payloads are absent. The manifests of the retired story profiles live in ``data/archive/``.
+payloads are absent. Their input records remain in ``data/campaign_legacy_inputs.json``.
 """
 
 from __future__ import annotations
@@ -37,29 +37,12 @@ from saveconv.games.chrono_trigger.story_state import (
 
 _REPO = Path(__file__).resolve().parents[3]
 _LOCAL_DATA = Path(os.environ.get("SAVECONV_LOCAL_DATA", _REPO / "local-data"))
-_LEGACY = ("story_", "cathedral", "rescue", "cat_candy", "silver_points", "household")
 _MAGIC = 0x1E0
 
 
-def _cases() -> list[dict[str, object]]:
-    cases: list[dict[str, object]] = []
-    manifests = [
-        *(_REPO / "data").glob("*_transport_cases.json"),
-        *(_REPO / "data/archive").glob("*_transport_cases.json"),
-    ]
-    for manifest in sorted(manifests, key=lambda path: path.name):
-        document = cast(
-            dict[str, list[dict[str, object]]], json.loads(manifest.read_text(encoding="utf-8"))
-        )
-        cases.extend(
-            case
-            for case in document["cases"]
-            if any(key in str(case["profile"]) for key in _LEGACY)
-        )
-    return cases
-
-
-_CASES = _cases()
+_CASES = json.loads(
+    (_REPO / "data/campaign_legacy_inputs.json").read_text(encoding="utf-8")
+)["cases"]
 
 
 def _file(entry: object) -> tuple[bytes, int]:
@@ -91,7 +74,7 @@ def test_legacy_case_converts_under_the_campaign_profile(case: dict[str, object]
             source_slot=source_slot,
             target_bytes=template_raw,
             target_slot=template_slot,
-            profile=get_target_profile("chrono_trigger.ds.campaign_experimental"),
+            profile=get_target_profile("chrono_trigger.ds.campaign"),
             policy=compatible_policy(),
             output_wrapper="raw",
             input_wrapper_hint="ds-raw",
@@ -103,7 +86,7 @@ def test_legacy_case_converts_under_the_campaign_profile(case: dict[str, object]
             source_slot=source_slot,
             target_bytes=_all_slots(template_raw, template_slot),
             target_slot=template_slot,
-            profile=get_write_target_profile("chrono_trigger.snes.campaign_experimental"),
+            profile=get_write_target_profile("chrono_trigger.snes.campaign"),
             policy=compatible_policy(),
         )
         source_bytes = ds.extract_slots(source_raw)[source_slot].data

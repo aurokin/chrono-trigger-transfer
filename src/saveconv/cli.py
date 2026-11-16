@@ -45,7 +45,7 @@ from saveconv.core.fixtures import (
 )
 from saveconv.core.paths import validate_distinct_paths as _validate_distinct_paths
 from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan, error_summary
-from saveconv.core.plans.report import ConversionReport, FileProvenance, TemplateSelectionPayload
+from saveconv.core.plans.report import ConversionReport, FileProvenance
 from saveconv.core.policies.decisions import (
     DecisionOverride,
     load_decision_bundle,
@@ -77,23 +77,14 @@ from saveconv.games.chrono_trigger.adapters.snes_analysis import (
 from saveconv.games.chrono_trigger.adapters.snes_analysis import (
     default_snapshot_path as default_snes_snapshot_path,
 )
-from saveconv.games.chrono_trigger.batch_auto import (
-    build_batch_auto_snes_to_ds_report,
-    summarize_batch_auto_snes_to_ds_reports,
-)
-from saveconv.games.chrono_trigger.catalog_validation import validate_ds_template_catalog
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
     DsToSnesDirectionSpec,
     get_write_target_profile,
 )
-from saveconv.games.chrono_trigger.directions.ds_to_snes import (
-    get_target_profile as get_reverse_target_profile,
-)
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
     SnesToDsDirectionSpec,
-    SnesToDsExecution,
     get_target_profile,
 )
 from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
@@ -101,10 +92,6 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
 )
 from saveconv.games.chrono_trigger.planners.title_unlock import TITLE_GROUP
 from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
-from saveconv.games.chrono_trigger.template_compatibility import (
-    RankedTemplateCandidate,
-    assess_template_selection_policy,
-)
 
 _FORWARD_SPEC = SnesToDsDirectionSpec()
 _REVERSE_SPEC = DsToSnesDirectionSpec()
@@ -165,12 +152,6 @@ def build_parser() -> argparse.ArgumentParser:
             "run_convert": run_snes_to_ds,
             "run_snes_to_ds": run_snes_to_ds,
             "run_ds_to_snes": run_ds_to_snes,
-            "run_ds_to_snes_report": run_ds_to_snes_report,
-            "run_rank_ds_templates": run_rank_ds_templates,
-            "run_validate_ds_template_catalog": run_validate_ds_template_catalog,
-            "run_batch_auto_snes_to_ds": run_batch_auto_snes_to_ds,
-            "run_summarize_batch_auto_snes_to_ds": run_summarize_batch_auto_snes_to_ds,
-            "run_auto_snes_to_ds": run_auto_snes_to_ds,
             "run_inspect_ds_raw": run_inspect_ds_raw,
             "run_snapshot_ds_raw": run_snapshot_ds_raw,
             "run_compare_ds_raw": run_compare_ds_raw,
@@ -668,380 +649,6 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
         return 2
 
 
-def run_rank_ds_templates(args: argparse.Namespace) -> int:
-    """Rank curated DS templates for one SNES source slot and print JSON."""
-
-    if args.top is not None and args.top < 1:
-        print("error: --top must be >= 1", file=sys.stderr)
-        return 2
-    snes_path = Path(args.snes)
-    direction = SnesToDsDirection(
-        snes_version=getattr(args, "snes_version", None) or "usa",
-        ds_version=getattr(args, "ds_version", "usa"),
-    )
-    try:
-        ranking = direction.rank_templates(
-            source_bytes=snes_path.read_bytes(),
-            source_slot=args.snes_slot - 1,
-            include_supporting_only=not args.exclude_supporting_only,
-            top=args.top,
-        )
-    except (OSError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    payload = {
-        "source": {
-            "path": str(snes_path),
-            "slot_number": args.snes_slot,
-        },
-        "source_party": list(ranking.source_party),
-        "source_band": ranking.source_band.to_dict(),
-        "ranked_templates": [
-            item.to_dict()
-            | {
-                "selection_summary": (
-                    "trusted"
-                    if item.selection_policy.action == "allow"
-                    else "override-only"
-                    if item.selection_policy.action == "require_override"
-                    else "blocked"
-                ),
-                "recommended_command": (
-                    "auto-snes-to-ds"
-                    if item.selection_policy.action == "allow"
-                    else f"auto-snes-to-ds {item.selection_policy.override_flag}"
-                    if item.selection_policy.override_flag is not None
-                    else "rank-ds-templates"
-                ),
-            }
-            for item in ranking.ranked_candidates
-        ],
-    }
-    print(json.dumps(payload, ensure_ascii=False, indent=2))
-    return 0
-
-
-def run_validate_ds_template_catalog(args: argparse.Namespace) -> int:
-    """Validate curated DS template catalog entries against local bytes."""
-
-    try:
-        report = validate_ds_template_catalog(
-            root=Path(args.root),
-            include_supporting_only=not args.exclude_supporting_only,
-        )
-    except (OSError, ValueError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
-    return 0 if report.status == "ok" else 1
-
-
-def run_batch_auto_snes_to_ds(args: argparse.Namespace) -> int:
-    """Dry-run auto SNES-to-DS migration across a fixture manifest."""
-
-    if not args.dry_run:
-        print("error: --dry-run is required for batch-auto-snes-to-ds", file=sys.stderr)
-        return 2
-    report_path = Path(args.out_report)
-    try:
-        _validate_distinct_paths(
-            [
-                ("--manifest", Path(args.manifest)),
-                ("--out-report", report_path),
-            ]
-        )
-        report = build_batch_auto_snes_to_ds_report(
-            manifest_path=Path(args.manifest),
-            profile=get_target_profile(
-                getattr(args, "target_profile", None),
-                default_profile_id="chrono_trigger.ds.campaign",
-            ),
-            policy=build_policy_from_args(args),
-            include_supporting_only=not args.exclude_supporting_only,
-            template_root=Path(args.template_root),
-        )
-        for input_path in report.input_paths:
-            _validate_distinct_paths((("batch input", input_path), ("--out-report", report_path)))
-        pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
-        _commit_staged_writes(pending_writes)
-    except (OSError, ValueError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    print(str(report_path))
-    return 0 if report.status == "ok" else 1
-
-
-def run_summarize_batch_auto_snes_to_ds(args: argparse.Namespace) -> int:
-    """Aggregate one or more batch auto SNES-to-DS JSON reports."""
-
-    try:
-        summary = summarize_batch_auto_snes_to_ds_reports([Path(path) for path in args.paths])
-    except (OSError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    print(json.dumps(summary, ensure_ascii=False, indent=2))
-    return 0
-
-
-def _selected_template_selection_payload(
-    ranked_candidate: RankedTemplateCandidate,
-    *,
-    override_used: bool,
-) -> TemplateSelectionPayload:
-    candidate_payload = ranked_candidate.candidate.to_dict()
-    return {
-        "template_id": ranked_candidate.candidate.template_id,
-        "fixture_id": ranked_candidate.candidate.fixture_id,
-        "family_id": ranked_candidate.candidate.family_id,
-        "spawn_profile_id": ranked_candidate.candidate.spawn_profile_id,
-        "path": ranked_candidate.candidate.path,
-        "slot_number": ranked_candidate.candidate.slot_number,
-        "active_party": list(ranked_candidate.candidate.active_party),
-        "selection_role": ranked_candidate.candidate.selection_role,
-        "support_level": ranked_candidate.candidate.support_level,
-        "rank": ranked_candidate.rank,
-        "auto_selected": True,
-        "selection_policy": ranked_candidate.selection_policy.to_dict(),
-        "party_match": ranked_candidate.party_match.to_dict(),
-        "spawn_safety": candidate_payload["spawn_safety"],
-        "override_used": override_used,
-    }
-
-
-def _auto_template_summary(execution: SnesToDsExecution) -> str | None:
-    template_selection = execution.report.template_selection
-    template_compatibility = execution.report.template_compatibility
-    if template_selection is None or template_compatibility is None:
-        return None
-    party_match = template_selection["party_match"]["classification"]
-    spawn_level = template_selection["spawn_safety"]["level"]
-    policy = template_selection["selection_policy"]["action"]
-    summary = (
-        "selected template: "
-        f"{template_selection['template_id']} "
-        f"[family {template_selection['family_id']}; "
-        f"compatibility {template_compatibility['classification']}; "
-        f"party {party_match}; spawn {spawn_level}; policy {policy}"
-    )
-    if template_selection["override_used"]:
-        summary += "; override used"
-    summary += "]"
-    return summary
-
-
-def _format_group_list(groups: object) -> str:
-    if not isinstance(groups, list) or not groups:
-        return "none"
-    items = [item for item in cast(list[object], groups) if isinstance(item, str)]
-    return ", ".join(items) if items else "none"
-
-
-def _format_preservation_posture_counts(posture: object) -> str | None:
-    if not isinstance(posture, dict):
-        return None
-    posture_dict = cast(dict[str, object], posture)
-    ordered_keys = (
-        ("source_absent", "source-absent"),
-        ("unresolved_mapping", "unresolved"),
-        ("archive_exhausted", "archive-exhausted"),
-        ("blocked_on_new_evidence", "needs-evidence"),
-    )
-    parts: list[str] = []
-    for raw_key, label in ordered_keys:
-        value = posture_dict.get(raw_key)
-        if not isinstance(value, list):
-            return None
-        count = sum(1 for item in cast(list[object], value) if isinstance(item, str))
-        if count:
-            parts.append(f"{label} {count}")
-    return None if not parts else ", ".join(parts)
-
-
-def _report_outcome_summary(execution: object) -> str | None:
-    report = cast(ConversionReport | None, getattr(execution, "report", None))
-    if report is None:
-        return None
-    outcome_summary_payload = report.to_dict().get("outcome_summary")
-    if not isinstance(outcome_summary_payload, dict):
-        return None
-    outcome_summary = cast(dict[str, object], outcome_summary_payload)
-    transferred = _format_group_list(outcome_summary.get("transferred"))
-    preserved = _format_group_list(outcome_summary.get("preserved"))
-    blocked = _format_group_list(outcome_summary.get("blocked"))
-    preservation_posture = _format_preservation_posture_counts(
-        outcome_summary.get("preservation_posture")
-    )
-    resolution_status = outcome_summary.get("resolution_status")
-    continuation_status = outcome_summary.get("continuation_status")
-    if not isinstance(resolution_status, str) or not isinstance(continuation_status, str):
-        return None
-    summary = (
-        "outcome: "
-        f"transferred {transferred}; "
-        f"preserved {preserved}; "
-        f"blocked {blocked}; "
-        f"resolution {resolution_status}; "
-        f"continuation {continuation_status}"
-    )
-    if preservation_posture is not None:
-        summary += f"; preservation {preservation_posture}"
-    return summary
-
-
-def _prepare_auto_snes_to_ds_execution(
-    args: argparse.Namespace,
-) -> tuple[SnesToDsExecution, Path | None, Path | None, SidecarPaths, SidecarInput]:
-    snes_path = Path(args.snes)
-    output_path = Path(args.out) if args.out is not None else None
-    report_path = Path(args.json_report) if args.json_report is not None else None
-    decisions_path = (
-        Path(args.decisions_file) if getattr(args, "decisions_file", None) is not None else None
-    )
-    direction = SnesToDsDirection(
-        snes_version=getattr(args, "snes_version", None) or "usa",
-        ds_version=getattr(args, "ds_version", "usa"),
-    )
-    policy = build_policy_from_args(args)
-    sidecar_paths = locate_sidecars(
-        args,
-        mode=policy.sidecar,
-        source_path=snes_path,
-        output_path=output_path,
-        dry_run=args.dry_run,
-    )
-    collision_paths: list[tuple[str, Path]] = [("--snes", snes_path)]
-    if decisions_path is not None:
-        collision_paths.append(("--decisions-file", decisions_path))
-    if output_path is not None:
-        collision_paths.append(("--out", output_path))
-    if report_path is not None:
-        collision_paths.append(("--json-report", report_path))
-    collision_paths.extend(sidecar_paths.collision_paths())
-    _validate_distinct_paths(collision_paths)
-    file_decisions, cli_decisions = load_decision_inputs_from_args(args)
-    source_bytes = snes_path.read_bytes()
-    sidecar_input = load_sidecar_input(
-        sidecar_paths,
-        source_format=_FORWARD_SPEC.source_format,
-        target_format=_FORWARD_SPEC.target_format,
-        source_slot=args.snes_slot - 1,
-        source_lineage=lambda: direction.source_lineage(source_bytes, args.snes_slot - 1),
-    )
-    ranking = direction.rank_templates(
-        source_bytes=source_bytes,
-        source_slot=args.snes_slot - 1,
-        include_supporting_only=not args.exclude_supporting_only,
-    )
-    if not ranking.ranked_candidates:
-        raise SaveconvError("no curated DS templates are available for auto-selection")
-    selected = ranking.ranked_candidates[0]
-    selection_policy = assess_template_selection_policy(selected)
-    if selection_policy.action == "block":
-        raise SaveconvError(
-            "best curated DS template is blocked by the current selection policy: "
-            f"{selected.candidate.template_id} "
-            f"(family {selected.candidate.family_id}, "
-            f"compatibility {selected.compatibility.classification}); "
-            "run rank-ds-templates to inspect candidates"
-        )
-    override_requested = bool(args.allow_untrusted_template)
-    override_used = (
-        selection_policy.action == "require_override" and not args.dry_run and override_requested
-    )
-    if (
-        selection_policy.action == "require_override"
-        and not args.dry_run
-        and not override_requested
-    ):
-        override_flag = selection_policy.override_flag or "--allow-untrusted-template"
-        raise SaveconvError(
-            "best curated DS template requires an explicit override for real writes: "
-            f"{selected.candidate.template_id} "
-            f"(family {selected.candidate.family_id}, "
-            f"compatibility {selected.compatibility.classification}); "
-            f"rerun with {override_flag} or run rank-ds-templates to inspect candidates"
-        )
-    template_path = Path(selected.candidate.path)
-    collision_paths.append(("--auto-template", template_path))
-    _validate_distinct_paths(collision_paths)
-    template_bytes = template_path.read_bytes()
-    _print_input_identity(source_bytes, "snes-raw", args.snes_slot - 1, "source", args.snes_version)
-    _print_input_identity(
-        template_bytes, "ds-raw", selected.candidate.slot_number - 1, "destination"
-    )
-    execution = direction.execute_conversion(
-        source_bytes=source_bytes,
-        source_slot=args.snes_slot - 1,
-        target_bytes=template_bytes,
-        target_slot=selected.candidate.slot_number - 1,
-        profile=get_target_profile(
-            getattr(args, "target_profile", None),
-            default_profile_id="chrono_trigger.ds.campaign",
-        ),
-        policy=policy,
-        supplied_decisions=file_decisions,
-        cli_overrides=cli_decisions,
-        output_wrapper="dsv" if args.output_dsv else "raw",
-        dry_run=args.dry_run,
-        input_wrapper_hint="ds-raw",
-        template_selection=_selected_template_selection_payload(
-            selected,
-            override_used=override_used,
-        ),
-        sidecar_entries=sidecar_input.entries,
-        sidecar_story=sidecar_input.story,
-        unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
-    )
-    execution = replace(
-        execution,
-        report=replace(
-            report_input_identity(
-                execution.report,
-                source_bytes,
-                template_bytes,
-                snes_version=getattr(args, "snes_version", None),
-            ),
-            source_file=_file_provenance(snes_path, source_bytes),
-            template_file=_file_provenance(template_path, template_bytes),
-        ),
-    )
-    return execution, output_path, report_path, sidecar_paths, sidecar_input
-
-
-def run_auto_snes_to_ds(args: argparse.Namespace) -> int:
-    """Auto-pick the best curated DS template and run SNES->DS conversion."""
-
-    if not args.dry_run and args.out is None:
-        print("error: --out is required unless --dry-run is used", file=sys.stderr)
-        return 2
-    try:
-        execution, output_path, report_path, sidecar_paths, sidecar_input = (
-            _prepare_auto_snes_to_ds_execution(args)
-        )
-    except (OSError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    try:
-        result = _finalize_execution_output(
-            execution,
-            output_path=output_path,
-            report_path=report_path,
-            dry_run=args.dry_run,
-            sidecar_paths=sidecar_paths,
-            sidecar_input=sidecar_input,
-        )
-        template_summary = _auto_template_summary(execution)
-        outcome_summary = _report_outcome_summary(execution)
-        if result == 0 and template_summary is not None:
-            print(template_summary, file=sys.stderr)
-        if result == 0 and outcome_summary is not None:
-            print(outcome_summary, file=sys.stderr)
-        return result
-    except (OSError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-
-
 def run_inspect_ds_raw(args: argparse.Namespace) -> int:
     """Inspect one raw DS save and print a JSON report."""
 
@@ -1051,47 +658,6 @@ def run_inspect_ds_raw(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0
-
-
-def run_ds_to_snes_report(args: argparse.Namespace) -> int:
-    """Build one DS->SNES reverse dry-run plan/report without writing SNES bytes."""
-
-    input_path = Path(args.ds)
-    report_path = Path(args.json_report) if args.json_report is not None else None
-    try:
-        collision_paths = [("input", input_path)]
-        decisions_file = getattr(args, "decisions_file", None)
-        if decisions_file is not None:
-            collision_paths.append(("--decisions-file", Path(decisions_file)))
-        if report_path is not None:
-            collision_paths.append(("--json-report", report_path))
-        _validate_distinct_paths(collision_paths)
-        profile = get_reverse_target_profile(getattr(args, "target_profile", None))
-        policy = build_policy_from_args(args)
-        file_decisions, cli_decisions = load_decision_inputs_from_args(args)
-        source_bytes = input_path.read_bytes()
-        _print_input_identity(source_bytes, "ds-raw", args.ds_slot - 1, "source")
-        execution = DsToSnesDirection().build_report_from_bytes(
-            source_bytes=source_bytes,
-            source_slot=args.ds_slot - 1,
-            profile=profile,
-            policy=policy,
-            supplied_decisions=file_decisions,
-            cli_overrides=cli_decisions,
-        )
-        report = replace(
-            report_input_identity(execution.report, source_bytes),
-            source_file=_file_provenance(input_path, source_bytes),
-        )
-        if report_path is not None:
-            pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
-            _commit_staged_writes(pending_writes)
-    except (OSError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    _print_conversion_warnings(report)
-    print(json.dumps(execution.plan.to_dict(), ensure_ascii=False, indent=2))
     return 0
 
 

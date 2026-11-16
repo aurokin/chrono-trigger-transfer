@@ -69,8 +69,8 @@ def _without_registry(writes: Sequence[PatchWrite]) -> tuple[PatchWrite, ...]:
 def apply_tech_registry(plan: ConversionPlan, *, target: object) -> ConversionPlan:
     """Add registry writes for a DS plan that transports learned tech masks.
 
-    Runs last in ``build_profiled_plan``, after the checkpoint and household
-    passes, so a checkpoint's joined mask counts. Sidecar restoration runs later
+    Runs last in ``build_profiled_plan``. Campaign planning re-derives the registry
+    after writing its joined mask. Sidecar restoration runs later
     in the direction and writes neither the masks nor the joined mask ``0x0D41``.
     The campaign story writes the joined mask and re-runs this: a re-run drops the
     registry writes of an earlier run before deriving, so it is idempotent. Plans

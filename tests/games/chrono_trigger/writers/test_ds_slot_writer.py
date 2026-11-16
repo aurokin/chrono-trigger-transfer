@@ -11,8 +11,8 @@ from saveconv.core.plans.conversion_plan import (
     PlanMeta,
 )
 from saveconv.core.policies.capability_profiles import (
-    CHRONO_TRIGGER_DS_SAFE_V1,
-    CHRONO_TRIGGER_DS_SAFE_V2,
+    CHRONO_TRIGGER_DS_DEFAULT,
+    CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
@@ -183,7 +183,7 @@ def test_ds_slot_writer_patches_one_slot_and_preserves_everything_else() -> None
         source_slot=0,
         target=DsSaveAdapter().extract_ir(DsSaveAdapter().parse(raw), 1),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -242,7 +242,7 @@ def test_ds_slot_writer_roundtrips_verified_full_roster_trio() -> None:
         source_slot=0,
         target=DsSaveAdapter().extract_ir(DsSaveAdapter().parse(raw), 1),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -259,7 +259,7 @@ def test_ds_slot_writer_is_noop_for_plan_without_writes() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         )
@@ -277,7 +277,7 @@ def test_ds_slot_writer_rejects_unresolved_plan() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -306,7 +306,7 @@ def test_ds_slot_writer_rejects_invalid_u8_write_payload() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -334,7 +334,7 @@ def test_ds_slot_writer_rejects_wrong_target_format() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="snes-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         )
@@ -355,7 +355,7 @@ def test_ds_slot_writer_rejects_missing_target_slot() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=None,
         )
@@ -376,7 +376,7 @@ def test_ds_slot_writer_rejects_out_of_range_target_slot() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=99,
         )
@@ -396,7 +396,7 @@ def test_ds_slot_writer_rejects_error_level_plan_issues() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -443,7 +443,7 @@ def test_ds_slot_writer_rejects_checksum_invalid_target_slot_template() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         )
@@ -465,7 +465,7 @@ def test_ds_slot_writer_preserves_invalid_non_target_slot_when_patching_valid_sl
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         )
@@ -483,7 +483,7 @@ def test_ds_slot_writer_rejects_checksum_writes_in_plan() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -515,7 +515,7 @@ def test_ds_slot_writer_rejects_unsupported_write_space() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -547,7 +547,7 @@ def test_ds_slot_writer_rejects_overlapping_writes() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -588,7 +588,7 @@ def test_ds_slot_writer_rejects_out_of_bounds_write() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -620,7 +620,7 @@ def test_ds_slot_writer_rejects_unsupported_encoding() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -652,7 +652,7 @@ def test_ds_slot_writer_rejects_non_integer_u8_payload() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -680,7 +680,7 @@ def test_ds_slot_writer_rejects_wrong_length_u8_payload() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -708,7 +708,7 @@ def test_ds_slot_writer_writes_u16le_fields() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -737,7 +737,7 @@ def test_ds_slot_writer_rejects_non_integer_u16le_payload() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -765,7 +765,7 @@ def test_ds_slot_writer_rejects_out_of_range_u16le_payload() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -793,7 +793,7 @@ def test_ds_slot_writer_rejects_wrong_length_u16le_payload() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -821,7 +821,7 @@ def test_ds_slot_writer_rejects_overlong_shift_jis_text() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -853,7 +853,7 @@ def test_ds_slot_writer_rejects_non_string_shift_jis_value() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -885,7 +885,7 @@ def test_ds_slot_writer_rejects_non_integer_u32_value() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -917,7 +917,7 @@ def test_ds_slot_writer_rejects_boolean_u32_value() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -949,7 +949,7 @@ def test_ds_slot_writer_rejects_out_of_range_u32_value() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -981,7 +981,7 @@ def test_ds_slot_writer_rejects_wrong_u32_length() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         ),
@@ -1014,7 +1014,7 @@ def test_ds_slot_writer_rejects_invalid_template_header() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            target_profile=MINIMAL_DS_PROFILE.profile_id,
             source_slot=0,
             target_slot=1,
         )
@@ -1164,7 +1164,7 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
         source_slot=0,
         target=target_ir,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        profile=CHRONO_TRIGGER_DS_DEFAULT,
         policy=compatible_policy(),
     )
 
@@ -1242,3 +1242,11 @@ def _assert_v2_merged_inventory(out: bytes) -> None:
     assert out[cons_abs + 8 : cons_abs + 12] == b"\x00\x00\x00\x00"
     assert out[key_abs : key_abs + 4] == b"\x00\x00\x00\x00"
     assert out[key_abs + 4 : key_abs + 8] == b"\x00\x00\x00\x00"
+
+
+# Restricted ownership isolates writer and planner behavior from campaign admission.
+MINIMAL_DS_PROFILE = CapabilityProfile(
+    profile_id="test.minimal.ds", game="chrono-trigger", target_format="ds-raw",
+    write_enabled_field_groups=frozenset({"names", "resources", "party"}),
+    description="Restricted test ownership",
+)

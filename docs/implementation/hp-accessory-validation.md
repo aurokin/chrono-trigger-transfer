@@ -1,3 +1,5 @@
+> Historical record: `source_inventory` profiles were retired on November 15, 2026; the campaign profiles supersede them.
+
 # Silver Earring on Crono, native and converted — October 1, 2026
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)

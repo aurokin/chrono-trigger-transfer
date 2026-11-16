@@ -48,9 +48,6 @@ Neither a permissive policy nor a sidecar gives an unconfirmed field meaning.
 |---|---|
 | `campaign` profiles (the defaults) | The source's whole story state (events, location, party availability, keys, Epoch) with its player state; DS-only bytes derived, template-owned or sidecar-restored |
 | `default` profiles | Confirmed characters, guarded tech state, ordinary inventory and time, with direction-specific policies; story stays with the template |
-| Forward `safe_v1` | Narrow names/resources/party profile |
-| `source_inventory` profiles | Exact shared ordinary bag counts; reject uncertain raw inventory; retain template keys |
-| Experimental profiles | Only recorded Cathedral/rescue, cat/candy, Silver Points or household families, under coupled guards |
 
 Default forward inventory merges, retaining destination items absent from the
 source. Default reverse inventory replaces shared ordinary counts and preserves
@@ -60,8 +57,7 @@ subtract equipped copies. See the [inventory contract](../implementation/invento
 Under the `default` profiles, party writes reorder the same unique active members
 at their native positions, preserving inactive identities, and membership, story and
 location stay with the target. The campaign profiles carry them from the source. The
-[mapping matrix](mapping-matrix.md) defines each profile's exact surface; for the
-experimental profiles, matching a map or counter is insufficient.
+[mapping matrix](mapping-matrix.md) defines each profile's exact surface.
 
 ## Mismatches and reports
 

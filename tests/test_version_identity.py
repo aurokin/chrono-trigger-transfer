@@ -17,7 +17,6 @@ from saveconv.cli_identity import report_input_identity
 from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta
 from saveconv.core.plans.report import build_conversion_report, with_input_warnings
 from saveconv.games.chrono_trigger.adapters import ds, snes
-from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
 from saveconv.games.chrono_trigger.adapters.identity import (
     VALIDATED_VERSIONS,
     VERSION_WARNING_PREFIX,
@@ -150,37 +149,6 @@ def test_cli_and_browser_warn_on_selected_input(
     assert warnings[0] in capsys.readouterr().err
 
 
-def test_dsv_destination_and_source_only_reverse_report(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    ds_save = _name(save("ds-raw", 0), b"\x81", epoch=True)
-    snes_save = save("snes-raw", 0)
-    meta = PlanMeta("chrono-trigger", "snes-raw", "ds-raw", "test", 0, 0)
-    report = build_conversion_report(ConversionPlan(meta=meta))
-    wrapped = DsDsvAdapter().wrap(ds_save.raw)
-    annotated = report_input_identity(report, snes_save.raw, wrapped)
-    assert "destination slot 1:" in annotated.warnings[-1]
-    assert "Epoch" in annotated.warnings[-1]
-    source_path, report_path = tmp_path / "source.sav", tmp_path / "report.json"
-    source_path.write_bytes(ds_save.raw)
-    assert (
-        main(
-            [
-                "ds-to-snes-report",
-                "--ds",
-                str(source_path),
-                "--ds-slot",
-                "1",
-                "--json-report",
-                str(report_path),
-            ]
-        )
-        == 0
-    )
-    assert "source slot 1:" in capsys.readouterr().err
-    assert "Version check:" in report_path.read_text(encoding="utf-8")
-
-
 def test_corpus_has_no_version_warning() -> None:
     root = Path(os.environ.get("SAVECONV_LOCAL_DATA", "local-data"))
     corpus = load_corpus(Path("data/sample_corpus.json"))
@@ -192,7 +160,7 @@ def test_corpus_has_no_version_warning() -> None:
         if raw is None:
             continue
         meta = PlanMeta("chrono-trigger", item.platform, "ds-raw", "test", item.slot - 1, None)
-        report = report_input_identity(build_conversion_report(ConversionPlan(meta=meta)), raw)
+        report = report_input_identity(build_conversion_report(ConversionPlan(meta=meta)), raw, b"")
         assert not report.warnings, (item.path, item.slot, report.warnings)
         checked += 1
     if not checked:

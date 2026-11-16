@@ -5,8 +5,7 @@ import pytest
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_SNES_DEFAULT,
-    CHRONO_TRIGGER_SNES_REPORT_V1,
-    CHRONO_TRIGGER_SNES_SAFE_V1,
+    CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
@@ -91,7 +90,7 @@ def test_reverse_names_planner_rejects_non_ir_and_blocked_states() -> None:
             source_slot=0,
             target=None,
             target_slot=1,
-            profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+            profile=REPORT_TEST_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -100,7 +99,7 @@ def test_reverse_names_planner_rejects_non_ir_and_blocked_states() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        profile=EMPTY_SNES_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_by_profile.blocked_field_groups[0].group == "names"
@@ -112,7 +111,7 @@ def test_reverse_names_planner_rejects_non_ir_and_blocked_states() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_by_confidence.blocked_field_groups[0].group == "names"
@@ -124,7 +123,7 @@ def test_reverse_names_planner_rejects_non_ir_and_blocked_states() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_incomplete.blocked_field_groups[0].group == "names"
@@ -138,7 +137,7 @@ def test_reverse_resources_planner_handles_blocked_empty_and_lossy_values() -> N
             source_slot=0,
             target=None,
             target_slot=1,
-            profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+            profile=REPORT_TEST_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -147,7 +146,7 @@ def test_reverse_resources_planner_handles_blocked_empty_and_lossy_values() -> N
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        profile=EMPTY_SNES_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_by_profile.blocked_field_groups[0].group == "resources"
@@ -164,7 +163,7 @@ def test_reverse_resources_planner_handles_blocked_empty_and_lossy_values() -> N
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_empty.blocked_field_groups[0].group == "resources"
@@ -177,7 +176,7 @@ def test_reverse_resources_planner_handles_blocked_empty_and_lossy_values() -> N
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert [issue.field for issue in plan.issues] == [
@@ -208,7 +207,7 @@ def test_reverse_party_planner_handles_blocked_cases_and_unknown_names() -> None
             source_slot=0,
             target=None,
             target_slot=1,
-            profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+            profile=REPORT_TEST_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -217,7 +216,7 @@ def test_reverse_party_planner_handles_blocked_cases_and_unknown_names() -> None
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        profile=EMPTY_SNES_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_by_profile.blocked_field_groups[0].group == "party"
@@ -229,7 +228,7 @@ def test_reverse_party_planner_handles_blocked_cases_and_unknown_names() -> None
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_by_confidence.blocked_field_groups[0].group == "party"
@@ -241,7 +240,7 @@ def test_reverse_party_planner_handles_blocked_cases_and_unknown_names() -> None
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_too_many.blocked_field_groups[0].group == "party"
@@ -253,7 +252,7 @@ def test_reverse_party_planner_handles_blocked_cases_and_unknown_names() -> None
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_unknown.blocked_field_groups[0].group == "party"
@@ -267,7 +266,7 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
             source_slot=0,
             target=None,
             target_slot=1,
-            profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+            profile=REPORT_TEST_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -276,7 +275,7 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        profile=EMPTY_SNES_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_by_profile.blocked_field_groups[0].group == "progress"
@@ -288,7 +287,7 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_by_confidence.blocked_field_groups[0].group == "progress"
@@ -300,7 +299,7 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert blocked_missing.blocked_field_groups[0].group == "progress"
@@ -312,7 +311,7 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert plan.writes[0].field == "canonical.progress.timer"
@@ -336,7 +335,7 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
     assert [issue.field for issue in story_plan.issues] == ["canonical.progress.story_state"]
@@ -348,7 +347,7 @@ def test_build_ds_to_snes_plan_marks_warning_and_blocked_groups() -> None:
     plan = build_ds_to_snes_plan(
         source=_make_source_ir(),
         source_slot=0,
-        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        profile=REPORT_TEST_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -451,3 +450,16 @@ def test_reverse_inventory_rejects_malformed_target_and_capacity_overflow() -> N
     plan = _inventory_plan(source, target)
     assert not plan.writes
     assert "capacity" in plan.blocked_field_groups[0].reason
+
+
+EMPTY_SNES_PROFILE = CapabilityProfile(
+    profile_id="test.empty.snes", game="chrono-trigger", target_format="snes-raw",
+    write_enabled_field_groups=frozenset(), description="Empty test ownership",
+)
+
+
+REPORT_TEST_PROFILE = CapabilityProfile(
+    profile_id="test.report.snes", game="chrono-trigger", target_format="snes-raw",
+    write_enabled_field_groups=frozenset({"names", "resources", "party", "progress"}),
+    description="Restricted planner test ownership",
+)

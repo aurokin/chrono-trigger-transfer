@@ -1,3 +1,5 @@
+> Historical record: `chrono_trigger.ds.cathedral_experimental`, `chrono_trigger.snes.cathedral_experimental` was retired on November 15, 2026; the campaign profiles supersede it.
+
 # Cathedral Checkpoint Validation
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)

@@ -4,11 +4,10 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import pytest
 
-import saveconv.games.chrono_trigger.template_compatibility as tc
 from games.chrono_trigger.synthetic import initialize_save
 from saveconv.cli import main
 from saveconv.core.plans.conversion_plan import PlanMeta
@@ -39,17 +38,6 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 )
 from saveconv.games.chrono_trigger.adapters.snes import PARTY_OFFSET as SNES_PARTY_OFFSET
 from saveconv.games.chrono_trigger.adapters.snes import SLOT_SIZE as SNES_SLOT_SIZE
-from saveconv.games.chrono_trigger.directions.snes_to_ds import (
-    SnesTemplateRanking,
-    SnesToDsDirection,
-)
-from saveconv.games.chrono_trigger.template_compatibility import (
-    ProgressionBand,
-    RankedTemplateCandidate,
-    TemplateCandidate,
-    TemplateCompatibility,
-    assess_template_selection_policy,
-)
 
 _NAMES = ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")
 FULL_WIDTH_FROG = "\uff26\uff52\uff4f\uff47"
@@ -129,7 +117,7 @@ def _return(tmp_path: Path, snes: Path, snes_slot: str, *extra: str) -> tuple[in
             "snes-to-ds",
             "--force",
             "--target-profile",
-            "chrono_trigger.ds.safe_v1",
+            "chrono_trigger.ds.default",
             "--snes",
             str(snes),
             "--snes-slot",
@@ -189,10 +177,10 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
         "reason": None,
     }
     assert {item["status"] for item in report["sidecar"]["restorations"]} == {
-        "restored", "unsupported_field",
+        "restored", "not_written",
     }
-    assert report["sidecar_written"] is False
-    assert not (tmp_path / "back.sav.saveconv.sidecar.json").exists()
+    assert report["sidecar_written"] is True
+    assert (tmp_path / "back.sav.saveconv.sidecar.json").exists()
 
 
 def test_written_sidecar_carries_the_story_baseline_and_the_return_reports_a_delta(
@@ -255,7 +243,7 @@ def test_malformed_story_still_restores_fields_and_reports_an_unreadable_delta(
     report = _json(report_path)
     assert report["sidecar"]["input"]["status"] == "applied"
     assert {item["status"] for item in report["sidecar"]["restorations"]} == {
-        "restored", "unsupported_field",
+        "restored", "not_written",
     }
     delta = report["story"]["delta"]
     assert (delta["status"], delta["verdict"]) == ("unreadable", "rejected")
@@ -373,7 +361,9 @@ def test_lossless_rewrite_supersedes_a_stale_output_sidecar(tmp_path: Path) -> N
     code, _, report_path = _return(tmp_path, played, "2")
 
     assert code == 0
-    assert _json(stale)["entries"] == []
+    assert [entry["field"] for entry in _json(stale)["entries"]] == [
+        "canonical.inventory.snes_full_bag_order"
+    ]
     assert _json(report_path)["sidecar"]["output_path"] == str(stale)
 
 
@@ -397,94 +387,6 @@ def test_report_may_not_alias_the_output_sidecar(
     assert "must not reuse the same path" in capsys.readouterr().err
 
 
-def _band(confidence: str) -> ProgressionBand:
-    return ProgressionBand(
-        band_id="early_present",
-        label="Early Present",
-        confidence=cast(Any, confidence),
-        map_id=496,
-        position={"x": 53, "y": 29},
-        reasons=("test anchor",),
-    )
-
-
-def _single_candidate_ranking(template: Path) -> SnesTemplateRanking:
-    candidate = TemplateCandidate(
-        template_id="temp_catalog_slot1",
-        fixture_id="fixture",
-        family_id="temp_catalog",
-        spawn_profile_id="early_present_anchor",
-        path=str(template),
-        slot_number=1,
-        band_id="early_present",
-        active_party=("Crono", "Marle"),
-        support_level="trusted",
-        selection_role="primary",
-        map_id=496,
-        position={"x": 53, "y": 29},
-        notes=(),
-    )
-    compatibility = TemplateCompatibility(
-        classification="risky",
-        score=80,
-        source_band=_band("weak"),
-        target_band=_band("strong"),
-        reasons=("test",),
-    )
-    party_match = cast(
-        Any,
-        tc._party_match_payload,  # pyright: ignore[reportPrivateUsage]
-    )(("Crono", "Marle"), candidate.active_party)
-    ranked = RankedTemplateCandidate(
-        rank=1,
-        candidate=candidate,
-        compatibility=compatibility,
-        selection_policy=assess_template_selection_policy(
-            candidate=candidate, compatibility=compatibility
-        ),
-        party_match=party_match,
-        reasons=("test",),
-    )
-    return SnesTemplateRanking(source_band=_band("weak"), ranked_candidates=(ranked,))
-
-
-def test_auto_snes_to_ds_restores_from_a_discovered_sidecar(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    _, played = _export(tmp_path)
-    template = _ds_save(tmp_path / "catalog.sav", frog="Frog", gold=1)
-    ranking = _single_candidate_ranking(template)
-
-    def _rank(self: SnesToDsDirection, **kwargs: object) -> SnesTemplateRanking:
-        del self, kwargs
-        return ranking
-
-    monkeypatch.setattr(SnesToDsDirection, "rank_templates", _rank)
-    out = tmp_path / "auto.sav"
-    report_path = tmp_path / "auto.report.json"
-
-    code = main(
-        [
-            "auto-snes-to-ds",
-            "--target-profile",
-            "chrono_trigger.ds.default",
-            "--snes",
-            str(played),
-            "--snes-slot",
-            "2",
-            "--allow-untrusted-template",
-            "--out",
-            str(out),
-            "--json-report",
-            str(report_path),
-        ]
-    )
-
-    assert code == 0
-    assert _ds_canonical(out)["names"]["characters"]["Frog"] == FULL_WIDTH_FROG
-    assert _json(report_path)["sidecar"]["input"]["status"] == "applied"
-
-
 def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) -> None:
     source = _snes_save(tmp_path / "source.srm", frog=ELLIPSIS_FROG)
     raw_template = _ds_save(tmp_path / "template.sav", frog="Frog", gold=1)
@@ -495,7 +397,7 @@ def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) ->
         [
             "snes-to-ds",
             "--target-profile",
-            "chrono_trigger.ds.safe_v1",
+            "chrono_trigger.ds.default",
             "--snes",
             str(source),
             "--snes-slot",

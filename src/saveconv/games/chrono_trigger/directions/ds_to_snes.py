@@ -66,7 +66,7 @@ class DsToSnesDirectionSpec:
     direction_id: str = "chrono_trigger.ds_to_snes"
     source_format: str = "ds-raw"
     target_format: str = "snes-raw"
-    default_target_profile: str = "chrono_trigger.snes.report_v1"
+    default_target_profile: str = "chrono_trigger.snes.campaign"
 
 
 class DsToSnesDirectionError(SaveconvError):
@@ -87,7 +87,7 @@ class DsToSnesExecution:
 
 
 def get_default_target_profile() -> CapabilityProfile:
-    """Return the default reverse dry-run SNES profile."""
+    """Return the default campaign SNES profile."""
 
     return get_target_profile()
 
@@ -104,7 +104,7 @@ def available_target_profiles() -> tuple[CapabilityProfile, ...]:
 
 
 def get_target_profile(profile_id: str | None = None) -> CapabilityProfile:
-    """Return one reverse-report SNES target profile by id."""
+    """Return one SNES target profile by id."""
 
     selected_profile_id = (
         DsToSnesDirectionSpec().default_target_profile if profile_id is None else profile_id
@@ -289,40 +289,6 @@ class DsToSnesDirection:
 
         return lineage_markers(_load_source_ir(self._ds_adapter, source_bytes, source_slot))
 
-    def build_report_from_bytes(
-        self,
-        *,
-        source_bytes: bytes,
-        source_slot: int,
-        profile: CapabilityProfile,
-        policy: ConversionPolicy,
-        target_bytes: bytes | None = None,
-        target_slot: int = 1,
-        sidecar_entries: tuple[SidecarCapture, ...] = (),
-        supplied_decisions: tuple[AppliedDecision, ...] = (),
-        cli_overrides: tuple[DecisionOverride, ...] = (),
-    ) -> DsToSnesExecution:
-        """Resolve one reverse dry-run plan and build its report."""
-
-        plan = self.build_plan_from_bytes(
-            source_bytes=source_bytes,
-            source_slot=source_slot,
-            profile=profile,
-            policy=policy,
-            target_bytes=target_bytes,
-            target_slot=target_slot,
-            sidecar_entries=sidecar_entries,
-        )
-        resolved = resolve_conversion_plan(
-            plan,
-            policy=policy,
-            supplied_decisions=supplied_decisions,
-            cli_overrides=cli_overrides,
-        )
-        return DsToSnesExecution(
-            plan=resolved,
-            report=build_conversion_report(resolved),
-        )
 
     def execute_conversion(
         self,

@@ -3566,8 +3566,8 @@
         "0x0E",
         "0x0F"
       ],
-      "meaning": "Silver Points (silver_points_experimental owns it)",
-      "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates; silver_points_experimental owns this byte today"
+      "meaning": "Silver Points (campaign event transport; player-state profiles preserve it)",
+      "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates; historical Silver Points experiment, retired November 15, 2026; campaign owns this byte"
     },
     {
       "index": "0x054",

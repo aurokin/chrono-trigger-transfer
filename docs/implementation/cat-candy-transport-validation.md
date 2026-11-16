@@ -1,3 +1,5 @@
+> Historical record: `chrono_trigger.ds.cat_candy_experimental`, `chrono_trigger.snes.cat_candy_experimental` was retired on November 15, 2026; the campaign profiles supersede it.
+
 # Cat and candy history transport
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)

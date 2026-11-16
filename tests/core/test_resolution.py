@@ -7,7 +7,6 @@ from typing import ClassVar, cast
 
 import pytest
 
-import saveconv.core.plans.report as report_module
 from saveconv.core.errors import DecisionInputError, PlanResolutionError
 from saveconv.core.plans.conversion_plan import (
     AppliedDecision,
@@ -64,43 +63,6 @@ def _template_compatibility_payload(
             "reasons": ["trusted anchor match"],
         },
         "reasons": ["same trusted progression band"],
-    }
-
-
-def _template_selection_payload() -> dict[str, object]:
-    return {
-        "template_id": "gbatemp_jp_slot1",
-        "fixture_id": "ct-ds-claude-gbatemp-jp-trimmed",
-        "family_id": "gbatemp_jp",
-        "spawn_profile_id": "early_present_anchor",
-        "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
-        "slot_number": 1,
-        "active_party": ["Crono"],
-        "selection_role": "primary",
-        "support_level": "trusted",
-        "rank": 1,
-        "auto_selected": True,
-        "selection_policy": {
-            "action": "allow",
-            "override_flag": None,
-            "reasons": [
-                "compatibility score is trusted enough for default auto-selection",
-            ],
-        },
-        "party_match": {
-            "classification": "exact",
-            "source_party": ["Crono"],
-            "candidate_party": ["Crono"],
-            "reason": "template active party exactly matches the source active party: Crono",
-        },
-        "spawn_safety": {
-            "profile_id": "early_present_anchor",
-            "level": "trusted_anchor",
-            "label": "Trusted Early Present Anchor",
-            "band_id": "early_present",
-            "reasons": ["trusted early spawn anchor"],
-        },
-        "override_used": False,
     }
 
 
@@ -661,61 +623,6 @@ def test_resolve_conversion_plan_ignores_nonmatching_overrides() -> None:
     assert resolved.applied_decisions == ()
 
 
-def test_build_conversion_report_uses_resolved_plan_shape() -> None:
-    resolved = resolve_conversion_plan(
-        _make_plan(
-            decision_requests=(
-                DecisionRequest(
-                    decision_id="party.toggle",
-                    field="canonical.party.active",
-                    field_group="party",
-                    reason="fixture pending",
-                    options=({"id": "skip"},),
-                ),
-            ),
-            warnings=("planner kept party blocked",),
-            preserve_regions=(PreserveRegion(space="slot", start=0, end=0x27FF),),
-            preserved_target_features=(
-                PreservedTargetFeature(
-                    field="canonical.party.active",
-                    class_="preserve_target",
-                    reason="fixture pending",
-                ),
-            ),
-            blocked_field_groups=(BlockedFieldGroup(group="party", reason="fixture pending"),),
-        ),
-        policy=replace(compatible_policy(), interactive=True),
-    )
-
-    report = build_conversion_report(
-        resolved,
-        byte_diff_summary={"changed_ranges": []},
-        sidecar_written=False,
-        template_compatibility=_template_compatibility_payload(),
-        template_selection=_template_selection_payload(),
-        template_band_validation=_template_band_validation_payload(),
-    )
-
-    assert report.status == "warning"
-    assert report.mapped_fields == ("canonical.names.epoch",)
-    assert report.unresolved_decision_requests[0].decision_id == "party.toggle"
-    assert report.preserved_regions == ("slot:0x0000-0x27FF",)
-    assert report.byte_diff_summary == {"changed_ranges": []}
-    assert report.template_compatibility == _template_compatibility_payload()
-    assert report.template_selection == _template_selection_payload()
-    assert report.template_band_validation == _template_band_validation_payload()
-    assert report.sidecar_recommendation is None
-    assert report.outcome_summary == _outcome_summary_payload(
-        preservation_posture={
-            "source_absent": [],
-            "unresolved_mapping": ["canonical.party.active"],
-            "archive_exhausted": [],
-            "blocked_on_new_evidence": [],
-        },
-        resolution_status="needs_decision",
-    )
-
-
 def test_build_conversion_report_derives_ok_error_and_manual_statuses() -> None:
     ok_report = build_conversion_report(_make_plan())
     error_report = build_conversion_report(
@@ -863,23 +770,6 @@ def test_build_conversion_report_raises_warning_for_risky_template_compatibility
     assert report.outcome_summary == _outcome_summary_payload(preserved=[], blocked=[])
 
 
-def test_report_trusts_continuation_when_output_matches_trusted_template() -> None:
-    report = build_conversion_report(
-        _make_plan(),
-        template_compatibility=_template_compatibility_payload(),
-        template_selection=_template_selection_payload(),
-        template_band_validation=_template_band_validation_payload(
-            source_output_classification="compatible"
-        ),
-    )
-
-    assert report.outcome_summary == _outcome_summary_payload(
-        preserved=[],
-        blocked=[],
-        continuation_status="trusted",
-    )
-
-
 def test_build_conversion_report_keeps_manual_validated_continuation_as_risky() -> None:
     report = build_conversion_report(
         _make_plan(),
@@ -909,93 +799,6 @@ def test_build_conversion_report_keeps_compatible_template_preflight_as_risky() 
     )
 
 
-def test_build_conversion_report_marks_override_only_template_selection_as_risky() -> None:
-    payload = _template_selection_payload()
-    payload["selection_policy"] = {
-        "action": "require_override",
-        "override_flag": "--allow-untrusted-template",
-        "reasons": ["template remains untrusted without operator override"],
-    }
-    report = build_conversion_report(
-        _make_plan(),
-        template_compatibility=_template_compatibility_payload(),
-        template_selection=payload,
-        template_band_validation=_template_band_validation_payload(
-            source_output_classification="compatible"
-        ),
-    )
-
-    assert report.outcome_summary == _outcome_summary_payload(
-        preserved=[],
-        blocked=[],
-        continuation_status="risky",
-    )
-
-
-def test_build_conversion_report_marks_shifted_output_as_risky_when_template_was_trusted() -> None:
-    payload = _template_band_validation_payload(
-        classification="shifted",
-        source_output_classification="compatible",
-    )
-    payload["output_band"] = {
-        "band_id": "final_approach",
-        "label": "Final Approach / Lavos Area",
-        "confidence": "strong",
-        "map_id": 474,
-        "position": {"x": 11, "y": 60},
-        "reasons": ["output no longer matches the selected template band"],
-    }
-    payload["reasons"] = [
-        "output progression band no longer matches the selected template band",
-    ]
-
-    report = build_conversion_report(
-        _make_plan(),
-        template_compatibility=_template_compatibility_payload(),
-        template_selection=_template_selection_payload(),
-        template_band_validation=payload,
-    )
-
-    assert report.status == "warning"
-    assert report.outcome_summary == _outcome_summary_payload(
-        preserved=[],
-        blocked=[],
-        continuation_status="risky",
-    )
-
-
-def test_build_conversion_report_marks_unknown_output_as_unknown_when_template_was_trusted() -> (
-    None
-):
-    payload = _template_band_validation_payload(
-        classification="unknown",
-        source_output_classification="compatible",
-    )
-    payload["output_band"] = {
-        "band_id": "unknown",
-        "label": "Unknown",
-        "confidence": "unknown",
-        "map_id": 123,
-        "position": {"x": 9, "y": 9},
-        "reasons": ["output band is not a recognized DS target/output progression band"],
-    }
-    payload["reasons"] = ["output progression band is unknown after write"]
-
-    report = build_conversion_report(
-        _make_plan(),
-        template_compatibility=_template_compatibility_payload(),
-        template_selection=_template_selection_payload(),
-        template_band_validation=payload,
-    )
-
-    assert report.status == "warning"
-    assert report.outcome_summary == _outcome_summary_payload(
-        preserved=[],
-        blocked=[],
-        continuation_status="unknown",
-    )
-
-
 def test_build_conversion_report_marks_blocked_continuation_for_incompatible_template() -> None:
     report = build_conversion_report(
         _make_plan(),
@@ -1017,25 +820,6 @@ def test_report_keeps_incompatible_template_blocked_after_band_validation() -> N
             classification="matches_template",
             source_output_classification="risky",
         ),
-    )
-
-    assert report.outcome_summary == _outcome_summary_payload(
-        preserved=[],
-        blocked=[],
-        continuation_status="blocked",
-    )
-
-
-def test_build_conversion_report_marks_blocked_continuation_for_blocked_selection_policy() -> None:
-    payload = _template_selection_payload()
-    payload["selection_policy"] = {
-        "action": "block",
-        "override_flag": None,
-        "reasons": ["blocked by policy"],
-    }
-    report = build_conversion_report(
-        _make_plan(),
-        template_selection=payload,
     )
 
     assert report.outcome_summary == _outcome_summary_payload(
@@ -1092,60 +876,6 @@ def test_build_conversion_report_accepts_valid_template_compatibility_without_po
     assert report.template_compatibility == payload
 
 
-def test_build_conversion_report_accepts_valid_template_selection() -> None:
-    payload = _template_selection_payload()
-
-    report = build_conversion_report(_make_plan(), template_selection=payload)
-
-    assert report.status == "ok"
-    assert report.template_selection == payload
-
-
-def test_build_conversion_report_drops_template_selection_with_mismatched_spawn_profile() -> None:
-    payload = _template_selection_payload()
-    spawn_safety = cast(dict[str, object], payload["spawn_safety"])
-    spawn_safety["profile_id"] = "late_open_hub_anchor"
-
-    report = build_conversion_report(_make_plan(), template_selection=payload)
-
-    assert report.template_selection is None
-
-
-def test_build_conversion_report_drops_template_selection_with_unknown_spawn_profile() -> None:
-    payload = _template_selection_payload()
-    payload["spawn_profile_id"] = "missing_profile"
-    spawn_safety = cast(dict[str, object], payload["spawn_safety"])
-    spawn_safety["profile_id"] = "missing_profile"
-
-    report = build_conversion_report(_make_plan(), template_selection=payload)
-
-    assert report.template_selection is None
-
-
-def test_build_conversion_report_drops_template_selection_with_incompatible_spawn_level() -> None:
-    payload = _template_selection_payload()
-    payload["support_level"] = "supporting_only"
-
-    report = build_conversion_report(_make_plan(), template_selection=payload)
-
-    assert report.template_selection is None
-
-
-def test_load_safe_spawn_profiles_returns_empty_for_invalid_profiles_payload(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    def _bad_loads(_text: str) -> dict[str, object]:
-        return {"profiles": []}
-
-    monkeypatch.setattr(
-        report_module.json,
-        "loads",
-        _bad_loads,
-    )
-
-    assert report_module._load_safe_spawn_profiles() == {}  # pyright: ignore[reportPrivateUsage]
-
-
 def test_build_conversion_report_accepts_valid_template_band_validation() -> None:
     payload = _template_band_validation_payload()
 
@@ -1168,16 +898,6 @@ def test_build_conversion_report_accepts_template_band_validation_object_with_to
     )
 
     assert report.template_band_validation == payload
-
-
-def test_build_conversion_report_drops_invalid_template_selection_shape() -> None:
-    report = build_conversion_report(
-        _make_plan(),
-        template_selection={"template_id": "bad"},
-    )
-
-    assert report.status == "ok"
-    assert report.template_selection is None
 
 
 def test_build_conversion_report_drops_invalid_template_band_validation_shape() -> None:
@@ -1242,40 +962,6 @@ def test_build_conversion_report_drops_template_band_validation_with_invalid_tar
     report = build_conversion_report(_make_plan(), template_band_validation=payload)
 
     assert report.template_band_validation is None
-
-
-def test_build_conversion_report_accepts_template_selection_object_with_to_dict() -> None:
-    payload = _template_selection_payload()
-
-    class _SelectionObject:
-        def to_dict(self) -> dict[str, object]:
-            return payload
-
-    report = build_conversion_report(_make_plan(), template_selection=_SelectionObject())
-
-    assert report.template_selection == payload
-
-
-def test_build_conversion_report_drops_template_selection_with_bad_to_dict_shape() -> None:
-    class _BadSelectionObject:
-        def to_dict(self) -> list[object]:
-            return []
-
-    report = build_conversion_report(_make_plan(), template_selection=_BadSelectionObject())
-
-    assert report.template_selection is None
-
-
-def test_build_conversion_report_drops_template_selection_with_noncallable_to_dict() -> None:
-    class _NonCallableSelectionObject:
-        to_dict: ClassVar[dict[str, str]] = {"template_id": "bad"}
-
-    report = build_conversion_report(
-        _make_plan(),
-        template_selection=_NonCallableSelectionObject(),
-    )
-
-    assert report.template_selection is None
 
 
 def test_build_conversion_report_drops_template_compatibility_with_source_only_target_band() -> (
@@ -1510,3 +1196,56 @@ def test_grouped_loss_requires_all_named_captures() -> None:
                                            SidecarCapture("music", "02", "", "r")))
     assert resolve_conversion_plan(full, policy=policy).losses == (loss,)
     assert loss.to_dict()["capture_fields"] == ["map", "music"]
+
+
+def test_build_conversion_report_uses_resolved_plan_shape() -> None:
+    resolved = resolve_conversion_plan(
+        _make_plan(
+            decision_requests=(
+                DecisionRequest(
+                    decision_id="party.toggle",
+                    field="canonical.party.active",
+                    field_group="party",
+                    reason="fixture pending",
+                    options=({"id": "skip"},),
+                ),
+            ),
+            warnings=("planner kept party blocked",),
+            preserve_regions=(PreserveRegion(space="slot", start=0, end=0x27FF),),
+            preserved_target_features=(
+                PreservedTargetFeature(
+                    field="canonical.party.active",
+                    class_="preserve_target",
+                    reason="fixture pending",
+                ),
+            ),
+            blocked_field_groups=(BlockedFieldGroup(group="party", reason="fixture pending"),),
+        ),
+        policy=replace(compatible_policy(), interactive=True),
+    )
+
+    report = build_conversion_report(
+        resolved,
+        byte_diff_summary={"changed_ranges": []},
+        sidecar_written=False,
+        template_compatibility=_template_compatibility_payload(),
+        template_band_validation=_template_band_validation_payload(),
+    )
+
+    assert report.status == "warning"
+    assert report.mapped_fields == ("canonical.names.epoch",)
+    assert report.unresolved_decision_requests[0].decision_id == "party.toggle"
+    assert report.preserved_regions == ("slot:0x0000-0x27FF",)
+    assert report.byte_diff_summary == {"changed_ranges": []}
+    assert report.template_compatibility == _template_compatibility_payload()
+    assert report.template_band_validation == _template_band_validation_payload()
+    assert report.sidecar_recommendation is None
+    assert report.outcome_summary == _outcome_summary_payload(
+        preservation_posture={
+            "source_absent": [],
+            "unresolved_mapping": ["canonical.party.active"],
+            "archive_exhausted": [],
+            "blocked_on_new_evidence": [],
+        },
+        resolution_status="needs_decision",
+    )

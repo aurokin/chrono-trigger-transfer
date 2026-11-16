@@ -103,7 +103,7 @@ def _snes_to_ds(
         source_slot=source.slot - 1,
         target_bytes=template_raw,
         target_slot=template.slot - 1,
-        profile=get_target_profile("chrono_trigger.ds.campaign_experimental"),
+        profile=get_target_profile("chrono_trigger.ds.campaign"),
         policy=compatible_policy(),
         output_wrapper="raw",
         input_wrapper_hint="ds-raw",
@@ -119,7 +119,7 @@ def _to_ds(
         source_slot=source.slot - 1,
         target_bytes=template_raw,
         target_slot=template.slot - 1,
-        profile=get_target_profile("chrono_trigger.ds.campaign_experimental"),
+        profile=get_target_profile("chrono_trigger.ds.campaign"),
         policy=compatible_policy(),
         output_wrapper="raw",
         input_wrapper_hint="ds-raw",
@@ -138,7 +138,7 @@ def _to_snes(
         source_slot=source.slot - 1,
         target_bytes=_all_slots(template_raw, template.slot - 1),
         target_slot=template.slot - 1,
-        profile=get_write_target_profile("chrono_trigger.snes.campaign_experimental"),
+        profile=get_write_target_profile("chrono_trigger.snes.campaign"),
         policy=compatible_policy(),
         sidecar_entries=sidecar_entries,
     )
@@ -563,7 +563,6 @@ def test_third_eye_evade_follows_each_platforms_cap() -> None:
     snes_slot = snes.extract_slots(back)[point.snes.slot - 1].data
     ayla_block = snes.CHARACTER_BLOCK_OFFSET + index * snes.CHARACTER_BLOCK_SIZE
     assert snes_slot[ayla_block + _SNES_CURRENT + 5] == 102
-
 
 
 @pytest.mark.parametrize(("name", "save"), _NATIVE_DS, ids=[name for name, _ in _NATIVE_DS])

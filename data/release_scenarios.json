@@ -12,7 +12,7 @@
     "US game versions only; slots are 1-based (1-3); raw SNES .srm and DS .sav inputs; a DeSmuME .dsv wrapper is accepted only as a forward template.",
     "The selected DS destination slot must have a valid checksum.",
     "The selected destination slot must have a valid checksum; other slots stay byte-identical whatever their state.",
-    "Story, location, key items and party availability come from the destination template unless an experimental profile explicitly owns a recorded transition.",
+    "Campaign profiles carry source story, location, key items and party availability; *.default preserves the destination story.",
     "Real writes can emit bound restoration or story sidecars; sidecar_written records whether a file was written. sidecar_recommendation alone does not establish emission. Keep sidecars with their outputs."
   ],
   "recorded_runtime": {
@@ -73,10 +73,54 @@
   },
   "scenarios": [
     {
+      "id": "campaign-story",
+      "evidence_level": "default profile; T1 offline differential on native and public saves; T2 automated load, move, save and reload; character state by ROM parity and the corpus state check; story consumers rest on the carried event buffer, not on play",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.campaign",
+        "ds-to-snes": "chrono_trigger.snes.campaign"
+      },
+      "admitted_saves": "World saves and save-point field saves through story counter 0xD6 (the final battle), New Game+ saves included. The Blackbird gear stash is translated; a stashed DS-only piece is left empty on SNES and restored on the return.",
+      "transfers": [
+        "complete loss-free source-exact player state (a save count clamped to the DS maximum of 99 is a reported loss)",
+        "the whole story event buffer except battle scratch, the Proto Dome counter and DS-only event bits",
+        "all three location tuples, the roster and joined mask, and every key item",
+        "DS output: world copies and mode bytes of the save kind, join and era bytes, tech registry"
+      ],
+      "template_owned": [
+        "events 0x14C, 0x1EC, 0x1EE and the DS-only event bits 0x021-0x02B, 0x1FA&09, 0x1FB",
+        "DS-only history (minimap, registries, bestiary), DS world copies of script-only field areas",
+        "SNES 0x803-0x815 (undecoded Epoch state), other slots and unknown bytes"
+      ],
+      "known_losses": [
+        "SNES save counts above 99 clamp to 99 on DS (sidecar-captured)",
+        "SNES bag order follows item ID; the item multiset is exact"
+      ],
+      "qualifications": [
+        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles.",
+        "Story consumers beyond load, movement, save and reload are not yet played.",
+        "Late DS-only bytes are checked against public DS field saves, not native DS world saves."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/campaign-differential-validation.md"
+        ],
+        "data": [
+          "data/sample_corpus.json",
+          "data/campaign_differential.json",
+          "data/campaign_smoke_results.json",
+          "data/ds_only_event_bits.json",
+          "data/save_points.json"
+        ],
+        "offline_manifests": [
+          "data/campaign_transport_cases.json"
+        ]
+      }
+    },
+    {
       "id": "default-player-state",
       "evidence_level": "implemented contract; offline default-profile manifest; historical gameplay only",
       "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.default (alias chrono_trigger.ds.safe_v2)",
+        "snes-to-ds": "chrono_trigger.ds.default",
         "ds-to-snes": "chrono_trigger.snes.default"
       },
       "admitted_saves": "Any saves meeting the common preconditions; choose a template whose story and location should be retained.",
@@ -123,723 +167,6 @@
           "data/default_profile_transport_cases.json"
         ]
       }
-    },
-    {
-      "id": "source-exact-inventory",
-      "evidence_level": "bounded gameplay blocks complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Any saves meeting the common preconditions whose selected slots have clean raw inventories.",
-      "transfers": [
-        "the default player-state surface",
-        "exact shared ordinary bag counts, including removal of items absent from the source"
-      ],
-      "template_owned": [
-        "key IDs and counts at their template positions; DS fourth bytes",
-        "story, location and party availability"
-      ],
-      "known_losses": [
-        "same time, name and resource losses as default-player-state",
-        "source key-item differences are reported, not moved"
-      ],
-      "rejections": [
-        "unknown, dummy or DS-only IDs; duplicates; half-empty entries; wrong DS categories; counts above 99; nonzero DS ordinary fourth bytes"
-      ],
-      "qualifications": [
-        "The repeated cycle is one recorded trajectory with item use and purchase, not another battle; it does not establish arbitrary checkpoints, every item effect or other regions."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/repeatable-transport-validation.md",
-          "docs/implementation/inventory-merge-design.md"
-        ],
-        "data": [
-          "data/repeatable_transport_validation.json",
-          "data/inventory_transport_evidence.json"
-        ],
-        "offline_manifests": [
-          "data/repeatable_transport_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "early-party-techs-and-swords",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; recorded native early-party saves and the other platform's native template.",
-      "transfers": [
-        "Crono/Marle character and technique state around Cyclone, Aura and Aura Whirl learning and use",
-        "Crono sword exchanges, with the source-exact ordinary bag"
-      ],
-      "template_owned": [
-        "all event bytes, story, location and availability"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "Does not establish participant removal or revival, two-character equipment exchange, accessories, discounted MP, permanent boosts, later growth, magic unlocks, later characters or campaign transport."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/early-party-runtime-validation.md"
-        ],
-        "data": [
-          "data/early_party_runtime_validation.json",
-          "data/early_party_learning_controls.json",
-          "data/early_party_equipment_controls.json",
-          "data/early_party_learning_transport_validation.json"
-        ],
-        "offline_manifests": [
-          "data/early_party_runtime_transport_cases.json",
-          "data/early_party_runtime_reload_cases.json",
-          "data/early_party_learning_transport_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "permanent-strength-boost",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; recorded boosted and unboosted Crono saves.",
-      "transfers": [
-        "one consumed strength item's effect on low-stat Crono through levels 3/4, with weapon recomputation"
-      ],
-      "template_owned": [
-        "story, location and availability"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "Low-stat Crono only; other stat items, characters, accessories, caps and later growth remain open; no new ownership follows."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/character-boost-validation.md"
-        ],
-        "data": [
-          "data/character_boost_runtime_validation.json",
-          "data/character_boost_static_evidence.json",
-          "data/strength_level3_sword_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/character_boost_transport_cases.json",
-          "data/character_boost_reload_cases.json",
-          "data/strength_level3_sword_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "power-tab-under-power-glove",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the stat-item block.",
-      "transfers": [
-        "an unused Power Tab/Strength Capsule consumed in the converted game on Crono wearing a Power Glove",
-        "permanent baseline through Power Glove/Bandana recomputation and level 6 -> 7"
-      ],
-      "template_owned": [
-        "story, location, availability and the forest pickup bit 1D3&08"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "One forest Power Tab on Crono only; Magic/Speed Tabs, other targets, caps (SNES/DS use checks differ at base power 97/98 with a strength accessory) and battle damage remain open; no new ownership follows."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/stat-item-validation.md"
-        ],
-        "data": [
-          "data/stat_item_runtime_validation.json",
-          "data/stat_item_static_evidence.json",
-          "data/stat_item_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/stat_item_transport_cases.json",
-          "data/stat_item_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "lucca-growth-and-armor-exchange",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the Lucca block.",
-      "transfers": [
-        "Crono/Lucca armor exchange and swap back",
-        "Lucca level 3 -> 4 growth"
-      ],
-      "template_owned": [
-        "story, location and availability"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "One exchange of two early armors between two characters and one Lucca level threshold; accessories, helmets, weapons, other characters and special-effect equipment remain open."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/lucca-growth-armor-validation.md"
-        ],
-        "data": [
-          "data/lucca_growth_armor_runtime_validation.json",
-          "data/lucca_growth_armor_static_evidence.json",
-          "data/lucca_growth_armor_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/lucca_growth_armor_transport_cases.json",
-          "data/lucca_growth_armor_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "marle-growth-and-first-technique",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the Marle block.",
-      "transfers": [
-        "Marle level 5 -> 6 growth",
-        "Marle learning Aura and the Aura Whirl dual technique"
-      ],
-      "template_owned": [
-        "story, location and availability"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "One Marle level threshold and her first technique in one encounter; later levels, magic learning, other encounters and knocked-out members remain open."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/marle-growth-validation.md"
-        ],
-        "data": [
-          "data/marle_growth_runtime_validation.json",
-          "data/marle_growth_static_evidence.json",
-          "data/marle_growth_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/marle_growth_transport_cases.json",
-          "data/marle_growth_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "ko-member-and-level-7",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the KO block.",
-      "transfers": [
-        "a member KO'd at battle end (saved at 1 HP, EXP/TP forfeited)",
-        "Crono, Lucca and Marle level 6 -> 7"
-      ],
-      "template_owned": [
-        "story, location and availability"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "One KO of one member in one encounter, restored at an inn; saves never hold 0 HP, in-battle revival, game over and escapes remain open."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/ko-growth-validation.md"
-        ],
-        "data": [
-          "data/ko_growth_runtime_validation.json",
-          "data/ko_growth_static_evidence.json",
-          "data/ko_growth_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/ko_growth_transport_cases.json",
-          "data/ko_growth_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "slash-tech-use",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the tech-use block.",
-      "transfers": [
-        "Learned Slash state, usable in battle for 2 MP after conversion and after return",
-        "Spent MP retained through normal saves",
-        "Marle's Provoke learned on the SNES-origin schedule"
-      ],
-      "template_owned": [
-        "story, location and availability"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "One technique against one formation at level 6; the DS damage code is not traced; line geometry, Hypno Wave, Provoke use and magic remain open."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/tech-use-validation.md"
-        ],
-        "data": [
-          "data/tech_use_runtime_validation.json",
-          "data/tech_use_static_evidence.json",
-          "data/tech_use_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/tech_use_transport_cases.json",
-          "data/tech_use_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "future-arrival-2300-world",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native 2300 A.D. world saves after the prison escape and their game-written continuations; SNES templates need all three slots valid.",
-      "transfers": [
-        "player state across the 2300 A.D. arrival: Lab 16 growth (Marle 5 -> 6, Crono Slash), a Trann Dome purchase and Enertron rest"
-      ],
-      "template_owned": [
-        "story, location, keys, events (including continuation byte 0x1EE) and availability"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "One boundary and one short continuation; returns revert continuation events and location to the template; later future-era boundaries and story transport remain open."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/future-arrival-validation.md"
-        ],
-        "data": [
-          "data/future_arrival_runtime_validation.json",
-          "data/future_arrival_static_evidence.json",
-          "data/future_arrival_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/future_arrival_transport_cases.json",
-          "data/future_arrival_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "switch-chain-2300-six-switches",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native SNES 2300 A.D. world save and its game-written chain saves; SNES templates need all three slots valid.",
-      "transfers": [
-        "player state through six consecutive switches with play on each leg: Slash, Marle 6 -> 7, Crono and Lucca 7 -> 8, purchases and item use"
-      ],
-      "template_owned": [
-        "story, location, keys, events (including 0x1EE) and availability; bag order follows each platform's layout"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "One save family, one segment type, one order starting on SNES; no story progress between legs; no sidecar was produced, so name restoration over several switches is untested."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/switch-chain-validation.md"
-        ],
-        "data": [
-          "data/switch_chain_runtime_validation.json",
-          "data/switch_chain_static_evidence.json",
-          "data/switch_chain_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/switch_chain_transport_cases.json",
-          "data/switch_chain_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "ds-switch-chain-2300-six-switches-sidecar",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native DS 2300 A.D. world save (full-width names) and its game-written chain saves; SNES templates need all three slots valid.",
-      "transfers": [
-        "player state through six switches starting on DS: Aura, Aura Whirl, Hypno Wave, five level-ups, purchases and item use",
-        "full-width names and Epoch name restored by the default sidecar on every SNES -> DS hop"
-      ],
-      "template_owned": [
-        "story, location, keys, events (including 0x1EE), availability and DS-only slot bytes; bag order follows each platform's layout"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory",
-        "DS-only slot bytes changed in DS play revert at the next SNES -> DS hop"
-      ],
-      "qualifications": [
-        "One save family, one segment type, one order starting on DS; only name captures exercised."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/ds-switch-chain-validation.md"
-        ],
-        "data": [
-          "data/ds_switch_chain_runtime_validation.json",
-          "data/ds_switch_chain_static_evidence.json",
-          "data/ds_switch_chain_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/ds_switch_chain_transport_cases.json",
-          "data/ds_switch_chain_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "power-glove-accessory-exchange",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the accessory block.",
-      "transfers": [
-        "Power Glove moved Crono -> Marle -> Crono with recomputed power, speed, hit and attack",
-        "Bandana and Ribbon returned to and taken from the bag"
-      ],
-      "template_owned": [
-        "story, location and availability"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "One chest-acquired accessory (no accessory is sold) with one stat effect between two characters; battle use, Lucca, other accessories, caps and earrings remain open."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/accessory-effect-validation.md"
-        ],
-        "data": [
-          "data/accessory_effect_runtime_validation.json",
-          "data/accessory_effect_static_evidence.json",
-          "data/accessory_effect_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/accessory_effect_transport_cases.json",
-          "data/accessory_effect_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "silver-earring-hp-accessory",
-      "evidence_level": "bounded gameplay block complete",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.source_inventory",
-        "ds-to-snes": "chrono_trigger.snes.source_inventory"
-      },
-      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the HP-accessory block.",
-      "transfers": [
-        "Silver Earring on Crono with effective max HP = min(999, base + floor(base/4)), current HP and base HP",
-        "Bandana/Silver Earring exchanged with the bag"
-      ],
-      "template_owned": [
-        "story, location and availability"
-      ],
-      "known_losses": [
-        "same as source-exact-inventory"
-      ],
-      "qualifications": [
-        "One wearer, bases 247-277; the converter copies the effective-max field, so non-native inconsistent saves are untested; Gold Earring and near-cap bases remain open; SNES save-point location triples are fixture-specific findings."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/hp-accessory-validation.md"
-        ],
-        "data": [
-          "data/hp_accessory_runtime_validation.json",
-          "data/hp_accessory_static_evidence.json",
-          "data/hp_accessory_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/hp_accessory_transport_cases.json",
-          "data/hp_accessory_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "cathedral-checkpoint",
-      "evidence_level": "bounded experimental checkpoint",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.cathedral_experimental",
-        "ds-to-snes": "chrono_trigger.snes.cathedral_experimental"
-      },
-      "admitted_saves": "Recorded US families only. SNES sources: pre-organ, post-organ and post_organ_return. DS sources: the independent native post-organ church save and the corrected post_organ_treasure_return. Destination: the original pre-Frog template family.",
-      "transfers": [
-        "complete source-exact player state (required; any loss or preservation blocks output)",
-        "story counter 0x15, recorded organ state, three pickup bits, complete roster, joined mask 0xE8 and X/Y (25,35) on the matching map 0x01F1"
-      ],
-      "template_owned": [
-        "other event bits, facing, secondary locations, key bytes, fair currency and trial choices"
-      ],
-      "known_losses": [
-        "none accepted: coupled losses reject output"
-      ],
-      "qualifications": [
-        "Older pickup-inconsistent DS descendants are rejected.",
-        "Changing an arbitrary byte can reject a save at the same visible chapter.",
-        "No arbitrary roster, chapter, map or whole event-buffer transport."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/cathedral-checkpoint-validation.md"
-        ],
-        "data": [
-          "data/cathedral_profile_validation.json",
-          "data/cathedral_checkpoint_model.json",
-          "data/checkpoint_reference_provenance.json",
-          "data/rescue_treasure_evidence.json"
-        ],
-        "offline_manifests": [
-          "data/repeatable_transport_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "rescue-checkpoint",
-      "evidence_level": "bounded experimental checkpoint",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.rescue_experimental",
-        "ds-to-snes": "chrono_trigger.snes.rescue_experimental"
-      },
-      "admitted_saves": "Recorded post-farewell, pre-Marle sources at counter 0x1C, map 0x01F1, (35,26), against the original pre-Frog targets. Pre-farewell 0x1C and post-Marle 0x21 saves are not admitted.",
-      "transfers": [
-        "complete source-exact player state (required)",
-        "counter 0x1C, farewell, Hall latch, conveyor and puzzle bits, three pickup bits, roster, joined mask 0xE8 and X/Y (35,26)"
-      ],
-      "template_owned": [
-        "key items, fair/trial history, secondary location tuples and unrelated bits"
-      ],
-      "known_losses": [
-        "none accepted: coupled losses reject output"
-      ],
-      "qualifications": [
-        "Preserved target secondary location/facing is the most uncertain assumption.",
-        "Later 0x21 saves are validation outputs, not admitted sources.",
-        "The 11-case offline validation report under local-data is the checker output of data/repeatable_transport_cases.json, whose cases now record the report's output hashes; release_check reruns it byte-exactly. Five reload cases cover the rescue runtime captures."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/rescue-progression-evidence.md"
-        ],
-        "data": [
-          "data/rescue_transport_validation.json",
-          "data/runtime_reload_validation.json",
-          "data/rescue_checkpoint_comparison.json"
-        ],
-        "offline_manifests": [
-          "data/repeatable_transport_cases.json",
-          "data/runtime_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "cat-candy-history",
-      "evidence_level": "bounded experimental history exchange",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.cat_candy_experimental",
-        "ds-to-snes": "chrono_trigger.snes.cat_candy_experimental"
-      },
-      "admitted_saves": "One of four exact reviewed post-Marle fingerprints (native and game-written swapped-history variants on each platform) at world (35,26); source and target roles are both bounded.",
-      "transfers": [
-        "complete source-exact player state with a required play-time write",
-        "both cat-history bits and the candy complaint/testimony bits"
-      ],
-      "template_owned": [
-        "other fair choices, Silver Points, Cat Food, keys, story, availability and position"
-      ],
-      "known_losses": [
-        "whole-second time conversion",
-        "DS full-width names return as ASCII after DS -> SNES -> DS unless the bound sidecar restores them (played: restored byte-exactly)"
-      ],
-      "qualifications": [
-        "Reported losses reject output; cannot be combined with checkpoint profiles.",
-        "Does not establish every fair choice, Silver Point or Cat Food capacity, household behavior, arbitrary post-Marle saves, regional equivalence or campaign transport."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/cat-candy-transport-validation.md",
-          "docs/implementation/sidecar-roundtrip-validation.md"
-        ],
-        "data": [
-          "data/cat_candy_transport_model.json",
-          "data/cat_candy_transport_validation.json",
-          "data/cat_candy_reload_validation.json",
-          "data/cat_candy_ds_return_reload_validation.json",
-          "data/native_trial_controls.json",
-          "data/sidecar_roundtrip_validation.json",
-          "data/sidecar_roundtrip_reload_validation.json"
-        ],
-        "offline_manifests": [
-          "data/cat_candy_transport_cases.json",
-          "data/cat_candy_reload_cases.json",
-          "data/cat_candy_ds_return_reload_cases.json",
-          "data/sidecar_roundtrip_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "fair-household",
-      "evidence_level": "bounded experimental household exchange",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.household_experimental",
-        "ds-to-snes": "chrono_trigger.snes.household_experimental"
-      },
-      "admitted_saves": "The six recorded native early-fair world-save families in data/household_transport_model.json and their immediate game-written saves; saves made after a fair entry are rejected.",
-      "transfers": [
-        "complete loss-free source-exact player state",
-        "fair household events 53/5D/5E/5F as one unit (cat count, prize dolls and won cat, clones, Cat Food)"
-      ],
-      "template_owned": [
-        "Silver Points, trial choices, keys, story and location"
-      ],
-      "known_losses": [
-        "none accepted: failed guards reject output"
-      ],
-      "qualifications": [
-        "Crono as leader and the repeat 40-point prize only; first prizes, the 80-point game, the Clone exchange, population 16, a converted empty-bowl branch (observed natively only) and endings remain open.",
-        "Most SNES draw checks were derived after the fact; the draw index is not saved, so converted updates are checked against the formula.",
-        "Cannot be combined with checkpoint, cat/candy or Silver Points profiles."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/household-transport-validation.md",
-          "docs/implementation/household-native-pairing-validation.md"
-        ],
-        "data": [
-          "data/household_transport_model.json",
-          "data/household_runtime_validation.json",
-          "data/household_reload_validation.json",
-          "data/household_consumer_static_evidence.json"
-        ],
-        "offline_manifests": [
-          "data/household_transport_cases.json",
-          "data/household_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "silver-points",
-      "evidence_level": "bounded experimental currency exchange",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.silver_points_experimental",
-        "ds-to-snes": "chrono_trigger.snes.silver_points_experimental"
-      },
-      "admitted_saves": "Reviewed ordinary world-save families at story 08, world map 1F0, with a 0-200 balance and matching household bytes; suspended-scene saves are excluded.",
-      "transfers": [
-        "complete loss-free source-exact player state",
-        "the Silver Points byte (SNES 0x655 / DS 0x027A)"
-      ],
-      "template_owned": [
-        "trial choices (reported), Cat Food, cat population, prizes, keys, story and location"
-      ],
-      "known_losses": [
-        "none accepted: reported losses reject output"
-      ],
-      "qualifications": [
-        "Cannot be combined with cat/candy or checkpoint profiles.",
-        "Arbitrary fair saves, suspended scenes and later campaign states are outside the contract."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/silver-points-transport-validation.md"
-        ],
-        "data": [
-          "data/silver_points_transport_model.json",
-          "data/silver_points_transport_validation.json",
-          "data/fair_resources_reload_validation.json",
-          "data/fair_resources_native_controls.json"
-        ],
-        "offline_manifests": [
-          "data/silver_points_transport_cases.json",
-          "data/fair_resources_reload_cases.json"
-        ]
-      }
-    },
-    {
-      "id": "campaign-story",
-      "evidence_level": "default profile; T1 offline differential on native and public saves; T2 automated load, move, save and reload; character state by ROM parity and the corpus state check; story consumers rest on the carried event buffer, not on play",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.campaign",
-        "ds-to-snes": "chrono_trigger.snes.campaign"
-      },
-      "admitted_saves": "World saves and save-point field saves through story counter 0xD6 (the final battle), New Game+ saves included. The Blackbird gear stash is translated; a stashed DS-only piece is left empty on SNES and restored on the return.",
-      "transfers": [
-        "complete loss-free source-exact player state (a save count clamped to the DS maximum of 99 is a reported loss)",
-        "the whole story event buffer except battle scratch, the Proto Dome counter and DS-only event bits",
-        "all three location tuples, the roster and joined mask, and every key item",
-        "DS output: world copies and mode bytes of the save kind, join and era bytes, tech registry"
-      ],
-      "template_owned": [
-        "events 0x14C, 0x1EC, 0x1EE and the DS-only event bits 0x021-0x02B, 0x1FA&09, 0x1FB",
-        "DS-only history (minimap, registries, bestiary), DS world copies of script-only field areas",
-        "SNES 0x803-0x815 (undecoded Epoch state), other slots and unknown bytes"
-      ],
-      "known_losses": [
-        "SNES save counts above 99 clamp to 99 on DS (sidecar-captured)",
-        "SNES bag order follows item ID; the item multiset is exact"
-      ],
-      "qualifications": [
-        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles.",
-        "Story consumers beyond load, movement, save and reload are not yet played.",
-        "Late DS-only bytes are checked against public DS field saves, not native DS world saves."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/campaign-differential-validation.md"
-        ],
-        "data": [
-          "data/sample_corpus.json",
-          "data/campaign_differential.json",
-          "data/campaign_smoke_results.json",
-          "data/ds_only_event_bits.json",
-          "data/save_points.json"
-        ],
-        "offline_manifests": [
-          "data/campaign_transport_cases.json"
-        ]
-      }
     }
   ],
   "retired_scenarios": [
@@ -877,7 +204,6 @@
           "data/story_stage1_admission_evidence.json"
         ],
         "offline_manifests": [
-          "data/archive/story_history_transport_cases.json",
           "data/story_history_reload_cases.json"
         ]
       },
@@ -927,7 +253,6 @@
           "data/story_stage2_admission_evidence.json"
         ],
         "offline_manifests": [
-          "data/archive/story_crossing_transport_cases.json",
           "data/story_crossing_reload_cases.json"
         ]
       },
@@ -977,7 +302,6 @@
           "data/story_stage2b_native_rosters.json"
         ],
         "offline_manifests": [
-          "data/archive/story_crossing_2b_transport_cases.json",
           "data/story_crossing_2b_reload_cases.json"
         ]
       },
@@ -1027,7 +351,6 @@
           "data/story_stage2c_admission_evidence.json"
         ],
         "offline_manifests": [
-          "data/archive/story_crossing_2c_transport_cases.json",
           "data/story_crossing_2c_reload_cases.json"
         ]
       },
@@ -1080,7 +403,6 @@
           "data/story_stage2d_admission_evidence.json"
         ],
         "offline_manifests": [
-          "data/archive/story_crossing_2d_transport_cases.json",
           "data/story_crossing_2d_reload_cases.json"
         ]
       },
@@ -1133,7 +455,6 @@
           "data/story_stage3_ds_probe.json"
         ],
         "offline_manifests": [
-          "data/archive/story_crossing_3a_transport_cases.json",
           "data/story_crossing_3a_reload_cases.json"
         ]
       },
@@ -1186,7 +507,6 @@
           "data/story_stage2e_step0.json"
         ],
         "offline_manifests": [
-          "data/archive/story_crossing_2e_transport_cases.json",
           "data/story_crossing_2e_reload_cases.json"
         ]
       },
@@ -1238,7 +558,6 @@
           "data/story_stage3b_s0.json"
         ],
         "offline_manifests": [
-          "data/archive/story_crossing_3b_transport_cases.json",
           "data/story_crossing_3b_reload_cases.json"
         ]
       },
@@ -1267,7 +586,7 @@
         "Original receiving observations reused from byte-identical accepted routes are identified separately from newly played branches. H2 chest and H3 battle Cure Beam supplements are unsaved and excluded as continuing inputs.",
         "H5 retains the independently observed magic selections, damage and wipe; execution of every individually queued spell and post-wipe restoration was not independently captured.",
         "All ordinary save/reload comparisons have explicit per-case differences. The interrupted original L2c action log cannot be replayed frame-exactly; the overlapping failed H9 reload is excluded, with a fresh immutable-input retry accepted.",
-        "The nine-hop chain adds no conversion ownership and ends at 5A. The exact Tata 5A→5D return has separate scoped evidence; later campaign windows, Robo-active End of Time rosters and independent release acceptance remain unverified."
+        "The nine-hop chain adds no conversion ownership and ends at 5A. The exact Tata 5A\u21925D return has separate scoped evidence; later campaign windows, Robo-active End of Time rosters and independent release acceptance remain unverified."
       ],
       "evidence": {
         "docs": [
@@ -1278,7 +597,6 @@
           "data/story_chain_reload_validation.json"
         ],
         "offline_manifests": [
-          "data/archive/story_chain_transport_cases.json",
           "data/story_chain_reload_cases.json"
         ]
       },
@@ -1333,7 +651,6 @@
           "data/story_tata_reload_validation.json"
         ],
         "offline_manifests": [
-          "data/archive/story_tata_transport_cases.json",
           "data/story_tata_reload_cases.json"
         ]
       },
@@ -1344,6 +661,784 @@
           "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
+      }
+    },
+    {
+      "id": "source-exact-inventory",
+      "evidence_level": "bounded gameplay blocks complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Any saves meeting the common preconditions whose selected slots have clean raw inventories.",
+      "transfers": [
+        "the default player-state surface",
+        "exact shared ordinary bag counts, including removal of items absent from the source"
+      ],
+      "template_owned": [
+        "key IDs and counts at their template positions; DS fourth bytes",
+        "story, location and party availability"
+      ],
+      "known_losses": [
+        "same time, name and resource losses as default-player-state",
+        "source key-item differences are reported, not moved"
+      ],
+      "rejections": [
+        "unknown, dummy or DS-only IDs; duplicates; half-empty entries; wrong DS categories; counts above 99; nonzero DS ordinary fourth bytes"
+      ],
+      "qualifications": [
+        "The repeated cycle is one recorded trajectory with item use and purchase, not another battle; it does not establish arbitrary checkpoints, every item effect or other regions."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/repeatable-transport-validation.md",
+          "docs/implementation/inventory-merge-design.md"
+        ],
+        "data": [
+          "data/repeatable_transport_validation.json",
+          "data/inventory_transport_evidence.json"
+        ],
+        "offline_manifests": []
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "early-party-techs-and-swords",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; recorded native early-party saves and the other platform's native template.",
+      "transfers": [
+        "Crono/Marle character and technique state around Cyclone, Aura and Aura Whirl learning and use",
+        "Crono sword exchanges, with the source-exact ordinary bag"
+      ],
+      "template_owned": [
+        "all event bytes, story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "Does not establish participant removal or revival, two-character equipment exchange, accessories, discounted MP, permanent boosts, later growth, magic unlocks, later characters or campaign transport."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/early-party-runtime-validation.md"
+        ],
+        "data": [
+          "data/early_party_runtime_validation.json",
+          "data/early_party_learning_controls.json",
+          "data/early_party_equipment_controls.json",
+          "data/early_party_learning_transport_validation.json"
+        ],
+        "offline_manifests": [
+          "data/early_party_runtime_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "permanent-strength-boost",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; recorded boosted and unboosted Crono saves.",
+      "transfers": [
+        "one consumed strength item's effect on low-stat Crono through levels 3/4, with weapon recomputation"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "Low-stat Crono only; other stat items, characters, accessories, caps and later growth remain open; no new ownership follows."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/character-boost-validation.md"
+        ],
+        "data": [
+          "data/character_boost_runtime_validation.json",
+          "data/character_boost_static_evidence.json",
+          "data/strength_level3_sword_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/character_boost_reload_cases.json",
+          "data/strength_level3_sword_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "power-tab-under-power-glove",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the stat-item block.",
+      "transfers": [
+        "an unused Power Tab/Strength Capsule consumed in the converted game on Crono wearing a Power Glove",
+        "permanent baseline through Power Glove/Bandana recomputation and level 6 -> 7"
+      ],
+      "template_owned": [
+        "story, location, availability and the forest pickup bit 1D3&08"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One forest Power Tab on Crono only; Magic/Speed Tabs, other targets, caps (SNES/DS use checks differ at base power 97/98 with a strength accessory) and battle damage remain open; no new ownership follows."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/stat-item-validation.md"
+        ],
+        "data": [
+          "data/stat_item_runtime_validation.json",
+          "data/stat_item_static_evidence.json",
+          "data/stat_item_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/stat_item_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "lucca-growth-and-armor-exchange",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the Lucca block.",
+      "transfers": [
+        "Crono/Lucca armor exchange and swap back",
+        "Lucca level 3 -> 4 growth"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One exchange of two early armors between two characters and one Lucca level threshold; accessories, helmets, weapons, other characters and special-effect equipment remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/lucca-growth-armor-validation.md"
+        ],
+        "data": [
+          "data/lucca_growth_armor_runtime_validation.json",
+          "data/lucca_growth_armor_static_evidence.json",
+          "data/lucca_growth_armor_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/lucca_growth_armor_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-and-first-technique",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the Marle block.",
+      "transfers": [
+        "Marle level 5 -> 6 growth",
+        "Marle learning Aura and the Aura Whirl dual technique"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One Marle level threshold and her first technique in one encounter; later levels, magic learning, other encounters and knocked-out members remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/marle-growth-validation.md"
+        ],
+        "data": [
+          "data/marle_growth_runtime_validation.json",
+          "data/marle_growth_static_evidence.json",
+          "data/marle_growth_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/marle_growth_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "ko-member-and-level-7",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the KO block.",
+      "transfers": [
+        "a member KO'd at battle end (saved at 1 HP, EXP/TP forfeited)",
+        "Crono, Lucca and Marle level 6 -> 7"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One KO of one member in one encounter, restored at an inn; saves never hold 0 HP, in-battle revival, game over and escapes remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/ko-growth-validation.md"
+        ],
+        "data": [
+          "data/ko_growth_runtime_validation.json",
+          "data/ko_growth_static_evidence.json",
+          "data/ko_growth_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/ko_growth_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "slash-tech-use",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the tech-use block.",
+      "transfers": [
+        "Learned Slash state, usable in battle for 2 MP after conversion and after return",
+        "Spent MP retained through normal saves",
+        "Marle's Provoke learned on the SNES-origin schedule"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One technique against one formation at level 6; the DS damage code is not traced; line geometry, Hypno Wave, Provoke use and magic remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/tech-use-validation.md"
+        ],
+        "data": [
+          "data/tech_use_runtime_validation.json",
+          "data/tech_use_static_evidence.json",
+          "data/tech_use_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/tech_use_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "future-arrival-2300-world",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native 2300 A.D. world saves after the prison escape and their game-written continuations; SNES templates need all three slots valid.",
+      "transfers": [
+        "player state across the 2300 A.D. arrival: Lab 16 growth (Marle 5 -> 6, Crono Slash), a Trann Dome purchase and Enertron rest"
+      ],
+      "template_owned": [
+        "story, location, keys, events (including continuation byte 0x1EE) and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One boundary and one short continuation; returns revert continuation events and location to the template; later future-era boundaries and story transport remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/future-arrival-validation.md"
+        ],
+        "data": [
+          "data/future_arrival_runtime_validation.json",
+          "data/future_arrival_static_evidence.json",
+          "data/future_arrival_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/future_arrival_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "switch-chain-2300-six-switches",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native SNES 2300 A.D. world save and its game-written chain saves; SNES templates need all three slots valid.",
+      "transfers": [
+        "player state through six consecutive switches with play on each leg: Slash, Marle 6 -> 7, Crono and Lucca 7 -> 8, purchases and item use"
+      ],
+      "template_owned": [
+        "story, location, keys, events (including 0x1EE) and availability; bag order follows each platform's layout"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One save family, one segment type, one order starting on SNES; no story progress between legs; no sidecar was produced, so name restoration over several switches is untested."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/switch-chain-validation.md"
+        ],
+        "data": [
+          "data/switch_chain_runtime_validation.json",
+          "data/switch_chain_static_evidence.json",
+          "data/switch_chain_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/switch_chain_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "ds-switch-chain-2300-six-switches-sidecar",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native DS 2300 A.D. world save (full-width names) and its game-written chain saves; SNES templates need all three slots valid.",
+      "transfers": [
+        "player state through six switches starting on DS: Aura, Aura Whirl, Hypno Wave, five level-ups, purchases and item use",
+        "full-width names and Epoch name restored by the default sidecar on every SNES -> DS hop"
+      ],
+      "template_owned": [
+        "story, location, keys, events (including 0x1EE), availability and DS-only slot bytes; bag order follows each platform's layout"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory",
+        "DS-only slot bytes changed in DS play revert at the next SNES -> DS hop"
+      ],
+      "qualifications": [
+        "One save family, one segment type, one order starting on DS; only name captures exercised."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/ds-switch-chain-validation.md"
+        ],
+        "data": [
+          "data/ds_switch_chain_runtime_validation.json",
+          "data/ds_switch_chain_static_evidence.json",
+          "data/ds_switch_chain_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/ds_switch_chain_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "power-glove-accessory-exchange",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the accessory block.",
+      "transfers": [
+        "Power Glove moved Crono -> Marle -> Crono with recomputed power, speed, hit and attack",
+        "Bandana and Ribbon returned to and taken from the bag"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One chest-acquired accessory (no accessory is sold) with one stat effect between two characters; battle use, Lucca, other accessories, caps and earrings remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/accessory-effect-validation.md"
+        ],
+        "data": [
+          "data/accessory_effect_runtime_validation.json",
+          "data/accessory_effect_static_evidence.json",
+          "data/accessory_effect_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/accessory_effect_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "silver-earring-hp-accessory",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the HP-accessory block.",
+      "transfers": [
+        "Silver Earring on Crono with effective max HP = min(999, base + floor(base/4)), current HP and base HP",
+        "Bandana/Silver Earring exchanged with the bag"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One wearer, bases 247-277; the converter copies the effective-max field, so non-native inconsistent saves are untested; Gold Earring and near-cap bases remain open; SNES save-point location triples are fixture-specific findings."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/hp-accessory-validation.md"
+        ],
+        "data": [
+          "data/hp_accessory_runtime_validation.json",
+          "data/hp_accessory_static_evidence.json",
+          "data/hp_accessory_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/hp_accessory_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "cathedral-checkpoint",
+      "evidence_level": "bounded experimental checkpoint",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.cathedral_experimental",
+        "ds-to-snes": "chrono_trigger.snes.cathedral_experimental"
+      },
+      "admitted_saves": "Recorded US families only. SNES sources: pre-organ, post-organ and post_organ_return. DS sources: the independent native post-organ church save and the corrected post_organ_treasure_return. Destination: the original pre-Frog template family.",
+      "transfers": [
+        "complete source-exact player state (required; any loss or preservation blocks output)",
+        "story counter 0x15, recorded organ state, three pickup bits, complete roster, joined mask 0xE8 and X/Y (25,35) on the matching map 0x01F1"
+      ],
+      "template_owned": [
+        "other event bits, facing, secondary locations, key bytes, fair currency and trial choices"
+      ],
+      "known_losses": [
+        "none accepted: coupled losses reject output"
+      ],
+      "qualifications": [
+        "Older pickup-inconsistent DS descendants are rejected.",
+        "Changing an arbitrary byte can reject a save at the same visible chapter.",
+        "No arbitrary roster, chapter, map or whole event-buffer transport."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/cathedral-checkpoint-validation.md"
+        ],
+        "data": [
+          "data/cathedral_profile_validation.json",
+          "data/cathedral_checkpoint_model.json",
+          "data/checkpoint_reference_provenance.json",
+          "data/rescue_treasure_evidence.json"
+        ],
+        "offline_manifests": []
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "rescue-checkpoint",
+      "evidence_level": "bounded experimental checkpoint",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.rescue_experimental",
+        "ds-to-snes": "chrono_trigger.snes.rescue_experimental"
+      },
+      "admitted_saves": "Recorded post-farewell, pre-Marle sources at counter 0x1C, map 0x01F1, (35,26), against the original pre-Frog targets. Pre-farewell 0x1C and post-Marle 0x21 saves are not admitted.",
+      "transfers": [
+        "complete source-exact player state (required)",
+        "counter 0x1C, farewell, Hall latch, conveyor and puzzle bits, three pickup bits, roster, joined mask 0xE8 and X/Y (35,26)"
+      ],
+      "template_owned": [
+        "key items, fair/trial history, secondary location tuples and unrelated bits"
+      ],
+      "known_losses": [
+        "none accepted: coupled losses reject output"
+      ],
+      "qualifications": [
+        "Preserved target secondary location/facing is the most uncertain assumption.",
+        "Later 0x21 saves are validation outputs, not admitted sources.",
+        "The 11-case offline validation report under local-data is the checker output of data/repeatable_transport_cases.json, whose cases now record the report's output hashes; release_check reruns it byte-exactly. Five reload cases cover the rescue runtime captures."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/rescue-progression-evidence.md"
+        ],
+        "data": [
+          "data/rescue_transport_validation.json",
+          "data/runtime_reload_validation.json",
+          "data/rescue_checkpoint_comparison.json"
+        ],
+        "offline_manifests": [
+          "data/runtime_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "cat-candy-history",
+      "evidence_level": "bounded experimental history exchange",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.cat_candy_experimental",
+        "ds-to-snes": "chrono_trigger.snes.cat_candy_experimental"
+      },
+      "admitted_saves": "One of four exact reviewed post-Marle fingerprints (native and game-written swapped-history variants on each platform) at world (35,26); source and target roles are both bounded.",
+      "transfers": [
+        "complete source-exact player state with a required play-time write",
+        "both cat-history bits and the candy complaint/testimony bits"
+      ],
+      "template_owned": [
+        "other fair choices, Silver Points, Cat Food, keys, story, availability and position"
+      ],
+      "known_losses": [
+        "whole-second time conversion",
+        "DS full-width names return as ASCII after DS -> SNES -> DS unless the bound sidecar restores them (played: restored byte-exactly)"
+      ],
+      "qualifications": [
+        "Reported losses reject output; cannot be combined with checkpoint profiles.",
+        "Does not establish every fair choice, Silver Point or Cat Food capacity, household behavior, arbitrary post-Marle saves, regional equivalence or campaign transport."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/cat-candy-transport-validation.md",
+          "docs/implementation/sidecar-roundtrip-validation.md"
+        ],
+        "data": [
+          "data/cat_candy_transport_model.json",
+          "data/cat_candy_transport_validation.json",
+          "data/cat_candy_reload_validation.json",
+          "data/cat_candy_ds_return_reload_validation.json",
+          "data/native_trial_controls.json",
+          "data/sidecar_roundtrip_validation.json",
+          "data/sidecar_roundtrip_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/cat_candy_reload_cases.json",
+          "data/cat_candy_ds_return_reload_cases.json",
+          "data/sidecar_roundtrip_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "fair-household",
+      "evidence_level": "bounded experimental household exchange",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.household_experimental",
+        "ds-to-snes": "chrono_trigger.snes.household_experimental"
+      },
+      "admitted_saves": "The six recorded native early-fair world-save families in data/household_transport_model.json and their immediate game-written saves; saves made after a fair entry are rejected.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "fair household events 53/5D/5E/5F as one unit (cat count, prize dolls and won cat, clones, Cat Food)"
+      ],
+      "template_owned": [
+        "Silver Points, trial choices, keys, story and location"
+      ],
+      "known_losses": [
+        "none accepted: failed guards reject output"
+      ],
+      "qualifications": [
+        "Crono as leader and the repeat 40-point prize only; first prizes, the 80-point game, the Clone exchange, population 16, a converted empty-bowl branch (observed natively only) and endings remain open.",
+        "Most SNES draw checks were derived after the fact; the draw index is not saved, so converted updates are checked against the formula.",
+        "Cannot be combined with checkpoint, cat/candy or Silver Points profiles."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/household-transport-validation.md",
+          "docs/implementation/household-native-pairing-validation.md"
+        ],
+        "data": [
+          "data/household_transport_model.json",
+          "data/household_runtime_validation.json",
+          "data/household_reload_validation.json",
+          "data/household_consumer_static_evidence.json"
+        ],
+        "offline_manifests": [
+          "data/household_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
+      }
+    },
+    {
+      "id": "silver-points",
+      "evidence_level": "bounded experimental currency exchange",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.silver_points_experimental",
+        "ds-to-snes": "chrono_trigger.snes.silver_points_experimental"
+      },
+      "admitted_saves": "Reviewed ordinary world-save families at story 08, world map 1F0, with a 0-200 balance and matching household bytes; suspended-scene saves are excluded.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "the Silver Points byte (SNES 0x655 / DS 0x027A)"
+      ],
+      "template_owned": [
+        "trial choices (reported), Cat Food, cat population, prizes, keys, story and location"
+      ],
+      "known_losses": [
+        "none accepted: reported losses reject output"
+      ],
+      "qualifications": [
+        "Cannot be combined with cat/candy or checkpoint profiles.",
+        "Arbitrary fair saves, suspended scenes and later campaign states are outside the contract."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/silver-points-transport-validation.md"
+        ],
+        "data": [
+          "data/silver_points_transport_model.json",
+          "data/silver_points_transport_validation.json",
+          "data/fair_resources_reload_validation.json",
+          "data/fair_resources_native_controls.json"
+        ],
+        "offline_manifests": [
+          "data/fair_resources_reload_cases.json"
+        ]
+      },
+      "retired": {
+        "date": "2026-11-15",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
+        }
       }
     }
   ],
@@ -1397,7 +1492,7 @@
     },
     {
       "id": "native-bent-hilt-snes",
-      "note": "Qualified native SNES 66→69 award, normal Save32 and Save33 with exact ten-region fresh reloads, Frog non-repeat and ordinary world return. Native DS and all converted Hilt families remain open; no transport ownership expands.",
+      "note": "Qualified native SNES 66\u219269 award, normal Save32 and Save33 with exact ten-region fresh reloads, Frog non-repeat and ordinary world return. Native DS and all converted Hilt families remain open; no transport ownership expands.",
       "offline_manifests": [
         "data/native_bent_hilt_snes_reload_cases.json"
       ],
@@ -1410,20 +1505,7 @@
       ]
     }
   ],
-  "unadvertised_profiles": [
-    {
-      "profile": "chrono_trigger.ds.safe_v1",
-      "note": "Manual snes-to-ds default; conservative compatibility/debug profile owning names, resources and party only; no gameplay record."
-    },
-    {
-      "profile": "chrono_trigger.snes.safe_v1",
-      "note": "Legacy no-write scaffold, not the reverse counterpart of ds.safe_v1."
-    },
-    {
-      "profile": "chrono_trigger.snes.report_v1",
-      "note": "Write-free template-free ds-to-snes-report profile; does not preview ds-to-snes writes."
-    }
-  ],
+  "unadvertised_profiles": [],
   "excluded_boundaries": [
     {
       "id": "arbitrary-campaign-transport",

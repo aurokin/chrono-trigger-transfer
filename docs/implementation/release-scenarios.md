@@ -1,3 +1,5 @@
+> Historical record: `cat_candy_experimental`, `cathedral_experimental`, `household_experimental`, `rescue_experimental`, `safe_v1`, `safe_v2`, `silver_points_experimental`, `source_inventory` profiles were retired on November 15, 2026; the campaign profiles supersede them.
+
 # Release scenario catalog
 
 Updated October 17, 2026 (story scenarios retired). This catalog lists the advertised
@@ -77,12 +79,21 @@ The campaign T1/T2 runs (October 16–17) used exactly these files.
 - The selected destination slot must have a valid checksum; other slots stay
   byte-identical whatever their state.
 - Under the default campaign profiles, story, locations, keys and party availability
-  come from the source. Under `*.default` they come from the template unless an
-  experimental profile owns a recorded transition. Real writes can emit bound
+  come from the source. Under `*.default` they come from the template. Real writes can emit bound
   restoration or story sidecars; the report's `sidecar_written` field records
   whether a file was written. Keep those files with their outputs.
 
-## Supported scenarios
+## Current choices
+
+Only `chrono_trigger.{ds,snes}.campaign` (carry the playthrough) and
+`chrono_trigger.{ds,snes}.default` (keep destination story) remain selectable.
+See [M48 retirement](m48-retirement-validation.md) for the unchanged frozen outputs.
+
+## Historical scenario catalog
+
+The table below records prior qualifications. Conservative, source-inventory and
+fingerprint-bound profiles in it are retired and cannot be selected. Their active
+frozen transport manifests were removed; campaign regression input records remain.
 
 | Scenario | Profiles (forward / reverse) | Admitted saves | Adds beyond the template | Known losses | Evidence |
 |---|---|---|---|---|---|

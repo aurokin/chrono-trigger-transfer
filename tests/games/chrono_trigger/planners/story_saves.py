@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from typing import Final, NamedTuple
+
 from games.chrono_trigger.synthetic import ds_slot
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
-from saveconv.games.chrono_trigger.checkpoint_state import CATHEDRAL_CHECKPOINT_LAYOUTS
 from saveconv.games.chrono_trigger.planners.ds_to_snes import build_ds_to_snes_plan
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.story_state import StoryFormat
@@ -46,7 +47,7 @@ def other(fmt: StoryFormat) -> StoryFormat:
 
 
 def slot_base(fmt: StoryFormat, slot: int) -> int:
-    return (ds.SLOT_BASE if fmt == "ds-raw" else 0) + slot * CATHEDRAL_CHECKPOINT_LAYOUTS[fmt].size
+    return (ds.SLOT_BASE if fmt == "ds-raw" else 0) + slot * SYNTHETIC_LAYOUTS[fmt].size
 
 
 def _slot_data(
@@ -62,7 +63,7 @@ def _slot_data(
 ) -> bytearray:
     """A world save at (35,26) that passes the complete player-state plan (cf. test_cat_candy)."""
 
-    layout = CATHEDRAL_CHECKPOINT_LAYOUTS[fmt]
+    layout = SYNTHETIC_LAYOUTS[fmt]
     data = bytearray([0xA5]) * layout.size
     for start, end in layout.variable_ranges:
         data[start:end] = bytes(end - start)
@@ -182,3 +183,54 @@ def write_checked(plan: ConversionPlan, template: Save) -> bytes:
         if i not in allowed
     )
     return output
+
+
+class _Layout(NamedTuple):
+    size: int
+    story: int
+    map_id: int
+    roster: int
+    joined: int
+    character_base: int
+    character_stride: int
+    character_ranges: tuple[tuple[int, int], ...]
+    variable_ranges: tuple[tuple[int, int], ...]
+    masked_ranges: tuple[tuple[int, int, int], ...]
+
+
+# Each range is [start, end). Partial masks name only bits removed from the hash.
+# Opaque bytes, ordered key inventory, roster, story and location remain bound.
+# SNES 0x5AD is saved menu/battle RNG: data/inventory_transport_evidence.json.
+SYNTHETIC_LAYOUTS: Final[dict[str, _Layout]] = {
+    "snes-raw": _Layout(
+        0xA00,
+        0x603,
+        0x5F3,
+        0x580,
+        0x5AF,
+        0x200,
+        0x50,
+        ((0x03, 0x19), (0x27, 0x31), (0x32, 0x41)),
+        ((0x430, 0x43E), (0x59C, 0x59D), (0x5AD, 0x5AE), (0x5B0, 0x5EA), (0x7F1, 0x7F2)),
+        ((0x43E, 0x44D, 0xE0), (0x44D, 0x45C, 0x80), (0x7E3, 0x7E4, 0x7F)),
+    ),
+    "ds-raw": _Layout(
+        0x2800,
+        0x228,
+        0x428,
+        0xD38,
+        0xD41,
+        0x45C,
+        0x60,
+        ((0x08, 0x1A), (0x1C, 0x24), (0x32, 0x4D)),
+        (
+            (0, 4),
+            (0x416, 0x417),
+            (0xC68, 0xC76),
+            *((0xC98 + i * 0x10, 0xCA2 + i * 0x10) for i in range(8)),
+            (0xD44, 0xD50),
+            (0x21E8, 0x21EC),
+        ),
+        ((0xC76, 0xC85, 0xE0), (0xC85, 0xC94, 0x80), (0x408, 0x409, 0x7F)),
+    ),
+}

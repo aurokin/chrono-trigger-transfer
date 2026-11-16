@@ -465,10 +465,15 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   command, Steam included; flags in the page's words (`--restoration-file`,
   `--keep-destination-story`); flags that do nothing removed; research tools out of the player
   command.
-- [ ] **M48 Retire superseded profiles.** The fingerprint-bound experimental profiles (Cathedral,
+- [x] **M48 Retire superseded profiles.** The fingerprint-bound experimental profiles (Cathedral,
   rescue, cat/candy, Silver Points, household, safe v1/v2) are superseded by the campaign
   profiles. Remove them with their planners, tests and frozen cases; every remaining frozen
   campaign and keep-story case must stay byte-identical.
+  *Done (Nov 15):* merged `1b69d7e`. 18 profiles and aliases, their planners, the catalog and
+  batch tooling and 96 frozen cases removed (about 4,600 source and 7,800 test lines); the 104
+  kept transport cases and 840 reload cases are byte-identical; the release check is now 944
+  cases; the full-corpus sweep is identical before and after
+  ([record](../docs/implementation/m48-retirement-validation.md)).
 - [ ] **M49 New browser page.** User decision (Nov 15): the current page looks generic; discard
   its design and build a new one from scratch (Claude Opus 5.5 high, the only design owner),
   after M47 so it is built once on the final engine payload. Same function: both directions,

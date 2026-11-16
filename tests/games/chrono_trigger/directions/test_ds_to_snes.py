@@ -79,95 +79,16 @@ def _write_snes_fixture(path: Path) -> None:
 def test_get_default_target_profile_returns_reverse_report_profile() -> None:
     profile = get_default_target_profile()
 
-    assert profile.profile_id == "chrono_trigger.snes.report_v1"
+    assert profile.profile_id == "chrono_trigger.snes.campaign"
     assert [profile.profile_id for profile in available_target_profiles()] == [
         "chrono_trigger.snes.default",
-        "chrono_trigger.snes.safe_v1",
-        "chrono_trigger.snes.source_inventory",
-        "chrono_trigger.snes.cathedral_experimental",
-        "chrono_trigger.snes.rescue_experimental",
-        "chrono_trigger.snes.cat_candy_experimental",
-        "chrono_trigger.snes.silver_points_experimental",
-        "chrono_trigger.snes.household_experimental",
         "chrono_trigger.snes.campaign",
-        "chrono_trigger.snes.campaign_experimental",
-        "chrono_trigger.snes.report_v1",
     ]
     # Writes continue the source playthrough unless a profile is chosen.
     assert get_write_target_profile().profile_id == "chrono_trigger.snes.campaign"
     assert get_write_target_profile("chrono_trigger.snes.default").profile_id == (
         "chrono_trigger.snes.default"
     )
-    assert get_write_target_profile("chrono_trigger.snes.safe_v1").profile_id == (
-        "chrono_trigger.snes.safe_v1"
-    )
-
-
-def test_build_plan_from_bytes_owns_reverse_mvp_and_blocks_other_groups(
-    tmp_path: Path,
-) -> None:
-    raw_path = tmp_path / "fixture.sav"
-    _write_ds_raw_fixture(raw_path)
-
-    plan = DsToSnesDirection().build_plan_from_bytes(
-        source_bytes=raw_path.read_bytes(),
-        source_slot=0,
-        profile=get_default_target_profile(),
-        policy=compatible_policy(),
-    )
-
-    assert plan.meta.target_format == "snes-raw"
-    assert plan.meta.target_profile == "chrono_trigger.snes.report_v1"
-    assert plan.owned_field_groups == ("names", "resources", "progress")
-    assert {item.group for item in plan.blocked_field_groups} == {"characters", "inventory"}
-    assert any(write.field == "canonical.names.epoch" for write in plan.writes)
-    assert any(write.field == "canonical.resources.gold" for write in plan.writes)
-    assert any(loss.field == "canonical.party.active" for loss in plan.losses)
-    assert any(write.field == "canonical.progress.timer" for write in plan.writes)
-
-
-def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path: Path) -> None:
-    raw_path = tmp_path / "fixture.sav"
-    _write_ds_raw_fixture(raw_path)
-
-    execution = DsToSnesDirection().build_report_from_bytes(
-        source_bytes=raw_path.read_bytes(),
-        source_slot=0,
-        profile=get_default_target_profile(),
-        policy=compatible_policy(),
-    )
-
-    assert execution.report.status == "warning"
-    assert [loss.field for loss in execution.report.losses] == [
-        "canonical.party.active",
-    ]
-    assert [issue.field for issue in execution.report.issues if issue.field is not None] == [
-        "canonical.resources.silver_points",
-        "canonical.resources.cat_food",
-        "canonical.party.active",
-        "canonical.progress.world",
-        "canonical.progress.position",
-    ]
-    assert execution.report.outcome_summary == {
-        "transferred": ["names", "resources", "progress"],
-        "preserved": ["resources", "party"],
-        "blocked": ["characters", "inventory"],
-        "preservation_posture": {
-            "source_absent": [],
-            "unresolved_mapping": [
-                "canonical.party.active",
-            ],
-            "archive_exhausted": [],
-            "blocked_on_new_evidence": [
-                "canonical.resources.cat_food",
-                "canonical.resources.silver_points",
-            ],
-        },
-        "resolution_status": "resolved",
-        "continuation_status": "unknown",
-    }
-    # The clear count is captured independently of the unrestorable party loss.
-    assert execution.report.sidecar_recommendation is not None
 
 
 def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path) -> None:

@@ -92,7 +92,7 @@ def test_ir_only_campaign_planning_requires_native_slot_context(fmt: StoryFormat
         )
     if fmt == "snes-raw":
         with pytest.raises(SaveconvError, match="with target_bytes"):
-            DsToSnesDirection().build_report_from_bytes(
+            DsToSnesDirection().build_plan_from_bytes(
                 source_bytes=source.raw, source_slot=SOURCE_SLOT,
                 profile=profile, policy=compatible_policy(),
             )

@@ -170,3 +170,5 @@ they cannot be mistaken for live results.
 - [M43 owner DS to SNES gameplay continuation](implementation/m43-owner2-validation.md): Cathedral through prison `2D`, all seven trial votes, classified residuals and checkpoint returns.
 
 - [M44 CLI and browser engine signals](implementation/m44-validation.md): engine round 5, structured refusals, losses, kept state and designer wiring.
+
+- [M48 profile retirement](implementation/m48-retirement-validation.md): retained case hashes, identical corpus sweep, removed surfaces and boundaries.

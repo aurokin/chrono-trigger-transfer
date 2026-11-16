@@ -8,9 +8,7 @@ from typing import Final, Literal, cast
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.identity import name_warning
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
-from saveconv.games.chrono_trigger.checkpoint_state import build_cathedral_checkpoint_state
 from saveconv.games.chrono_trigger.ds_names import NAME_FIELD_LENGTH, decode_name
-from saveconv.games.chrono_trigger.household_state import build_household_state
 from saveconv.games.chrono_trigger.inventory_layout import (
     ACCESSORIES_MAX as ACCESSORIES_MAX,
 )
@@ -67,7 +65,6 @@ from saveconv.games.chrono_trigger.ir import (
     PositionDict,
     ProgressCanonicalDict,
 )
-from saveconv.games.chrono_trigger.silver_points_state import build_silver_points_state
 from saveconv.games.chrono_trigger.verified_party import (
     PARTY_EMPTY_SENTINEL as PARTY_EMPTY_SENTINEL,
 )
@@ -160,7 +157,6 @@ CHAR_CURRENT_EVADE_OFFSET: Final[int] = 0x49
 CHAR_CURRENT_MAGDEF_OFFSET: Final[int] = 0x4A
 CHAR_CURRENT_ATTACK_OFFSET: Final[int] = 0x4B
 CHAR_CURRENT_DEFENSE_OFFSET: Final[int] = 0x4C
-
 
 
 class DsAdapterError(SaveconvError):
@@ -298,9 +294,6 @@ class DsSaveAdapter:
             "unknown_party_ids": list(party.unknown_ids),
             "character_status_blocks": build_status_block_report(slot.data),
             "progress_candidates": build_progress_candidate_report(slot.data),
-            "cathedral_checkpoint": build_cathedral_checkpoint_state(slot.data, self.format_id),
-            "silver_points_checkpoint": build_silver_points_state(slot.data, self.format_id),
-            "household_state": build_household_state(slot.data, self.format_id),
             "inventory_validation": inspect_inventory(slot.data, self.format_id),
             "tech_registry": list(
                 slot.data[TECH_REGISTRY_OFFSET : TECH_REGISTRY_OFFSET + TECH_REGISTRY_SIZE]
@@ -447,7 +440,6 @@ def validate_file_size(raw_bytes: bytes) -> None:
         raise DsAdapterError(
             f"invalid DS save size: expected at least 0x{MIN_FILE_SIZE:X}, got 0x{len(raw_bytes):X}"
         )
-
 
 
 def validate_slot_record(

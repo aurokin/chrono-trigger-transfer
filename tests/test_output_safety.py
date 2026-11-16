@@ -10,7 +10,6 @@ import saveconv.cli as cli
 from games.chrono_trigger.synthetic import initialize_save
 from saveconv.games.chrono_trigger import transport_validation
 from saveconv.games.chrono_trigger.adapters import ds, snes
-from saveconv.games.chrono_trigger.template_compatibility import catalog_template_candidates
 
 
 def _ds_bytes() -> bytes:
@@ -38,7 +37,7 @@ def _conversion_args(source: Path, template: Path, output: Path, report: Path) -
         "snes-to-ds",
         "--force",
         "--target-profile",
-        "chrono_trigger.ds.safe_v1",
+        "chrono_trigger.ds.default",
         "--snes",
         str(source),
         "--snes-slot",
@@ -75,143 +74,6 @@ def test_conversion_rejects_aliases_between_absent_outputs(
     assert not output.exists() and not report.exists()
     assert (source.read_bytes(), template.read_bytes()) == originals
     assert not list(tmp_path.glob(".*.tmp"))
-
-
-def _fixture_manifest(path: Path, save: Path) -> None:
-    payload = save.read_bytes()
-    fixture: dict[str, object] = {
-        "fixture_id": "empty-ds",
-        "path": str(save),
-        "format": "ds-raw",
-        "wrapper": "raw",
-        "size_bytes": len(payload),
-        "sha256": hashlib.sha256(payload).hexdigest(),
-        "origin": {"kind": "generated", "source_url": None, "detail": "synthetic safety test"},
-        "slot_summary": {"slot_count": 3, "occupied_slots": []},
-        "proves": ["output path safety"],
-        "confidence": "medium",
-        "usage": ["regression"],
-        "notes": [],
-    }
-    path.write_text(json.dumps({"version": 1, "fixtures": [fixture]}), encoding="utf-8")
-
-
-def _alias(target: Path, path: Path, kind: str) -> Path:
-    if kind == "direct":
-        return target
-    if kind == "hardlink":
-        path.hardlink_to(target)
-    else:
-        path.symlink_to(target)
-    return path
-
-
-@pytest.mark.parametrize("alias_kind", ["direct", "hardlink", "symlink"])
-def test_batch_dry_run_preserves_ds_fixture_even_without_snes_entries(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], alias_kind: str
-) -> None:
-    save = tmp_path / "source.sav"
-    original = _ds_bytes()
-    save.write_bytes(original)
-    manifest = tmp_path / "fixtures.json"
-    _fixture_manifest(manifest, save)
-    manifest_bytes = manifest.read_bytes()
-    output = _alias(save, tmp_path / "report.json", alias_kind)
-
-    assert (
-        cli.main(
-            [
-                "batch-auto-snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--manifest",
-                str(manifest),
-                "--dry-run",
-                "--out-report",
-                str(output),
-                "--template-root",
-                str(tmp_path),
-            ]
-        )
-        == 2
-    )
-
-    assert "must not reuse the same path" in capsys.readouterr().err
-    assert save.read_bytes() == output.read_bytes() == original
-    assert manifest.read_bytes() == manifest_bytes
-
-
-def test_batch_dry_run_preserves_catalog_template_outside_manifest(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    save = tmp_path / "source.sav"
-    original = _ds_bytes()
-    save.write_bytes(original)
-    manifest = tmp_path / "fixtures.json"
-    _fixture_manifest(manifest, save)
-    candidate = catalog_template_candidates(include_supporting_only=False)[0]
-    template = tmp_path / candidate.path
-    assert template.is_relative_to(tmp_path)
-    template.parent.mkdir(parents=True)
-    template.write_bytes(original)
-    report = tmp_path / "report.json"
-    report.hardlink_to(template)
-
-    assert (
-        cli.main(
-            [
-                "batch-auto-snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--manifest",
-                str(manifest),
-                "--dry-run",
-                "--out-report",
-                str(report),
-                "--template-root",
-                str(tmp_path),
-                "--exclude-supporting-only",
-            ]
-        )
-        == 2
-    )
-
-    assert "must not reuse the same path" in capsys.readouterr().err
-    assert template.read_bytes() == report.read_bytes() == original
-    assert save.read_bytes() == original
-
-
-@pytest.mark.parametrize("alias_kind", ["direct", "hardlink", "symlink"])
-def test_reverse_report_preserves_decisions_input(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], alias_kind: str
-) -> None:
-    source = tmp_path / "source.sav"
-    source.write_bytes(_ds_bytes())
-    decisions = tmp_path / "decisions.json"
-    original = json.dumps({"game": "chrono-trigger", "decisions": []}).encode()
-    decisions.write_bytes(original)
-    report = _alias(decisions, tmp_path / "report.json", alias_kind)
-
-    assert (
-        cli.main(
-            [
-                "ds-to-snes-report",
-                "--ds",
-                str(source),
-                "--ds-slot",
-                "1",
-                "--decisions-file",
-                str(decisions),
-                "--json-report",
-                str(report),
-            ]
-        )
-        == 2
-    )
-
-    assert "must not reuse the same path" in capsys.readouterr().err
-    assert decisions.read_bytes() == report.read_bytes() == original
-    assert source.read_bytes() == _ds_bytes()
 
 
 @pytest.mark.parametrize("phase", ["backup", "commit"])

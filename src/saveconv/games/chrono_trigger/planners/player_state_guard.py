@@ -1,15 +1,11 @@
-"""Require complete player state when a bounded history capability is applied."""
+"""Require complete player state before carrying campaign story."""
 
 from __future__ import annotations
 
-from typing import Final, cast
+from typing import Final
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, error_summary
-from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
-from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
-from saveconv.games.chrono_trigger.inventory_state import InventoryState
-from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 
 # The guarded fields of each character record; history transport requires a write for each.
 CHARACTER_FIELDS: Final[tuple[str, ...]] = (
@@ -51,18 +47,10 @@ CHARACTER_FIELDS: Final[tuple[str, ...]] = (
     "stats.current_defense",
 )
 _RESOURCE_FIELDS = ("canonical.resources.gold", "canonical.resources.save_count")
-_COUPLED_PREFIXES = (
-    "canonical.names",
-    "canonical.characters",
-    "canonical.techs",
-    *_RESOURCE_FIELDS,
-)
 
 
 def player_transfer_failure(
     plan: ConversionPlan,
-    target: ChronoTriggerIr,
-    profile: CapabilityProfile,
     capability: str,
     *,
     allow_captured_names: bool = False,
@@ -81,9 +69,7 @@ def player_transfer_failure(
         cause = next((loss.reason for loss in plan.losses if loss.field not in preserved_names),
                      "source play time is unreadable or absent")
         return f"{cause}; {capability} requires loss-free player transfer, including play time"
-    return inventory_guard_failure(plan, target, profile) or coupled_state_guard_failure(
-        plan, preserved_names=preserved_names
-    )
+    return coupled_state_guard_failure(plan, preserved_names=preserved_names)
 
 
 def coupled_state_guard_failure(
@@ -95,15 +81,6 @@ def coupled_state_guard_failure(
         return (
             f"{cause}; History transport requires complete character, equipment, name, tech, "
             "gold and save-count writes"
-        )
-    if any(loss.field.startswith(_COUPLED_PREFIXES) and loss.field not in preserved_names
-           for loss in plan.losses) or any(
-        feature.field.startswith(_COUPLED_PREFIXES) and feature.field not in preserved_names
-        for feature in plan.preserved_target_features
-    ):
-        return (
-            "History transport requires character, name, tech, gold and save-count state "
-            "without preservation or loss"
         )
     return None
 
@@ -151,47 +128,3 @@ def _required_coupled_fields() -> set[str]:
         for index in range(count)
     )
     return fields
-
-
-def inventory_guard_failure(
-    plan: ConversionPlan,
-    target: ChronoTriggerIr,
-    profile: CapabilityProfile,
-) -> str | None:
-    if profile.inventory_policy != "source_shared" or "inventory" not in plan.owned_field_groups:
-        return "History transport requires source-exact ordinary inventory transfer"
-    if any(block.group == "inventory" for block in plan.blocked_field_groups):
-        return "History transport inventory validation failed"
-    inventory_fields = {write.field for write in plan.writes if write.planner == "inventory"}
-    required = _required_inventory_fields(target, profile.target_format)
-    if not required.issubset(inventory_fields):
-        return "History transport requires complete ordinary inventory writes"
-    for item in (*plan.losses, *plan.preserved_target_features):
-        if item.field.startswith("canonical.inventory") and not item.field.startswith(
-            "canonical.inventory.key_item"
-        ):
-            return "History transport cannot preserve or lose ordinary source inventory"
-    return None
-
-
-def _required_inventory_fields(target: ChronoTriggerIr, target_format: str) -> set[str]:
-    if target_format == "ds-raw":
-        required = {
-            f"canonical.inventory.{category}[{index}].{field}"
-            for category, _, capacity in INVENTORY_LAYOUT
-            if category != "key_item"
-            for index in range(capacity)
-            for field in ("ds_id", "count")
-        }
-    else:
-        state = cast(
-            InventoryState, target.native["source"]["format_specific"]["inventory_validation"]
-        )
-        keys = {item["index"] for item in state["keys"]}
-        required = {
-            f"canonical.inventory.native_items[{index}].{field}"
-            for index in range(256)
-            if index not in keys
-            for field in ("snes_id", "count")
-        }
-    return required

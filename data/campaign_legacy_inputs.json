@@ -1,0 +1,2613 @@
+{
+  "cases": [
+    {
+      "id": "story-chain-H1",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-chain-20261003/conversions/H1/source.srm",
+        "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-chain-20261003/inputs/D-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 3,
+        "192": 5,
+        "199": 2,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-chain-H2",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-chain-20261003/conversions/H2/source.sav",
+        "sha256": "8131ab4168f3637e927efe37abaf2830f3e7cc6e1e5f9c7ec2604ac5aec44744",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-chain-20261003/inputs/S-2300-allslots.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "189": 2,
+        "192": 8,
+        "193": 1,
+        "198": 2,
+        "199": 1,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-chain-H3",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-chain-20261003/conversions/H3/source.srm",
+        "sha256": "290030405228c9ab8cd05e7852cf94409b076a03e0702fd771d544a0f3a46627",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-chain-20261003/ds-L1g/frozen/played.sav",
+        "sha256": "8131ab4168f3637e927efe37abaf2830f3e7cc6e1e5f9c7ec2604ac5aec44744",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 7,
+        "193": 1,
+        "198": 5,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-chain-H4",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-chain-20261003/conversions/H4/source.sav",
+        "sha256": "6b794910a1f5cdcfabbfaeafd895d29be0ded5f2b767490fb63095908142d4b5",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-chain-20261003/snes-L2e/frozen/S2s.srm",
+        "sha256": "290030405228c9ab8cd05e7852cf94409b076a03e0702fd771d544a0f3a46627",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "171": 1,
+        "192": 4,
+        "198": 5,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-chain-H5",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-chain-20261003/conversions/H5/source.srm",
+        "sha256": "caf6a343f4a7c759e5953e2cb1a93b5864fa21667d262d0ae35260fb1920a90e",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-chain-20261003/ds-L3g/frozen/D3s.sav",
+        "sha256": "6b794910a1f5cdcfabbfaeafd895d29be0ded5f2b767490fb63095908142d4b5",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "171": 1,
+        "192": 4,
+        "198": 5,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-chain-H6",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-chain-20261003/conversions/H6/source.sav",
+        "sha256": "493614cab7e9bfaaa81c056c4b54d59d85dc2bda293f1471476246aa183c6f3e",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-chain-20261003/snes-L4b/frozen/S4s.srm",
+        "sha256": "caf6a343f4a7c759e5953e2cb1a93b5864fa21667d262d0ae35260fb1920a90e",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "171": 1,
+        "192": 4,
+        "198": 5,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-chain-H7",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/conversions/H7/source.srm",
+        "sha256": "fc709b587d894a36d708feefa95e2acb904f64273f0bc4e5944fd6b50489970f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-chain-20261003/ds-L5c/frozen/D5s.sav",
+        "sha256": "493614cab7e9bfaaa81c056c4b54d59d85dc2bda293f1471476246aa183c6f3e",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "171": 1,
+        "190": 1,
+        "192": 3,
+        "198": 5
+      }
+    },
+    {
+      "id": "story-chain-H8",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/conversions/H8-resume-01/source.sav",
+        "sha256": "feb0b3b65459aa668844899a62a35603f0d99ece8c81559dfe7e26d53618d1e9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/conversions/H8-resume-01/template.srm",
+        "sha256": "fc709b587d894a36d708feefa95e2acb904f64273f0bc4e5944fd6b50489970f",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "128": 1,
+        "171": 1,
+        "189": 1,
+        "190": 1,
+        "192": 3,
+        "198": 5,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-chain-H9",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/conversions/H9-resume-01/source.srm",
+        "sha256": "c926e4896892419028ab6ca30e04c2a6e93f9d3053ec5867e642f7e17c1344d7",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/conversions/H9-resume-01/template.sav",
+        "sha256": "feb0b3b65459aa668844899a62a35603f0d99ece8c81559dfe7e26d53618d1e9",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "124": 1,
+        "171": 1,
+        "192": 1,
+        "198": 5,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2b-legA-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/S37.srm",
+        "sha256": "1a65567ab0d868872d37853d4e657046cd91a2673020d806ee73005851a43a91",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/D37.sav",
+        "sha256": "7c877728509441468c2cb9a6bf03eb90e3b745a2b4650d6e4a7ba88504dd0a6f",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 10,
+        "193": 1,
+        "198": 2,
+        "199": 1,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-2b-legA-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+        "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/S37.srm",
+        "sha256": "1a65567ab0d868872d37853d4e657046cd91a2673020d806ee73005851a43a91",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 12,
+        "198": 2,
+        "199": 1,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-2b-legA-join-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-A4c/frozen/played.srm",
+        "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+        "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 8,
+        "198": 2,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-2b-legA-continuation-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A6b/frozen/a7-source.sav",
+        "sha256": "80cdd3dfe0355bce3ed403b8790169aa43aabf80771c2548d66a9d8bd4931969",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-A4c/frozen/played.srm",
+        "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 8,
+        "198": 2,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-2b-legA-continuation-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-A8a/frozen/immediate.srm",
+        "sha256": "dda12d9b9952830c88e260f160088fdb5812f313200ede7eb5ee7ba6379130a3",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A6b/frozen/a7-source.sav",
+        "sha256": "80cdd3dfe0355bce3ed403b8790169aa43aabf80771c2548d66a9d8bd4931969",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 8,
+        "198": 2,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-2b-legB-anchor-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/D37.sav",
+        "sha256": "7c877728509441468c2cb9a6bf03eb90e3b745a2b4650d6e4a7ba88504dd0a6f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/S37.srm",
+        "sha256": "1a65567ab0d868872d37853d4e657046cd91a2673020d806ee73005851a43a91",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 10,
+        "193": 1,
+        "198": 2,
+        "199": 1,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-2b-legB-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B2c/frozen/played.srm",
+        "sha256": "bf713c7b219ac62832c6c9a2a04f3bcf98c020bc1a2f99303d6b113b65cff529",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/D37.sav",
+        "sha256": "7c877728509441468c2cb9a6bf03eb90e3b745a2b4650d6e4a7ba88504dd0a6f",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 9,
+        "192": 16,
+        "193": 1,
+        "198": 1,
+        "199": 6,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-2b-legB-join-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-B4a/frozen/played.sav",
+        "sha256": "a55928c5af2a8ee0486a35327da2867d6f08a6499d813ecdc4194eae653a0c82",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B2c/frozen/played.srm",
+        "sha256": "bf713c7b219ac62832c6c9a2a04f3bcf98c020bc1a2f99303d6b113b65cff529",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 9,
+        "192": 16,
+        "193": 1,
+        "198": 1,
+        "199": 6
+      }
+    },
+    {
+      "id": "story-crossing-2b-legB-continuation-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B5c/frozen/b6-source.srm",
+        "sha256": "b29c701a25d24773329ed72d521f4d54cbd61b907b1288bc1a29528ad776b8cf",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-B4a/frozen/played.sav",
+        "sha256": "a55928c5af2a8ee0486a35327da2867d6f08a6499d813ecdc4194eae653a0c82",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 9,
+        "192": 16,
+        "193": 1,
+        "198": 1,
+        "199": 6
+      }
+    },
+    {
+      "id": "story-crossing-2b-legB-equipment-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-B6b/frozen/equip.sav",
+        "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B5c/frozen/b6-source.srm",
+        "sha256": "b29c701a25d24773329ed72d521f4d54cbd61b907b1288bc1a29528ad776b8cf",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "96": 1,
+        "152": 1,
+        "190": 9,
+        "192": 16,
+        "193": 1,
+        "198": 1,
+        "199": 6
+      }
+    },
+    {
+      "id": "story-crossing-2b-P0-n2-join-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/N2-source.srm",
+        "sha256": "ecbe2ea4774d334065f0f4c52ec24c0d0fa282063355e8ce0fd162f62277bc15",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/C2-origin.sav",
+        "sha256": "dfee3897b61f81e8e38e19ca8e4bad453b5877a617e18c409c8094ab40651382",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 9,
+        "192": 12,
+        "193": 1,
+        "198": 2,
+        "199": 6,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-2b-P2-chest119-1a-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B2a/frozen/p2-source.srm",
+        "sha256": "611c8791f98a1a775d3e85e8af94f5c2c0673aab9dae4f7c013c69398808532c",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/D37.sav",
+        "sha256": "7c877728509441468c2cb9a6bf03eb90e3b745a2b4650d6e4a7ba88504dd0a6f",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 9,
+        "192": 16,
+        "193": 1,
+        "198": 1,
+        "199": 6,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-2c-legA-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned.srm",
+        "sha256": "33b13662439cc029883e51e8548e2fe4544df5768bb1fb8a264e65c76be707ae",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/D-Heck2.sav",
+        "sha256": "972b2c5a3c780844ad3074956794bbb23ea2d93c764ede40ec234866c71c25c0",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "171": 1,
+        "192": 8,
+        "193": 2,
+        "198": 4,
+        "200": 3
+      }
+    },
+    {
+      "id": "story-crossing-2c-legA-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-A2e/frozen/played.sav",
+        "sha256": "9cacd1ea1d17bae846b4b8d3e60257f187edf21a931af569f0b529a074f71f65",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned-allslots.srm",
+        "sha256": "ce40bba727162c87ce74580acda9620854bbcc104c802b73e60f4ebbbfabe7ce",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "192": 8,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2c-legA-second-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-A4c/frozen/played.srm",
+        "sha256": "80a62edce178731bd8972e2b4834b6a12bc8182dfd01cd1174f785b390d5ab5e",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-A2e/frozen/played.sav",
+        "sha256": "9cacd1ea1d17bae846b4b8d3e60257f187edf21a931af569f0b529a074f71f65",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "192": 4,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2c-legB-anchor-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/D-Heck2.sav",
+        "sha256": "972b2c5a3c780844ad3074956794bbb23ea2d93c764ede40ec234866c71c25c0",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned-allslots.srm",
+        "sha256": "ce40bba727162c87ce74580acda9620854bbcc104c802b73e60f4ebbbfabe7ce",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "92": 1,
+        "93": 1,
+        "95": 2,
+        "124": 3,
+        "171": 1,
+        "189": 2,
+        "190": 24,
+        "192": 3,
+        "193": 2,
+        "198": 6,
+        "199": 3,
+        "200": 3
+      }
+    },
+    {
+      "id": "story-crossing-2c-legB-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-B2d/frozen/played.srm",
+        "sha256": "48fd431f34073313e8f397bfa2de7db9e097d9ae26f8974c10978ccecb469ca2",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/D-Heck2.sav",
+        "sha256": "972b2c5a3c780844ad3074956794bbb23ea2d93c764ede40ec234866c71c25c0",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "92": 1,
+        "93": 1,
+        "95": 2,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 3,
+        "190": 22,
+        "192": 3,
+        "193": 2,
+        "198": 6,
+        "199": 3,
+        "200": 3,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2c-legC-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned.srm",
+        "sha256": "33b13662439cc029883e51e8548e2fe4544df5768bb1fb8a264e65c76be707ae",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/D-Heck2.sav",
+        "sha256": "972b2c5a3c780844ad3074956794bbb23ea2d93c764ede40ec234866c71c25c0",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "171": 1,
+        "192": 8,
+        "193": 2,
+        "198": 4,
+        "200": 3
+      }
+    },
+    {
+      "id": "story-crossing-2c-legC-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-LC2b/frozen/played.sav",
+        "sha256": "6289e5ec8c1b2eb6489254e0715cb40cc8592619b9033e82d4ce68e260074904",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned-allslots.srm",
+        "sha256": "ce40bba727162c87ce74580acda9620854bbcc104c802b73e60f4ebbbfabe7ce",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "192": 4,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2c-p1-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-P1b/frozen/P1-source.sav",
+        "sha256": "ec9daca3385c54e07340ed95e8344205eaf01ea2207a95ce425189aac4a66105",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned-allslots.srm",
+        "sha256": "ce40bba727162c87ce74580acda9620854bbcc104c802b73e60f4ebbbfabe7ce",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 3,
+        "192": 9,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2c-continuation-K1-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-A7b/frozen/C1-source.sav",
+        "sha256": "00e2801e1ff9e292ee5507779680551461dd65f20c31f957df9deb78f417d017",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-A4c/frozen/played.srm",
+        "sha256": "80a62edce178731bd8972e2b4834b6a12bc8182dfd01cd1174f785b390d5ab5e",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 2,
+        "192": 5,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2c-continuation-K2-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-K2a/frozen/immediate.srm",
+        "sha256": "a34817021704aca1e21eaae900411c20bed8cce7d574f3973511d7a7dfd08eb3",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-A7b/frozen/C1-source.sav",
+        "sha256": "00e2801e1ff9e292ee5507779680551461dd65f20c31f957df9deb78f417d017",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 2,
+        "192": 5,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2c-continuation-K5-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-LC4c/frozen/K5-source.srm",
+        "sha256": "9608aa9051fe2b7b9c714e5d0c84f7dc7026ea6c7cc731b3cac3188453db8606",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-LC2b/frozen/played.sav",
+        "sha256": "6289e5ec8c1b2eb6489254e0715cb40cc8592619b9033e82d4ce68e260074904",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 1,
+        "192": 4,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2c-continuation-K6-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-K6a/frozen/immediate.sav",
+        "sha256": "d30d85b15abb01c9c43f34b4a61f6ecce5f826350577cbeee179f887fb487cb5",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-LC4c/frozen/K5-source.srm",
+        "sha256": "9608aa9051fe2b7b9c714e5d0c84f7dc7026ea6c7cc731b3cac3188453db8606",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 1,
+        "192": 4,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2d-R1-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/S-post.srm",
+        "sha256": "6fe8d8d94508606b6461f70509c13ab2bad6bc3bbef2f13515779aa5861fed06",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-post.sav",
+        "sha256": "04b11918eca44de6ee58bc1e3bab5c290dbbcc10b039ae92e16e6154d7aaceca",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "171": 1,
+        "189": 3,
+        "190": 1,
+        "192": 8,
+        "193": 2,
+        "198": 4,
+        "200": 3
+      }
+    },
+    {
+      "id": "story-crossing-2d-R1-anchor-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-post.sav",
+        "sha256": "04b11918eca44de6ee58bc1e3bab5c290dbbcc10b039ae92e16e6154d7aaceca",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/S-post-allslots.srm",
+        "sha256": "9252582e412d67886066309e9fa5fbd8413d6ca855cc6807f5561d4f5a1c919e",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "92": 1,
+        "93": 1,
+        "95": 2,
+        "124": 3,
+        "171": 1,
+        "189": 2,
+        "190": 25,
+        "192": 3,
+        "193": 2,
+        "198": 6,
+        "199": 3,
+        "200": 3
+      }
+    },
+    {
+      "id": "story-crossing-2d-legA-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/S-pre.srm",
+        "sha256": "7a334ac13270336188b8e131ac769574f2ef17d4cb2f4cb01571105c40f3dfab",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-pre.sav",
+        "sha256": "8d8e8174e7c269d2d6646c2bc224ecf8171dc6db52883bd0dad46cbdf9b5ddc5",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "171": 1,
+        "189": 6,
+        "192": 2,
+        "193": 2,
+        "198": 6,
+        "200": 3
+      }
+    },
+    {
+      "id": "story-crossing-2d-legB-anchor-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-pre.sav",
+        "sha256": "8d8e8174e7c269d2d6646c2bc224ecf8171dc6db52883bd0dad46cbdf9b5ddc5",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/S-pre-allslots.srm",
+        "sha256": "6092ec62e71e20bf8ef4b7d284d877dfbf26014926cb75529f522b29d0d03926",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "92": 1,
+        "93": 1,
+        "124": 3,
+        "171": 1,
+        "192": 3,
+        "193": 2,
+        "198": 6,
+        "199": 3,
+        "200": 2
+      }
+    },
+    {
+      "id": "story-crossing-2d-legC-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/S-pre.srm",
+        "sha256": "7a334ac13270336188b8e131ac769574f2ef17d4cb2f4cb01571105c40f3dfab",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-pre.sav",
+        "sha256": "8d8e8174e7c269d2d6646c2bc224ecf8171dc6db52883bd0dad46cbdf9b5ddc5",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "171": 1,
+        "189": 6,
+        "192": 2,
+        "193": 2,
+        "198": 6,
+        "200": 3
+      }
+    },
+    {
+      "id": "story-crossing-2d-legA-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/legA-51.sav",
+        "sha256": "fe4754c820b1bb6b7dc92afd5e0da14b24343fafc3437ecbf6933c8df1d8682c",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/S-pre-allslots.srm",
+        "sha256": "6092ec62e71e20bf8ef4b7d284d877dfbf26014926cb75529f522b29d0d03926",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "171": 1,
+        "189": 6,
+        "190": 1,
+        "198": 6,
+        "200": 2
+      }
+    },
+    {
+      "id": "story-crossing-2d-legC-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/legC-57.sav",
+        "sha256": "d5e9bee0a6fdcb99e4e5f3cc13983e7726a42478fef5b9f3992c389a5fbde9df",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/S-pre-allslots.srm",
+        "sha256": "6092ec62e71e20bf8ef4b7d284d877dfbf26014926cb75529f522b29d0d03926",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 7,
+        "190": 1,
+        "198": 6,
+        "200": 2,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2d-p1-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/P1-src.srm",
+        "sha256": "9c4be31d8c45553e50ad3fd1591067f55c44745b5e8b2ea5ea519cad2650e500",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-pre.sav",
+        "sha256": "8d8e8174e7c269d2d6646c2bc224ecf8171dc6db52883bd0dad46cbdf9b5ddc5",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "92": 1,
+        "93": 1,
+        "124": 3,
+        "171": 1,
+        "192": 3,
+        "193": 2,
+        "198": 6,
+        "199": 3,
+        "200": 2
+      }
+    },
+    {
+      "id": "story-crossing-2d-continuation-K1-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/K1-src.srm",
+        "sha256": "df99118326444d67641736f362d12a62a21c9810996e498e404f25a47aa6d133",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/legA-51.sav",
+        "sha256": "fe4754c820b1bb6b7dc92afd5e0da14b24343fafc3437ecbf6933c8df1d8682c",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "171": 1,
+        "189": 8,
+        "190": 1,
+        "198": 6,
+        "200": 2
+      }
+    },
+    {
+      "id": "story-crossing-2d-legB-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/legB-51.srm",
+        "sha256": "75cfcf4b82d690a471a533dd8a4d8b00ad4dce410eb568df88a892edfd33eebf",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-pre.sav",
+        "sha256": "8d8e8174e7c269d2d6646c2bc224ecf8171dc6db52883bd0dad46cbdf9b5ddc5",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "92": 1,
+        "93": 1,
+        "124": 3,
+        "171": 1,
+        "190": 1,
+        "192": 3,
+        "193": 2,
+        "198": 6,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-2d-continuation-K3-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/K3-src.sav",
+        "sha256": "baeb23f94ff82d42e837586c6597776ada3e21edbe100c95102b2280e2873242",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/legB-51.srm",
+        "sha256": "75cfcf4b82d690a471a533dd8a4d8b00ad4dce410eb568df88a892edfd33eebf",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "92": 1,
+        "93": 1,
+        "124": 3,
+        "171": 1,
+        "189": 2,
+        "190": 1,
+        "192": 3,
+        "193": 2,
+        "198": 6,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-2d-continuation-K5-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/K5-src.srm",
+        "sha256": "88474bd14eb3266fa6dd65337f2a5451a6889a4a46b29ca64e997a523b9bf59d",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/legC-57.sav",
+        "sha256": "d5e9bee0a6fdcb99e4e5f3cc13983e7726a42478fef5b9f3992c389a5fbde9df",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 8,
+        "190": 1,
+        "198": 6,
+        "200": 2,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-crossing-2e-legE-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/E-src.sav",
+        "sha256": "bd126a9afd0ce379d58ecf2f9498f67b49eb72e2a6c2be939a3bfa814cb69cd1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/a3-imm.srm",
+        "sha256": "cdc43dcffc5bc7b0e368ffa7db8aa02575f5c8e4cb6fe3b77c353fe3a6772b21",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-2e-legE-continuation-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/e3-imm.srm",
+        "sha256": "a9d8ef13abdd75260b9f92c9830e344582ade72dd599eadea7e3fcebaaebbcc9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/E-src.sav",
+        "sha256": "bd126a9afd0ce379d58ecf2f9498f67b49eb72e2a6c2be939a3bfa814cb69cd1",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-2e-legE-chain-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/E5-src.srm",
+        "sha256": "94dc98a5d36ea41964c78281efeb3cdd5b24c7b8f87b8d78e281c6c2195f33b1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/E-src.sav",
+        "sha256": "bd126a9afd0ce379d58ecf2f9498f67b49eb72e2a6c2be939a3bfa814cb69cd1",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "17": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 3,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-2e-legF-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/F-src.srm",
+        "sha256": "f6f3a0667183f59a25b3d5c434918894fb853dad803f6c019ff8dd96c3cfc113",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/b3-imm.sav",
+        "sha256": "dcbb1b7bcb3c16c1f1f07555bf044decacd327967ae94d9d7daed6fe40d7b066",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-2e-legF-continuation-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/f3-imm.sav",
+        "sha256": "a02fdd325986447d8fa41b483c35896f1de919dd15ad3fed62722e5adc7e0252",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/F-src.srm",
+        "sha256": "f6f3a0667183f59a25b3d5c434918894fb853dad803f6c019ff8dd96c3cfc113",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-2e-legF-chain-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/F5-src.sav",
+        "sha256": "14e7d5d457f5b81894e90ea55d7a0d929e4e709a1eb437f82f6deb56c376620b",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/F-src.srm",
+        "sha256": "f6f3a0667183f59a25b3d5c434918894fb853dad803f6c019ff8dd96c3cfc113",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "17": 1,
+        "91": 1,
+        "171": 1,
+        "190": 2,
+        "192": 1,
+        "198": 4,
+        "199": 1,
+        "200": 2
+      }
+    },
+    {
+      "id": "story-crossing-3a-R1-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/B7p2.srm",
+        "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4C.sav",
+        "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-3a-R1-anchor-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4C.sav",
+        "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/B7p2.srm",
+        "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-3a-legA-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/B7p2.srm",
+        "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4C.sav",
+        "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-3a-legB-anchor-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4C-r.sav",
+        "sha256": "6815287c7935244f4bed614db983713b66c8aec1c3285e6d41b45cb8f57931c9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/B7p2-r.srm",
+        "sha256": "37822834092c24bdd3b5fda071a4dd0f284369ca4fc8938a7dbeafc69d155bb6",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-3a-legA-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/legA-4D.sav",
+        "sha256": "5d07da25a90693ee1f76917a9b90a0e9063b71911929e24c58535a0c3f0c71cb",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/B7p2.srm",
+        "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-3a-legB-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/legB-4D.srm",
+        "sha256": "fd9b1ba6e7c963f1275692b47cb882f792d317a1a51663098770d65bb3f85c62",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4C-r.sav",
+        "sha256": "6815287c7935244f4bed614db983713b66c8aec1c3285e6d41b45cb8f57931c9",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-3a-continuation-K1-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/K1-src.srm",
+        "sha256": "cdc43dcffc5bc7b0e368ffa7db8aa02575f5c8e4cb6fe3b77c353fe3a6772b21",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/legA-4D.sav",
+        "sha256": "5d07da25a90693ee1f76917a9b90a0e9063b71911929e24c58535a0c3f0c71cb",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-3a-continuation-K3-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/K3-src.sav",
+        "sha256": "dcbb1b7bcb3c16c1f1f07555bf044decacd327967ae94d9d7daed6fe40d7b066",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/legB-4D.srm",
+        "sha256": "fd9b1ba6e7c963f1275692b47cb882f792d317a1a51663098770d65bb3f85c62",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-3b-legG-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/D-4C.sav",
+        "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+        "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-3b-legG-continuation-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/G-imm.srm",
+        "sha256": "90c5b0f0cceeefc3f2391376df875bf7c7a48f92218a1d331348a1023f1487e9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/D-4C.sav",
+        "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-3b-legG-chain-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/G-4D.srm",
+        "sha256": "9c7737e7412140867b3f30fdfc036b9d8a0bc855fdbc37ef6b6c60e485a639b8",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/D-4C.sav",
+        "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1
+      }
+    },
+    {
+      "id": "story-crossing-3b-legH-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/B7p2.srm",
+        "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+        "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-3b-legH-continuation-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/H-imm.sav",
+        "sha256": "eec50d26c60fc9c3a88e12b3b8910393331b23ef6c666813e49bb21247964084",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/B7p2.srm",
+        "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-3b-legH-chain-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/H-4D.sav",
+        "sha256": "04b8f897e933b532fddf87409018c1896c7ca9109aa578a1784a2c7a040ae577",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/B7p2.srm",
+        "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 5
+      }
+    },
+    {
+      "id": "story-crossing-3b-legI-snes-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/IS-src.srm",
+        "sha256": "597d81fe9684848e5a13da651bca5658de0edb5b94abfedb5cd5f0066c12cfbd",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+        "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "31": 1,
+        "47": 1,
+        "91": 1,
+        "92": 1,
+        "171": 1,
+        "190": 2,
+        "192": 14,
+        "193": 1,
+        "198": 1,
+        "199": 6,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-3b-legI-ds-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/ID-src.sav",
+        "sha256": "caf9b759f507c2052ab6fd0c42ecb78484bcb1257bae4e2934e7151507ec4875",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+        "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "35": 1,
+        "47": 1,
+        "91": 1,
+        "96": 1,
+        "171": 1,
+        "190": 1,
+        "192": 1,
+        "198": 4,
+        "199": 1,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-legA-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/inputs/S-2300.srm",
+        "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/inputs/D-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 3,
+        "192": 5,
+        "199": 2,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-legA-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/frozen/played.sav",
+        "sha256": "8131ab4168f3637e927efe37abaf2830f3e7cc6e1e5f9c7ec2604ac5aec44744",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/inputs/S-2300-allslots.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "189": 2,
+        "192": 8,
+        "193": 1,
+        "198": 2,
+        "199": 1,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-legB-anchor-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/inputs/D-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/inputs/S-2300-allslots.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 4,
+        "192": 2,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-legB-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2e/frozen/played.srm",
+        "sha256": "7046e16ef928e205428103b413a91721f77292b13603286696f25bbbd0c81ef8",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/inputs/D-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 5,
+        "193": 1,
+        "198": 3,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-continuation-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/frozen/C1-source.srm",
+        "sha256": "7fd5824fb021d74d1fc6a93e20ed480172058caae3a1c8a1cba7b6f97569acbf",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/frozen/played.sav",
+        "sha256": "8131ab4168f3637e927efe37abaf2830f3e7cc6e1e5f9c7ec2604ac5aec44744",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 10,
+        "193": 1,
+        "198": 2,
+        "199": 1,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-crossing-continuation-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/frozen/immediate.sav",
+        "sha256": "dfee3897b61f81e8e38e19ca8e4bad453b5877a617e18c409c8094ab40651382",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/frozen/C1-source.srm",
+        "sha256": "7fd5824fb021d74d1fc6a93e20ed480172058caae3a1c8a1cba7b6f97569acbf",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "91": 1,
+        "171": 1,
+        "192": 10,
+        "193": 1,
+        "198": 2,
+        "199": 1,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-history-legB-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/inputs/S-Marle.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-history-20260930/inputs/D-Marle.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 1,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-history-legB-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/ds-B2b/frozen/played.sav",
+        "sha256": "f7aed311cda68b8556e568fd4151734d6181f657de910cf14d946d2c466e54ec",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-history-20260930/inputs/S-Marle-allslots.srm",
+        "sha256": "9ee4df276ee35f2ff8c230dc73c80fecd77cf2f17c0cbcb77f251afeef91ba7d",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "151": 1,
+        "189": 2,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-history-legA-anchor-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/inputs/D-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-history-20260930/inputs/S-2300-allslots.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 4,
+        "192": 2,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-history-legA-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/snes-A2b/frozen/B-ok.srm",
+        "sha256": "405bf94c19c4031f67a3de84197428da4897356d30f8208bbc9ee54f0fbe4014",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-history-20260930/inputs/D-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "91": 1,
+        "171": 1,
+        "189": 2,
+        "192": 3,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "id": "story-tata-A-ds-first-01",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-ds-first-01/source.sav",
+        "sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-ds-first-01/template.srm",
+        "sha256": "c926e4896892419028ab6ca30e04c2a6e93f9d3053ec5867e642f7e17c1344d7",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "124": 1,
+        "171": 1,
+        "192": 1,
+        "198": 5,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-tata-A-return-ds-01",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-return-ds-01/source.srm",
+        "sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-return-ds-01/template.sav",
+        "sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "124": 1,
+        "171": 1,
+        "192": 1,
+        "198": 6,
+        "205": 1
+      }
+    },
+    {
+      "id": "story-tata-B-return-snes-01",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/B-return-snes-01/source.sav",
+        "sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/B-return-snes-01/template.srm",
+        "sha256": "c926e4896892419028ab6ca30e04c2a6e93f9d3053ec5867e642f7e17c1344d7",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "124": 1,
+        "171": 1,
+        "192": 1,
+        "198": 5,
+        "205": 1
+      }
+    },
+    {
+      "id": "cat-candy-snes-to-ds-native-source",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "189": 1,
+        "200": 1,
+        "1": 1,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-ds-to-snes-native-source",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/post-marle-allslots-template.srm",
+        "sha256": "0e4078a7d1cb9dcb51eefbbd2199a2e8f370a590906a1a6098e91eba55ebb3b0",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-ds-to-snes-game-written-forward-source",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/post-marle-allslots-template.srm",
+        "sha256": "0e4078a7d1cb9dcb51eefbbd2199a2e8f370a590906a1a6098e91eba55ebb3b0",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "189": 1,
+        "200": 1,
+        "1": 1,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-snes-to-ds-native-source-game-written-template",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "189": 1,
+        "200": 1,
+        "1": 1,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-snes-to-ds-game-written-source-native-template",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-snes-to-ds-game-written-source-game-written-template",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-ds-to-snes-native-source-game-written-template",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-ds-to-snes-game-written-source-game-written-template",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "189": 1,
+        "200": 1,
+        "1": 1,
+        "199": 3
+      }
+    },
+    {
+      "id": "household-snes-food200-to-ds-precat",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap.srm",
+        "sha256": "2bec827b1a09cf6057eddb8cb751b66c2cc859377df03a47b5b2759442a94057",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1
+      }
+    },
+    {
+      "id": "household-ds-food200-to-snes-pre80",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-game-saved.sav",
+        "sha256": "3979d74e04ec2972d14b3b60eefe35d58b798c5998120688be4404783b1bcf3e",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1
+      }
+    },
+    {
+      "id": "household-ds-growth-to-snes-pre80",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-game-saved.sav",
+        "sha256": "9d461dbd61ea977c976a0db5c54d03d32713714cf538092cfa8c89ff458f7aa7",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "1": 1
+      }
+    },
+    {
+      "id": "household-snes-won-cat-to-ds-precat",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-won-cat.srm",
+        "sha256": "ab2b720bde9ec9ce96136af056019b945860bf6cef2220ea354ddb0dde67b02b",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {}
+    },
+    {
+      "id": "snes-to-ds-cathedral_experimental-earned-items",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+        "sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee",
+        "slot": 2
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 21,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "id": "ds-to-snes-cathedral_experimental-native-post-organ",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+        "sha256": "c9500fbebeb30158c5ef9d1f8b32c9a08e85cdfe8aa651964b72f0733b30ce95",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "expected_ordinary_counts": {
+        "151": 1,
+        "189": 18,
+        "200": 2
+      }
+    },
+    {
+      "id": "ds-to-snes-cathedral_experimental-corrected-treasure-return",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/immediate-game-saved.sav",
+        "sha256": "91e128bb9618620e70f25a94a4b810674ca7de2ee828833cee452e118126b4a8",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 21,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "id": "snes-to-ds-rescue_experimental-post-farewell",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+        "sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+        "slot": 2
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 7,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "id": "ds-to-snes-rescue_experimental-native-post-farewell",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+        "sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "expected_ordinary_counts": {
+        "151": 1,
+        "189": 2,
+        "199": 2,
+        "200": 1
+      }
+    },
+    {
+      "id": "ds-to-snes-rescue_experimental-converted-return",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+        "sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 7,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "id": "silver-points-snes200-to-ds190",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm",
+        "sha256": "4b183dea45a5d184c0a621d61d45dc80de3d896ee336aa192a1d279d1fe712eb",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+        "sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {}
+    },
+    {
+      "id": "silver-points-ds200-to-snes190",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm",
+        "sha256": "b53b138a48bae78437a4542f0f5ebac919ba7ee2040577d5a3082abebd2042ee",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {}
+    },
+    {
+      "id": "silver-points-gamewritten-ds190-to-snes200",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-spent-game-saved.sav",
+        "sha256": "a97cf281fb16dae2e1ae594f92e6c6710e2f0b8f4cca7a7acc4c08ebb769ef18",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-allslots.srm",
+        "sha256": "cee40e39b3f7632b05a1cd986dc3f2486ecf899fc8696dd013f31b7cfc6a5a96",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {}
+    },
+    {
+      "id": "silver-points-gamewritten-snes190-to-ds200",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-spent.srm",
+        "sha256": "1e32f4d959b2b0f1e6f34c59012011d27c6f467dd6a5d994a013109610fed1cc",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {}
+    },
+    {
+      "id": "silver-points-final-ds180-followon-file-only",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-spent-game-saved.sav",
+        "sha256": "e6f03ae418da8bffccb84a31bcb074dcd9188ccfb600ef1f0ee6e6d12c2214eb",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm",
+        "sha256": "b53b138a48bae78437a4542f0f5ebac919ba7ee2040577d5a3082abebd2042ee",
+        "slot": 1
+      },
+      "expected_ordinary_counts": {}
+    }
+  ]
+}

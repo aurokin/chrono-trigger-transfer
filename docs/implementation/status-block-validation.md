@@ -1,3 +1,5 @@
+> Historical record: `chrono_trigger.ds.safe_v1` was retired on November 15, 2026; the campaign profiles supersede it.
+
 # Status Block Validation
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)

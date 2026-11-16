@@ -12,9 +12,7 @@ from saveconv.core.plans.conversion_plan import (
 )
 from saveconv.core.plans.merge import merge_plans
 from saveconv.core.policies.capability_profiles import (
-    CHRONO_TRIGGER_DS_SAFE_V1,
-    CHRONO_TRIGGER_DS_SAFE_V2,
-    CHRONO_TRIGGER_SNES_SAFE_V1,
+    CHRONO_TRIGGER_DS_DEFAULT,
     CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
@@ -127,7 +125,7 @@ def test_names_planner_emits_character_and_epoch_writes() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -148,7 +146,7 @@ def test_names_planner_preserves_target_when_names_are_unconfirmed_or_incomplete
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
     incomplete_plan = NamesPlanner().build_plan(
@@ -156,7 +154,7 @@ def test_names_planner_preserves_target_when_names_are_unconfirmed_or_incomplete
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -172,7 +170,7 @@ def test_resources_planner_emits_gold_and_save_count_writes() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -197,7 +195,7 @@ def test_resources_planner_reports_preserved_unsupported_fields_without_writes()
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -218,7 +216,7 @@ def test_resources_planner_skips_absent_unsupported_fields() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -237,7 +235,7 @@ def test_resources_planner_preserves_target_when_confirmed_fields_are_absent() -
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -319,7 +317,7 @@ def test_unverified_field_group_planners_block_cleanly() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=policy,
     )
     inventory_plan = InventoryPlanner().build_plan(
@@ -327,7 +325,7 @@ def test_unverified_field_group_planners_block_cleanly() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=policy,
     )
     progress_plan = ProgressPlanner().build_plan(
@@ -335,7 +333,7 @@ def test_unverified_field_group_planners_block_cleanly() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=policy,
     )
 
@@ -868,7 +866,7 @@ def test_planners_block_when_profile_disallows_field_group() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        profile=EMPTY_SNES_PROFILE,
         policy=compatible_policy(),
     )
     resources_plan = ResourcesPlanner().build_plan(
@@ -876,7 +874,7 @@ def test_planners_block_when_profile_disallows_field_group() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        profile=EMPTY_SNES_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -904,7 +902,7 @@ def test_planners_reject_non_ir_sources(planner: object, message: str) -> None:
             source_slot=0,
             target=None,
             target_slot=1,
-            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            profile=MINIMAL_DS_PROFILE,
             policy=compatible_policy(),
         )
 
@@ -915,14 +913,14 @@ def test_merge_plans_rejects_mismatched_meta() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
     mismatched_meta = PlanMeta(
         game="chrono-trigger",
         source_format="ds-raw",
         target_format="ds-raw",
-        target_profile="chrono_trigger.ds.safe_v1",
+        target_profile="chrono_trigger.ds.default",
         source_slot=0,
         target_slot=1,
     )
@@ -937,7 +935,7 @@ def test_merge_plans_deduplicates_owned_field_groups_in_first_seen_order() -> No
         game="chrono-trigger",
         source_format="snes-raw",
         target_format="ds-raw",
-        target_profile="chrono_trigger.ds.safe_v1",
+        target_profile="chrono_trigger.ds.default",
         source_slot=0,
         target_slot=1,
     )
@@ -986,7 +984,7 @@ def test_merge_plans_preserves_matching_sidecar_and_rejects_conflicts() -> None:
         game="chrono-trigger",
         source_format="snes-raw",
         target_format="ds-raw",
-        target_profile="chrono_trigger.ds.safe_v1",
+        target_profile="chrono_trigger.ds.default",
         source_slot=0,
         target_slot=1,
     )
@@ -1008,7 +1006,7 @@ def test_helper_plans_preserve_expected_metadata() -> None:
         game="chrono-trigger",
         source_format="snes-raw",
         target_format="ds-raw",
-        target_profile="chrono_trigger.ds.safe_v1",
+        target_profile="chrono_trigger.ds.default",
         source_slot=0,
         target_slot=1,
     )
@@ -1049,7 +1047,7 @@ def test_build_profiled_plan_merges_owned_and_blocked_groups() -> None:
         source_slot=0,
         target=target,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1069,12 +1067,12 @@ def test_build_profiled_plan_handles_snes_profile_without_meta_conflicts() -> No
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        profile=EMPTY_SNES_PROFILE,
         policy=compatible_policy(),
     )
 
     assert plan.meta.target_format == "snes-raw"
-    assert plan.meta.target_profile == "chrono_trigger.snes.safe_v1"
+    assert plan.meta.target_profile == EMPTY_SNES_PROFILE.profile_id
     assert plan.owned_field_groups == ()
 
 
@@ -1087,7 +1085,7 @@ def test_party_planner_preserves_target_when_source_has_too_many_members() -> No
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1104,7 +1102,7 @@ def test_party_planner_preserves_target_for_unmapped_roster_name() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        profile=MINIMAL_DS_PROFILE,
         policy=compatible_policy(),
     )
 
@@ -1227,7 +1225,7 @@ def test_v2_profiled_plan_owns_all_field_groups() -> None:
         source_slot=0,
         target=_make_target_inventory_ir(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        profile=CHRONO_TRIGGER_DS_DEFAULT,
         policy=compatible_policy(),
     )
 
@@ -1259,7 +1257,7 @@ def test_v2_characters_planner_emits_stat_writes(field: str, value: int, encodin
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        profile=CHRONO_TRIGGER_DS_DEFAULT,
         policy=compatible_policy(),
     )
 
@@ -1279,7 +1277,7 @@ def test_v2_inventory_planner_still_blocks_without_target_template() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        profile=CHRONO_TRIGGER_DS_DEFAULT,
         policy=compatible_policy(),
     )
 
@@ -1298,7 +1296,7 @@ def test_v2_inventory_planner_emits_owned_inventory_writes_with_target_template(
         source_slot=0,
         target=target,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        profile=CHRONO_TRIGGER_DS_DEFAULT,
         policy=compatible_policy(),
     )
 
@@ -1314,7 +1312,7 @@ def test_v2_progress_planner_emits_timer_and_preserves_world_state() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        profile=CHRONO_TRIGGER_DS_DEFAULT,
         policy=compatible_policy(),
     )
 
@@ -1336,3 +1334,17 @@ def test_v2_progress_planner_emits_timer_and_preserves_world_state() -> None:
         issue.field == "canonical.progress.world" and issue.classification == "preserve_target"
         for issue in plan.issues
     )
+
+
+# Restricted ownership isolates writer and planner behavior from campaign admission.
+MINIMAL_DS_PROFILE = CapabilityProfile(
+    profile_id="test.minimal.ds", game="chrono-trigger", target_format="ds-raw",
+    write_enabled_field_groups=frozenset({"names", "resources", "party"}),
+    description="Restricted test ownership",
+)
+
+
+EMPTY_SNES_PROFILE = CapabilityProfile(
+    profile_id="test.empty.snes", game="chrono-trigger", target_format="snes-raw",
+    write_enabled_field_groups=frozenset(), description="Empty test ownership",
+)

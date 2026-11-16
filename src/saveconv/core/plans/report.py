@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, replace
-from importlib.resources import files
 from typing import Literal, TypedDict, cast
 
 from saveconv.core.plans.conversion_plan import (
@@ -46,11 +44,6 @@ TargetTemplateBandId = Literal[
 TemplateBandConfidence = Literal["strong", "moderate", "weak", "unknown"]
 TemplateClassification = Literal["compatible", "risky", "incompatible", "unknown"]
 TemplateBandClassification = Literal["matches_template", "shifted", "unknown"]
-TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
-TemplateSupportLevel = Literal["trusted", "supporting_only"]
-TemplateSelectionPolicyAction = Literal["allow", "require_override", "block"]
-TemplateSpawnSafetyLevel = Literal["trusted_anchor", "conditional_anchor", "supporting_only"]
-TemplatePartyMatchLevel = Literal["exact", "near", "partial", "none", "unknown"]
 ContinuationStatus = Literal["trusted", "risky", "blocked", "unknown"]
 ResolutionStatus = Literal["resolved", "needs_decision"]
 PreservationPostureKey = Literal[
@@ -59,18 +52,6 @@ PreservationPostureKey = Literal[
     "archive_exhausted",
     "blocked_on_new_evidence",
 ]
-
-
-def _load_safe_spawn_profiles() -> dict[str, dict[str, object]]:
-    data_path = files("saveconv.data").joinpath("safe_spawn_model.json")
-    payload = cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
-    profiles = payload.get("profiles", {})
-    if not isinstance(profiles, dict):
-        return {}
-    return cast(dict[str, dict[str, object]], profiles)
-
-
-_SAFE_SPAWN_PROFILES = _load_safe_spawn_profiles()
 
 
 class TemplateCompatibilityPosition(TypedDict):
@@ -102,45 +83,6 @@ class TemplateCompatibilityPayload(TypedDict):
     source_band: TemplateCompatibilityBand
     target_band: TargetTemplateCompatibilityBand
     reasons: list[str]
-
-
-class TemplateSelectionPayload(TypedDict):
-    template_id: str
-    fixture_id: str
-    family_id: str
-    spawn_profile_id: str
-    path: str
-    slot_number: int
-    active_party: list[str]
-    selection_role: TemplateSelectionRole
-    support_level: TemplateSupportLevel
-    rank: int
-    auto_selected: bool
-    selection_policy: TemplateSelectionPolicyPayload
-    party_match: TemplatePartyMatchPayload
-    spawn_safety: TemplateSpawnSafetyPayload
-    override_used: bool
-
-
-class TemplateSelectionPolicyPayload(TypedDict):
-    action: TemplateSelectionPolicyAction
-    override_flag: str | None
-    reasons: list[str]
-
-
-class TemplateSpawnSafetyPayload(TypedDict):
-    profile_id: str
-    level: TemplateSpawnSafetyLevel
-    label: str
-    band_id: TargetTemplateBandId
-    reasons: list[str]
-
-
-class TemplatePartyMatchPayload(TypedDict):
-    classification: TemplatePartyMatchLevel
-    source_party: list[str]
-    candidate_party: list[str]
-    reason: str | None
 
 
 class TemplateBandValidationPayload(TypedDict):
@@ -220,7 +162,6 @@ class ConversionReport:
     sidecar_output_path: str | None = None
     byte_diff_summary: dict[str, object] | None = None
     template_compatibility: TemplateCompatibilityPayload | None = None
-    template_selection: TemplateSelectionPayload | None = None
     template_band_validation: TemplateBandValidationPayload | None = None
     runtime_crosswalk_validation: dict[str, object] | None = None
     outcome_summary: OutcomeSummaryPayload | None = None
@@ -242,7 +183,6 @@ class ConversionReport:
                 preserved_target_features=self.preserved_target_features,
                 blocked_field_groups=self.blocked_field_groups,
                 template_compatibility=self.template_compatibility,
-                template_selection=self.template_selection,
                 template_band_validation=self.template_band_validation,
             )
         meta = asdict(self.meta)
@@ -286,7 +226,6 @@ class ConversionReport:
             },
             "byte_diff_summary": self.byte_diff_summary,
             "template_compatibility": self.template_compatibility,
-            "template_selection": self.template_selection,
             "template_band_validation": self.template_band_validation,
             "runtime_crosswalk_validation": self.runtime_crosswalk_validation,
             "story": None if self.story is None else dict(self.story),
@@ -371,38 +310,12 @@ def _sorted_group_list(groups: set[str]) -> list[str]:
     return ordered
 
 
-def _template_selection_override_required(
-    template_selection: TemplateSelectionPayload | None,
-) -> bool:
-    return (
-        template_selection is not None
-        and template_selection["selection_policy"]["action"] == "require_override"
-    )
-
-
-def _template_selection_immediately_blocks(
-    template_selection: TemplateSelectionPayload | None,
-) -> bool:
-    return (
-        template_selection is not None
-        and template_selection["selection_policy"]["action"] == "block"
-    )
-
-
 def _continuation_from_template_band(
     *,
     template_band_validation: TemplateBandValidationPayload,
-    template_selection: TemplateSelectionPayload | None,
 ) -> ContinuationStatus:
     classification = template_band_validation["classification"]
-    source_output = template_band_validation["source_output_classification"]
     if classification == "matches_template":
-        if (
-            source_output == "compatible"
-            and template_selection is not None
-            and template_selection["selection_policy"]["action"] == "allow"
-        ):
-            return "trusted"
         return "risky"
     if classification == "shifted":
         return "risky"
@@ -422,22 +335,16 @@ def _continuation_from_template_classification(
 def _derive_continuation_status(
     *,
     template_compatibility: TemplateCompatibilityPayload | None,
-    template_selection: TemplateSelectionPayload | None,
     template_band_validation: TemplateBandValidationPayload | None,
 ) -> ContinuationStatus:
     template_classification = (
         None if template_compatibility is None else template_compatibility["classification"]
     )
-    if _template_selection_immediately_blocks(template_selection):
-        return "blocked"
     if template_classification == "incompatible":
         return "blocked"
-    if _template_selection_override_required(template_selection):
-        return "risky"
     if template_band_validation is not None:
         return _continuation_from_template_band(
             template_band_validation=template_band_validation,
-            template_selection=template_selection,
         )
     return _continuation_from_template_classification(template_classification)
 
@@ -489,7 +396,6 @@ def _build_outcome_summary(
     preserved_target_features: tuple[PreservedTargetFeature, ...],
     blocked_field_groups: tuple[BlockedFieldGroup, ...],
     template_compatibility: TemplateCompatibilityPayload | None,
-    template_selection: TemplateSelectionPayload | None,
     template_band_validation: TemplateBandValidationPayload | None,
 ) -> OutcomeSummaryPayload:
     transferred_groups = {
@@ -513,7 +419,6 @@ def _build_outcome_summary(
         "resolution_status": ("needs_decision" if unresolved_decision_requests else "resolved"),
         "continuation_status": _derive_continuation_status(
             template_compatibility=template_compatibility,
-            template_selection=template_selection,
             template_band_validation=template_band_validation,
         ),
     }
@@ -614,135 +519,6 @@ def _normalize_template_compatibility(
     return cast(TemplateCompatibilityPayload, mapping)
 
 
-def _valid_selection_policy(selection_policy: object) -> bool:
-    valid_selection_policy = False
-    if isinstance(selection_policy, dict):
-        policy_mapping = cast(dict[str, object], selection_policy)
-        action = policy_mapping.get("action")
-        override_flag = policy_mapping.get("override_flag")
-        reasons = policy_mapping.get("reasons")
-        valid_selection_policy = (
-            action in {"allow", "require_override", "block"}
-            and (override_flag is None or isinstance(override_flag, str))
-            and isinstance(reasons, list)
-            and not any(not isinstance(item, str) for item in cast(list[object], reasons))
-        )
-    return valid_selection_policy
-
-
-def _valid_party_match(party_match: object, active_party: object) -> bool:
-    valid_party_match = False
-    if isinstance(party_match, dict):
-        party_match_mapping = cast(dict[str, object], party_match)
-        classification = party_match_mapping.get("classification")
-        source_party = party_match_mapping.get("source_party")
-        candidate_party = party_match_mapping.get("candidate_party")
-        reason = party_match_mapping.get("reason")
-        valid_party_match = (
-            classification in {"exact", "near", "partial", "none", "unknown"}
-            and isinstance(source_party, list)
-            and not any(not isinstance(item, str) for item in cast(list[object], source_party))
-            and isinstance(candidate_party, list)
-            and not any(not isinstance(item, str) for item in cast(list[object], candidate_party))
-            and (reason is None or isinstance(reason, str))
-            and candidate_party == active_party
-        )
-    return valid_party_match
-
-
-def _valid_spawn_level(level: object, support_level: object, profile_level: object) -> bool:
-    return (support_level != "supporting_only" or level == "supporting_only") and (
-        level == profile_level
-        or (
-            support_level == "supporting_only"
-            and level == "supporting_only"
-            and profile_level in {"trusted_anchor", "conditional_anchor", "supporting_only"}
-        )
-    )
-
-
-def _valid_spawn_safety(
-    spawn_safety: object, spawn_profile_id: object, support_level: object
-) -> bool:
-    valid_spawn_safety = False
-    spawn_profile_band_id: object = None
-    spawn_profile_level: object = None
-    if isinstance(spawn_safety, dict):
-        spawn_mapping = cast(dict[str, object], spawn_safety)
-        profile_id = spawn_mapping.get("profile_id")
-        level = spawn_mapping.get("level")
-        label = spawn_mapping.get("label")
-        band_id = spawn_mapping.get("band_id")
-        reasons = spawn_mapping.get("reasons")
-        profile = _SAFE_SPAWN_PROFILES.get(profile_id) if isinstance(profile_id, str) else None
-        if profile is not None:
-            spawn_profile_band_id = profile.get("band_id")
-            spawn_profile_level = profile.get("level")
-        valid_spawn_safety = (
-            isinstance(profile_id, str)
-            and level in {"trusted_anchor", "conditional_anchor", "supporting_only"}
-            and isinstance(label, str)
-            and band_id
-            in {
-                "early_present",
-                "late_open_hub",
-                "final_approach",
-                "present_secondary",
-                "unknown",
-            }
-            and isinstance(reasons, list)
-            and not any(not isinstance(item, str) for item in cast(list[object], reasons))
-            and profile is not None
-            and profile_id == spawn_profile_id
-            and band_id == spawn_profile_band_id
-            and _valid_spawn_level(level, support_level, spawn_profile_level)
-        )
-    return valid_spawn_safety
-
-
-def _valid_selection_identity(mapping: dict[str, object]) -> bool:
-    slot_number = mapping.get("slot_number")
-    rank = mapping.get("rank")
-    active_party = mapping.get("active_party")
-    return (
-        all(
-            isinstance(mapping.get(key), str)
-            for key in ("template_id", "fixture_id", "family_id", "spawn_profile_id", "path")
-        )
-        and type(slot_number) is int
-        and slot_number >= 1
-        and isinstance(active_party, list)
-        and all(isinstance(item, str) for item in cast(list[object], active_party))
-        and mapping.get("selection_role") in {"primary", "alternate", "supporting_only"}
-        and mapping.get("support_level") in {"trusted", "supporting_only"}
-        and type(rank) is int
-        and rank >= 1
-        and type(mapping.get("auto_selected")) is bool
-        and type(mapping.get("override_used")) is bool
-    )
-
-
-def _normalize_template_selection(
-    template_selection: object | None,
-) -> TemplateSelectionPayload | None:
-    mapping = _object_payload(template_selection)
-    if mapping is None:
-        return None
-    valid_policy = _valid_selection_policy(mapping.get("selection_policy"))
-    valid_party = _valid_party_match(mapping.get("party_match"), mapping.get("active_party"))
-    valid_spawn = _valid_spawn_safety(
-        mapping.get("spawn_safety"), mapping.get("spawn_profile_id"), mapping.get("support_level")
-    )
-    if (
-        not _valid_selection_identity(mapping)
-        or not valid_policy
-        or not valid_party
-        or not valid_spawn
-    ):
-        return None
-    return cast(TemplateSelectionPayload, mapping)
-
-
 def _normalize_template_band_validation(
     template_band_validation: object | None,
 ) -> TemplateBandValidationPayload | None:
@@ -790,7 +566,6 @@ def build_conversion_report(
     sidecar_written: bool | None = None,
     byte_diff_summary: dict[str, object] | None = None,
     template_compatibility: object | None = None,
-    template_selection: object | None = None,
     template_band_validation: object | None = None,
     runtime_crosswalk_validation: dict[str, object] | None = None,
     story: Mapping[str, object] | None = None,
@@ -799,7 +574,6 @@ def build_conversion_report(
 
     derived_status = derive_report_status(plan) if status is None else status
     normalized_template_compatibility = _normalize_template_compatibility(template_compatibility)
-    normalized_template_selection = _normalize_template_selection(template_selection)
     normalized_template_band_validation = _normalize_template_band_validation(
         template_band_validation
     )
@@ -834,7 +608,6 @@ def build_conversion_report(
         sidecar_restorations=plan.sidecar_restorations,
         byte_diff_summary=byte_diff_summary,
         template_compatibility=normalized_template_compatibility,
-        template_selection=normalized_template_selection,
         template_band_validation=normalized_template_band_validation,
         runtime_crosswalk_validation=runtime_crosswalk_validation,
         story=story,
@@ -844,7 +617,6 @@ def build_conversion_report(
             preserved_target_features=plan.preserved_target_features,
             blocked_field_groups=plan.blocked_field_groups,
             template_compatibility=normalized_template_compatibility,
-            template_selection=normalized_template_selection,
             template_band_validation=normalized_template_band_validation,
         ),
     )

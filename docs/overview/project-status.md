@@ -43,14 +43,10 @@ and fair resources from the source.
 | Story, location, keys and party availability | Preserve template (campaign: from the source) | Preserve template (campaign: from the source) |
 | Silver Points / Cat Food | Readable; preserve template | Same default policy |
 
-Both `source_inventory` profiles replace shared ordinary bag counts exactly,
-including removing consumed items, and reject uncertain raw inventory. They do
-not transport key/event history. Experimental profiles add only fingerprint-bound
-Cathedral/rescue checkpoints, same-stage cat/candy choices, early-fair Silver
-Points, or recorded fair-household families (converted households accepted in play
-for those families). None admits arbitrary saves at the same chapter or map.
+The conservative and fingerprint-bound experimental profiles were retired on
+November 15, 2026. Only campaign and destination-story-preserving profiles remain.
 
-The campaign profiles do: they carry the whole story state of any world or save-point
+The campaign profiles they carry the whole story state of any world or save-point
 save, including the Epoch ([record](../implementation/epoch-state-validation.md)), and
 pass the T1 [differential](../implementation/campaign-differential-validation.md) on all
 34 paired native world saves and all 15 field pairs (51 pairs including two mixed).

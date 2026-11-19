@@ -1,306 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Continue a Chrono Trigger playthrough between the SNES or Super Famicom and Nintendo DS versions. Runs in your browser; your saves never leave your computer.">
-  <title>Chrono Trigger Save Transport</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Continue a Chrono Trigger playthrough between SNES and Nintendo DS. Runs in your browser; saves are never uploaded.">
+<title>Chrono Trigger Save Transport</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sides-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="engine.js"></script>
+<script src="assets/site-version.js" defer></script>
+<script src="assets/site-links.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#steps">Skip to the converter</a>
+<header class="top">
+  <h1>Chrono Trigger Save Transport</h1>
+  <p class="engine" id="engine-status">Runs in this tab. Your saves are never uploaded.</p>
+</header>
 
-  <aside class="mock-banner" id="mock-banner" aria-label="Preview mode" hidden>
-    <p><strong>Preview mode.</strong> This page is using sample data, not the real converter. Files you choose are not read, and downloads are not real saves.</p>
-    <p class="mock-actions">Try a sample:
-      <button type="button" class="link-button" data-sample="forward">SNES to DS</button>
-      <button type="button" class="link-button" data-sample="reverse">DS to SNES</button>
-      <button type="button" class="link-button" data-sample="early">DS to SNES, nothing lost</button>
-      <button type="button" class="link-button" data-sample="sfc">Super Famicom to Japanese DS</button>
-      <button type="button" class="link-button" data-sample="sfcusa">Super Famicom to USA DS</button>
-      <button type="button" class="link-button" data-sample="jpds">Japanese DS to SNES</button>
-      <button type="button" class="link-button" data-sample="garbled">DS names unreadable</button>
-      <button type="button" class="link-button" data-sample="tosfc">DS to Super Famicom</button>
-      <button type="button" class="link-button" data-sample="mangled">SNES names unreadable</button>
-      <button type="button" class="link-button" data-sample="return">Return trip</button>
-      <button type="button" class="link-button" data-sample="finished">Finished game</button>
-      <button type="button" class="link-button" data-sample="late">Finished DS game to SNES</button>
-      <button type="button" class="link-button" data-sample="sanctum">Saved in a DS-only area</button>
-      <button type="button" class="link-button" data-sample="badbag">Damaged bag</button>
-      <button type="button" class="link-button" data-sample="refuse">Refusal</button>
-      <button type="button" class="link-button" data-sample="wrongsidecar">Wrong restoration file</button>
-      <button type="button" class="link-button" data-sample="problems">Unusable files</button>
-      <button type="button" class="link-button" data-sample="same">Same version twice</button>
-    </p>
-  </aside>
+<div class="engine-failure" id="engine-failure" role="alert" hidden></div>
 
-  <header class="masthead">
-    <div class="masthead-text">
-      <p class="eyebrow">SNES <span aria-hidden="true">⇄</span><span class="visually-hidden">and</span> Nintendo DS</p>
-      <h1>Chrono Trigger Save Transport</h1>
-      <p class="lede">Carry your playthrough to the other version of the game and keep playing where you left off.</p>
-      <ul class="assurances">
-        <li><span class="assure-icon" aria-hidden="true"></span>Your saves never leave this computer. Nothing is uploaded.</li>
-        <li><span class="assure-icon" aria-hidden="true"></span>Your files are never changed. You download a new copy.</li>
-        <li><span class="assure-icon" aria-hidden="true"></span>Keep a backup of your saves anyway.</li>
-      </ul>
-    </div>
-    <svg class="gate" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="gate-core" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="var(--gate-glow)" stop-opacity="0.9"/>
-          <stop offset="0.55" stop-color="var(--gate-glow)" stop-opacity="0.18"/>
-          <stop offset="1" stop-color="var(--gate-glow)" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <circle cx="120" cy="120" r="64" fill="url(#gate-core)"/>
-      <circle class="gate-ticks" cx="120" cy="120" r="112" pathLength="360" stroke-dasharray="1 14"/>
-      <circle class="gate-line" cx="120" cy="120" r="100"/>
-      <circle class="gate-dash gate-spin" cx="120" cy="120" r="82" pathLength="360" stroke-dasharray="52 8 4 8"/>
-      <circle class="gate-line faint" cx="120" cy="120" r="46"/>
-      <ellipse class="gate-orbit" cx="120" cy="120" rx="116" ry="34" transform="rotate(-18 120 120)"/>
-      <g class="gate-era" transform="rotate(-18 120 120)">
-        <rect x="-1" y="114" width="12" height="12" transform="rotate(45 5 120)"/>
-        <rect x="229" y="114" width="12" height="12" transform="rotate(45 235 120)"/>
-      </g>
-      <path class="gate-hand" d="M120 120 L120 66"/>
-      <path class="gate-hand short" d="M120 120 L150 136"/>
-      <circle class="gate-pin" cx="120" cy="120" r="4"/>
-    </svg>
-  </header>
+<main id="main">
+  <!-- DOM order is the reading and focus order on every width: SNES side, the crossing between
+       them, DS side, then the commit (what moves and the Convert or download step). The page
+       never moves the sides; only the wire and its arrow change with the direction. -->
+  <div class="bench" id="bench" data-phase="empty">
+    <section class="side snes" id="side-snes" aria-labelledby="snes-name"></section>
+    <div class="crossing" id="crossing"></div>
+    <section class="side ds" id="side-ds" aria-labelledby="ds-name"></section>
+    <div class="commit" id="commit"></div>
+    <svg class="wire" id="wire" aria-hidden="true" focusable="false"></svg>
+    <p class="wire-label" id="wire-label" aria-hidden="true" hidden></p>
+  </div>
+  <div class="prep" id="prep"></div>
+</main>
 
-  <main id="steps" class="steps" tabindex="-1">
-    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
-    <div class="engine-status" id="engine-status" data-state="loading">
-      <div class="engine-row">
-        <span class="engine-dot" aria-hidden="true"></span>
-        <p id="engine-message" role="status">Getting the converter ready. The first visit takes a few seconds; you can choose your files now.</p>
-      </div>
-      <div class="engine-bar" aria-hidden="true"><span id="engine-bar-fill"></span></div>
-      <details class="engine-error" id="engine-error" hidden>
-        <summary>Technical detail</summary>
-        <pre id="engine-error-detail"></pre>
-      </details>
-    </div>
+<footer class="foot">
+  <p>Fan-made and unofficial. Not affiliated with or endorsed by Square Enix.</p>
+  <p>Steam (PC) saves are converted with the command-line tool only.<span data-site-link="manual" hidden> See the <a href="#">player guide</a>.</span></p>
+  <p data-site-version hidden>Version <span data-site-version-number></span></p>
+  <p data-site-link="project" hidden><a href="#">Source code</a></p>
+</footer>
 
-    <section class="step" aria-labelledby="step1-title">
-      <span class="step-marker" aria-hidden="true">1</span>
-      <h2 id="step1-title">Choose your saves</h2>
-      <p class="step-intro">Save in the game on the world map or at a save point, close the emulator, then pick the two files. SNES and Super Famicom saves end in <code>.srm</code>; DS saves end in <code>.sav</code> or <code>.dsv</code>.</p>
-
-      <div class="saves">
-        <section class="panel" id="panel-source" data-role="source" aria-labelledby="source-title">
-          <h3 id="source-title">Continue from</h3>
-          <p class="panel-hint" id="source-hint">The save you have been playing, from either version.</p>
-          <input type="file" id="source-file" class="visually-hidden file-input" accept=".srm,.sav,.dsv" aria-describedby="source-hint">
-          <div class="dropzone">
-            <label for="source-file" class="drop-label">
-              <span class="drop-icon" aria-hidden="true"></span>
-              <span class="drop-text"><strong class="drop-action">Choose a save file</strong> <span class="drop-or">or drop it here</span></span>
-              <span class="drop-types">.srm (SNES) · .sav or .dsv (DS)</span>
-            </label>
-          </div>
-          <div class="file-card" hidden>
-            <span class="platform-badge"></span>
-            <span class="file-name"></span>
-            <label for="source-file" class="change-file">Change</label>
-          </div>
-          <p class="panel-error" role="alert" hidden></p>
-          <p class="names-note" aria-live="polite" hidden></p>
-          <p class="version-quiet" aria-live="polite" hidden></p>
-          <fieldset class="version" hidden>
-            <legend></legend>
-            <p class="version-hint" id="source-version-hint"></p>
-            <div class="version-options"></div>
-            <p class="version-note" aria-live="polite"></p>
-          </fieldset>
-          <fieldset class="slots" hidden>
-            <legend>Which slot do you want to continue?</legend>
-            <p class="slots-note"></p>
-            <div class="slot-grid"></div>
-          </fieldset>
-        </section>
-
-        <div class="direction" id="direction" aria-live="polite">
-          <span class="direction-arrow" aria-hidden="true"></span>
-          <span class="direction-text" id="direction-text"></span>
-          <button type="button" class="swap" id="swap" disabled>
-            <span aria-hidden="true">⇅</span> Swap files
-          </button>
-        </div>
-
-        <section class="panel" id="panel-destination" data-role="destination" aria-labelledby="destination-title">
-          <h3 id="destination-title">Continue on</h3>
-          <p class="panel-hint" id="destination-hint">A save from the other version. The slot your playthrough goes into must hold a normal in-game save; an empty slot can't be used.</p>
-          <input type="file" id="destination-file" class="visually-hidden file-input" accept=".srm,.sav,.dsv" aria-describedby="destination-hint">
-          <div class="dropzone">
-            <label for="destination-file" class="drop-label">
-              <span class="drop-icon" aria-hidden="true"></span>
-              <span class="drop-text"><strong class="drop-action">Choose a save file</strong> <span class="drop-or">or drop it here</span></span>
-              <span class="drop-types">.srm (SNES) · .sav or .dsv (DS)</span>
-            </label>
-          </div>
-          <div class="file-card" hidden>
-            <span class="platform-badge"></span>
-            <span class="file-name"></span>
-            <label for="destination-file" class="change-file">Change</label>
-          </div>
-          <p class="panel-error" role="alert" hidden></p>
-          <p class="names-note" aria-live="polite" hidden></p>
-          <p class="version-quiet" aria-live="polite" hidden></p>
-          <fieldset class="version" hidden>
-            <legend></legend>
-            <p class="version-hint" id="destination-version-hint"></p>
-            <div class="version-options"></div>
-            <p class="version-note" aria-live="polite"></p>
-          </fieldset>
-          <fieldset class="slots" hidden>
-            <legend>Which slot should the playthrough go into?</legend>
-            <p class="slots-note"></p>
-            <div class="slot-grid"></div>
-          </fieldset>
-        </section>
-      </div>
-      <p class="pair-error" id="pair-error" role="alert" hidden></p>
-    </section>
-
-    <section class="step" aria-labelledby="step2-title">
-      <span class="step-marker" aria-hidden="true">2</span>
-      <h2 id="step2-title">Convert</h2>
-
-      <div class="ngplus-offer" id="ngplus-offer" hidden></div>
-      <p class="visually-hidden" id="ngplus-offer-status" aria-live="polite"></p>
-
-      <details class="options" id="options">
-        <summary>More options <span class="summary-note">Most players don't need these</span><span class="options-count" id="options-count"></span></summary>
-        <div class="options-body" id="options-body">
-          <div class="option">
-            <input type="checkbox" id="opt-keep-story" aria-describedby="opt-keep-story-help">
-            <label for="opt-keep-story">Keep the destination's story</label>
-            <p class="option-help" id="opt-keep-story-help">Moves your characters, their levels, techniques and equipment, your items and gold, but keeps the destination slot's own chapter, place and party members. Normally the whole playthrough moves.</p>
-          </div>
-          <div class="option" id="ngplus-option">
-            <input type="checkbox" id="opt-ngplus" aria-describedby="opt-ngplus-help opt-ngplus-note">
-            <label for="opt-ngplus" id="opt-ngplus-label">Unlock “New Game +” on the title screen</label>
-            <p class="option-help" id="opt-ngplus-help">Your playthrough's own New Game+ progress always moves. This also adds the “New Game +” choice to the destination file's title screen, which normally appears only after finishing the game on that file. It only takes effect when the slot you continue from has finished the game.</p>
-            <p class="option-note" id="opt-ngplus-note" hidden></p>
-          </div>
-          <div class="option option-file" id="sidecar-option">
-            <p class="option-title" id="sidecar-title">Restoration file, for a return trip</p>
-            <p class="option-help" id="sidecar-help">Bringing a playthrough back to the version it came from? Add the restoration file that was saved alongside that earlier conversion (its name ends in <code>.saveconv.sidecar.json</code>). It puts back what the other version couldn't hold, such as DS-only items. <a href="help.html#return">More about return trips</a>.</p>
-            <div class="sidecar-row">
-              <input type="file" id="sidecar-file" class="visually-hidden" accept=".json,application/json" aria-describedby="sidecar-help">
-              <label for="sidecar-file" class="button secondary small" id="sidecar-choose">Add restoration file</label>
-              <span class="sidecar-name" id="sidecar-name"></span>
-              <button type="button" class="link-button" id="sidecar-remove" hidden>Remove<span class="visually-hidden"> restoration file</span></button>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <div class="convert-bar">
-        <p class="plan" id="plan">Choose both saves and a slot in each to continue.</p>
-        <button type="button" class="button primary" id="convert" aria-describedby="plan" aria-disabled="true">
-          <span class="button-label" id="convert-label">Convert</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="step result" id="result" aria-labelledby="result-title" hidden>
-      <span class="step-marker" aria-hidden="true">3</span>
-      <h2 id="result-title" tabindex="-1"></h2>
-
-      <div class="result-success" id="result-success" hidden>
-        <p class="result-lede" id="result-lede"></p>
-        <div class="result-grid" id="result-grid">
-          <div class="download-card save-card">
-            <h3>Your converted save</h3>
-            <p>A new copy of your save file, ready to put in place of the old one.</p>
-            <a class="button primary" id="download-output" download>Download converted save</a>
-            <p class="download-name" id="download-output-name"></p>
-          </div>
-          <div class="download-card sidecar-callout" id="sidecar-callout" hidden>
-            <h3>Also download the restoration file</h3>
-            <p id="sidecar-intro"></p>
-            <div class="holds" id="sidecar-holds" hidden></div>
-            <p id="sidecar-keep"></p>
-            <a class="button secondary" id="download-sidecar" download>Download restoration file</a>
-            <p class="download-name" id="download-sidecar-name"></p>
-          </div>
-          <div class="result-block moved-block">
-            <h3>What moved</h3>
-            <ul class="chip-list" id="moved-list"></ul>
-            <h3 id="stayed-title">What stayed</h3>
-            <ul class="stayed-list" id="stayed-list"></ul>
-          </div>
-          <div class="result-block losses-block" id="losses-block">
-            <h3>What couldn't move</h3>
-            <ul class="detail-list" id="losses-list"></ul>
-          </div>
-          <div class="result-block notes-block" id="notes-block">
-            <h3>Notes</h3>
-            <ul class="detail-list" id="notes-list"></ul>
-          </div>
-        </div>
-
-        <div class="result-block checklist">
-          <h3>Check it in the game</h3>
-          <ol id="check-list"></ol>
-          <p class="help-link">Not sure where the save file goes? See <a href="help.html#replace">replacing the save file in an emulator</a>.</p>
-        </div>
-
-        <p class="report-link"><a id="download-report" download>Download the technical report (JSON)</a> — useful if you report a problem.</p>
-      </div>
-
-      <div class="result-failure" id="result-failure" hidden>
-        <p class="failure-message" id="failure-message"></p>
-        <p class="failure-fix" id="failure-fix" hidden><button type="button" class="button primary" id="failure-fix-button"></button></p>
-        <p>Nothing was written, and your files are unchanged.</p>
-        <details class="failure-detail">
-          <summary>Technical detail</summary>
-          <pre id="failure-detail"></pre>
-        </details>
-      </div>
-
-      <button type="button" class="button secondary" id="start-over">Convert another save</button>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p><a href="help.html">Help and known limits</a>: the restoration file, return trips, replacing the save file in an emulator, what to check in the game, choosing the game version, and what is supported.</p>
-    <p>Validated with Chrono Trigger (USA) on SNES, Chrono Trigger (Japan) on Super Famicom, and Chrono Trigger (USA) (En,Fr), (Europe) (En,Fr) and (Japan) (En,Ja) on DS. Other versions are untested. Emulator save states are not supported, only in-game saves.</p>
-    <p data-site-link="project" hidden><a>Source code and the full manual</a> for the command-line version.</p>
-    <p>A fan-made tool, not affiliated with or endorsed by Square Enix. Chrono Trigger is a trademark of its owner. No game content is included. <a href="help.html#license">MIT license</a><span data-site-version hidden> · Version <span data-site-version-number></span></span></p>
-  </footer>
-
-  <template id="slot-template">
-    <label class="slot">
-      <input type="radio" class="visually-hidden">
-      <span class="slot-head">
-        <span class="slot-num"></span>
-        <span class="slot-place"></span>
-      </span>
-      <span class="slot-party"></span>
-      <span class="slot-stats"></span>
-      <span class="slot-flags"></span>
-      <span class="slot-reason"></span>
-      <span class="slot-check" aria-hidden="true"></span>
-    </label>
-  </template>
-
-  <template id="version-template">
-    <label class="version-option">
-      <input type="radio" class="visually-hidden">
-      <span class="version-label"></span>
-      <span class="version-sub"></span>
-      <span class="version-names"></span>
-    </label>
-  </template>
-
-  <script src="assets/site-links.js" defer></script>
-  <script src="assets/site-version.js" defer></script>
-  <script src="app.js" defer></script>
+<div class="drop-veil" id="drop-veil" aria-hidden="true"><p>Drop to read the files in this tab</p></div>
+<p class="sr-only" id="announce" aria-live="polite"></p>
+<input type="file" id="pick-save" class="sr-only" tabindex="-1" aria-hidden="true" multiple>
+<input type="file" id="pick-restoration" class="sr-only" tabindex="-1" aria-hidden="true" accept=".json,application/json">
 </body>
 </html>

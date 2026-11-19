@@ -1,6 +1,6 @@
-// Outside links shown on the converter and help pages, kept in one place.
+// Outside links shown in the page footer, kept in one place.
 // Set a URL to show its link; leave it null to hide it. While the repository is private,
-// everything a player needs ships with the site (help.html), so these stay null.
+// everything a player needs is on the page itself, so these stay null.
 "use strict";
 
 (() => {

@@ -1,1391 +1,1151 @@
-// Page logic for Chrono Trigger Save Transport.
-// Talks to the converter only through the engine contract (window.SaveEngine, or
-// window.MockSaveEngine with ?mock=1). Files are read into memory, handed to the engine,
-// and results are offered as downloads; nothing is sent anywhere.
-// Works with contract v1 and v2 engines: later fields (keepStorySource, sidecarHolds, structured
-// warnings, per-slot versionCheck, version signals) are used when present, and their absence falls
-// back to v1 behaviour. Version clues are read from the engine's structured signals, never its wording.
-// Game versions: an SNES save can't say whether the USA or the Japanese (Super Famicom) game
-// wrote it, and the version decides how its names are read, so the player chooses it per file;
-// a DS destination also has a version, which only matters for names.
+/* Chrono Trigger Save Transport, "Two Sides".
+ *
+ * The page is the two machines side by side: SNES always on the left, DS always on the right
+ * (SNES first when stacked). A wire runs from the slot that continues to the slot it replaces.
+ * Conversion rules live in the engine (engine.js, docs/implementation/web-page.md); this file
+ * only decides where things are shown. Engine sentences are rendered verbatim. Every sentence
+ * this page writes itself is in COPY, so the wording can be reviewed in one place
+ * (web/DESIGN.md lists them).
+ */
 "use strict";
 
 (() => {
-  const params = new URLSearchParams(window.location.search);
-  const useMock = params.get("mock") === "1";
+  const PLATFORMS = ["snes", "ds"];
 
-  const $ = (selector, root = document) => root.querySelector(selector);
-
-  const PLATFORM_NAME = { snes: "SNES", ds: "DS" };
-  const SAVE_EXTENSIONS = [".srm", ".sav", ".dsv"];
-  const MEMBER_COLORS = ["#c0841a", "#5b6ee1", "#2f9e8f", "#c4567a", "#7a5bd1", "#6e8f2f"];
-  // Every `summary.transferred` key the engine reports (docs/implementation/web-page.md). The story
-  // goes first because it is what a player checks first; the rest keep the engine's order.
-  // `progress` is play time plus location, but play time only when the destination keeps its story.
-  const MOVED_LABELS = {
-    story: "Story and events",
-    names: "Character and Epoch names",
-    resources: "Gold and save count",
-    party: "Party",
-    characters: "Character stats and equipment",
-    inventory: "Items",
-    progress: "Play time and location",
-    techs: "Learned techniques",
-    options: "Game settings: battle and message speed, battle mode, cursor memory, window background",
-    ds_history: "Restored DS history",
-  };
-  const movedLabel = (key, keepDestinationStory) => {
-    if (key === "progress" && keepDestinationStory) return "Play time";
-    const label = MOVED_LABELS[key] ?? key.replaceAll("_", " ");
-    return label.charAt(0).toUpperCase() + label.slice(1);
-  };
-
-  // Choices per platform. The first is the default; values are the engine's. `plan` is the short
-  // form for the plan sentence, `name` the form for "the … version".
-  const VERSIONS = {
-    snes: [
-      { value: "usa", label: "USA", sub: "SNES", plan: "USA", name: "USA SNES" },
-      { value: "japan", label: "Japan", sub: "Super Famicom", plan: "Japan, Super Famicom", name: "Japanese Super Famicom" },
+  // ---------------------------------------------------------------- page-authored copy
+  const COPY = {
+    platform: { snes: "SNES", ds: "Nintendo DS" },
+    short: { snes: "SNES", ds: "DS" },
+    blankRole: { snes: "or Super Famicom", ds: "USA, Europe or Japan" },
+    accepts: { snes: "A .srm battery save", ds: "A .sav battery save, or a DeSmuME .dsv" },
+    choose: { snes: "Choose SNES save", ds: "Choose DS save" },
+    chooseAnother: "Choose another file",
+    remove: "Remove",
+    role: {
+      source: "The game you're continuing",
+      destination: "Continues here",
+      doneSource: "Your original file",
+      doneDestination: "New copy, ready to load",
+    },
+    wrapper: { raw: "battery save", dsv: "DeSmuME .dsv" },
+    savedGames: n => (n === 1 ? "1 saved game" : `${n} saved games`),
+    titleUnlocked: "New Game+ on the title screen",
+    dropHint: "Or drop both files anywhere on this page. Each goes to its own side.",
+    wrongSide: (name, p) => `${name} is a ${COPY.short[p]} save, so it is on the ${COPY.short[p]} side.`,
+    unreadableHeading: "This file can't be read",
+    askDirection: "Which game do you want to keep playing?",
+    askDirectionHint: "Both files have saved games, and this page can't tell which one you are playing now.",
+    askChoice: { snes: "The SNES game", ds: "The DS game" },
+    continuing: (src, dst) => `Continuing your ${COPY.short[src]} game on the ${COPY.short[dst]}.`,
+    continued: (src, dst) => `Your ${COPY.short[src]} game now continues on the ${COPY.short[dst]}.`,
+    reason: {
+      only: p => `This page chose the direction: only the ${COPY.short[p]} file has a saved game.`,
+      playtime: p => `This page chose the direction: the ${COPY.short[p]} file has the longer play time.`,
+    },
+    reverse: "Reverse",
+    reverseName: (src, dst) => `Reverse: continue the ${COPY.short[dst]} game on the ${COPY.short[src]} instead`,
+    wire: (src, s, dst, d) => `${COPY.short[src]} slot ${s} → ${COPY.short[dst]} slot ${d}`,
+    wireBroken: "Can't cross yet",
+    wireDone: d => `Now in slot ${d}`,
+    chooseSourceSlot: n => `${n} saved games in this file. Which one are you continuing?`,
+    chooseDestinationSlot: "Which slot should the new copy replace?",
+    slotName: n => `Slot ${n}`,
+    tag: {
+      finished: "Finished game",
+      ngPlus: "New Game+",
+      source: dst => `Continues on the ${COPY.short[dst]}`,
+      destination: "Replaced in the new copy",
+      blocked: "Can't be converted yet",
+      doneSource: dst => `Continued on the ${COPY.short[dst]}`,
+      doneNew: "New: load this slot",
+      doneSame: "Unchanged",
+    },
+    location: { world: "world map", "save point": "save point" },
+    snesQuestion: "Which SNES game is this save from?",
+    snesValues: { usa: "USA SNES", japan: "Japanese Super Famicom" },
+    dsQuestion: "Which DS game will you play this on?",
+    dsValues: { japan: "Japanese DS", usa: "USA or Europe DS" },
+    refusalHeading: "Can't convert this yet",
+    chooseOtherSlot: "Choose another slot",
+    chooseRestoration: "Choose restoration file",
+    removeRestoration: "Remove restoration file",
+    restorationHeading: "Restoration file",
+    restorationNone: "None added. Add the one from this game's earlier trip, if it had one.",
+    restorationAdded: name => `Added: ${name}`,
+    addRestoration: "Add restoration file",
+    staysHeading: p => `Stays on ${COPY.short[p]}`,
+    keptHeading: "Kept from this save",
+    returns: "Returns with the restoration file",
+    staysLost: "Does not come back",
+    itemSummary: (kinds, total) => `${kinds} kinds, ${total} in all`,
+    movesHeading: "Moves across",
+    movedHeading: "Moved across",
+    beforeConvert: "Before you convert",
+    checking: "Checking what moves…",
+    convert: "Convert",
+    converting: "Converting…",
+    makes: name => `Makes a new file, ${name}. Your files are not changed.`,
+    notReady: "Not ready to convert: see “Can't convert this yet”.",
+    optionsHeading: "Other choices",
+    unlock: "Unlock New Game+ on this file's title screen",
+    keepStory: "Keep this save's story and location",
+    keepStoryHint: "Keeps its story, location and available party. Items are still replaced.",
+    downloadsHeading: "Your new files",
+    downloadSave: "Download save",
+    downloadRestoration: "Download restoration file",
+    newSave: (p, size) => `New ${COPY.short[p]} save · ${size}`,
+    restorationKind: size => `Restoration file · ${size}`,
+    restorationExplains: (src, dst) =>
+      `The restoration file holds what the ${COPY.short[dst]} save cannot store. ` +
+      `Keep it with the new save. When you bring this game back to the ${COPY.short[src]}, ` +
+      `add it here and what stayed behind returns.`,
+    returnTrip: (src, dst) =>
+      `To come back: choose the ${COPY.short[dst]} save you played on, a ${COPY.short[src]} save to continue on, ` +
+      `and add this restoration file.`,
+    originals: "Both of your original files are unchanged.",
+    nextHeading: "Next",
+    fullSummary: "Full summary, as the command-line tool prints it",
+    report: "Download detailed report (JSON)",
+    changeChoices: "Change choices",
+    startOver: "Start over",
+    engineStage: {
+      runtime: "Getting the converter ready in this tab: Python runtime (about 14 MB on the first visit).",
+      package: "Getting the converter ready in this tab: converter package.",
+      ready: "Runs in this tab. Your saves are never uploaded.",
+    },
+    engineFailed: "The converter could not start in this tab.",
+    engineFailedHint: "Your files are still here. Check the connection, then try again.",
+    engineBroke: "The converter stopped with an internal error.",
+    engineBrokeHint: "This is a fault in the converter, not in your files. Your files are still here.",
+    technical: "Technical detail",
+    retry: "Try again",
+    prep: [
+      ["Save first", "In the game you want to keep playing, save on the world map or at a save point, then close the game."],
+      ["Both sides need a save", "The other platform's file needs a normal save in the slot that will be replaced. How far it is in the story does not matter."],
+      ["Battery saves only", "Emulator save states do not work. The page makes a new copy; your files are not changed."],
     ],
-    ds: [
-      { value: "usa", label: "USA", sub: "English, French", plan: "USA", name: "USA DS" },
-      { value: "europe", label: "Europe", sub: "English, French", plan: "Europe", name: "European DS" },
-      { value: "japan", label: "Japan", sub: "English, Japanese", plan: "Japan", name: "Japanese DS" },
-    ],
+    announce: {
+      read: (p, n) => `${COPY.short[p]} save read: ${COPY.savedGames(n)}.`,
+      preview: "Preview updated.",
+      refused: message => `Can't convert this yet. ${message}`,
+      converted: "Converted. Download the new save and the restoration file.",
+      convertedNoRestoration: "Converted. Download the new save.",
+    },
   };
-  const versionOf = (save) => VERSIONS[save.info?.platform]?.find((v) => v.value === save.version) ?? null;
 
-  // version: the chosen game version (SNES "usa" | "japan"; DS "usa" | "europe" | "japan" with engines
-  // that don't report the slot's language). versionTouched: the player chose it, so the page never
-  // changes it by itself. dsChoice: the answer to the DS question asked only for kana names (null until
-  // answered). readings: SNES inspections per version, so a change shows at once and both name
-  // readings can be compared.
-  const newSave = () => ({
-    file: null, bytes: null, info: null, error: null, slot: null,
-    version: "usa", versionTouched: false, dsChoice: null, readings: {},
-  });
-
+  // ---------------------------------------------------------------- state
   const state = {
-    engine: null,
-    engineState: "loading", // "loading" | "ready" | "error"
-    engineStage: null,
-    saves: { source: newSave(), destination: newSave() },
-    sidecar: null, // { bytes, filename }
-    refused: null, // the save a shown version refusal is about, so its panel can be marked
-    busy: false,
-    objectUrls: [],
+    engine: { status: "loading", stage: "runtime", error: null },
+    files: { snes: null, ds: null }, // {name, bytes, info, slot, busy}
+    fileError: { snes: null, ds: null }, // {name, message}
+    notice: { snes: null, ds: null }, // page-authored placement notice
+    pairRefusal: null, // {side, refusal}: two files from one platform
+    direction: null, // "snes-to-ds" | "ds-to-snes"
+    directionReason: null, // "only" | "playtime" | "chosen"
+    snesVersion: null,
+    dsVersion: null,
+    keepStory: false,
+    unlock: false,
+    restoration: null, // {name, bytes}
+    plan: null,
+    planBusy: false,
+    converting: false,
+    result: null,
+    outputInfo: null,
   };
+  const openDetails = new Set();
+  let planSeq = 0;
 
-  const otherRole = (role) => (role === "source" ? "destination" : "source");
-  const ROLE_NOUN = { source: "the save to continue from", destination: "the save to continue on" };
-  // Where a save currently sits (files can be swapped while being read), or null once replaced.
-  const roleOf = (save) => ["source", "destination"].find((role) => state.saves[role] === save) ?? null;
-  const hasSaveExtension = (name) => SAVE_EXTENSIONS.some((ext) => name.toLowerCase().endsWith(ext));
-  const isSidecarName = (name) => name.toLowerCase().endsWith(".json");
-  const platformOf = (role) => state.saves[role].info?.platform ?? null;
+  const $ = id => document.getElementById(id);
+  const sourceOf = dir => (dir === "snes-to-ds" ? "snes" : "ds");
+  const otherOf = p => (p === "snes" ? "ds" : "snes");
+  const src = () => sourceOf(state.direction);
+  const dst = () => otherOf(src());
+  const roleOf = p => (!state.direction ? null : p === src() ? "source" : "destination");
 
-  // The engine writes a name byte it can't read in the chosen version as "<0xE5>".
-  const UNREADABLE = /<0x[0-9a-f]{2}>/gi;
-  // The DS stores Latin names full-width ("Ｍａｒｌｅ"); v2 engines normalize them, v1 engines don't.
-  const displayName = (name) => String(name ?? "").replace(UNREADABLE, "\uFFFD").normalize("NFKC").trim() || "?";
-  const hasUnreadable = (names) => names.some((name) => /<0x[0-9a-f]{2}>/i.test(name));
-  const hasKana = (names) => names.some((name) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(name));
-  const hasLatin = (names) => names.some((name) => /[A-Za-z\u00c0-\u024f]/.test(displayName(name)));
-  const savedSlots = (info) => (info?.slots ?? []).filter((slot) => slot.state === "saved");
-
-  const formatSize = (bytes) =>
-    bytes < 1024 ? `${bytes} bytes` : `${Math.round(bytes / 1024).toLocaleString("en-US")} KB`;
-
-  let pendingAnnouncement = 0;
-
-  function announce(message) {
-    const region = $("#announcer");
-    window.clearTimeout(pendingAnnouncement);
-    region.textContent = "";
-    // A fresh text node after clearing makes screen readers repeat identical messages.
-    pendingAnnouncement = window.setTimeout(() => { region.textContent = message; }, 50);
+  function phase() {
+    if (state.result) return "done";
+    const loaded = PLATFORMS.filter(p => state.files[p]?.info).length;
+    if (loaded === 0) return "empty";
+    if (loaded === 1) return "partial";
+    return state.direction ? "preview" : "ask";
   }
 
-  // Empties the live region (and drops a message still waiting to be set), for outcomes that are
-  // spoken another way, such as a focused heading; emptying a polite region is not announced.
-  function clearAnnouncement() {
-    window.clearTimeout(pendingAnnouncement);
-    $("#announcer").textContent = "";
+  // ---------------------------------------------------------------- DOM helpers
+  function h(tag, props, ...kids) {
+    const el = document.createElement(tag);
+    for (const [key, value] of Object.entries(props ?? {})) {
+      if (value == null || value === false) continue;
+      if (key === "class") el.className = value;
+      else if (key === "text") el.textContent = value;
+      else if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
+      else el.setAttribute(key, value === true ? "" : String(value));
+    }
+    for (const kid of kids.flat(Infinity)) {
+      if (kid == null || kid === false) continue;
+      el.append(kid instanceof Node ? kid : String(kid));
+    }
+    return el;
   }
 
-  // Chromium's stack starts with "Name: message"; Firefox's and Safari's are frames only. The
-  // detail always leads with the message and keeps the stack when it adds frames.
-  function errorDetail(error) {
-    if (typeof error?.message !== "string") return String(error);
-    const stack = typeof error.stack === "string" ? error.stack.trim() : "";
-    if (!stack) return String(error);
-    return stack.includes(error.message) ? stack : `${String(error)}\n${stack}`;
+  function button(label, onclick, props = {}) {
+    return h("button", { type: "button", class: "btn", ...props, onclick }, label);
   }
 
-  // ---------- Engine ----------
+  /* Re-rendering replaces whole regions. Elements carrying data-key keep focus across renders,
+     and <details> carrying data-key keep their open state. */
+  function keepFocus(fn) {
+    const key = document.activeElement?.dataset?.key;
+    fn();
+    if (!key) return;
+    const again = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
+    if (again && again !== document.activeElement) again.focus({ preventScroll: true });
+  }
 
-  function loadScript(src) {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = src;
-      script.onload = resolve;
-      script.onerror = () => reject(new Error(`Could not load ${src}.`));
-      document.head.append(script);
+  function details(key, summary, body, openByDefault) {
+    const el = h("details", { "data-key": key, class: "more" }, h("summary", {}, summary), body);
+    el.open = openDetails.has(key) || (openByDefault && !openDetails.has(`closed:${key}`));
+    el.addEventListener("toggle", () => {
+      openDetails.delete(el.open ? `closed:${key}` : key);
+      openDetails.add(el.open ? key : `closed:${key}`);
     });
+    return el;
   }
 
-  // The mock is used only when asked for with ?mock=1, never as a silent fallback:
-  // a fake engine must not hand a player a fake save.
-  async function obtainEngine() {
-    if (useMock) {
-      await loadScript("mock-engine.js");
-      return window.MockSaveEngine;
-    }
-    if (!window.SaveEngine) await loadScript("engine.js");
-    if (!window.SaveEngine) throw new Error("engine.js loaded but did not define window.SaveEngine.");
-    return window.SaveEngine;
+  function announce(text) {
+    const region = $("announce");
+    region.textContent = "";
+    // A fresh text node after a tick makes repeated messages announce again.
+    setTimeout(() => { region.textContent = text; }, 50);
   }
 
-  const STAGE_MESSAGES = {
-    runtime: "Getting the converter ready. The first visit takes a few seconds; you can choose your files now.",
-    package: "Almost ready: setting up the converter.",
+  const wide = () => matchMedia("(min-width: 52.01rem)").matches;
+  const kb = bytes => (bytes < 1024 ? `${bytes} B` : `${Math.round(bytes / 1024)} KB`);
+  const minutes = t => {
+    const m = /^(\d+):(\d\d)$/.exec(t ?? "");
+    return m ? Number(m[1]) * 60 + Number(m[2]) : -1;
   };
+  const savedSlots = info => info.slots.filter(s => s.state === "saved");
+  const furthest = info =>
+    savedSlots(info).reduce((best, s) => (!best || minutes(s.playtime) > minutes(best.playtime) ? s : best), null);
 
-  function showProgress({ stage, fraction }) {
-    $("#engine-bar-fill").style.width = `${Math.max(4, Math.round(fraction * 100))}%`;
-    if (stage !== state.engineStage && STAGE_MESSAGES[stage]) {
-      state.engineStage = stage;
-      $("#engine-message").textContent = STAGE_MESSAGES[stage];
-    }
-  }
-
+  // ---------------------------------------------------------------- engine
   async function startEngine() {
+    state.engine = { status: "loading", stage: "runtime", error: null };
+    renderEngine();
     try {
-      state.engine = await obtainEngine();
-      await state.engine.load(showProgress);
-      state.engineState = "ready";
-      $("#engine-message").textContent = "Converter ready. Everything runs here on your computer.";
-      for (const role of ["source", "destination"]) {
-        const save = state.saves[role];
-        if (save.bytes && !save.info && !save.error) inspect(role);
-      }
+      await SaveEngine.load(progress => {
+        state.engine.stage = progress.stage;
+        renderEngine();
+      });
+      state.engine.status = "ready";
     } catch (error) {
-      state.engineState = "error";
-      $("#engine-message").textContent =
-        "The converter couldn't start. Check your internet connection and reload the page. " +
-        "(The first visit downloads the converter itself; your saves are never sent anywhere.)";
-      $("#engine-error-detail").textContent = errorDetail(error);
-      $("#engine-error").hidden = false;
+      engineFailed(error);
     }
-    $("#engine-status").dataset.state = state.engineState;
-    render();
+    renderEngine();
   }
 
-  // ---------- Files ----------
+  /* Two kinds of engine exception, both distinct from a refusal: the engine could not load
+     (network, integrity), or a call into a loaded engine threw. */
+  function engineFailed(error, during = state.engine.status === "ready" ? "call" : "load") {
+    state.engine = { status: "failed", during, stage: null, error: error?.message || String(error) };
+    state.planBusy = false;
+    renderEngine();
+  }
 
-  async function acceptFiles(role, fileList) {
+  function renderEngine() {
+    const status = $("engine-status");
+    const failure = $("engine-failure");
+    const stage = state.engine.status === "ready" ? "ready" : state.engine.stage;
+    status.textContent = COPY.engineStage[stage] ?? COPY.engineStage.ready;
+    status.classList.toggle("working", state.engine.status === "loading");
+    if (state.engine.status !== "failed") {
+      failure.hidden = true;
+      failure.replaceChildren();
+      return;
+    }
+    failure.hidden = false;
+    const call = state.engine.during === "call";
+    failure.replaceChildren(
+      h("h2", {}, call ? COPY.engineBroke : COPY.engineFailed),
+      call ? h("p", {}, COPY.engineBrokeHint) : h("p", { class: "verbatim" }, state.engine.error),
+      call ? details("technical", COPY.technical, h("pre", { class: "summary" }, state.engine.error), false) : h("p", {}, COPY.engineFailedHint),
+      button(COPY.retry, retryEngine, { "data-key": "retry" }),
+    );
+  }
+
+  async function retryEngine() {
+    if (state.engine.during === "call") {
+      state.engine = { status: "ready", stage: "ready", error: null };
+      renderEngine();
+      refreshPlan();
+      return;
+    }
+    await startEngine();
+    if (state.engine.status !== "ready") return;
+    // Re-read anything that failed to read while the engine was down, then preview again.
+    for (const p of PLATFORMS) if (state.files[p] && !state.files[p].info) await inspectSide(p);
+    afterFilesChanged();
+  }
+
+  // ---------------------------------------------------------------- files
+  async function readFiles(fileList, hintSide) {
     const files = [...fileList];
-    const sidecar = files.find((file) => isSidecarName(file.name));
-    const saves = files.filter((file) => !isSidecarName(file.name));
-    if (sidecar) {
-      await attachSidecar(sidecar);
-      $("#options").open = true;
-      announce(`Added ${sidecar.name} as the restoration file, under More options.`);
-    }
-    if (saves[0]) await acceptSave(role, saves[0]);
-    // Two saves dropped together: the second fills the other box if it is still empty.
-    if (saves[1] && !state.saves[otherRole(role)].file) await acceptSave(otherRole(role), saves[1]);
-  }
-
-  async function acceptSave(role, file) {
-    const save = { ...newSave(), file };
-    state.saves[role] = save;
+    const restoration = files.find(f => /\.json$/i.test(f.name));
+    if (restoration) await setRestoration(restoration);
+    const saves = files.filter(f => f !== restoration).slice(0, 2);
+    if (!saves.length) return;
     clearResult();
-    if (!hasSaveExtension(file.name)) {
-      save.error = { title: "Not a save file.", message: "Choose a file ending in .srm (SNES), .sav or .dsv (DS)." };
-    } else {
-      try {
-        save.bytes = new Uint8Array(await file.arrayBuffer());
-      } catch {
-        save.error = { title: "Couldn't open this file.", message: "Check that it is still there and try again." };
-      }
-    }
-    const current = roleOf(save);
-    if (!current) return;
-    buildSlots(current);
-    render();
-    if (save.bytes && state.engineState === "ready") await inspect(current);
-  }
-
-  // The role only labels the engine's signals; the page knows which panel a reading belongs to, so a
-  // reading kept across a swap stays valid.
-  async function readSave(save, version) {
-    const role = roleOf(save) ?? "source";
+    state.pairRefusal = null;
+    for (const p of PLATFORMS) state.notice[p] = null;
+    const read = await Promise.all(saves.map(async f => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })));
+    let inspected;
     try {
-      return await state.engine.inspect({ bytes: save.bytes, filename: save.file.name, snesVersion: version, role });
+      inspected = await Promise.all(read.map(r => SaveEngine.inspect(r.bytes, r.name, inspectOptions())));
     } catch (error) {
-      return { ok: false, error: `Something went wrong while reading it (${error?.message ?? error}).` };
+      engineFailed(error);
+      return;
+    }
+    const placed = [];
+    read.forEach((file, i) => {
+      const info = inspected[i];
+      if (!info.ok) {
+        const side = hintSide ?? (read.length === 2 ? PLATFORMS[i] : "snes");
+        state.fileError[side] = { name: file.name, message: info.error };
+        return;
+      }
+      placed.push({ ...file, info });
+    });
+    if (placed.length === 2 && placed[0].info.platform === placed[1].info.platform) {
+      // Two files from one platform: show the engine's own refusal on the side still missing.
+      const [a, b] = placed;
+      let plan;
+      try {
+        plan = await SaveEngine.convert(a.bytes, b.bytes, { sourceFilename: a.name, destinationFilename: b.name, preview: true });
+      } catch (error) {
+        engineFailed(error);
+        return;
+      }
+      placed.pop();
+      if (plan.status === "refused") state.pairRefusal = { side: otherOf(a.info.platform), refusal: plan.refusal };
+    }
+    for (const file of placed) {
+      const p = file.info.platform;
+      state.fileError[p] = null;
+      state.files[p] = { name: file.name, bytes: file.bytes, info: file.info, slot: null };
+      if (hintSide && hintSide !== p && placed.length === 1) state.notice[p] = COPY.wrongSide(file.name, p);
+      announce(COPY.announce.read(p, savedSlots(file.info).length));
+    }
+    if (placed.length && state.directionReason !== "chosen") state.direction = null;
+    afterFilesChanged();
+    focusNextStep();
+  }
+
+  /* The control that was used to choose a file is replaced once the file is read; move focus to
+     what comes next so keyboard users keep their place. */
+  function focusNextStep() {
+    if (document.activeElement && document.activeElement !== document.body) return;
+    const missing = PLATFORMS.find(p => !state.files[p]);
+    const target = missing
+      ? document.querySelector(`[data-key="pick-${missing}"]`)
+      : document.querySelector('[data-key="ask-snes"]') ?? $("direction");
+    target?.focus();
+  }
+
+  function inspectOptions(p = "snes") {
+    const role = roleOf(p) ?? "source";
+    return state.snesVersion ? { role, snesVersion: state.snesVersion } : { role };
+  }
+
+  async function inspectSide(p) {
+    const file = state.files[p];
+    if (!file) return;
+    try {
+      const info = await SaveEngine.inspect(file.bytes, file.name, inspectOptions(p));
+      if (info.ok) file.info = info;
+    } catch (error) {
+      engineFailed(error, "call");
     }
   }
 
-  async function inspect(startRole) {
-    const save = state.saves[startRole];
-    let info = await readSave(save, save.version);
-    let role = roleOf(save);
-    if (!role) return; // a newer file replaced this one meanwhile
-    let how = "";
-    if (info.ok && info.platform === "snes") {
-      save.readings[save.version] = info;
-      // When only one SNES version reads every name, the file is read in that one from the start.
-      const only = onlyReadableVersion(info, role);
-      if (only && only !== save.version && !save.versionTouched) {
-        const reading = await readSave(save, only);
-        role = roleOf(save);
-        if (!role) return;
-        if (reading.ok && reading.platform === "snes" && !save.versionTouched) {
-          save.version = only;
-          save.readings[only] = reading;
-          info = reading;
+  function removeFile(p) {
+    state.files[p] = null; // release the bytes; the engine never kept them
+    state.fileError[p] = null;
+    state.notice[p] = null;
+    state.pairRefusal = null;
+    state.direction = null;
+    state.directionReason = null;
+    if (p === "snes") state.snesVersion = null;
+    if (p === "ds") state.dsVersion = null;
+    clearResult();
+    afterFilesChanged();
+    document.querySelector(`[data-key="pick-${p}"]`)?.focus();
+  }
+
+  async function setRestoration(file) {
+    state.restoration = { name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) };
+  }
+
+  function pick(input, side) {
+    input.dataset.side = side ?? "";
+    input.value = "";
+    input.click();
+  }
+
+  // ---------------------------------------------------------------- direction and slots
+  /* Which game continues is this page's proposal, never the engine's: the only file with a saved
+     game, else the file whose furthest slot has more play time. Equal times, unknown times, or a
+     story counter that disagrees with play time mean the page asks instead. */
+  function proposeDirection() {
+    const snes = state.files.snes.info;
+    const ds = state.files.ds.info;
+    const ss = savedSlots(snes);
+    const dd = savedSlots(ds);
+    if (ss.length && !dd.length) return { direction: "snes-to-ds", reason: "only" };
+    if (dd.length && !ss.length) return { direction: "ds-to-snes", reason: "only" };
+    if (!ss.length) return null;
+    const ps = minutes(furthest(snes).playtime);
+    const pd = minutes(furthest(ds).playtime);
+    if (ps < 0 || pd < 0 || ps === pd) return null;
+    const story = slots => Math.max(...slots.map(s => parseInt(s.counter ?? "0", 16) || 0));
+    const leader = ps > pd ? "snes" : "ds";
+    if (story(leader === "snes" ? ss : dd) < story(leader === "snes" ? dd : ss)) return null;
+    return { direction: leader === "snes" ? "snes-to-ds" : "ds-to-snes", reason: "playtime" };
+  }
+
+  function settleSlots() {
+    if (!state.direction) return;
+    const s = state.files[src()];
+    const d = state.files[dst()];
+    const sourceOk = slot => slot?.state === "saved";
+    const destinationOk = slot => slot?.destination.ok;
+    if (!sourceOk(s.info.slots[(s.slot ?? 0) - 1])) s.slot = furthest(s.info)?.index ?? 1;
+    if (!destinationOk(d.info.slots[(d.slot ?? 0) - 1])) {
+      d.slot = d.info.slots.find(destinationOk)?.index ?? savedSlots(d.info)[0]?.index ?? 1;
+    }
+  }
+
+  function chooseDirection(direction, reason) {
+    state.direction = direction;
+    state.directionReason = reason;
+    settleSlots();
+    clearResult();
+    refreshPlan();
+  }
+
+  function afterFilesChanged() {
+    if (state.files.snes?.info && state.files.ds?.info) {
+      if (!state.direction) {
+        const proposal = proposeDirection();
+        if (proposal) {
+          state.direction = proposal.direction;
+          state.directionReason = proposal.reason;
         }
       }
-      if (only && only === save.version) how = `, read as the ${versionOf({ info, version: only }).name} version (only it reads every name)`;
+      settleSlots();
     }
-    if (info.ok) {
-      save.info = info;
-      preselect(role);
-      announce(`${save.file.name}: ${PLATFORM_NAME[info.platform]} save${how}. ${usableSummary(role, info.slots)}`);
-    } else {
-      save.error = { title: "Can't use this file.", message: info.error };
-    }
-    buildSlots(role);
-    render();
-    if (info.ok && info.platform === "snes") readOtherVersions(save);
+    refreshPlan();
   }
 
-  // Read an SNES save in the versions not chosen too, so each choice can show its reading of the
-  // names. Quietly skipped on failure: the chosen reading is the one that counts.
-  async function readOtherVersions(save) {
-    for (const { value } of VERSIONS.snes) {
-      if (save.readings[value]) continue;
-      const info = await readSave(save, value);
-      if (!roleOf(save)) return;
-      if (info.ok && info.platform === "snes") save.readings[value] = info;
-    }
-    render();
-  }
-
-  // The SNES slots are read again in the chosen version; a DS choice only changes the request.
-  async function chooseVersion(role, value) {
-    const save = state.saves[role];
-    save.versionTouched = true;
-    if (save.version === value) return;
-    save.version = value;
-    clearResult();
-    if (save.info.platform === "snes") {
-      const reading = save.readings[value] ?? (await readSave(save, value));
-      const current = roleOf(save);
-      if (!current || save.version !== value) return; // replaced, or changed again meanwhile
-      if (reading.ok && reading.platform === "snes") {
-        save.readings[value] = reading;
-        save.info = reading;
-        preselect(current);
-        announce(`Reading ${save.file.name} as the ${versionOf(save).name} version. ${usableSummary(current, reading.slots)}`);
-      } else {
-        save.error = { title: "Can't use this file.", message: reading.error };
-      }
-      buildSlots(current);
-    }
-    render();
-  }
-
-  async function attachSidecar(file) {
-    clearResult();
-    try {
-      state.sidecar = { bytes: new Uint8Array(await file.arrayBuffer()), filename: file.name };
-    } catch {
-      state.sidecar = null;
-      announce(`${file.name} couldn't be opened.`);
-    }
-    render();
-  }
-
-  // ---------- Slots ----------
-
-  // When only one slot can be used, it is chosen, in either box: there is nothing to decide, and the
-  // slot note says so (for the save to continue on, that this slot is replaced in the new copy). A
-  // chosen slot that stops being usable (the story option or the version changed) is unchosen.
-  function preselect(role) {
-    const save = state.saves[role];
-    if (!save.info) return;
-    const chosen = save.info.slots.find((slot) => slot.index === save.slot);
-    if (chosen && slotProblem(role, chosen)) save.slot = null;
-    const usable = usableSlots(role, save.info);
-    if (!save.slot && usable.length === 1) save.slot = usable[0].index;
-  }
-
-  const usableSlots = (role, info) => info.slots.filter((slot) => !slotProblem(role, slot));
-
-  const keepStory = () => $("#opt-keep-story").checked;
-
-  // Which admission decides whether a slot can be continued from: v2 engines report a separate
-  // one for "Keep the destination's story"; v1 engines only report the campaign one. An engine
-  // that reports neither leaves the decision to convert(), which refuses plainly.
-  const sourceAdmission = (slot) => (keepStory() && slot.keepStorySource) || slot.campaignSource || { ok: true, problems: [] };
-
-  // A slot with no save in it (never saved, or unreadable) is ordinary, not an error.
-  const isVacant = (slot) => slot.state === "empty" || slot.state === "invalid";
-
-  function slotProblem(role, slot) {
-    if (isVacant(slot)) {
-      const what = slot.state === "empty" ? "Empty." : "No usable save in this slot (never saved, or unreadable).";
-      return role === "source" ? what : `${what} To use it, make a normal in-game save here first.`;
-    }
-    const admission = role === "source" ? sourceAdmission(slot) : null;
-    if (admission && !admission.ok) {
-      if (!["world", "save point"].includes(slot.location)) {
-        return "Not saved on the world map or at a save point. Load it in the game, save at one of those, then choose the file again.";
-      }
-      // The engine can report one problem per bag entry (a damaged bag gave 173); the first one says
-      // what is wrong, the count says how much.
-      const problems = [...new Set(admission.problems ?? [])];
-      if (!problems.length) return "This slot can't be continued from.";
-      const more = problems.length - 1;
-      return more ? `${sentence(problems[0])} ${more} more problem${more > 1 ? "s" : ""} like it.` : problems[0];
-    }
-    return null;
-  }
-
-  function usableSummary(role, slots) {
-    const usable = slots.filter((slot) => !slotProblem(role, slot)).length;
-    if (usable === 0) return "None of its slots can be used.";
-    return usable === slots.length ? "All 3 slots can be used." : `${usable} of 3 slots can be used.`;
-  }
-
-  const placeLabel = (location) =>
-    location === "world" ? "World map" : location === "save point" ? "Save point" : "Elsewhere";
-
-  function memberMark(rawName, index) {
-    const name = displayName(rawName);
-    const member = document.createElement("span");
-    member.className = "member";
-    const mark = document.createElement("span");
-    mark.className = "member-mark";
-    mark.setAttribute("aria-hidden", "true");
-    const initial = [...name][0];
-    mark.textContent = initial === "\uFFFD" ? "?" : initial.toUpperCase();
-    const hue = [...name].reduce((sum, ch) => sum + ch.codePointAt(0), index) % MEMBER_COLORS.length;
-    mark.style.setProperty("--mark", MEMBER_COLORS[hue]);
-    member.append(mark, Object.assign(document.createElement("span"), { className: "member-name", textContent: name }));
-    return member;
-  }
-
-  function stat(key, value) {
-    const span = document.createElement("span");
-    const label = document.createElement("span");
-    label.className = "stat-key";
-    label.textContent = key;
-    span.append(label, String(value));
-    return span;
-  }
-
-  function slotCard(role, slot) {
-    const card = $("#slot-template").content.firstElementChild.cloneNode(true);
-    const input = $("input", card);
-    const problem = slotProblem(role, slot);
-    input.name = `${role}-slot`;
-    input.value = String(slot.index);
-    input.disabled = Boolean(problem);
-    input.checked = state.saves[role].slot === slot.index;
-    card.classList.toggle("is-unusable", Boolean(problem));
-    card.classList.toggle("is-vacant", isVacant(slot));
-    $(".slot-num", card).textContent = `Slot ${slot.index}`;
-    if (slot.state === "saved") {
-      $(".slot-place", card).textContent = placeLabel(slot.location);
-      $(".slot-party", card).append(...(slot.party ?? []).map(memberMark));
-      const stats = [stat("Level", slot.leaderLevel ?? "?"), stat("Time", slot.playtime ?? "?")];
-      if (slot.chapter) stats.push(stat("Chapter", slot.chapter));
-      $(".slot-stats", card).append(...stats);
-      const flags = [];
-      if (slot.newGamePlus) flags.push("New Game+");
-      if (slot.finishedGame) flags.push("Finished the game");
-      $(".slot-flags", card).append(
-        ...flags.map((text) => Object.assign(document.createElement("span"), { className: "flag", textContent: text })),
-      );
-    }
-    $(".slot-reason", card).textContent = problem ?? "";
-    input.addEventListener("change", () => {
-      state.saves[role].slot = slot.index;
-      clearResult();
-      render();
-    });
-    return card;
-  }
-
-  function pendingCard(index) {
-    const card = $("#slot-template").content.firstElementChild.cloneNode(true);
-    card.classList.add("is-pending");
-    $("input", card).remove();
-    $(".slot-num", card).textContent = `Slot ${index}`;
-    const bar = (width) => Object.assign(document.createElement("span"), { className: "skeleton", style: `width:${width}` });
-    $(".slot-party", card).append(bar("70%"));
-    $(".slot-stats", card).append(bar("45%"));
-    card.setAttribute("aria-hidden", "true");
-    return card;
-  }
-
-  // The note above the slot cards. A slot chosen because it is the only usable one says so; on the save
-  // to continue on it also says that the slot is replaced, and only in the new copy.
-  function slotsNote(role, save) {
-    const usable = usableSlots(role, save.info);
-    const only = usable.length === 1 && save.slot === usable[0].index ? usable[0].index : null;
-    if (role === "source") {
-      return only ? `Only slot ${only} can be continued from, so it is chosen.` : usableSummary(role, save.info.slots);
-    }
-    if (only) return `Only slot ${only} holds a save, so it is chosen. It is replaced in the new copy; your file stays as it is.`;
-    return `${usableSummary(role, save.info.slots)} The slot you choose is replaced in the new copy; your file stays as it is.`;
-  }
-
-  // Slot cards are rebuilt only when a file's contents change, never on selection,
-  // so arrow-key navigation inside the radio group keeps its focus.
-  function buildSlots(role) {
-    const save = state.saves[role];
-    const panel = $(`#panel-${role}`);
-    const fieldset = $(".slots", panel);
-    const grid = $(".slot-grid", panel);
-    const note = $(".slots-note", panel);
-    const pending = Boolean(save.bytes && !save.info && !save.error);
-    fieldset.hidden = !(save.info || pending);
-    if (save.info) {
-      grid.replaceChildren(...save.info.slots.map((slot) => slotCard(role, slot)));
-      note.textContent = slotsNote(role, save);
-    } else if (pending) {
-      grid.replaceChildren(pendingCard(1), pendingCard(2), pendingCard(3));
-      note.textContent =
-        state.engineState === "loading" ? "The slots appear as soon as the converter is ready." : "Reading the slots…";
-    } else {
-      grid.replaceChildren();
-    }
-    buildVersion(role);
-  }
-
-  // ---------- Game version ----------
-
-  // The SNES versions that read every name of the slots that matter: the usable ones (null when the
-  // engine doesn't say, or no slot is usable). readableVersions doesn't depend on the version chosen.
-  function readableVersions(info, role) {
-    const slots = savedSlots(info).filter((slot) => !slotProblem(role, slot));
-    if (!slots.length || !slots.every((slot) => Array.isArray(slot.versionCheck?.readableVersions))) return null;
-    return VERSIONS.snes.map(({ value }) => value).filter((value) => slots.every((slot) => slot.versionCheck.readableVersions.includes(value)));
-  }
-
-  const onlyReadableVersion = (info, role) => {
-    const readable = readableVersions(info, role);
-    return readable?.length === 1 ? readable[0] : null;
-  };
-
-  // DS version. USA and Europe convert alike and the Japanese DS differs only in showing kana names, so
-  // the page asks only when kana names are coming in and the destination slot's game language isn't
-  // Japanese (only the Japanese DS has Japanese, so that answers the question). Engines that don't report
-  // the slot's language get the old three-way choice.
-  const reportsDsLanguage = (info) => savedSlots(info).some((slot) => slot.versionCheck && "dsLanguage" in slot.versionCheck);
-  const chosenSlot = (save) => save.info?.slots.find((slot) => slot.index === save.slot) ?? null;
-  // A Japanese Super Famicom save's names are kana; nothing else brings kana to a DS save.
-  const kanaIncoming = () => state.saves.source.info?.platform === "snes" && state.saves.source.version === "japan";
-
-  // "legacy" (three-way choice), "unknown" (no slot chosen yet), "japanese" (the slot's language says
-  // Japanese DS), "ask" (kana coming into a slot that may be USA, European or Japanese), "same" (the
-  // version changes nothing).
-  function dsMode() {
-    const save = state.saves.destination;
-    if (save.info?.platform !== "ds") return null;
-    if (!reportsDsLanguage(save.info)) return "legacy";
-    const slot = chosenSlot(save);
-    if (!slot || slot.state !== "saved") return "unknown";
-    if (slot.versionCheck?.dsLanguage === "japanese") return "japanese";
-    return kanaIncoming() && slot.versionCheck?.dsVersionRequiredForKana !== false ? "ask" : "same";
-  }
-
-  // The DS version sent with the request (a DS save to continue on only). Without a question, "usa"
-  // stands for all three, as the converter treats them alike.
-  function dsVersion() {
-    const mode = dsMode();
-    if (mode === "legacy") return state.saves.destination.version;
-    if (mode === "japanese") return "japan";
-    if (mode === "ask") return state.saves.destination.dsChoice;
-    return "usa";
-  }
-
-  const DS_ASK = [
-    { value: "japan", label: "Japan", sub: "Your kana names move in", plan: "Japan" },
-    { value: "usa", label: "USA or Europe", sub: "It keeps its own names; the restoration file keeps yours", plan: "USA or Europe" },
-  ];
-
-  // The choices a file shows. An SNES save always shows them (they change how the file is read). A DS
-  // save shows them only as the save to continue on, and with current engines only when they matter.
-  function versionChoices(role) {
-    const platform = state.saves[role].info?.platform;
-    if (platform === "snes") return VERSIONS.snes;
-    if (platform !== "ds" || role !== "destination") return null;
-    const mode = dsMode();
-    return mode === "legacy" ? VERSIONS.ds : mode === "ask" ? DS_ASK : null;
-  }
-
-  // The version the plan sentence names for a file, or null.
-  function plannedVersion(role) {
-    const save = state.saves[role];
-    if (save.info?.platform === "snes") return versionOf(save);
-    if (role !== "destination" || save.info?.platform !== "ds") return null;
-    const mode = dsMode();
-    if (mode === "legacy") return versionOf(save);
-    if (mode === "japanese") return VERSIONS.ds.find((v) => v.value === "japan");
-    if (mode === "ask") return DS_ASK.find((v) => v.value === save.dsChoice) ?? null;
-    return null;
-  }
-
-  const isChosen = (role, value) => {
-    const save = state.saves[role];
-    return dsMode() === "ask" && role === "destination" ? save.dsChoice === value : save.version === value;
-  };
-
-  // Rebuilt only when the set of choices changes, so focus survives choosing one.
-  function buildVersion(role) {
-    const save = state.saves[role];
-    const panel = $(`#panel-${role}`);
-    const fieldset = $(".version", panel);
-    const choices = versionChoices(role);
-    const key = choices ? `${save.info.platform}-${role}-${choices === DS_ASK ? "ask" : "all"}` : "";
-    fieldset.hidden = !choices;
-    if (fieldset.dataset.key === key && save === fieldset.saveRef) return;
-    fieldset.dataset.key = key;
-    fieldset.saveRef = save;
-    const options = $(".version-options", panel);
-    if (!choices) {
-      options.replaceChildren();
-      return;
-    }
-    $("legend", fieldset).textContent = save.info.platform === "snes" ? "Which version is this save from?" : "Which DS version is this save from?";
-    options.replaceChildren(...choices.map((choice) => {
-      const option = $("#version-template").content.firstElementChild.cloneNode(true);
-      const input = $("input", option);
-      input.name = `${role}-version`;
-      input.value = choice.value;
-      input.checked = isChosen(role, choice.value);
-      input.setAttribute("aria-describedby", `${role}-version-hint`);
-      $(".version-label", option).textContent = choice.label;
-      $(".version-sub", option).textContent = choice.sub;
-      input.addEventListener("change", () => {
-        if (choices === DS_ASK) chooseDsAnswer(choice.value);
-        else chooseVersion(role, choice.value);
-      });
-      return option;
-    }));
-  }
-
-  function chooseDsAnswer(value) {
-    state.saves.destination.dsChoice = value;
-    clearResult();
-    render();
-  }
-
-  // The hint under the legend, which is also each radio's description. For an SNES save it says what the
-  // engine found: one version reads every name (and was chosen for it), both do, or neither is known.
-  function versionHint(role) {
-    const save = state.saves[role];
-    const link = () => Object.assign(document.createElement("a"), { href: "help.html#game-version", textContent: "More about versions" });
-    if (save.info.platform === "ds") {
-      if (dsMode() === "ask") return ["Your names are in kana, which only the Japanese DS version can show. This decides whether they move."];
-      return ["Only names depend on it: the Japanese version can also show names in kana."];
-    }
-    const readable = readableVersions(save.info, role);
-    // The check covers the slots that can be used; other saved slots get their own name note.
-    const usable = savedSlots(save.info).filter((slot) => !slotProblem(role, slot));
-    const where = usable.length === savedSlots(save.info).length
-      ? "this save"
-      : `slot${usable.length > 1 ? "s" : ""} ${joinWords(usable.map((slot) => slot.index))}`;
-    if (readable?.length === 1) {
-      const only = VERSIONS.snes.find((v) => v.value === readable[0]);
-      const other = VERSIONS.snes.find((v) => v.value !== readable[0]);
-      const chosen = save.version === only.value && !save.versionTouched ? ", so it is chosen" : "";
-      return [`Only the ${only.name} version reads every name in ${where}${chosen}. If the save is from the ${other.name} version, choose ${other.label}. `, link(), "."];
-    }
-    if (readable?.length === 2) return [`Both versions read the names in ${where}. Choose the one that shows the names you gave. `, link(), "."];
-    return ["An SNES save doesn't record it, and it decides how names are read. ", link(), "."];
-  }
-
-  // A quiet line, in place of a question, saying which DS version the page assumes and why it is safe.
-  function dsQuietLine(role) {
-    if (role !== "destination") return "";
-    const mode = dsMode();
-    const slot = chosenSlot(state.saves.destination);
-    if (mode === "japanese") return `Japanese DS version: slot ${slot.index} is set to Japanese, which only that version has.`;
-    if (mode === "same") return "Any DS version: USA, European and Japanese DS saves take these names the same way.";
-    return "";
-  }
-
-  // The names of one slot as each SNES version reads them: the chosen slot, else the first saved one.
-  function nameReadings(save) {
-    const index = save.slot ?? savedSlots(save.info)[0]?.index;
-    const readings = VERSIONS.snes.map(({ value }) => ({
-      value,
-      names: save.readings[value]?.slots.find((slot) => slot.index === index && slot.state === "saved")?.party ?? null,
-    }));
-    const known = readings.filter((reading) => reading.names?.length);
-    const differ = known.length > 1 && new Set(known.map((reading) => reading.names.join("\n"))).size > 1;
-    return differ ? readings : [];
-  }
-
-  // A slot's name clues: the engine's versionCheck signals, which cover all seven names and the Epoch
-  // and say which other SNES version (if any) reads every name. Older engines give only `ok`, and v1
-  // engines only the party names, which help only when they hold bytes the engine couldn't read (the
-  // Japanese party name いロノ reads as a plausible "N!a" in USA); their clue has no known suggestion.
-  function nameClues(slot) {
-    const check = slot.versionCheck;
-    if (check?.signals) return check.signals.filter((signal) => signal.reason === "name_encoding");
-    const fails = check ? check.ok === false : hasUnreadable(slot.party ?? []);
-    return fails ? [{ suggestedVersion: undefined }] : [];
-  }
-
-  const misfitSlots = (info) => savedSlots(info).filter((slot) => nameClues(slot).length);
-
-  // The SNES version that reads every name of the misfit slots, or null when neither does. Without
-  // signals, assume the other version fits until its own reading says otherwise.
-  function suggestedFor(save, misfits) {
-    const suggestions = misfits.flatMap(nameClues).map((clue) => clue.suggestedVersion);
-    if (!suggestions.includes(undefined)) {
-      const value = suggestions.find(Boolean);
-      return VERSIONS.snes.find((version) => version.value === value) ?? null;
-    }
-    const other = VERSIONS.snes.find(({ value }) => value !== save.version);
-    const otherReading = save.readings[other.value];
-    return otherReading && misfitSlots(otherReading).length ? null : other;
-  }
-
-  const joinWords = (words) => (words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words[0]);
-
-  // A nudge before converting when names don't fit the chosen reading. The wording follows the
-  // engine's own versionCheck problems but names this page's choices and the slots concerned.
-  // The converter refuses to write into an SNES slot whose names it can't read, so the save to
-  // continue on says so; a source's clue only sometimes stops the conversion.
-  function misreadNote(save, role) {
-    const misfits = misfitSlots(save.info);
-    if (!misfits.length) return "";
-    const several = misfits.length > 1;
-    const whole = several && misfits.length === savedSlots(save.info).length;
-    const where = whole ? "Some names in this save" : `Some names in slot${several ? "s" : ""} ${joinWords(misfits.map((slot) => slot.index))}`;
-    if (save.info.platform === "ds") {
-      return `${where} can't be read as DS text. Check that this is an in-game save from a supported DS version.`;
-    }
-    const target = whole ? "it" : several ? "those slots" : "that slot";
-    const stops = role === "destination" ? `, so the converter won't write into ${target}` : "";
-    const suggested = suggestedFor(save, misfits);
-    if (!suggested) {
-      return `${where} can't be read as either SNES version${stops}. Check that this is an in-game save from a supported version.`;
-    }
-    return `${where} can't be read as the ${versionOf(save).name} version${stops}. If this save is from the ${suggested.name}, choose ${suggested.label}.`;
-  }
-
-  // Advice when the names coming in can't be shown by the destination's version. It reads only the
-  // party names the engine reports, so it is a hint, not a promise; the result lists what happened.
-  function incomingNamesNote() {
-    const { source, destination } = state.saves;
-    const sourceSlot = source.info?.slots.find((slot) => slot.index === source.slot);
-    const to = destination.info?.platform;
-    if (!sourceSlot?.party?.length || !to || source.info.platform === to) return "";
-    const names = sourceSlot.party;
-    const keeps = "the slot keeps its own names in their place, and the restoration file keeps yours.";
-    // With current engines the DS question itself says this, and only when it matters.
-    if (to === "ds" && dsMode() === "legacy" && destination.version !== "japan" && hasKana(names)) {
-      return `Your names are in Japanese, which only the Japanese DS version can show. On this version ${keeps}`;
-    }
-    if (to === "snes" && destination.version === "usa" && hasKana(names)) {
-      return `Your names are in Japanese, which only the Japanese Super Famicom version can show. On the USA version ${keeps}`;
-    }
-    if (to === "snes" && destination.version === "japan" && hasLatin(names)) {
-      return `The Super Famicom version has no Latin letters for names, so ${keeps}`;
-    }
-    return "";
-  }
-
-  const setNote = (note, text) => {
-    if (note.textContent !== text) note.textContent = text; // unchanged text isn't announced again
-    note.hidden = !text;
-  };
-
-  function renderVersion(role) {
-    const save = state.saves[role];
-    const panel = $(`#panel-${role}`);
-    const fieldset = $(".version", panel);
-    buildVersion(role);
-    setNote($(".version-quiet", panel), save.info ? dsQuietLine(role) : "");
-    // A file without a version choice (a DS save to continue from) still gets its names checked.
-    setNote($(".names-note", panel), fieldset.hidden && save.info ? misreadNote(save, role) : "");
-    if (fieldset.hidden) return;
-    const hint = $(".version-hint", panel);
-    const parts = versionHint(role);
-    const hintText = parts.map((part) => (typeof part === "string" ? part : part.textContent)).join("");
-    if (hint.textContent !== hintText) hint.replaceChildren(...parts);
-    const readings = save.info.platform === "snes" ? nameReadings(save) : [];
-    for (const option of fieldset.querySelectorAll(".version-option")) {
-      const input = $("input", option);
-      input.checked = isChosen(role, input.value);
-      input.disabled = state.busy;
-      const names = readings.find((reading) => reading.value === input.value)?.names;
-      const line = $(".version-names", option);
-      line.replaceChildren();
-      if (names) {
-        line.append(
-          Object.assign(document.createElement("span"), { className: "visually-hidden", textContent: "Names read as " }),
-          ...names.flatMap((name, i) => [
-            ...(i ? [" · "] : []),
-            Object.assign(document.createElement("span"), { className: "version-name", textContent: displayName(name) }),
-          ]),
-        );
-      }
-    }
-    const text = [misreadNote(save, role), role === "destination" ? incomingNamesNote() : ""].filter(Boolean).join(" ");
-    setNote($(".version-note", panel), text);
-  }
-
-  // ---------- Rendering ----------
-
-  function renderPanel(role) {
-    const save = state.saves[role];
-    const panel = $(`#panel-${role}`);
-    const input = $(".file-input", panel);
-    const badge = $(".platform-badge", panel);
-    panel.classList.toggle("has-file", Boolean(save.file));
-    panel.classList.toggle("has-error", Boolean(save.error));
-    panel.classList.toggle("is-refused", Boolean(save.file) && state.refused === save);
-    $(".file-card", panel).hidden = !save.file;
-    $(".file-name", panel).textContent = save.file?.name ?? "";
-    input.setAttribute("aria-label", save.file ? `Change ${ROLE_NOUN[role]} (now ${save.file.name})` : `Choose ${ROLE_NOUN[role]}`);
-    input.disabled = state.busy;
-    const platform = save.info?.platform;
-    badge.dataset.platform = platform ?? (save.error ? "none" : "reading");
-    badge.hidden = Boolean(save.error);
-    badge.textContent = platform
-      ? `${PLATFORM_NAME[platform]}${save.info.wrapper === "dsv" ? " · DeSmuME .dsv" : ""}`
-      : "Reading…";
-    const error = $(".panel-error", panel);
-    error.hidden = !save.error;
-    error.replaceChildren();
-    if (save.error) {
-      error.append(Object.assign(document.createElement("strong"), { textContent: save.error.title }), " ", save.error.message);
-    }
-    renderVersion(role);
-  }
-
-  function pairProblem() {
-    const from = platformOf("source");
-    const to = platformOf("destination");
-    if (from && to && from === to) {
-      const other = from === "snes" ? "DS" : "SNES";
-      return `Both files are ${PLATFORM_NAME[from]} saves. The save to continue on must come from the other version (${other}).`;
-    }
-    return null;
-  }
-
-  function renderDirection() {
-    const from = platformOf("source");
-    const to = platformOf("destination");
-    const set = Boolean(from && to && from !== to);
-    $("#direction").classList.toggle("is-set", set);
-    const text = $("#direction-text");
-    text.replaceChildren();
-    if (set) {
-      text.append(
-        Object.assign(document.createElement("span"), { textContent: `${PLATFORM_NAME[from]} → ${PLATFORM_NAME[to]}`, ariaHidden: "true" }),
-        Object.assign(document.createElement("span"), { className: "visually-hidden", textContent: `Direction: ${PLATFORM_NAME[from]} to ${PLATFORM_NAME[to]}` }),
-      );
-    }
-    $("#swap").disabled = state.busy || !(state.saves.source.file || state.saves.destination.file);
-    const problem = pairProblem();
-    $("#pair-error").hidden = !problem;
-    $("#pair-error").textContent = problem ?? "";
-  }
-
-  // The title-screen New Game+ choice is offered next to Convert when it would take effect: the engine
-  // proves the chosen slot finished the game (`completionProven`) and the save to continue on doesn't
-  // show the choice yet. Otherwise it stays under More options with a note, as for older engines.
-  function ngplusOffer() {
-    const { source, destination } = state.saves;
-    const slot = chosenSlot(source);
-    if (!slot?.completionProven || destination.info?.titleNewGamePlusUnlocked !== false || pairProblem()) return null;
-    return { slot, source, destination };
-  }
-
-  const NGPLUS_HELP =
-    "Your playthrough's own New Game+ progress always moves. This also adds the “New Game +” choice to the " +
-    "destination file's title screen, which normally appears only after finishing the game on that file. " +
-    "It only takes effect when the slot you continue from has finished the game.";
-
-  function renderNgplus() {
-    const offer = ngplusOffer();
-    const option = $("#ngplus-option");
-    const box = $("#ngplus-offer");
-    if (offer && option.parentElement !== box) box.append(option);
-    if (!offer && option.parentElement === box) $("#options-body").insertBefore(option, $("#sidecar-option"));
-    if (box.hidden === Boolean(offer)) {
-      box.hidden = !offer;
-      $("#ngplus-offer-status").textContent = offer
-        ? `Slot ${offer.slot.index} has finished the game. You can also unlock “New Game +” on the new copy's title screen, just above Convert.`
-        : "";
-    }
-    const help = offer
-      ? `Slot ${offer.slot.index} of ${offer.source.file.name} has finished the game, but ${offer.destination.file.name} doesn't offer ` +
-        "“New Game +” on its title screen yet. Tick this to add it to the new copy's title screen. The title screen belongs " +
-        `to the whole file, not to ${offer.destination.slot ? `slot ${offer.destination.slot}` : "one slot"}, and the other slots' saves stay as they are. ` +
-        "Your playthrough's own New Game+ progress moves either way."
-      : NGPLUS_HELP;
-    if ($("#opt-ngplus-help").textContent !== help) $("#opt-ngplus-help").textContent = help;
-    $("#opt-ngplus-label").textContent = offer ? "Also unlock “New Game +” on the title screen" : "Unlock “New Game +” on the title screen";
-    return offer;
-  }
-
-  function renderOptions() {
-    const offer = renderNgplus();
-    const keep = $("#opt-keep-story").checked;
-    const ngplus = $("#opt-ngplus").checked && !offer;
-    const count = [keep, ngplus, Boolean(state.sidecar)].filter(Boolean).length;
-    $("#options-count").textContent = count ? `${count} selected` : "";
-
-    const source = state.saves.source;
-    const sourceSlot = source.info?.slots.find((slot) => slot.index === source.slot);
-    const note = $("#opt-ngplus-note");
-    let message = "";
-    if (offer) {
-      message = "";
-    } else if (state.saves.destination.info?.titleNewGamePlusUnlocked) {
-      message = "The save you continue on already shows “New Game +” on its title screen.";
-    } else if (sourceSlot && !sourceSlot.finishedGame) {
-      message = `Slot ${sourceSlot.index} of ${source.file.name} hasn't finished the game, so this won't change anything.`;
-    } else if (sourceSlot?.completionProven === false) {
-      message = `The converter can't confirm that slot ${sourceSlot.index} of ${source.file.name} finished the game, so this may not change anything.`;
-    }
-    note.hidden = !message;
-    note.textContent = message;
-
-    $("#sidecar-name").textContent = state.sidecar?.filename ?? "";
-    $("#sidecar-remove").hidden = !state.sidecar;
-    $("#sidecar-choose").textContent = state.sidecar ? "Choose a different file" : "Add restoration file";
-    for (const control of [$("#opt-keep-story"), $("#opt-ngplus"), $("#sidecar-file")]) control.disabled = state.busy;
-  }
-
-  // Everything still needed before converting, in page order, with the control to focus.
-  function missingSteps() {
-    const missing = [];
-    for (const role of ["source", "destination"]) {
-      const save = state.saves[role];
-      if (!save.file || save.error) missing.push({ text: ROLE_NOUN[role], focus: () => $(`#${role}-file`) });
-      else if (!save.info) missing.push({ text: `the converter to read ${save.file.name}`, focus: null });
-      else if (!save.info.slots.some((slot) => !slotProblem(role, slot))) {
-        const text = role === "source" ? "a save with a slot you can continue from" : "a save with a normal in-game save in one of its slots";
-        missing.push({ text, focus: () => $(`#${role}-file`) });
-      } else if (!save.slot) {
-        const slotNoun = role === "source" ? "a slot to continue from" : "a slot to put the playthrough in";
-        missing.push({ text: slotNoun, focus: () => $(`#panel-${role} input[type=radio]:not(:disabled)`) ?? $(`#${role}-file`) });
-      }
-    }
-    if (pairProblem()) missing.push({ text: "saves from two different versions", focus: () => $("#destination-file") });
-    else if (dsMode() === "ask" && !state.saves.destination.dsChoice) {
-      missing.push({ text: `the DS version of ${state.saves.destination.file.name}`, focus: () => $("#panel-destination .version input") });
-    }
-    return missing;
-  }
-
-  function renderPlan() {
-    const button = $("#convert");
-    const label = $("#convert-label");
-    const plan = $("#plan");
-    const missing = missingSteps();
-    const to = platformOf("destination");
-    const ready = missing.length === 0 && state.engineState === "ready";
-
-    button.setAttribute("aria-disabled", String(!ready || state.busy));
-    button.classList.toggle("is-busy", state.busy);
-    label.textContent = state.busy ? "Converting…" : to && !pairProblem() ? `Convert to ${PLATFORM_NAME[to]}` : "Convert";
-
-    plan.replaceChildren();
-    if (missing.length) {
-      const joined = joinWords(missing.map((step) => step.text));
-      const waitingOnly = missing.every((step) => !step.focus);
-      plan.append(Object.assign(document.createElement("span"), {
-        className: "plan-missing",
-        textContent: waitingOnly ? `Waiting for ${joined}.` : `Still needed: ${joined}.`,
-      }));
-      return;
-    }
-    if (state.engineState === "loading") {
-      plan.textContent = "Everything is chosen. Waiting for the converter to finish getting ready…";
-      return;
-    }
-    if (state.engineState === "error") {
-      plan.textContent = "The converter couldn't start, so converting isn't possible right now. Reload the page to try again.";
-      return;
-    }
-    const { source, destination } = state.saves;
-    const strong = (text) => Object.assign(document.createElement("strong"), { textContent: text });
-    // The versions are named here because they are easy to leave at the default without looking.
-    const versioned = (role) => {
-      const save = state.saves[role];
-      const version = plannedVersion(role);
-      return version ? `${save.file.name} (${version.plan})` : save.file.name;
+  // ---------------------------------------------------------------- preview and conversion
+  function conversionOptions(preview) {
+    const s = state.files[src()];
+    const d = state.files[dst()];
+    const options = {
+      sourceFilename: s.name,
+      destinationFilename: d.name,
+      sourceSlot: s.slot,
+      destinationSlot: d.slot,
+      keepDestinationStory: state.keepStory,
+      unlockNewGamePlus: state.unlock,
+      preview,
     };
-    plan.append(
-      "Continue ", strong(`slot ${source.slot}`), ` of ${versioned("source")} on the ${PLATFORM_NAME[to]} version, in `,
-      strong(`slot ${destination.slot}`), ` of ${versioned("destination")}. You'll get a new copy to download; your files stay as they are.`,
-    );
-    const extras = [];
-    if ($("#opt-keep-story").checked) extras.push("Keeping the destination's story.");
-    if ($("#opt-ngplus").checked) extras.push(ngplusOffer() ? "Unlocking “New Game +” on the new copy's title screen." : "Unlocking “New Game +” if possible.");
-    if (state.sidecar) extras.push(`Using the restoration file ${state.sidecar.filename}.`);
-    if (extras.length) plan.append(" ", extras.join(" "));
+    if (state.snesVersion) options.snesVersion = state.snesVersion;
+    if (state.dsVersion) options.dsVersion = state.dsVersion;
+    if (state.restoration) options.restorationFile = { bytes: state.restoration.bytes, filename: state.restoration.name };
+    return options;
   }
 
-  function render() {
-    renderPanel("source");
-    renderPanel("destination");
-    renderDirection();
-    renderOptions();
-    renderPlan();
-  }
-
-  // ---------- Convert and results ----------
-
-  function clearResult() {
-    for (const url of state.objectUrls) URL.revokeObjectURL(url);
-    state.objectUrls = [];
-    $("#result").hidden = true;
-    state.refused = null;
-  }
-
-  function offerDownload(link, file, nameElement) {
-    const url = URL.createObjectURL(new Blob([file.bytes], { type: "application/octet-stream" }));
-    state.objectUrls.push(url);
-    link.href = url;
-    link.download = file.filename;
-    if (nameElement) nameElement.textContent = `${file.filename} · ${formatSize(file.bytes.length)}`;
-  }
-
-  const listItem = (text, detail) => {
-    const item = document.createElement("li");
-    item.append(text);
-    if (detail) item.append(Object.assign(document.createElement("span"), { className: "detail", textContent: detail }));
-    return item;
-  };
-
-  function sentence(text) {
-    return /[.!?]$/.test(text) ? text : `${text}.`;
+  /* The preview is automatic: any change of file, slot, direction, version or option re-runs it.
+     Only the latest request is shown. */
+  async function refreshPlan() {
+    const seq = ++planSeq;
+    state.plan = null;
+    if (phase() !== "preview") {
+      state.planBusy = false;
+      render();
+      return;
+    }
+    const blocked = inspectionBlock();
+    if (blocked) {
+      state.planBusy = false;
+      render();
+      announce(COPY.announce.refused(blocked.message));
+      return;
+    }
+    state.planBusy = true;
+    render();
+    try {
+      const plan = await SaveEngine.convert(state.files[src()].bytes, state.files[dst()].bytes, conversionOptions(true));
+      if (seq !== planSeq) return;
+      state.plan = plan;
+      announce(plan.status === "refused" ? COPY.announce.refused(plan.refusal.message) : COPY.announce.preview);
+    } catch (error) {
+      if (seq !== planSeq) return;
+      engineFailed(error, "call");
+    }
+    state.planBusy = false;
+    render();
   }
 
   async function convert() {
-    const missing = missingSteps();
-    if (missing.length || state.engineState !== "ready" || state.busy) {
-      const first = missing.find((step) => step.focus);
-      first?.focus()?.focus();
-      return;
-    }
-    // The files as sent, so the result can find them even if the panels change meanwhile.
-    const saves = { ...state.saves };
-    // The version goes with every SNES file and with a DS save to continue on (the page's stated
-    // assumption where it doesn't ask), so the converter never has to guess one.
-    const selected = (role) => {
-      const save = state.saves[role];
-      const file = { bytes: save.bytes, filename: save.file.name, slot: save.slot };
-      if (save.info.platform === "snes") return { ...file, version: save.version };
-      return role === "destination" ? { ...file, version: dsVersion() } : file;
-    };
-    const request = {
-      source: selected("source"),
-      destination: selected("destination"),
-      sidecar: state.sidecar,
-      keepDestinationStory: $("#opt-keep-story").checked,
-      unlockNewGamePlus: $("#opt-ngplus").checked,
-    };
-    state.busy = true;
-    clearResult();
+    if (state.converting || state.plan?.status !== "preview") return;
+    state.converting = true;
     render();
-    announce("Converting…");
-    let result;
     try {
-      result = await state.engine.convert(request);
+      const result = await SaveEngine.convert(state.files[src()].bytes, state.files[dst()].bytes, conversionOptions(false));
+      if (result.status === "converted") {
+        state.result = result;
+        // Show the destination side as it now is: inspect the new bytes.
+        const versionOption = dst() === "snes" && result.destination?.version ? { snesVersion: result.destination.version } : {};
+        const info = await SaveEngine.inspect(result.outputArtifact.bytes, result.outputArtifact.filename, { role: "destination", ...versionOption });
+        state.outputInfo = info.ok ? info : null;
+        announce(result.restorationArtifact ? COPY.announce.converted : COPY.announce.convertedNoRestoration);
+      } else {
+        state.plan = result;
+        announce(COPY.announce.refused(result.refusal?.message ?? ""));
+      }
     } catch (error) {
-      result = {
-        ok: false,
-        error: "The converter ran into an unexpected problem.",
-        detail: errorDetail(error),
+      engineFailed(error, "call");
+    }
+    state.converting = false;
+    render();
+    if (state.result) $("downloads-heading")?.focus();
+  }
+
+  function clearResult() {
+    state.result = null;
+    state.outputInfo = null;
+  }
+
+  function download(artifact, type = "application/octet-stream") {
+    if (!artifact) return;
+    const url = URL.createObjectURL(new Blob([artifact.bytes], { type }));
+    const link = h("a", { href: url, download: artifact.filename });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // ---------------------------------------------------------------- where engine output belongs
+  const actionsOf = x => x?.actions ?? [];
+  const hasAction = (x, kind) => actionsOf(x).some(a => a.kind === kind);
+  const SAVE_REFUSALS = new Set(["ds_only_area", "damaged_bag", "save_point", "story_position", "techniques", "empty_slot", "invalid_slot"]);
+
+  /* A refusal is shown next to the thing it is about: a slot, a version question, the
+     restoration file, or (when it names none of these) the crossing between the sides. */
+  function refusalPlace(refusal) {
+    const slotAction = actionsOf(refusal).find(a => a.kind === "choose_slot");
+    if (slotAction) return { side: slotAction.role === "destination" ? dst() : src(), where: "slots" };
+    if (hasAction(refusal, "choose_snes_version")) return { side: "snes", where: "ask" };
+    if (hasAction(refusal, "choose_ds_version")) return { side: "ds", where: "ask" };
+    if (refusal.kind === "restoration_file" || hasAction(refusal, "add_restoration_file")) return { side: src(), where: "restoration" };
+    if (refusal.kind === "version") return { side: "snes", where: "ask" };
+    if (SAVE_REFUSALS.has(refusal.kind)) {
+      const dSlot = state.files[dst()].info.slots[state.files[dst()].slot - 1];
+      const sSlot = state.files[src()].info.slots[state.files[src()].slot - 1];
+      const aboutDestination = dSlot?.destination.kind === refusal.kind && sSlot?.campaignSource.kind !== refusal.kind;
+      return { side: aboutDestination ? dst() : src(), where: "slots" };
+    }
+    return { side: null, where: "crossing" };
+  }
+
+  /* Inspection already says when a selected slot cannot take its role in this mode (a save
+     inside a DS-only area, a damaged bag, an empty slot). Then no preview is run; the slot's own
+     check is shown, verbatim, with a slot or file control. */
+  function inspectionBlock() {
+    if (phase() !== "preview") return null;
+    const sFile = state.files[src()];
+    const dFile = state.files[dst()];
+    const sSlot = sFile.info.slots[sFile.slot - 1];
+    const dSlot = dFile.info.slots[dFile.slot - 1];
+    const sCheck = state.keepStory ? sSlot?.keepStorySource : sSlot?.campaignSource;
+    for (const [role, check] of [["source", sCheck], ["destination", dSlot?.destination]]) {
+      if (!check || check.ok) continue;
+      return {
+        kind: check.kind ?? "inspection",
+        message: check.detail ?? check.problems.join(" "),
+        nextStep: null,
+        actions: [{ kind: "choose_slot", role }],
       };
     }
-    state.busy = false;
-    state.refused = result.kind === "version" ? saves[result.role] ?? null : null;
-    render();
-    showResult(result, request, saves);
+    return null;
   }
 
-  function showResult(result, request, saves) {
-    const section = $("#result");
-    const title = $("#result-title");
-    section.classList.toggle("is-success", result.ok);
-    section.classList.toggle("is-failure", !result.ok);
-    $("#result-success").hidden = !result.ok;
-    $("#result-failure").hidden = result.ok;
-    if (result.ok) fillSuccess(result, request, saves);
-    else {
-      title.textContent = "This save couldn't be converted";
-      const message = $("#failure-message");
-      message.replaceChildren();
-      // The engine's version message says "this save"; the page names the file it is about.
-      const about = result.kind === "version" ? saves[result.role] : null;
-      if (about?.file) {
-        message.append(Object.assign(document.createElement("strong"), { textContent: about.file.name }), ` (${ROLE_NOUN[result.role]}): `);
-      }
-      message.append(result.error ?? "");
-      // The engine's message already says which version to choose; the button makes it one click.
-      const fix = versionFix(result, saves);
-      $("#failure-fix").hidden = !fix;
-      if (fix) {
-        const button = $("#failure-fix-button");
-        button.textContent = `Choose ${fix.version.label} · ${fix.version.sub} for ${fix.save.file.name}`;
-        button.onclick = async () => {
-          const role = roleOf(fix.save);
-          if (!role) return;
-          await chooseVersion(role, fix.version.value);
-          $(`#panel-${role} .version input[value="${fix.version.value}"]`)?.focus();
-        };
-      }
-      $("#failure-detail").textContent = result.detail ?? "";
-      $(".failure-detail").hidden = !result.detail;
-    }
-    section.hidden = false;
-    // The focused heading speaks the outcome, so "Converting…" is withdrawn rather than replaced.
-    clearAnnouncement();
-    title.focus();
+  function activeRefusal() {
+    if (phase() !== "preview") return null;
+    return inspectionBlock() ?? (state.plan?.status === "refused" ? state.plan.refusal : null);
   }
 
-  // A version refusal carries its signal on the result itself: which file (`role`), the version it
-  // was read in and the one that reads all its names (`suggestedVersion`, null when none does).
-  // The switch is offered only while that file is still shown and still read in that version.
-  function versionFix(result, saves) {
-    if (result.kind !== "version" || result.reason !== "name_encoding") return null;
-    const save = saves[result.role];
-    if (!save || !roleOf(save) || save.info?.platform !== result.platform || save.version !== result.chosenVersion) return null;
-    const version = VERSIONS[result.platform]?.find((choice) => choice.value === result.suggestedVersion);
-    return version ? { save, version } : null;
+  function refusalHere(side, where) {
+    const refusal = activeRefusal();
+    if (!refusal) return null;
+    const place = refusalPlace(refusal);
+    return place.side === side && place.where === where ? refusal : null;
   }
 
-  // The engine's name warning says "a selected save"; the page names the file and the fix instead.
-  // Other warnings, and version notes it has no wording for (an assumed USA reading), stay as sent.
-  function nameWarning(warning, saves) {
-    if (warning.kind !== "version" || warning.reason !== "name_encoding") return null;
-    const file = saves[warning.role]?.file?.name;
-    if (!file) return null;
-    if (warning.platform === "ds") {
-      return `Some names in ${file} can't be read as DS text. Check that it is an in-game save from a supported DS version.`;
-    }
-    const chosen = VERSIONS.snes.find((choice) => choice.value === warning.chosenVersion);
-    const suggested = VERSIONS.snes.find((choice) => choice.value === warning.suggestedVersion);
-    if (!chosen || !suggested) {
-      return `Some names in ${file} can't be read as either SNES version. Check that it is an in-game save from a supported version.`;
-    }
-    return `${file} is set to the ${chosen.name} version, but some of its names don't fit it. ` +
-      `If it comes from the ${suggested.name}, choose ${suggested.label} under the file and convert again.`;
-  }
-
-  // The engine reports one loss per item or name, all with the same `what`. They are shown as one line
-  // per `what`, with their details once each (and how often, for items).
-  function groupLosses(losses) {
-    const groups = new Map();
-    for (const loss of losses) {
-      const group = groups.get(loss.what) ?? { what: loss.what, details: new Map() };
-      const detail = loss.detail ?? "";
-      group.details.set(detail, (group.details.get(detail) ?? 0) + 1);
-      groups.set(loss.what, group);
-    }
-    return [...groups.values()];
-  }
-
-  // The engine's item losses read "Master's Crown (0x201B): DS-only gear unequipped on SNES; …" (the CLI
-  // reads them the same way). When every detail of a group has that form and one reason, the group shows
-  // the reason once and the item names as a list; anything else is shown as sent.
-  const ITEM_DETAIL = /^(.+?) \(0x[0-9A-Fa-f]{2,4}\): (.+)$/;
-  function itemList(details) {
-    const parsed = [...details].map(([detail, count]) => ({ match: ITEM_DETAIL.exec(detail), count }));
-    if (!parsed.every(({ match }) => match) || new Set(parsed.map(({ match }) => match[2])).size !== 1) return null;
-    const names = new Map();
-    for (const { match, count } of parsed) names.set(match[1], (names.get(match[1]) ?? 0) + count);
-    return { reason: parsed[0].match[2], names: [...names].map(([name, count]) => (count > 1 ? `${name} (${count})` : name)) };
-  }
-
-  // Long lists show their first entries and keep the rest behind "Show N more". `render` turns a list
-  // of entries into one element; `first` (default `render`) renders the visible part.
-  const SHOWN = 6;
-  function withMore(entries, render, first = render) {
-    if (entries.length <= SHOWN + 1) return [first(entries)];
-    const more = document.createElement("details");
-    more.className = "more";
-    more.append(
-      Object.assign(document.createElement("summary"), { textContent: `Show ${entries.length - SHOWN} more` }),
-      render(entries.slice(SHOWN)),
+  function refusalBlock(refusal, extra) {
+    return h("div", { class: "refusal", role: "group", "aria-labelledby": "refusal-heading" },
+      h("h3", { id: "refusal-heading" }, COPY.refusalHeading),
+      h("p", { class: "verbatim" }, refusal.message),
+      refusal.nextStep ? h("p", { class: "verbatim next" }, refusal.nextStep) : null,
+      extra,
+      actionControls(actionsOf(refusal)),
     );
-    return [first(entries.slice(0, SHOWN)), more];
   }
 
-  const inlineNames = (names) => Object.assign(document.createElement("span"), { className: "loss-items", textContent: names.join(", ") });
-  const itemsLine = (names) => {
-    const line = inlineNames(names);
-    line.prepend(Object.assign(document.createElement("span"), { className: "stat-key", textContent: "Items:" }), " ");
-    return line;
-  };
-  function subList(entries) {
-    const list = document.createElement("ul");
-    list.className = "sub-list";
-    list.append(...entries.map((text) => listItem(text)));
-    return list;
-  }
-
-  function lossItem(group) {
-    const item = listItem(sentence(group.what));
-    const details = [...group.details.keys()].filter(Boolean);
-    if (details.length === 1) {
-      item.append(Object.assign(document.createElement("span"), { className: "detail", textContent: details[0] }));
-      return item;
+  /* Structured actions become controls. Version choices and the New Game+ checkbox are drawn by
+     the question they belong to; CLI-only and unknown kinds have no browser control. */
+  function actionControls(actions) {
+    const controls = [];
+    for (const action of actions) {
+      if (action.kind === "choose_slot") {
+        const side = action.role === "destination" ? dst() : src();
+        const choices = selectableSlots(side);
+        if (choices.length > 1) controls.push(button(COPY.chooseOtherSlot, () => focusSlots(side), { class: "btn line", "data-key": `act-slot-${side}` }));
+        else controls.push(button(COPY.choose[side], () => pick($("pick-save"), side), { class: "btn line", "data-key": `act-file-${side}` }));
+      } else if (action.kind === "add_restoration_file") {
+        controls.push(button(COPY.chooseRestoration, () => pick($("pick-restoration")), { class: "btn line", "data-key": "act-restoration" }));
+        if (state.restoration) controls.push(button(COPY.removeRestoration, removeRestoration, { class: "btn line", "data-key": "act-restoration-remove" }));
+      }
     }
-    const items = itemList(group.details);
-    if (items) {
-      item.append(Object.assign(document.createElement("span"), { className: "detail", textContent: sentence(items.reason) }));
-      item.append(...withMore(items.names, inlineNames, itemsLine));
-    } else if (details.length) {
-      item.append(...withMore(details, subList));
-    }
-    return item;
+    return controls.length ? h("div", { class: "acts" }, controls) : null;
   }
 
-  // v1 engines send warnings as strings; v2 engines send { text, detail }.
-  const asWarning = (warning) => (typeof warning === "string" ? { text: warning, detail: null } : warning);
-
-  function technicalDetail(text) {
-    const details = document.createElement("details");
-    details.className = "inline-detail";
-    details.append(
-      Object.assign(document.createElement("summary"), { textContent: "Technical detail" }),
-      Object.assign(document.createElement("pre"), { textContent: text }),
-    );
-    return details;
+  function removeRestoration() {
+    state.restoration = null;
+    clearResult();
+    refreshPlan();
+    $("restoration-heading")?.focus();
   }
 
-  // What the save continued on keeps, in the converter's terms: its story with "Keep the destination's
-  // story", its own names where yours can't be shown, its DS-only content unless a restoration file
-  // brought yours back, and always the settings only its version has.
-  function keptFromDestination(summary, toKey, keptStory, hasSidecar) {
-    const to = PLATFORM_NAME[toKey];
-    const kept = [];
-    if (keptStory) kept.push("Its story: chapter, place and party members");
-    if (summary.keptNames) kept.push(hasSidecar ? "Its own names in place of yours (the restoration file keeps yours)" : "Its own names in place of yours");
-    if (toKey === "ds" && summary.sidecarUsed?.status !== "applied") kept.push("Its DS-only content: Arena of the Ages, Lost Sanctum and Extras");
-    kept.push(`Its button layout and the settings only the ${to} version has`);
-    return kept;
+  function focusSlots(side) {
+    const group = document.querySelector(`#side-${side} .slots input:checked`) ?? document.querySelector(`#side-${side} .slots input`);
+    group?.focus();
   }
 
-  function fillSuccess(result, request, saves) {
-    const [fromKey, toKey] = result.direction.split("-to-");
-    const from = PLATFORM_NAME[fromKey];
-    const to = PLATFORM_NAME[toKey];
-    const summary = result.summary ?? {};
-    const losses = summary.losses ?? [];
-    const holds = summary.sidecarHolds ?? [];
-    $("#result-title").textContent = `Ready to continue on ${to}`;
-    $("#result-lede").textContent =
-      `Slot ${request.destination.slot} of the new file holds your playthrough from slot ${request.source.slot} of ` +
-      `${request.source.filename}. Its other slots are copied unchanged from ${request.destination.filename}.`;
+  function selectableSlots(side) {
+    const info = state.files[side]?.info;
+    if (!info) return [];
+    return info.slots.filter(s => (roleOf(side) === "destination" ? s.destination.ok : s.state === "saved"));
+  }
 
-    offerDownload($("#download-output"), result.output, $("#download-output-name"));
-    offerDownload($("#download-report"), result.report);
-    $("#result-grid").classList.toggle("has-sidecar", Boolean(result.sidecar));
-    $("#sidecar-callout").hidden = !result.sidecar;
-    if (result.sidecar) {
-      offerDownload($("#download-sidecar"), result.sidecar, $("#download-sidecar-name"));
-      $("#sidecar-intro").textContent = holds.length
-        ? `It keeps what the ${to} version has no place for:`
-        : `It keeps details the ${to} version has no place for.`;
-      $("#sidecar-holds").replaceChildren(...withMore(holds, subList));
-      $("#sidecar-holds").hidden = holds.length === 0;
-      $("#sidecar-keep").textContent =
-        `Keep it in the same folder as the converted save. If you bring this playthrough back to ${from}, ` +
-        "add it under “More options” and those details are put back.";
-    }
-
-    const keptStory = summary.keptDestinationStory ?? request.keepDestinationStory;
-    const transferred = summary.transferred ?? [];
-    const moved = transferred.includes("story") ? ["story", ...transferred.filter((key) => key !== "story")] : transferred;
-    $("#moved-list").replaceChildren(...moved.map((key) => listItem(movedLabel(key, keptStory))));
-    $("#stayed-title").textContent = `What stayed from ${request.destination.filename}`;
-    $("#stayed-list").replaceChildren(...keptFromDestination(summary, toKey, keptStory, Boolean(result.sidecar)).map((text) => listItem(text)));
-    let noLoss = `Nothing. Everything moved has a place in the ${to} version.`;
-    if (result.sidecar) noLoss = `Nothing. What the ${to} version has no place for is kept in the restoration file.`;
-    $("#losses-list").replaceChildren(...(losses.length ? groupLosses(losses).map(lossItem) : [listItem(noLoss)]));
-
-    const notes = (summary.warnings ?? []).map(asWarning).map((warning) => {
-      const item = listItem(nameWarning(warning, saves) ?? sentence(warning.text));
-      if (warning.detail) item.append(technicalDetail(warning.detail));
-      return item;
+  // ---------------------------------------------------------------- render: sides
+  function render() {
+    const ph = phase();
+    const bench = $("bench");
+    bench.dataset.phase = ph;
+    bench.dataset.direction = state.direction ?? "";
+    keepFocus(() => {
+      const fill = (id, kids) => $(id).replaceChildren(...kids.filter(Boolean));
+      for (const p of PLATFORMS) fill(`side-${p}`, renderSide(p, ph));
+      fill("crossing", renderCrossing(ph));
+      fill("commit", renderCommit(ph));
+      fill("prep", ph === "empty" ? renderPrep() : []);
     });
-    const { newGamePlus, sidecarUsed } = summary;
-    if (newGamePlus?.requested) {
-      notes.push(listItem(newGamePlus.applied ? "“New Game +” unlocked." : "“New Game +” was not unlocked.", newGamePlus.reason));
-    }
-    if (summary.newGamePlusNotCarried) {
-      const note = listItem(
-        "“New Game +” stays off on the new copy's title screen.",
-        "Your playthrough finished the game, but that choice belongs to the file, not the slot. To add it, tick the New Game+ choice above Convert and convert again.",
-      );
-      note.append(technicalDetail(summary.newGamePlusNotCarried));
-      notes.push(note);
-    }
-    if (sidecarUsed?.status === "applied") notes.push(listItem("Restoration file used.", sidecarUsed.reason));
-    if (sidecarUsed?.status === "ignored") notes.push(listItem("Restoration file not used.", sidecarUsed.reason));
-    if (summary.restorationNote) {
-      notes.push(listItem(
-        "No restoration file was used.",
-        `If this playthrough was on the ${to} version before, add the restoration file from that earlier conversion under “More options” and convert again.`,
-      ));
-    }
-    $("#notes-list").replaceChildren(...notes);
-    $("#notes-block").hidden = notes.length === 0;
-    $("#result-grid").classList.toggle("has-notes", notes.length > 0);
+    $("prep").hidden = ph !== "empty";
+    scheduleWire();
+  }
 
-    const slot = request.destination.slot;
-    $("#check-list").replaceChildren(
-      listItem(`Back up the ${to} save file you are replacing, then put the converted save in its place (rename it to match if your emulator needs that).`),
-      listItem(`Start the ${to} version and load slot ${slot}.`),
-      listItem("Check that the chapter, place and party are where you left off, and look over equipment and items."),
-      listItem("Make a normal save in the game, then load that save again."),
-      listItem("Keep your original files until you've played on for a while."),
+  function renderSide(p, ph) {
+    return [sideHead(p, ph), sideFile(p, ph), sideAsk(p, ph), sideSlots(p, ph), sideLedger(p, ph)];
+  }
+
+  function sideHead(p, ph) {
+    const role = roleOf(p);
+    let sub = COPY.blankRole[p];
+    if (ph === "done") sub = role === "destination" ? COPY.role.doneDestination : COPY.role.doneSource;
+    else if (ph === "preview") sub = COPY.role[role];
+    return h("h2", { class: "platform r1", id: `${p}-name` }, COPY.platform[p], h("small", {}, sub));
+  }
+
+  function sideFile(p, ph) {
+    const file = state.files[p];
+    if (ph === "done" && roleOf(p) === "destination") {
+      return h("p", { class: "fileline r2" },
+        h("b", { class: "filename" }, state.result.outputArtifact.filename),
+        h("span", {}, ` made from ${file.name}`));
+    }
+    if (!file) {
+      return h("div", { class: "picker r2" },
+        h("p", {}, COPY.accepts[p]),
+        button(COPY.choose[p], () => pick($("pick-save"), p), { class: "btn line", "data-key": `pick-${p}` }));
+    }
+    const info = file.info;
+    const meta = [COPY.wrapper[info.wrapper] ?? info.wrapper, COPY.savedGames(savedSlots(info).length)];
+    if (info.titleNewGamePlusUnlocked) meta.push(COPY.titleUnlocked);
+    return h("div", { class: "fileline r2" },
+      h("p", {}, h("b", { class: "filename" }, file.name), " ", h("span", { class: "meta" }, meta.join(" · "))),
+      ph === "done" ? null : h("p", { class: "file-acts" },
+        button(COPY.chooseAnother, () => pick($("pick-save"), p), { class: "btn link", "data-key": `replace-${p}`, "aria-label": `${COPY.chooseAnother} (${COPY.short[p]})` }),
+        button(COPY.remove, () => removeFile(p), { class: "btn link", "data-key": `remove-${p}`, "aria-label": `${COPY.remove} ${file.name}` })),
     );
+  }
+
+  function sideAsk(p, ph) {
+    const kids = [];
+    if (state.notice[p]) kids.push(h("p", { class: "notice" }, state.notice[p]));
+    const error = state.fileError[p];
+    if (error) {
+      kids.push(h("div", { class: "refusal" },
+        h("h3", {}, COPY.unreadableHeading),
+        h("p", {}, h("b", { class: "filename" }, error.name)),
+        h("p", { class: "verbatim" }, error.message)));
+    }
+    if (state.pairRefusal?.side === p) kids.push(refusalBlock(state.pairRefusal.refusal));
+    if (ph === "preview") {
+      if (p === "snes") kids.push(snesQuestion());
+      if (p === "ds") kids.push(dsQuestion());
+    }
+    if (ph === "done" && roleOf(p) === "destination") kids.push(downloads());
+    kids.push(slotQuestion(p, ph));
+    return h("div", { class: "ask r3" }, kids);
+  }
+
+  /* The SNES version question appears only when the engine asks (an action, or names that the
+     selected version cannot read); once answered it stays, so the answer can be changed. */
+  function snesQuestion() {
+    const plan = state.plan;
+    const refusal = refusalHere("snes", "ask");
+    const warning = plan?.warnings?.find(w => hasAction(w, "choose_snes_version"));
+    const slot = state.files.snes.info.slots[state.files.snes.slot - 1];
+    const unreadable = slot?.versionCheck?.ok === false ? slot.versionCheck.problems : [];
+    if (!refusal && !warning && !unreadable.length && !state.snesVersion) return null;
+    const why = refusal ? null : warning ? [warning.text] : unreadable;
+    const fieldset = choiceSet("snes-version", COPY.snesQuestion, COPY.snesValues, state.snesVersion, value => {
+      state.snesVersion = value;
+      clearResult();
+      inspectSide("snes").then(refreshPlan);
+    }, why);
+    return refusal ? refusalBlock(refusal, fieldset) : fieldset;
+  }
+
+  function dsQuestion() {
+    const refusal = refusalHere("ds", "ask");
+    const warning = state.plan?.warnings?.find(w => hasAction(w, "choose_ds_version"));
+    if (!refusal && !warning && !state.dsVersion) return null;
+    const fieldset = choiceSet("ds-version", COPY.dsQuestion, COPY.dsValues, state.dsVersion, value => {
+      state.dsVersion = value;
+      clearResult();
+      refreshPlan();
+    }, refusal ? null : warning ? [warning.text] : null);
+    return refusal ? refusalBlock(refusal, fieldset) : fieldset;
+  }
+
+  function choiceSet(key, legend, values, current, onchange, why) {
+    const hintId = `${key}-why`;
+    return h("fieldset", { class: "choice", "aria-describedby": why?.length ? hintId : null },
+      h("legend", {}, legend),
+      why?.length ? h("p", { class: "verbatim hint", id: hintId }, why.join(" ")) : null,
+      h("div", { class: "seg" }, Object.entries(values).map(([value, label]) =>
+        h("label", { class: current === value ? "on" : null },
+          h("input", { type: "radio", name: key, value, checked: current === value, "data-key": `${key}-${value}`, onchange: () => onchange(value) }),
+          label))));
+  }
+
+  function sideSlots(p, ph) {
+    const file = state.files[p];
+    if (!file) {
+      return h("div", { class: "slots", "aria-hidden": "true" },
+        [1, 2, 3].map(n => h("div", { class: "slot blank" }, h("span", { class: "n" }, n))));
+    }
+    const info = ph === "done" && roleOf(p) === "destination" && state.outputInfo ? state.outputInfo : file.info;
+    const role = roleOf(p);
+    const interactive = ph === "preview" && selectableSlots(p).length > 1;
+    const blocked = refusalHere(p, "slots");
+    const group = h("div", interactive
+      ? { class: "slots", role: "radiogroup", "aria-labelledby": `${p}-slots-q` }
+      : { class: "slots" });
+    group.append(...info.slots.map(slot => slotCard(p, slot, { ph, role, interactive, blocked })));
+    return group;
+  }
+
+  // The slot question labels the radio group; it ends the row above the slots.
+  function slotQuestion(p, ph) {
+    const count = selectableSlots(p).length;
+    if (ph !== "preview" || count < 2) return null;
+    const text = roleOf(p) === "source" ? COPY.chooseSourceSlot(count) : COPY.chooseDestinationSlot;
+    return h("p", { class: "slots-q", id: `${p}-slots-q` }, text);
+  }
+
+  function slotCard(p, slot, { ph, role, interactive, blocked }) {
+    const file = state.files[p];
+    const selected = role && slot.index === file.slot;
+    const selectable = interactive && (role === "destination" ? slot.destination.ok : slot.state === "saved");
+    const classes = ["slot"];
+    const tags = [];
+    if (slot.newGamePlus) tags.push(COPY.tag.ngPlus);
+    else if (slot.finishedGame) tags.push(COPY.tag.finished);
+    let roleTag = null;
+    if (ph === "preview" && selected) {
+      if (blocked) { classes.push("blocked"); roleTag = COPY.tag.blocked; }
+      else if (role === "source") { classes.push("src"); roleTag = COPY.tag.source(dst()); }
+      else { classes.push("dst"); roleTag = COPY.tag.destination; }
+    }
+    if (ph === "done") {
+      if (role === "source" && selected) { classes.push("src"); roleTag = COPY.tag.doneSource(dst()); }
+      if (role === "destination") {
+        const isNew = slot.index === state.result.output?.loadSlot;
+        if (isNew) classes.push("new");
+        if (slot.state === "saved") roleTag = isNew ? COPY.tag.doneNew : COPY.tag.doneSame;
+      }
+    }
+    if (slot.state !== "saved") classes.push("none");
+    if (selectable) classes.push("pickable");
+
+    const stats = [];
+    if (slot.leaderLevel != null) stats.push(`Lv ${slot.leaderLevel}`);
+    if (slot.playtime) stats.push(slot.playtime);
+    if (slot.gold != null) stats.push(`${slot.gold.toLocaleString("en-US")} G`);
+    if (slot.location) stats.push(COPY.location[slot.location] ?? slot.location);
+    const problem = slot.state === "saved" ? null : (role === "destination" ? slot.destination : slot.campaignSource).problems[0];
+
+    const body = h("div", { class: "who-wrap" },
+      slot.state === "saved"
+        ? [h("span", { class: "who", lang: "" }, slot.party.join(", ")), h("span", { class: "stats" }, stats.join(" · "))]
+        : h("span", { class: "who verbatim" }, problem ?? ""),
+      tags.length || roleTag ? h("span", { class: "tags" },
+        tags.map(t => h("span", { class: "tag" }, t)),
+        roleTag ? h("span", { class: "tag role" }, roleTag) : null) : null);
+    const numeral = h("span", { class: "n" }, h("span", { class: "sr-only" }, COPY.slotName(slot.index)), h("span", { "aria-hidden": "true" }, slot.index));
+
+    if (!selectable) return h("div", { class: classes.join(" "), "data-slot": slot.index }, numeral, body);
+    return h("label", { class: classes.join(" "), "data-slot": slot.index },
+      h("input", {
+        type: "radio", name: `${p}-slot`, value: slot.index, checked: selected,
+        "data-key": `slot-${p}-${slot.index}`,
+        onchange: () => {
+          file.slot = slot.index;
+          clearResult();
+          refreshPlan();
+        },
+      }),
+      numeral, body);
+  }
+
+  // ---------------------------------------------------------------- render: ledgers under the slots
+  function sideLedger(p, ph) {
+    const role = roleOf(p);
+    const kids = [];
+    const report = ph === "done" ? state.result : state.plan;
+    const blocked = refusalHere(p, "slots");
+    if (blocked) kids.push(refusalBlock(blocked));
+    if ((ph === "preview" || ph === "done") && role === "source") {
+      if (report && report.status !== "refused") kids.push(lossLedger(p, report));
+      kids.push(restorationControl(ph));
+    }
+    if ((ph === "preview" || ph === "done") && role === "destination") {
+      if (ph === "done") kids.push(nextStep());
+      if (report && report.status !== "refused") kids.push(keptLedger(report));
+      kids.push(destinationOptions(ph));
+      if (ph === "done") kids.push(resultFooter());
+    }
+    return h("div", { class: "ledger r7" }, kids);
+  }
+
+  function restorationControl(ph) {
+    const report = ph === "done" ? state.result : state.plan;
+    const refusal = refusalHere(src(), "restoration");
+    const rf = report?.restorationFile;
+    const kids = [h("h3", { id: "restoration-heading", tabindex: "-1" }, COPY.restorationHeading)];
+    if (refusal) {
+      kids.push(h("p", {}, COPY.restorationAdded(state.restoration?.name ?? "")));
+      kids.push(refusalBlock(refusal));
+      return h("div", { class: "restoration" }, kids);
+    }
+    if (rf?.note) kids.push(h("p", { class: "verbatim" }, rf.note));
+    else kids.push(h("p", { class: "hint" }, state.restoration ? COPY.restorationAdded(state.restoration.name) : COPY.restorationNone));
+    if (ph === "preview") {
+      const acts = [];
+      if (state.restoration) acts.push(button(COPY.removeRestoration, removeRestoration, { class: "btn line small", "data-key": "restoration-remove" }));
+      else acts.push(button(COPY.addRestoration, () => pick($("pick-restoration")), { class: "btn line small", "data-key": "restoration-add" }));
+      kids.push(h("div", { class: "acts" }, acts));
+    }
+    return h("div", { class: "restoration" }, kids);
+  }
+
+  function itemList(key, items) {
+    const total = items.reduce((n, i) => n + i.count, 0);
+    const list = h("ul", { class: "items" }, items.map(i =>
+      h("li", {}, h("span", { class: "item-name" }, i.name), h("span", { class: "item-count" }, i.count > 1 ? `×${i.count}` : ""))));
+    if (items.length <= 6) return list;
+    return details(key, COPY.itemSummary(items.length, total), list, wide());
+  }
+
+  function lossLedger(p, report) {
+    if (!report.losses.length) return null;
+    return h("div", { class: "losses" },
+      h("h3", { class: "stay" }, COPY.staysHeading(p)),
+      report.losses.map((loss, i) => h("div", { class: "loss" },
+        h("p", { class: "verbatim" }, loss.what),
+        h("p", { class: `marker ${loss.restorable ? "returns" : "lost"}` }, loss.restorable ? COPY.returns : COPY.staysLost),
+        loss.items?.length ? itemList(`loss-${i}-${loss.kind}`, loss.items) : null)));
+  }
+
+  function keptLedger(report) {
+    const rows = [...report.kept.map(k => k.what), ...report.notes.map(n => n.text)];
+    if (!rows.length) return null;
+    return h("div", { class: "kept" },
+      h("h3", {}, COPY.keptHeading),
+      h("ul", { class: "plain" }, rows.map(text => h("li", { class: "verbatim" }, text))));
+  }
+
+  function destinationOptions(ph) {
+    if (ph !== "preview") {
+      const ng = state.result?.newGamePlus;
+      return ng?.carried && ng.text ? h("p", { class: "verbatim" }, ng.text) : null;
+    }
+    const plan = state.plan;
+    const s = state.files[src()].info.slots[state.files[src()].slot - 1];
+    const offered = state.unlock || hasAction(plan?.newGamePlus, "enable_new_game_plus_unlock")
+      || (s?.completionProven && !state.files[dst()].info.titleNewGamePlusUnlocked);
+    const ngText = plan?.newGamePlus?.text && plan.newGamePlus.text !== "Not requested." ? plan.newGamePlus.text : null;
+    const opts = [];
+    if (offered) {
+      opts.push(checkbox("opt-unlock", COPY.unlock, state.unlock, ngText, v => { state.unlock = v; }));
+    }
+    opts.push(checkbox("opt-keep", COPY.keepStory, state.keepStory, COPY.keepStoryHint, v => { state.keepStory = v; }));
+    return h("div", { class: "options" }, h("h3", {}, COPY.optionsHeading), opts);
+  }
+
+  function checkbox(key, label, checked, hint, set) {
+    const hintId = `${key}-hint`;
+    return h("label", { class: "opt" },
+      h("input", {
+        type: "checkbox", checked, "data-key": key, "aria-describedby": hint ? hintId : null,
+        onchange: event => { set(event.target.checked); clearResult(); refreshPlan(); },
+      }),
+      h("span", {}, h("b", {}, label), hint ? h("small", { id: hintId }, hint) : null));
+  }
+
+  function nextStep() {
+    const lines = (state.result.text ?? "").split("\n");
+    const load = lines.findLast(line => /^Load slot \d/.test(line));
+    return load ? h("div", { class: "next-step" }, h("h3", {}, COPY.nextHeading), h("p", { class: "verbatim strong" }, load)) : null;
+  }
+
+  function downloads() {
+    const r = state.result;
+    const s = src();
+    const d = dst();
+    return h("div", { class: "downloads" },
+      h("h3", { id: "downloads-heading", tabindex: "-1" }, COPY.downloadsHeading),
+      h("div", { class: "dl" },
+        h("p", {}, h("b", { class: "filename" }, r.outputArtifact.filename), h("span", {}, COPY.newSave(d, kb(r.outputArtifact.bytes.length)))),
+        button(COPY.downloadSave, () => download(r.outputArtifact), { "data-key": "dl-save" })),
+      r.restorationArtifact ? h("div", { class: "dl" },
+        h("p", {}, h("b", { class: "filename" }, r.restorationArtifact.filename), h("span", {}, COPY.restorationKind(kb(r.restorationArtifact.bytes.length)))),
+        button(COPY.downloadRestoration, () => download(r.restorationArtifact, "application/json"), { "data-key": "dl-restoration" }),
+        h("p", { class: "dl-note" }, COPY.restorationExplains(s, d)),
+        h("p", { class: "dl-note" }, COPY.returnTrip(s, d))) : null,
+      h("p", { class: "hint" }, COPY.originals));
+  }
+
+  function resultFooter() {
+    const r = state.result;
+    return h("div", { class: "result-foot" },
+      details("full-summary", COPY.fullSummary, h("pre", { class: "summary verbatim" }, r.text), false),
+      h("p", { class: "acts" },
+        r.reportArtifact ? button(COPY.report, () => download(r.reportArtifact, "application/json"), { class: "btn link", "data-key": "dl-report" }) : null));
+  }
+
+  // ---------------------------------------------------------------- render: crossing and commit
+  function renderCrossing(ph) {
+    if (ph === "empty" || ph === "partial") return [h("p", { class: "drop-hint" }, COPY.dropHint)];
+    if (ph === "ask") {
+      return [h("div", { class: "ask-direction", role: "group", "aria-labelledby": "ask-direction" },
+        h("h2", { id: "ask-direction" }, COPY.askDirection),
+        h("p", { class: "hint" }, COPY.askDirectionHint),
+        PLATFORMS.map(p => button(COPY.askChoice[p], () => chooseDirection(p === "snes" ? "snes-to-ds" : "ds-to-snes", "chosen"), { class: "btn line", "data-key": `ask-${p}` })))];
+    }
+    const s = src();
+    const d = dst();
+    const kids = [h("h2", { class: "direction", id: "direction", tabindex: "-1", "data-key": "direction" }, ph === "done" ? COPY.continued(s, d) : COPY.continuing(s, d))];
+    if (ph === "preview") {
+      if (COPY.reason[state.directionReason]) kids.push(h("p", { class: "hint" }, COPY.reason[state.directionReason](s)));
+      kids.push(button(COPY.reverse, () => chooseDirection(state.direction === "snes-to-ds" ? "ds-to-snes" : "snes-to-ds", "chosen"),
+        { class: "btn line reverse", "data-key": "reverse", "aria-label": COPY.reverseName(s, d) }));
+    }
+    const refused = Boolean(activeRefusal());
+    const line = ph === "done" ? COPY.wireDone(state.result.output?.loadSlot ?? state.files[d].slot)
+      : refused ? COPY.wireBroken : COPY.wire(s, state.files[s].slot, d, state.files[d].slot);
+    kids.push(h("p", { class: `route ${refused ? "broken" : ""}`, "data-arrow": state.direction === "snes-to-ds" ? "down" : "up" },
+      h("span", { class: "route-line", "aria-hidden": "true" }), h("span", { class: "route-text" }, line)));
+    return kids;
+  }
+
+  function renderCommit(ph) {
+    if (ph !== "preview" && ph !== "done") return [];
+    if (ph === "done") {
+      return [
+        h("h3", {}, COPY.movedHeading),
+        h("ul", { class: "moves" }, state.result.moved.map(m => h("li", { class: "verbatim" }, m.what))),
+        h("div", { class: "acts stack" },
+          button(COPY.changeChoices, () => { clearResult(); refreshPlan(); }, { class: "btn line", "data-key": "change" }),
+          button(COPY.startOver, startOver, { class: "btn line", "data-key": "start-over" })),
+      ];
+    }
+    const plan = state.plan;
+    // A refusal about the conversion as a whole (not a slot, file or question) takes Convert's place.
+    const general = refusalHere(null, "crossing");
+    if (general) return [refusalBlock(general)];
+    if (activeRefusal()) return [h("p", { class: "hint" }, COPY.notReady)];
+    if (state.engine.status === "failed") return [];
+    if (state.planBusy || !plan) return [h("p", { class: "checking", role: "status" }, COPY.checking)];
+    const loose = plan.warnings.filter(w => !hasAction(w, "choose_snes_version") && !hasAction(w, "choose_ds_version"));
+    return [
+      h("h3", {}, COPY.movesHeading),
+      h("ul", { class: "moves" }, plan.moved.map(m => h("li", { class: "verbatim" }, m.what))),
+      loose.length ? h("div", { class: "warnings" }, h("h3", {}, COPY.beforeConvert), loose.map(w => h("p", { class: "verbatim" }, w.text))) : null,
+      button(state.converting ? COPY.converting : COPY.convert, convert, { class: "btn go", "data-key": "convert", disabled: state.converting, "aria-describedby": "makes" }),
+      h("p", { class: "hint", id: "makes" }, COPY.makes(plan.output?.file ?? "")),
+    ];
+  }
+
+  function renderPrep() {
+    return COPY.prep.map(([title, text]) => h("p", {}, h("b", {}, title), text));
   }
 
   function startOver() {
-    clearResult();
-    state.saves = { source: newSave(), destination: newSave() };
-    state.sidecar = null;
-    $("#opt-keep-story").checked = false;
-    $("#opt-ngplus").checked = false;
-    $("#options").open = false;
-    buildSlots("source");
-    buildSlots("destination");
-    render();
-    $("#step1-title").scrollIntoView({ block: "start" });
-    $("#source-file").focus();
-  }
-
-  function swapSaves() {
-    const { source, destination } = state.saves;
-    state.saves = { source: destination, destination: source };
-    // A slot chosen to continue from may not be usable as a destination and the reverse.
-    for (const role of ["source", "destination"]) preselect(role);
-    clearResult();
-    buildSlots("source");
-    buildSlots("destination");
-    render();
-    announce("Swapped the two files.");
-  }
-
-  // ---------- Wiring ----------
-
-  function wirePanel(role) {
-    const panel = $(`#panel-${role}`);
-    const input = $(".file-input", panel);
-    input.addEventListener("change", async () => {
-      if (input.files.length) await acceptFiles(role, input.files);
-      input.value = ""; // so choosing the same file again still fires "change"
+    for (const p of PLATFORMS) { state.files[p] = null; state.fileError[p] = null; state.notice[p] = null; }
+    Object.assign(state, {
+      pairRefusal: null, direction: null, directionReason: null, snesVersion: null, dsVersion: null,
+      keepStory: false, unlock: false, restoration: null, plan: null,
     });
-    let depth = 0; // dragenter/leave fire for every child element
-    panel.addEventListener("dragenter", (event) => {
-      event.preventDefault();
+    clearResult();
+    openDetails.clear();
+    render();
+    document.querySelector('[data-key="pick-snes"]')?.focus();
+  }
+
+  // ---------------------------------------------------------------- the wire
+  /* On wide screens the wire is an SVG curve from the continuing slot's inner edge to the
+     replaced slot's inner edge, measured from the layout. It is redrawn on resize, font load
+     and every render. Stacked (phone) layouts use the short vertical route in the crossing. */
+  let wireFrame = 0;
+  function scheduleWire() {
+    cancelAnimationFrame(wireFrame);
+    wireFrame = requestAnimationFrame(drawWire);
+  }
+
+  function drawWire() {
+    const svg = $("wire");
+    const label = $("wire-label");
+    const ph = phase();
+    svg.replaceChildren();
+    label.hidden = true;
+    if (!wide() || (ph !== "preview" && ph !== "done")) return;
+    const s = src();
+    const d = dst();
+    const from = document.querySelector(`#side-${s} [data-slot="${state.files[s].slot}"]`);
+    const toSlot = ph === "done" ? state.result.output?.loadSlot ?? state.files[d].slot : state.files[d].slot;
+    const to = document.querySelector(`#side-${d} [data-slot="${toSlot}"]`);
+    if (!from || !to) return;
+    const box = $("bench").getBoundingClientRect();
+    const a = from.getBoundingClientRect();
+    const b = to.getBoundingClientRect();
+    const rightward = s === "snes";
+    const x1 = (rightward ? a.right : a.left) - box.left;
+    const x2 = (rightward ? b.left : b.right) - box.left;
+    const y1 = a.top + a.height / 2 - box.top;
+    const y2 = b.top + b.height / 2 - box.top;
+    const mid = (x1 + x2) / 2;
+    const ns = "http://www.w3.org/2000/svg";
+    const path = document.createElementNS(ns, "path");
+    const head = rightward ? -12 : 12;
+    const x2line = x2 + head;
+    path.setAttribute("d", `M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2line} ${y2}`);
+    const refused = Boolean(activeRefusal());
+    const pending = ph === "preview" && !state.plan && !refused;
+    svg.setAttribute("class", `wire ${refused ? "broken" : ""} ${pending ? "pending" : ""}`);
+    if (refused) {
+      // Leave a gap in the middle of the curve and mark it.
+      const length = path.getTotalLength?.() ?? Math.abs(x2 - x1);
+      path.setAttribute("stroke-dasharray", `${length * 0.38} ${length * 0.24} ${length}`);
+      const cross = document.createElementNS(ns, "text");
+      cross.setAttribute("x", mid);
+      cross.setAttribute("y", (y1 + y2) / 2 + 7);
+      cross.setAttribute("class", "cross");
+      cross.textContent = "×";
+      svg.append(cross);
+    }
+    svg.prepend(path);
+    if (!refused) {
+      const arrow = document.createElementNS(ns, "path");
+      arrow.setAttribute("class", "head");
+      arrow.setAttribute("d", `M ${x2} ${y2} L ${x2line} ${y2 - 8} L ${x2line} ${y2 + 8} Z`);
+      svg.append(arrow);
+    }
+    label.textContent = $("crossing").querySelector(".route-text")?.textContent ?? "";
+    label.className = `wire-label ${refused ? "broken" : ""}`;
+    label.style.left = `${mid}px`;
+    label.style.top = `${Math.min(y1, y2) - 10}px`;
+    label.hidden = false;
+  }
+
+  // ---------------------------------------------------------------- wiring up
+  function init() {
+    const pickSave = $("pick-save");
+    pickSave.addEventListener("change", () => {
+      if (pickSave.files.length) readFiles(pickSave.files, pickSave.dataset.side || null);
+    });
+    const pickRestoration = $("pick-restoration");
+    pickRestoration.addEventListener("change", async () => {
+      const file = pickRestoration.files[0];
+      if (!file) return;
+      await setRestoration(file);
+      clearResult();
+      refreshPlan();
+      $("restoration-heading")?.focus();
+    });
+
+    // Drop anywhere: each save goes to its own side; a .json file is taken as the restoration file.
+    const veil = $("drop-veil");
+    let depth = 0;
+    const hasFiles = event => [...(event.dataTransfer?.types ?? [])].includes("Files");
+    document.addEventListener("dragenter", event => {
+      if (!hasFiles(event)) return;
       depth += 1;
-      panel.classList.add("is-dragover");
+      document.body.classList.add("dragging");
     });
-    panel.addEventListener("dragleave", () => {
+    document.addEventListener("dragleave", () => {
       depth = Math.max(0, depth - 1);
-      if (!depth) panel.classList.remove("is-dragover");
+      if (!depth) document.body.classList.remove("dragging");
     });
-    panel.addEventListener("dragover", (event) => event.preventDefault());
-    panel.addEventListener("drop", async (event) => {
+    document.addEventListener("dragover", event => {
+      if (hasFiles(event)) event.preventDefault();
+    });
+    document.addEventListener("drop", event => {
+      if (!hasFiles(event)) return;
       event.preventDefault();
       depth = 0;
-      panel.classList.remove("is-dragover");
-      if (!state.busy && event.dataTransfer?.files.length) await acceptFiles(role, event.dataTransfer.files);
+      document.body.classList.remove("dragging");
+      const side = event.target.closest?.(".side")?.id?.replace("side-", "") ?? null;
+      readFiles(event.dataTransfer.files, state.files.snes && state.files.ds ? side : null);
     });
+    veil.addEventListener("click", () => document.body.classList.remove("dragging"));
+
+    new ResizeObserver(scheduleWire).observe($("bench"));
+    document.fonts?.addEventListener?.("loadingdone", scheduleWire);
+    document.fonts?.ready?.then(scheduleWire);
+    matchMedia("(min-width: 52.01rem)").addEventListener("change", render);
+
+    render();
+    renderEngine();
+    startEngine();
   }
 
-  function wireMockSamples() {
-    $("#mock-banner").hidden = false;
-    const fake = (name, size) => new File([new Uint8Array(size)], name);
-    const samples = {
-      forward: [fake("chrono.srm", 8192), fake("chrono-ds.sav", 65536), null],
-      reverse: [fake("chrono-ds.sav", 65536), fake("chrono.srm", 8192), null],
-      early: [fake("chrono-ds-early.sav", 65536), fake("chrono.srm", 8192), null],
-      sfc: [fake("chrono-sfc.srm", 8192), fake("chrono-ds-jp.sav", 65536), null],
-      sfcusa: [fake("chrono-sfc.srm", 8192), fake("chrono-ds.sav", 65536), null],
-      late: [fake("chrono-ds-late.sav", 65536), fake("chrono.srm", 8192), null],
-      sanctum: [fake("chrono-ds-sanctum.sav", 65536), fake("chrono.srm", 8192), null],
-      badbag: [fake("chrono-ds-badbag.sav", 65536), fake("chrono.srm", 8192), null],
-      jpds: [fake("chrono-ds-jp.sav", 65536), fake("chrono.srm", 8192), null],
-      garbled: [fake("chrono-ds-garbled.sav", 65536), fake("chrono.srm", 8192), null],
-      tosfc: [fake("chrono-ds.sav", 65536), fake("chrono-sfc.srm", 8192), null],
-      mangled: [fake("chrono-ds.sav", 65536), fake("chrono-mangled.srm", 8192), null],
-      return: [fake("chrono-continued.srm", 8192), fake("chrono-ds.dsv", 65658), fake("chrono-continued.srm.saveconv.sidecar.json", 2048)],
-      finished: [fake("chrono-finished.srm", 8192), fake("chrono-ds.sav", 65536), null],
-      refuse: [fake("chrono-refuse.srm", 8192), fake("chrono-ds.sav", 65536), null],
-      wrongsidecar: [fake("chrono-continued.srm", 8192), fake("chrono-ds.sav", 65536), fake("other.srm.saveconv.sidecar.json", 2048)],
-      problems: [fake("chrono-unreadable.srm", 12288), fake("chrono-empty.sav", 65536), null],
-      same: [fake("chrono.srm", 8192), fake("other.srm", 8192), null],
-    };
-    for (const button of document.querySelectorAll("[data-sample]")) {
-      button.addEventListener("click", async () => {
-        const [source, destination, sidecar] = samples[button.dataset.sample];
-        startOver();
-        if (sidecar) {
-          await attachSidecar(sidecar);
-          $("#options").open = true;
-        }
-        await Promise.all([acceptSave("source", source), acceptSave("destination", destination)]);
-      });
-    }
-  }
-
-  wirePanel("source");
-  wirePanel("destination");
-  // Stop a file dropped outside the boxes from replacing the page.
-  window.addEventListener("dragover", (event) => event.preventDefault());
-  window.addEventListener("drop", (event) => event.preventDefault());
-
-  $("#swap").addEventListener("click", swapSaves);
-  $("#convert").addEventListener("click", convert);
-  $("#start-over").addEventListener("click", startOver);
-  $("#opt-keep-story").addEventListener("change", () => {
-    // Which source slots can be used depends on this option (v2 engines).
-    preselect("source");
-    buildSlots("source");
-    clearResult();
-    render();
-  });
-  $("#opt-ngplus").addEventListener("change", () => {
-    clearResult();
-    render();
-  });
-  $("#sidecar-file").addEventListener("change", async (event) => {
-    const file = event.target.files[0];
-    if (file) await attachSidecar(file);
-    event.target.value = "";
-  });
-  $("#sidecar-remove").addEventListener("click", () => {
-    state.sidecar = null;
-    clearResult();
-    render();
-    $("#sidecar-file").focus();
-  });
-
-  if (useMock) wireMockSamples();
-  render();
-  startEngine();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

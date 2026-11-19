@@ -827,13 +827,12 @@ def output_failures(
 
 
 def rejected(plan: ConversionPlan, reasons: list[str]) -> ConversionPlan:
-    """Block the story group. The campaign is the default profile, so the reason names the
-    profile that keeps the template's story and moves player state only."""
+    """Block the story group. The campaign is the default, so the reason names the option
+    that keeps the destination's story and moves player state only."""
 
-    platform = "ds" if plan.meta.target_format == "ds-raw" else "snes"
     fallback = (
-        f" (to keep the template's story and move player state only, use --target-profile "
-        f"chrono_trigger.{platform}.default)"
+        " (to keep the destination's story and move player state only, use "
+        "--keep-destination-story)"
     )
     reason = "; ".join(dict.fromkeys(reasons)) + fallback
     return replace(

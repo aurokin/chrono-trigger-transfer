@@ -159,9 +159,12 @@ def _preview_result(
 ) -> dict[str, object]:
     errors = error_summary(plan)
     if errors is not None:
-        payload.update(
-            status="refused", refusal=refused_result(refusal_cause(report) or errors)["refusal"]
-        )
+        # Same shape as a refusal without --preview: readers find the cause in one place,
+        # and the text must not describe a write that would never happen.
+        detail = refusal_cause(report) or errors
+        refusal = cast(dict[str, object], refused_result(detail)["refusal"])
+        payload.update(status="refused", refusal=refusal, actions=[], text=refusal["message"])
+        cast(dict[str, object], payload["technical"])["detail"] = detail
     return payload
 
 

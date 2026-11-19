@@ -32,6 +32,15 @@ def test_area_save_point_is_refused_during_inspection_and_conversion() -> None:
     assert result["kind"] == "ds_only_area"
     assert result["error"] == cli_player.area_refusal(str(result["detail"]))
     assert slot["keepStorySource"] == {"ok": True, "problems": []}
+    refusal = cast(dict[str, object], result["refusal"])
+    assert admission["nextStep"] == refusal["nextStep"]
+    # The page previews before converting, so a preview must refuse the same way.
+    preview = web.convert(
+        _selected(source.raw, "ds-raw"),
+        _selected(save("snes-raw", 0).raw, "snes-raw"),
+        preview=True,
+    )
+    assert preview["refusal"] == refusal and preview["kind"] == "ds_only_area"
 
 
 def test_bag_refusal_counts_every_entry_and_retains_technical_detail() -> None:

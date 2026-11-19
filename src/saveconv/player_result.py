@@ -16,7 +16,7 @@ from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter, classify_dsv_candidate
 from saveconv.games.chrono_trigger.planners.title_unlock import completion_proofs
 from saveconv.player_refusals import classify_refusal
-from saveconv.player_summary import MOVE_LABELS
+from saveconv.player_summary import MOVE_LABELS, load_instruction
 
 # All public `kind` values, including refusals. New values must be added here.
 PlayerKind = Literal[
@@ -232,6 +232,17 @@ def _restoration_result(report: ConversionReport, summary: dict[str, object]) ->
     }
 
 
+def _warning_subject(text: str, report: ConversionReport) -> str | None:
+    """Name the file a warning is about, when it is about one file."""
+    if "technique data is unusual" in text:
+        return "source"
+    if "USA SNES is assumed" in text:
+        return "source" if _file(report, True)["platform"] == "snes" else "destination"
+    if text.startswith("The destination keeps"):
+        return "destination"
+    return None
+
+
 def build_result(
     report: ConversionReport,
     summary: dict[str, object],
@@ -272,6 +283,7 @@ def build_result(
                     "loadSlot": None
                     if report.meta.target_slot is None
                     else report.meta.target_slot + 1,
+                    "loadInstruction": load_instruction(report),
                 },
                 "moved": [
                     {"kind": group, "what": MOVE_LABELS.get(group, group)}
@@ -284,6 +296,7 @@ def build_result(
                     {
                         "kind": "input_warning",
                         "text": warning["text"],
+                        "subject": _warning_subject(str(warning["text"]), report),
                         "actions": [{"kind": "choose_snes_version", "value": "japan"}]
                         if "USA SNES is assumed" in str(warning["text"])
                         else [],

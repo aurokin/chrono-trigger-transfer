@@ -244,6 +244,10 @@ def test_dsv_footer_does_not_admit_an_invalid_ds_payload(payload: bytes) -> None
 def _assert_public_result(result: dict[str, object]) -> None:
     assert result["status"] == "converted" and result["refusal"] is None
     assert cast(dict[str, object], result["output"])["loadSlot"] == 3
+    assert str(cast(dict[str, object], result["output"])["loadInstruction"]).startswith(
+        "Load slot 3;"
+    )
+    assert "beside the source" not in str(result["text"])
     assert cast(dict[str, object], result["source"])["slot"] == 1
     assert cast(dict[str, object], result["destination"])["slot"] == 3
     assert cast(dict[str, object], result["restorationFile"])["written"] is True

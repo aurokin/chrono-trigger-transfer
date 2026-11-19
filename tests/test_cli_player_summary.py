@@ -8,7 +8,10 @@ import pytest
 from saveconv import cli_player, player_summary
 from saveconv.core.plans.report import ConversionReport
 from saveconv.player_refusals import classify_refusal
-from saveconv.player_result import refused_result
+from saveconv.player_result import (
+    _warning_subject,  # pyright: ignore[reportPrivateUsage]
+    refused_result,
+)
 
 
 def _report(losses: list[tuple[str, str]], target_format: str, profile: str) -> ConversionReport:
@@ -62,8 +65,8 @@ def test_refusal_inside_a_ds_only_area_is_only_the_player_instruction() -> None:
         "cannot apply conversion plan with error-level issues: canonical.progress.story_state: "
         "This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum or "
         "Dimensional Vortex). Leave the area, save on the world map or at another save point, "
-        "and convert that save. (to keep the template's story and move player state only, use "
-        "--target-profile chrono_trigger.snes.default)"
+        "and convert that save. (to keep the destination's story and move player state only, "
+        "use --keep-destination-story)"
     )
 
     explained = cli_player.explain_failure(message)
@@ -123,3 +126,10 @@ def test_refusal_protocol_keeps_action_and_diagnostics(detail: str, kind: str) -
     assert classify_refusal(detail)["kind"] == kind
     assert classify_refusal(detail)["nextStep"]
     assert result["technical"] == {"detail": detail}
+
+
+def test_a_technique_warning_is_about_the_source_save() -> None:
+    # The page places a warning beside the file it concerns; other warnings name no file.
+    report = cast(ConversionReport, SimpleNamespace())
+    assert _warning_subject("Frog: technique data is unusual in this save.", report) == "source"
+    assert _warning_subject("Names use the destination game's text style.", report) is None

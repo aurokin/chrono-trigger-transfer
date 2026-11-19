@@ -317,12 +317,23 @@ def _campaign_check(story: dict[str, object]) -> dict[str, object]:
             "count": count,
             "problems": [damaged_bag_message(count)],
             "detail": damaged_bag_message(count),
+            "nextStep": classify_refusal(detail)["nextStep"],
         }
-    problems = [classify_refusal(p)["message"] for p in problems]
+    refusals = [classify_refusal(p) for p in problems]
+    problems = [refusal["message"] for refusal in refusals]
     detail = "\n".join(problems)
-    if problems and "DS-only area" in problems[0]:
-        return {"ok": False, "kind": "ds_only_area", "problems": problems, "detail": detail}
-    return {"ok": not problems, "problems": problems}
+    if not problems:
+        return {"ok": True, "problems": []}
+    next_step = refusals[0]["nextStep"]
+    if "DS-only area" in problems[0]:
+        return {
+            "ok": False,
+            "kind": "ds_only_area",
+            "problems": problems,
+            "detail": detail,
+            "nextStep": next_step,
+        }
+    return {"ok": False, "problems": problems, "nextStep": next_step}
 
 
 def inspect(
@@ -544,6 +555,18 @@ def _kana_required(source: SelectedFile, destination: SelectedFile, direction: s
     )
 
 
+def _browser_wording(report: dict[str, object]) -> None:
+    """The command line looks for a restoration file beside the source; a page cannot."""
+    restoration = cast(dict[str, object], report["restorationFile"])
+    for holder, key in ((report, "text"), (restoration, "note")):
+        value = holder[key]
+        holder[key] = (
+            value.replace(" was found beside the source,", " was added,")
+            if isinstance(value, str)
+            else value
+        )
+
+
 def convert(
     source: SelectedFile,
     destination: SelectedFile,
@@ -585,12 +608,18 @@ def convert(
                     )
                 raise SaveconvError(stderr.getvalue().strip().removeprefix("error: "))
             report = cast(dict[str, object], json.loads(report_path.read_bytes()))
+            _browser_wording(report)
             restoration = output.with_name(output.name + ".restoration.json")
             summary = cast(
                 dict[str, object], cast(dict[str, object], report["technical"])["playerSummary"]
             )
-            for warning in cast(list[dict[str, object]], summary["warnings"]):
+            public_warnings = cast(list[dict[str, object]], report["warnings"])
+            for public, warning in zip(
+                public_warnings, cast(list[dict[str, object]], summary["warnings"]), strict=True
+            ):
                 warning.update(version_warnings.get(str(warning["detail"]), {}))
+                # A version signal knows which file it read; the wording alone may not.
+                public["subject"] = warning.get("role", public["subject"])
             title = cast(dict[str, object], report["newGamePlus"])
             summary["newGamePlusNotCarried"] = bool(
                 title["completionProven"] and not title["titleUnlocked"]

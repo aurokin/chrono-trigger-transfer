@@ -510,13 +510,18 @@ def _warning_lines(notes: dict[str, object]) -> list[str]:
     )
 
 
-def _load_instruction(report: ConversionReport, preview: bool) -> str:
-    prefix = (
-        "Preview only: no save or restoration file written. Convert to a new copy, then load slot "
-        if preview
-        else "Load slot "
-    )
+def load_instruction(report: ConversionReport, lead: str = "Load slot ") -> str:
+    """What to do with the written save; published as its own field and in the text."""
     return (
-        prefix + f"{(report.meta.target_slot or 0) + 1}; "
+        f"{lead}{(report.meta.target_slot or 0) + 1}; "
         "check your party and inventory, then save and reload in game."
+    )
+
+
+def _load_instruction(report: ConversionReport, preview: bool) -> str:
+    if not preview:
+        return load_instruction(report)
+    return load_instruction(
+        report,
+        "Preview only: no save or restoration file written. Convert to a new copy, then load slot ",
     )

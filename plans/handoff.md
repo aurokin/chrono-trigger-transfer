@@ -29,7 +29,7 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
   `owner_ds_s1`.
 - Herb (owner's CachyOS box): Steam stays OFFLINE, never restart or sign out; no display,
   KDE or package changes; Steam evidence in `~/workspace/ct-m37/` on herb.
-- Orchestration: T3 `delegate_task`. Sol 6.2 high for play (user, Nov 19), Sol for fixes (Terra for very
+- Orchestration: T3 `delegate_task`. User (Nov 19): all subagents on Opus 5.5 high (play included; Terra for very
   simple work), Opus 5.5 high as the only page designer. Agents finish about one stage per
   run: relaunch from their `stop-note.md` in the same worktree (`isolation: shared`).
   Briefs, reports and stop notes: `local-data/runtime-probe/audit-20261115/` (play, fixes)
@@ -50,11 +50,11 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
    Magus's Castle, evidence on their branches and not yet merged:
    - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,
      branch `t3/audit-long-ds-playthrough`, ports 56010–56019, scratch
-     `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. At `D4` (head `97821cc`; relay 6 running, next session s24).
+     `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. At `D4` (head `97821cc`; save 89 at `D5` before the Black Omen; relay 7 on Opus running).
      (Slash, Flea defeated).
    - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
      branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,
-     relay brief `brief-play-long-snes-relay.md`. At `BD` (head `2457116`; relay 7 running, next session s22).
+     relay brief `brief-play-long-snes-relay.md`. At `BD` (head `2457116`; save 62 at `C6` before the Golem Twins; relay 8 on Opus running).
    No converter defect found by either so far. These worktrees keep the old command names.
    Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
 3. Release steps are in `docs/implementation/release-checklist.md` (from step 6 onward).

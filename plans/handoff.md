@@ -4,8 +4,7 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## State
 
-- **1.1.0 is the published release** (tag `v1.1.0`); master is ahead of it and releases as
-  **1.2.0**. Round opened Nov 15 (project-completion "1.1.1 round, released as 1.2.0").
+- **1.1.0 is the published release** (tag `v1.1.0`); master is 1.2.0, prepared and unpublished. Round opened Nov 15 (project-completion "1.1.1 round, released as 1.2.0").
   User (Nov 15): no outside consumers, so commands, flags, payload shapes and file names may
   change freely.
 - Closed this round: M42 (DS-only gear return, DS-only-area refusal, technique admission, DS
@@ -38,14 +37,15 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## In flight
 
-1. **M49 new page: merged** (`58a433a`, direction B "Two Sides"; design notes and copy table
-   in `web/DESIGN.md`, evidence `docs/implementation/m49-page-validation.md`). Lead fixes
-   after review (`ec1a230`, `d040256`): preview refusals no longer crash the browser adapter;
-   new result fields `output.loadInstruction`, `warnings[].subject`, `nextStep` on failed
-   checks; leak scan accepts whole WOFF2 fonts. Follow-up WD9-C (Opus 5.5 high, brief
-   `web-20261116/brief-design9c.md`, scratch `design9c/`) uses those fields, shows the assumed
-   SNES version as selected and tightens the converted state. On completion: T0, leak scan,
-   merge, try the page myself in a browser, then release.
+1. **M49 closed; release 1.2.0 prepared, NOT published.** Master `7655e02` is version 1.2.0
+   (changelog, `docs/release-notes-1.2.0.md`, README). T0 0, release check 944/944, leak scan
+   clean on tree and artifacts. Wheel, sdist and SHA256SUMS built in ignored
+   `local-data/runtime-probe/release-1.2.0/dist/` (wheel 26313203…, sdist 668e717c…); rebuild
+   if master moves. Lead drove the built page with the owner's saves (Chromium, WebKit):
+   bytes equal the CLI. **Waiting for the user's go-ahead** for: manual CI
+   (enable, dispatch, check, disable), tag `v1.2.0`, GitHub release with the three assets,
+   then build and deploy the page (`with-secret vercel`; a stale session needs the user's
+   approval for `secrets-bootstrap`) and live checks.
 2. **M43 long continuous playthroughs** (`6C` to the ending and a New Game+ save), both in
    Magus's Castle, evidence on their branches and not yet merged:
    - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,
@@ -57,12 +57,7 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
      relay brief `brief-play-long-snes-relay.md`. At `BD` (head `2457116`; relay 7 running, next session s22).
    No converter defect found by either so far. These worktrees keep the old command names.
    Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
-3. **Release 1.2.0** after M49: `docs/implementation/release-checklist.md` (version bump in
-   pyproject, uv.lock, CHANGELOG, the README "1.1.0 is the published release" line, release
-   notes; T0; release check 944; leak scan of tree and artifacts; enable, dispatch and
-   disable the manual CI; tag; GitHub release with wheel, sdist and SHA256SUMS), then
-   rebuild and redeploy the page and run the live checks. Holding the release for the long
-   playthroughs is the user's call (offered, not yet answered).
+3. Release steps are in `docs/implementation/release-checklist.md` (from step 6 onward).
 4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Control work.
 
 ## Known gaps to watch

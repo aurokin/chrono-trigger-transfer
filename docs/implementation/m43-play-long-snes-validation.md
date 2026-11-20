@@ -1,6 +1,6 @@
-# M43 LONG-SNES: continuous play through `BD`
+# M43 LONG-SNES: continuous play through `D5`
 
-November 15–16, 2026. **Incomplete; relay6 qualified `9F`, `AB`, and `BD`.**
+November 15–19, 2026. **Incomplete; relay6 qualified `9F`, `AB`, `BD`; relay8 qualified `CF`, `D3`, `D5`.**
 [Question](../../plans/playthroughs.md#m43-real-saves-and-continuous-play-november-15-2026) ·
 [Evidence](../../data/m43_play_long_snes_validation.json) ·
 [Playthrough index](../../data/playthrough_results.json).
@@ -20,7 +20,7 @@ expected nonfatal plot loss and the exile at `AB`. Continued through Krawlie, th
 Algetty, Mud Beasts (Imp escaped), all seven MtWoe formations and Gaia. Played
 Melchior's rescue, collapse, Schala's abduction and Ruby Knife at `BB`, returned to Zeal,
 defeated Dalton and entered Ocean Palace at `BD`. Every boss has a native save/freeze
-at the first available safe point. No GameOver or reload retry advanced this run.
+at the first available safe point. Relay6 had no GameOver or reload retry.
 
 | Checkpoint/save | SHA-256 | Fresh SNES reload | Return to original DS |
 |---|---|---|---|
@@ -54,11 +54,48 @@ messages and interrupted-step transients are retained as controller evidence.
 The Epoch naming slip was corrected through the native keyboard; shared names
 match after DS character-width normalization. No RAM/save edits or emulator states.
 
-Final party: Crono/Marle/Ayla level 27, full HP 478/412/486 and MP 60/64/56.
-Stock: 17 Ethers, 56 Mid Tonics, 10 Revives, 9 Shelters; gold 8634. All owned
-runtimes are stopped and port 56020 is free. T0 results are in JSON.
+Relay6 ended with Crono/Marle/Ayla level 27 at BD save 59.
 
-CF/D3/D5/D6, Lavos, ending/credits, New Game+, returned-DS gameplay, identical-input
-native replay of the full lineage and hardware/other emulators remain unverified.
-LONG-SNES/M43 remains open. Scratch `stop-note.md` gives the exact resume command
-from save 59 into unused `s21`.
+## Relay7 and relay8: Ocean Palace to `D5`
+
+Relay7 (cancelled mid-run, uncommitted) played the Ocean Palace from BD to the
+pre-Twins save point at `C6` (saves 60–62). Relay8 resumed relay7's live session
+mid Golem Twins fight, then played: Twins (`C9`, save 63), the scripted Lavos loss,
+Crono's death, the Last Village and Dalton's capture (`CF`, save 64); the Blackbird
+escape with all five native recoveries, the fleeing Golem Boss, Dalton Plus and the
+flight (`D2`, save 65); North Cape with the fight refused and Magus joining (`D3`,
+save 66); the Black Omen's rise (`D4`), Gaspar's Time Egg, the Clone, Keeper's Dome,
+Death Peak and its three Lavos Spawns, and Crono's revival (`D5`, save 73).
+
+| Checkpoint/save | SHA-256 | Fresh SNES reload | Return to original DS |
+|---|---|---|---|
+|CF/64|`5ee5c4d4e2f3d69f824686c00bb7072e916a7e6e049a13d402cfb145ea7b205c`|Nine exact; tertiary location normalized|Exit0/losses[]|
+|D3/66|`359b1845b6cfa9560e1cb31011f9af34cc406880e18598d924b189111b61e49f`|Ten exact|Exit0/losses[]|
+|D5/73|`bdf727b339de3c8a25631f665c926925d36b9af6bb3b0faacba11a43fb06c35d`|Nine exact; tertiary location normalized|Exit0/losses[]|
+
+The CF and D5 reload exceptions are the first save after a scripted arrival: the
+tertiary location keeps the arrival tuple and the engine normalizes it on load.
+M18 q05 (CF) and q07 (D5) recorded the same pattern. Each played save was compared
+with the native M15 DS save at the same counter. New differences are all classified
+(JSON): Ocean Palace chest 230 and the skipped Red Scout encounter; this player's gear
+and gold in the confiscation escrow; Blackbird conveyor and guard/Turret encounter
+flags; the skipped optional Death Peak chest and the DS-only `1FB` marker (both as in
+M18 q07); silver points and Bekkler doll history; bench order and facing. The
+`BD` residuals carry over unchanged. No unexplained difference or converter defect.
+
+This lineage had no Crono doll: native M15 won it at the fair before Crono died.
+Relay8 won 17 Gato fights for silver points and played Bekkler's 40-point Clone
+game; the winning run answered all 22 poses with ordinary inputs, reading the
+clone's pose and the answer state from RAM (read only). Three failed attempts cost
+30000 G, and two slips started the 10-point show. Two Lavos Spawn attempts ended in
+GameOver from operator helper faults: an Attack confirmed on the shell, then a
+menu parser forced to the wrong window position. Each was replayed from the last
+in-game save in a fresh process. Magus's naming screen took four stray A presses;
+the name was retyped. No RAM/save edits or emulator states.
+
+Party at D5: Crono/Ayla/Robo active (as native), levels 30–38; gold 10084.
+
+`D6` (Black Omen, final Queen Zeal), Lavos, ending/credits, New Game+, returned-DS
+gameplay, identical-input native replay and hardware/other emulators remain unverified.
+LONG-SNES/M43 remains open. Scratch `stop-note.md` gives the resume command from
+save 73.

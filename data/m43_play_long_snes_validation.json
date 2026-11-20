@@ -1,8 +1,8 @@
 {
   "version": 1,
   "question": "M43 LONG-SNES",
-  "date": "2026-11-16",
-  "status": "incomplete: reached BD; relay6 qualified9F/AB/BD; ending and NG+ remain open",
+  "date": "2026-11-19",
+  "status": "incomplete: reached D5; relay8 qualified CF/D3/D5; D6, ending and NG+ remain open",
   "passed": false,
   "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
   "branch": "t3/play-long-snes",
@@ -43,7 +43,14 @@
     "local-data/runtime-probe/audit-20261115/play-long-snes/s17",
     "local-data/runtime-probe/audit-20261115/play-long-snes/s18",
     "local-data/runtime-probe/audit-20261115/play-long-snes/s19",
-    "local-data/runtime-probe/audit-20261115/play-long-snes/s20"
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s20",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s21",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s22",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s23",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s24",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s25",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s26",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s27"
   ],
   "port": 56020,
   "played": "One continuous export from DS6C: Medina/EOT/Mystic6F (prior runner), festival/Dreamstone/theft/Ayla78, Kino7B, one forest and six cave fights, Nizbel defeated without KO or Revive, GateKey recovered, Chief farewell7D/Ayla leaves/Lucca returns, three mountain encounters escaped, gate jump7E, EOT heal/save. Returned DS never advances lineage.",
@@ -809,7 +816,7 @@
   },
   "defects": [],
   "not_verified": [
-    "CF/D3/D5/D6 and later campaign consumers",
+    "D6 and later campaign consumers",
     "Lavos, ending/credits and New Game+ world save",
     "Native gameplay of returned DS files",
     "Identical-input native replay of the entire lineage",
@@ -817,16 +824,18 @@
   ],
   "cleanup": {
     "sessions_stopped": [
-      "s17",
-      "s18",
-      "s19",
-      "s20"
+      "s21",
+      "s22",
+      "s23",
+      "s24",
+      "s25",
+      "s26",
+      "s27"
     ],
     "port": 56020,
-    "port_free": true,
-    "log": "local-data/runtime-probe/audit-20261115/play-long-snes/r6-cleanup.json"
+    "log": "local-data/runtime-probe/audit-20261115/play-long-snes/r8-cleanup.json"
   },
-  "next": "Resume s19/frozen/checkpoint-bd.srm into unused s21 on56020; continue Ocean Palace towardCF, thenD3/D5/D6/ending/NG+. Never reconvert to advance.",
+  "next": "Resume s26/frozen/checkpoint-d5.srm (save73) into an unused session on 56020; Black Omen to D6 (final Queen Zeal), Lavos, ending, NG+ world save. Never reconvert to advance.",
   "diagnostic_note": {
     "path": "return-6f.report.json:story.delta",
     "verdict": "rejected",
@@ -3826,7 +3835,7 @@
     "sessions_stopped": true,
     "four_checkpoint_aim_met": false
   },
-  "checkpoint": "BD",
+  "checkpoint": "D5",
   "played_relay4": "Relay4: resumed frozen88, learned Frog Water from Spekkio, healed at EOT, won two outward canyon encounters; escaped one return encounter and won the other after failed escape attempts. Bought41 Tonics/11 Heals/11 Revives/12 Shelters. Visited both castle wings, completed Ozzie introduction, won hall/corridor/room formations and both Slash forms, collected Slasher, used one Shelter, saved43. No reconversion advanced the lineage. Flea and later story remain unplayed.",
   "relay4_validation": {
     "story_checkpoints_this_run": [],
@@ -6988,5 +6997,895 @@
     "scoped_leak_scan_exit": 0,
     "scoped_leak_scan": "Current read-only scanner against copies of the three evidence files; old worktree has no scripts/leak_scan.py.",
     "payload_ignore_verified": true
+  },
+  "played_relay7": "Relay7 (uncommitted, cancelled mid-run; recorded here): resumed BD save59 into s21/s22 without reconversion; Mammon Machine opening C3, three upper switches, Star Sword, four stair ambushes, lower switches and guard pair, all three lift waves and bridge to C6; safety saves 60/61/62 (save62 r7-c6-pre-twins at the pre-Twins save point). KOs revived in battle; no GameOver.",
+  "played_relay8": "Relay8: resumed relay7's live s22 mid Golem Twins fight (paused, no controller) and won; C9 save63. Mammon Machine scenes, scripted Lavos loss, Crono's death, Last Village (CC/CD), Commons elder, Dalton capture; CF save64 in the Blackbird cell. Blackbird: lookout, vent, all five native recoveries (Marle gear, item bag, Ayla gear, gold, Lucca gear), conveyor consoles, no Turret encounter, Golem Boss fled unattacked, Dalton Plus defeated, Y/X flight, Blackbird explosion, D2 world save65. North Cape: refused Magus's fight (No visually confirmed), Magus joined (naming slip: four stray A presses typed over the default name, deleted and retyped Magus), party Magus/Ayla/Lucca; D3 save66 at world (145,51). Boarded the Epoch: Black Omen rose (D4); Time Egg from Gaspar (call-back via the stairs) save67. The lineage had no Crono doll (native won it before CF), so: 17 Gato wins for silver points, Bekkler's 40-point Clone game (three failed attempts and two accidental 10-point shows; the winning run answered 22/22 poses with ordinary inputs driven by read-only RAM: pose 7E1692, answer state 7F0222); failed attempts cost 30000 G; Mom's upstairs scene and the Clone collected; save68. Bought 40 Mid Tonics at the 12000 BC Nu shop; party Magus/Ayla/Robo (as native); Keeper's Dome Pendant door, Belthasar, Nu deployed the Poyozos; save69. Death Peak: wind crossing behind both Poyozo trees, Krakker fights, save70; Spawn1 won (mouth only) save71; Spawn2 attempt ended in GameOver (helper confirmed a default-target Attack on the shell; counter wiped the party) -> reloaded save71 (s25), Spawn2 won, icy ledge, save72; Spawn3 attempt ended in GameOver (forced top-window menu parser misread the bottom window) -> reloaded save72 (s26), Spawn3 won; shell pushed to (16,15), climbed; summit Time Egg revival exchanged the Clone for Crono; End of Time party Crono/Ayla/Robo; D5 save73.",
+  "relay8_validation": {
+    "story_checkpoints_this_run": [
+      "0xCF",
+      "0xD3",
+      "0xD5"
+    ],
+    "requested_three_checkpoint_aim_met": true,
+    "additional_saves": [
+      60,
+      61,
+      62,
+      63,
+      65,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+    ],
+    "game_overs": [
+      {
+        "at": "Lavos Spawn 2 attempt 1",
+        "cause": "operator helper re-pressed A while an Attack target cursor was open, hitting the shell; its counter wiped the party",
+        "reloaded": "local-data/runtime-probe/audit-20261115/play-long-snes/s24/frozen/r8-d4-spawn1.srm (save71) into s25"
+      },
+      {
+        "at": "Lavos Spawn 3 attempt 1",
+        "cause": "operator forced a top-window menu parser while the window was at the bottom; no commands registered",
+        "reloaded": "local-data/runtime-probe/audit-20261115/play-long-snes/s25/frozen/r8-d4-spawn2.srm (save72) into s26"
+      }
+    ],
+    "checkpoint_records": [
+      {
+        "checkpoint": "CF",
+        "save_count": 64,
+        "sha256": "5ee5c4d4e2f3d69f824686c00bb7072e916a7e6e049a13d402cfb145ea7b205c",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s22/frozen/checkpoint-cf.srm",
+        "return_exit": 0,
+        "losses": [],
+        "reload_session": "local-data/runtime-probe/audit-20261115/play-long-snes/s23",
+        "reload_regions": {
+          "location": "unexpected_differences",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "reload_location_differences": [
+          {
+            "offset": 12,
+            "saved": 23,
+            "runtime": 21
+          },
+          {
+            "offset": 13,
+            "saved": 8,
+            "runtime": 10
+          },
+          {
+            "offset": 14,
+            "saved": 1,
+            "runtime": 0
+          }
+        ],
+        "checks": {
+          "return_exit_zero": true,
+          "no_losses": true,
+          "outcome_summary_unchanged": true,
+          "unselected_snes_slots_exact": true,
+          "unselected_ds_slots_exact": true,
+          "return_roster_joined_keys_equal_played": true,
+          "return_locations_equal_played": true,
+          "reload_checksum_valid": true,
+          "reload_regions_exact_except_location": true
+        },
+        "native_m15": "local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "native_event_differences": [
+          {
+            "offset": "004",
+            "played": 129,
+            "native": 149,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: inherited source history."
+          },
+          {
+            "offset": "00A",
+            "played": 0,
+            "native": 224,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle chests."
+          },
+          {
+            "offset": "00B",
+            "played": 0,
+            "native": 8,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle chests."
+          },
+          {
+            "offset": "01D",
+            "played": 1,
+            "native": 65,
+            "carried_from_previous": false,
+            "classification": "New BD->CF: chest history (01D bit40 = chest 230, Ocean Palace, per data/story_stage1_admission_evidence.json chest rule); native opened it, this player did not. Player variance."
+          },
+          {
+            "offset": "01E",
+            "played": 192,
+            "native": 0,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: prison route."
+          },
+          {
+            "offset": "01F",
+            "played": 67,
+            "native": 66,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: prison route."
+          },
+          {
+            "offset": "052",
+            "played": 5,
+            "native": 0,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: optional native fair detour omitted."
+          },
+          {
+            "offset": "05E",
+            "played": 0,
+            "native": 1,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: optional native fair detour omitted."
+          },
+          {
+            "offset": "0AD",
+            "played": 1,
+            "native": 209,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle trap route."
+          },
+          {
+            "offset": "0AE",
+            "played": 44,
+            "native": 45,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle trap route."
+          },
+          {
+            "offset": "0BB",
+            "played": 130,
+            "native": 7,
+            "carried_from_previous": false,
+            "classification": "New BD->CF: confiscation escrow of this player's gear (SNES 8-bit item IDs vs DS u16 encoding). Known stash encoding plus gear variance."
+          },
+          {
+            "offset": "0BC",
+            "played": 98,
+            "native": 32,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0BD",
+            "played": 17,
+            "native": 10,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0BE",
+            "played": 150,
+            "native": 16,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0BF",
+            "played": 129,
+            "native": 6,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C0",
+            "played": 101,
+            "native": 32,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C1",
+            "played": 69,
+            "native": 8,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C2",
+            "played": 172,
+            "native": 16,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C3",
+            "played": 126,
+            "native": 3,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C4",
+            "played": 96,
+            "native": 32,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C5",
+            "played": 31,
+            "native": 6,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C6",
+            "played": 164,
+            "native": 16,
+            "carried_from_previous": false,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0CA",
+            "played": 168,
+            "native": 177,
+            "carried_from_previous": false,
+            "classification": "New BD->CF: gold escrow 34984 (this player's gold) vs native 45233. Player shopping/reward variance."
+          },
+          {
+            "offset": "0CB",
+            "played": 136,
+            "native": 176,
+            "carried_from_previous": false,
+            "classification": "Gold escrow, as 0CA."
+          },
+          {
+            "offset": "0D0",
+            "played": 1,
+            "native": 6,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle trap route."
+          },
+          {
+            "offset": "14C",
+            "played": 1,
+            "native": 2,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: platform/template portal count, excluded from transport."
+          },
+          {
+            "offset": "163",
+            "played": 13,
+            "native": 15,
+            "carried_from_previous": false,
+            "classification": "New BD->CF: Ocean Palace encounter bits; played 0D lacks 02 (three Red Scouts routine, c/ocean-story-notes.md). Encounter route variance."
+          },
+          {
+            "offset": "1A5",
+            "played": 0,
+            "native": 1,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: native DS initial Rubble encounter omitted."
+          },
+          {
+            "offset": "1D1",
+            "played": 0,
+            "native": 16,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: known route residue."
+          }
+        ],
+        "story_classification": {
+          "locations": "Tertiary location keeps the cell-arrival tuple (371,23,8,1) at first save; native DS has (371,21,10,0). Same first-CF-freeze behaviour as native-SNES-route M18 q05 (tertiary 23,8,1 normalized on a later resave).",
+          "roster": "Bench order 03/82 vs 82/03 (Robo/Frog order): ordinary party-preparation variance; active Marle/Ayla/Lucca exact.",
+          "keys": "Barter tokens 7 Petals/2 Horns vs 16/1: battle-drop variance, unchanged since BD."
+        },
+        "reload_location_classification": "Fresh reload: runtime tertiary location 21,10,0 vs saved 23,8,1 (offsets 12-14); the engine normalizes the stale tertiary tuple on load. Same as M18 q05 first CF freeze.",
+        "unexplained": [],
+        "passed": true,
+        "raw": "local-data/runtime-probe/audit-20261115/play-long-snes/r8-cf-qualification.json"
+      },
+      {
+        "checkpoint": "D3",
+        "save_count": 66,
+        "sha256": "359b1845b6cfa9560e1cb31011f9af34cc406880e18598d924b189111b61e49f",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s23/frozen/checkpoint-d3.srm",
+        "return_exit": 0,
+        "losses": [],
+        "reload_session": "local-data/runtime-probe/audit-20261115/play-long-snes/s24",
+        "reload_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "reload_location_differences": [],
+        "checks": {
+          "return_exit_zero": true,
+          "no_losses": true,
+          "outcome_summary_unchanged": true,
+          "unselected_snes_slots_exact": true,
+          "unselected_ds_slots_exact": true,
+          "return_roster_joined_keys_equal_played": true,
+          "return_locations_equal_played": true,
+          "reload_checksum_valid": true,
+          "reload_regions_exact_except_location": true
+        },
+        "native_m15": "local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "native_event_differences": [
+          {
+            "offset": "004",
+            "played": 129,
+            "native": 149,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: inherited source history."
+          },
+          {
+            "offset": "00A",
+            "played": 0,
+            "native": 224,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle chests."
+          },
+          {
+            "offset": "00B",
+            "played": 0,
+            "native": 8,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle chests."
+          },
+          {
+            "offset": "01D",
+            "played": 1,
+            "native": 65,
+            "carried_from_previous": true,
+            "classification": "New BD->CF: chest history (01D bit40 = chest 230, Ocean Palace, per data/story_stage1_admission_evidence.json chest rule); native opened it, this player did not. Player variance."
+          },
+          {
+            "offset": "01E",
+            "played": 192,
+            "native": 0,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: prison route."
+          },
+          {
+            "offset": "01F",
+            "played": 67,
+            "native": 66,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: prison route."
+          },
+          {
+            "offset": "052",
+            "played": 5,
+            "native": 0,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: optional native fair detour omitted."
+          },
+          {
+            "offset": "05E",
+            "played": 0,
+            "native": 1,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: optional native fair detour omitted."
+          },
+          {
+            "offset": "0AD",
+            "played": 1,
+            "native": 209,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle trap route."
+          },
+          {
+            "offset": "0AE",
+            "played": 44,
+            "native": 45,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle trap route."
+          },
+          {
+            "offset": "0BB",
+            "played": 130,
+            "native": 7,
+            "carried_from_previous": true,
+            "classification": "New BD->CF: confiscation escrow of this player's gear (SNES 8-bit item IDs vs DS u16 encoding). Known stash encoding plus gear variance."
+          },
+          {
+            "offset": "0BC",
+            "played": 98,
+            "native": 32,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0BD",
+            "played": 17,
+            "native": 10,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0BE",
+            "played": 150,
+            "native": 16,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0BF",
+            "played": 129,
+            "native": 6,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C0",
+            "played": 101,
+            "native": 32,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C1",
+            "played": 69,
+            "native": 8,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C2",
+            "played": 172,
+            "native": 16,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C3",
+            "played": 126,
+            "native": 3,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C4",
+            "played": 96,
+            "native": 32,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C5",
+            "played": 31,
+            "native": 6,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C6",
+            "played": 164,
+            "native": 16,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0CA",
+            "played": 168,
+            "native": 177,
+            "carried_from_previous": true,
+            "classification": "New BD->CF: gold escrow 34984 (this player's gold) vs native 45233. Player shopping/reward variance."
+          },
+          {
+            "offset": "0CB",
+            "played": 136,
+            "native": 176,
+            "carried_from_previous": true,
+            "classification": "Gold escrow, as 0CA."
+          },
+          {
+            "offset": "0D0",
+            "played": 1,
+            "native": 6,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle trap route."
+          },
+          {
+            "offset": "0D1",
+            "played": 138,
+            "native": 149,
+            "carried_from_previous": false,
+            "classification": "New CF->D3: Blackbird conveyor orientation bits (D1.01/02/04 main hall, .08 upper hall; M18 q06 c/STATUS.md). Final belt directions depend on which consoles the player used. Route variance."
+          },
+          {
+            "offset": "0D3",
+            "played": 156,
+            "native": 204,
+            "carried_from_previous": false,
+            "classification": "New CF->D3: Blackbird guard/room encounter flags (upper hall 171 / main hall pairs, M18 q06). This player met a different set of guard pairs. Encounter variance."
+          },
+          {
+            "offset": "0D4",
+            "played": 13,
+            "native": 141,
+            "carried_from_previous": false,
+            "classification": "New CF->D3: Blackbird exterior Turret/guard flags (turret 25 = D4.80 per c/turret-formation-notes.md). This player met no Turrets (native fought two). Encounter variance, zero-reward Turrets."
+          },
+          {
+            "offset": "0D6",
+            "played": 0,
+            "native": 64,
+            "carried_from_previous": false,
+            "classification": "New CF->D3: exterior Turret flags (turret 27 = D6.40, c/turret-formation-notes.md); not met by this player. Encounter variance."
+          },
+          {
+            "offset": "14C",
+            "played": 1,
+            "native": 2,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: platform/template portal count, excluded from transport."
+          },
+          {
+            "offset": "163",
+            "played": 13,
+            "native": 15,
+            "carried_from_previous": true,
+            "classification": "New BD->CF: Ocean Palace encounter bits; played 0D lacks 02 (three Red Scouts routine, c/ocean-story-notes.md). Encounter route variance."
+          },
+          {
+            "offset": "1A5",
+            "played": 0,
+            "native": 1,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: native DS initial Rubble encounter omitted."
+          },
+          {
+            "offset": "1D1",
+            "played": 0,
+            "native": 16,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: known route residue."
+          }
+        ],
+        "story_classification": {
+          "locations": "Exact.",
+          "roster": "Active Magus/Ayla/Lucca exact (Magus joined after refusing the North Cape fight); bench Robo/Frog order variance as at CF.",
+          "keys": "Barter tokens 7 Petals/2 Horns vs 16/1: battle-drop variance, unchanged since BD."
+        },
+        "reload_location_classification": null,
+        "unexplained": [],
+        "passed": true,
+        "raw": "local-data/runtime-probe/audit-20261115/play-long-snes/r8-d3-qualification.json"
+      },
+      {
+        "checkpoint": "D5",
+        "save_count": 73,
+        "sha256": "bdf727b339de3c8a25631f665c926925d36b9af6bb3b0faacba11a43fb06c35d",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s26/frozen/checkpoint-d5.srm",
+        "return_exit": 0,
+        "losses": [],
+        "reload_session": "local-data/runtime-probe/audit-20261115/play-long-snes/s27",
+        "reload_regions": {
+          "location": "unexpected_differences",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "reload_location_differences": [
+          {
+            "offset": 12,
+            "saved": 31,
+            "runtime": 24
+          },
+          {
+            "offset": 13,
+            "saved": 20,
+            "runtime": 22
+          }
+        ],
+        "checks": {
+          "return_exit_zero": true,
+          "no_losses": true,
+          "outcome_summary_unchanged": true,
+          "unselected_snes_slots_exact": true,
+          "unselected_ds_slots_exact": true,
+          "return_roster_joined_keys_equal_played": true,
+          "return_locations_equal_played": true,
+          "reload_checksum_valid": true,
+          "reload_regions_exact_except_location": true
+        },
+        "native_m15": "local-data/runtime-probe/m15-native-ds/s41/frozen/m15-d5-end-of-time-resaved.sav",
+        "native_event_differences": [
+          {
+            "offset": "004",
+            "played": 129,
+            "native": 149,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: inherited source history."
+          },
+          {
+            "offset": "00A",
+            "played": 0,
+            "native": 224,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle chests."
+          },
+          {
+            "offset": "00B",
+            "played": 0,
+            "native": 8,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle chests."
+          },
+          {
+            "offset": "013",
+            "played": 24,
+            "native": 56,
+            "carried_from_previous": false,
+            "classification": "New D3->D5: optional Death Peak chest 104(33,36) (Vedic/Yaksha Blade) skipped; identical M18 q07 classification (comparison-final-story.json). Route variance."
+          },
+          {
+            "offset": "01D",
+            "played": 1,
+            "native": 65,
+            "carried_from_previous": true,
+            "classification": "New BD->CF: chest history (01D bit40 = chest 230, Ocean Palace, per data/story_stage1_admission_evidence.json chest rule); native opened it, this player did not. Player variance."
+          },
+          {
+            "offset": "01E",
+            "played": 192,
+            "native": 0,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: prison route."
+          },
+          {
+            "offset": "01F",
+            "played": 67,
+            "native": 66,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: prison route."
+          },
+          {
+            "offset": "052",
+            "played": 40,
+            "native": 0,
+            "carried_from_previous": false,
+            "classification": "Silver points: this player 40 left after farming Gato for the Bekkler Clone game (native M15 spent its points before CF). Player variance."
+          },
+          {
+            "offset": "05E",
+            "played": 64,
+            "native": 0,
+            "carried_from_previous": false,
+            "classification": "Bekkler doll history: this lineage had no doll (native won the Crono doll before Crono died); the ordinary 40-point game, played with Magus leading, left bit40 (\"Clone will be at Magus's house\") after the Crono Clone was collected (bit01 cleared, as natively). Player variance."
+          },
+          {
+            "offset": "0AD",
+            "played": 1,
+            "native": 209,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle trap route."
+          },
+          {
+            "offset": "0AE",
+            "played": 44,
+            "native": 45,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle trap route."
+          },
+          {
+            "offset": "0BB",
+            "played": 130,
+            "native": 7,
+            "carried_from_previous": true,
+            "classification": "New BD->CF: confiscation escrow of this player's gear (SNES 8-bit item IDs vs DS u16 encoding). Known stash encoding plus gear variance."
+          },
+          {
+            "offset": "0BC",
+            "played": 98,
+            "native": 32,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0BD",
+            "played": 17,
+            "native": 10,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0BE",
+            "played": 150,
+            "native": 16,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0BF",
+            "played": 129,
+            "native": 6,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C0",
+            "played": 101,
+            "native": 32,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C1",
+            "played": 69,
+            "native": 8,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C2",
+            "played": 172,
+            "native": 16,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C3",
+            "played": 126,
+            "native": 3,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C4",
+            "played": 96,
+            "native": 32,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C5",
+            "played": 31,
+            "native": 6,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0C6",
+            "played": 164,
+            "native": 16,
+            "carried_from_previous": true,
+            "classification": "Escrow, as 0BB."
+          },
+          {
+            "offset": "0CA",
+            "played": 168,
+            "native": 177,
+            "carried_from_previous": true,
+            "classification": "New BD->CF: gold escrow 34984 (this player's gold) vs native 45233. Player shopping/reward variance."
+          },
+          {
+            "offset": "0CB",
+            "played": 136,
+            "native": 176,
+            "carried_from_previous": true,
+            "classification": "Gold escrow, as 0CA."
+          },
+          {
+            "offset": "0D0",
+            "played": 1,
+            "native": 6,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: castle trap route."
+          },
+          {
+            "offset": "0D1",
+            "played": 138,
+            "native": 149,
+            "carried_from_previous": true,
+            "classification": "New CF->D3: Blackbird conveyor orientation bits (D1.01/02/04 main hall, .08 upper hall; M18 q06 c/STATUS.md). Final belt directions depend on which consoles the player used. Route variance."
+          },
+          {
+            "offset": "0D3",
+            "played": 156,
+            "native": 204,
+            "carried_from_previous": true,
+            "classification": "New CF->D3: Blackbird guard/room encounter flags (upper hall 171 / main hall pairs, M18 q06). This player met a different set of guard pairs. Encounter variance."
+          },
+          {
+            "offset": "0D4",
+            "played": 13,
+            "native": 141,
+            "carried_from_previous": true,
+            "classification": "New CF->D3: Blackbird exterior Turret/guard flags (turret 25 = D4.80 per c/turret-formation-notes.md). This player met no Turrets (native fought two). Encounter variance, zero-reward Turrets."
+          },
+          {
+            "offset": "0D6",
+            "played": 0,
+            "native": 64,
+            "carried_from_previous": true,
+            "classification": "New CF->D3: exterior Turret flags (turret 27 = D6.40, c/turret-formation-notes.md); not met by this player. Encounter variance."
+          },
+          {
+            "offset": "14C",
+            "played": 1,
+            "native": 2,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: platform/template portal count, excluded from transport."
+          },
+          {
+            "offset": "163",
+            "played": 13,
+            "native": 15,
+            "carried_from_previous": true,
+            "classification": "New BD->CF: Ocean Palace encounter bits; played 0D lacks 02 (three Red Scouts routine, c/ocean-story-notes.md). Encounter route variance."
+          },
+          {
+            "offset": "1A5",
+            "played": 0,
+            "native": 1,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: native DS initial Rubble encounter omitted."
+          },
+          {
+            "offset": "1D1",
+            "played": 0,
+            "native": 16,
+            "carried_from_previous": true,
+            "classification": "Unchanged since BD: known route residue."
+          },
+          {
+            "offset": "1FB",
+            "played": 0,
+            "native": 10,
+            "carried_from_previous": false,
+            "classification": "DS-only history marker (no SNES writer, DS_ONLY_EVENT_BITS); identical M18 q07 classification."
+          }
+        ],
+        "story_classification": {
+          "locations": "Primary EOT save point (24,22) facing 1 vs 0 and tertiary keeps the post-revival arrival tuple (31,20,1); identical pattern to M18 q07 converted play.",
+          "roster": "Active Crono/Ayla/Robo exact (native D5 party chosen after the revival); bench Lucca/Frog order variance.",
+          "keys": "Barter tokens 7 Petals/2 Horns vs 16/1: battle-drop variance, unchanged since BD."
+        },
+        "reload_location_classification": "Fresh reload: tertiary location normalized from the post-revival arrival tuple to the save point; same first-save behaviour as CF and M18 q07.",
+        "unexplained": [],
+        "passed": true,
+        "raw": "local-data/runtime-probe/audit-20261115/play-long-snes/r8-d5-qualification.json"
+      }
+    ],
+    "tools": "local-data/runtime-probe/audit-20261115/play-long-snes/tools/ (advance_r8, qualify_r8, raw_native_r8, bekkler3_r8, windrun_r8, windcross_r8, ledge_r8, spawn_r8, act_safe_r8)",
+    "t0": {
+      "exit": 0,
+      "with_private_passed": 4631,
+      "with_private_skipped": 5,
+      "without_private_passed": 3322,
+      "without_private_skipped": 1314,
+      "coverage_both": "100%",
+      "log": "local-data/runtime-probe/audit-20261115/play-long-snes/t0-relay8.log",
+      "converter_code_changed": false,
+      "scoped_leak_scan_exit": 0
+    }
   }
 }

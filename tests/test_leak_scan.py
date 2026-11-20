@@ -32,3 +32,11 @@ def test_archive_members_are_scanned() -> None:
     entries = list(scanner.expanded('build.whl', output.getvalue()))
     assert len(entries) == 2
     assert 'forbidden-extension' in scanner.rules(*entries[1])
+
+
+def test_a_whole_web_font_is_not_reported_but_a_padded_one_is() -> None:
+    body = random.Random(7).randbytes(6000)
+    font = b'wOF2' + bytes(4) + (len(body) + 12).to_bytes(4, 'big') + body
+    assert not scanner.rules('web/assets/fonts/a.woff2', font)
+    assert 'high-entropy-binary' in scanner.rules('web/assets/fonts/a.woff2', font + body)
+    assert 'high-entropy-binary' in scanner.rules('web/assets/fonts/a.woff2', body)

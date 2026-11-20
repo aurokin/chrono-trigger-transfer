@@ -19,6 +19,20 @@ EMAIL = re.compile(rb'[\w.+-]{1,64}@[\w.-]{1,253}\.[a-zA-Z]{2,63}')
 BINARY_ALLOW = {'.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.woff', '.woff2'}
 
 
+def is_web_font(path: str, data: bytes) -> bool:
+    """True for a whole WOFF/WOFF2 file: right signature, and its header length is the file's.
+
+    Web fonts are compressed, so they always look like high-entropy data. The length check
+    means nothing can be appended to a font and pass.
+    """
+    signature = {'.woff': b'wOFF', '.woff2': b'wOF2'}.get(Path(path).suffix.lower())
+    return (
+        signature is not None
+        and data[:4] == signature
+        and int.from_bytes(data[8:12], 'big') == len(data)
+    )
+
+
 def rules(path: str, data: bytes) -> set[str]:
     found = set()
     if ACCOUNT.search(path.replace('\\', '/')):
@@ -41,7 +55,7 @@ def rules(path: str, data: bytes) -> set[str]:
             found.add('non-text')
         # Update the histogram one byte at a time so unaligned runs are detected.
         size = 4168
-        if len(data) >= size:
+        if len(data) >= size and not is_web_font(path, data):
             counts = Counter(data[:size])
             terms = [0.0] + [n * math.log2(n) for n in range(1, size + 1)]
             total = sum(terms[n] for n in counts.values())

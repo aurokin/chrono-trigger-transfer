@@ -133,7 +133,10 @@ role/mode is unavailable; an empty or invalid slot has false checks in all modes
 For a saved slot, `destination.ok` is structural only: an unreadable SNES destination
 name block can still refuse conversion. A saved keep-story source has `ok: true`;
 pair-dependent names, techniques and other constraints are checked by `convert`.
-Use a preview as the final eligibility check, and display its shared refusal.
+A failed `campaignSource` check on a saved slot also has `nextStep: string`, the sentence a
+refusal for that cause carries; empty and unreadable slots have only `problems`.
+Use a preview as the final eligibility check, and display its shared refusal: a preview
+refuses with exactly the payload the conversion would return.
 Do not assume every `problems`/`detail` string is polished player wording.
 
 `VersionCheck` has `{ok: boolean|null, problems: string[], detail: string|null,
@@ -232,11 +235,11 @@ and `versionSignals`. The former `summary`, `sidecar`, `ok`, `error`, `detail` a
 | `status` | `'converted' \| 'preview' \| 'refused'`, always | Ordinary failures resolve a refusal. |
 | `direction` | `'snes-to-ds' \| 'ds-to-snes' \| null` | Null before a plan exists. |
 | `source`, `destination` | FileIdentity \| null | `{file: string|null, platform: string, version: string|null, slot: number|null}`. Version is not a detected region guarantee. |
-| `output` | `{file: string|null, format: 'raw'|'dsv', loadSlot: number|null}` \| null | Suggested name and explicit in-game load slot. SNES uses `raw`. |
+| `output` | `{file: string|null, format: 'raw'|'dsv', loadSlot: number|null, loadInstruction: string}` \| null | Suggested name, explicit in-game load slot, and the sentence telling the player what to do with the new save (the last line of `text` after a conversion). SNES uses `raw`. |
 | `moved` | Entry[], always | Groups with explicit writes; does not promise every value moved. |
 | `kept` | Entry[], always | State retained from the destination. |
 | `losses` | Loss[], always | Values unavailable/adjusted in this version; inspect `restorable`. |
-| `warnings`, `notes` | `{kind: string, text: string, actions?: Action[]}[]`, always | Display supplied sentences. |
+| `warnings`, `notes` | `{kind: string, text: string, actions?: Action[]}[]`, always | Display supplied sentences. A warning also has `subject: 'source' \| 'destination' \| null`: the file it is about, or null when it concerns the conversion as a whole. |
 | `restorationFile` | RestorationState, always | Described below. |
 | `newGamePlus` | object, always | Described above; unknown facts are null on early refusal. |
 | `refusal` | `{kind: string, message: string, nextStep: string, actions: Action[]}` \| null | Non-null on refusal. Use the kind for recovery and supplied text for display. |
@@ -608,7 +611,8 @@ needed to build a page.
   "output": {
     "file": "native-pre-fair-continued.sav",
     "format": "raw",
-    "loadSlot": 1
+    "loadSlot": 1,
+    "loadInstruction": "Load slot 1; check your party and inventory, then save and reload in game."
   },
   "moved": [
     {
@@ -663,6 +667,7 @@ needed to build a page.
     {
       "kind": "input_warning",
       "text": "USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.",
+      "subject": "source",
       "actions": [
         {
           "kind": "choose_snes_version",
@@ -681,7 +686,7 @@ needed to build a page.
     "written": true,
     "used": null,
     "candidates": [],
-    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
+    "note": "No restoration file from an earlier conversion was added, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
     "actions": [
       {
         "kind": "add_restoration_file",
@@ -697,7 +702,7 @@ needed to build a page.
     "actions": []
   },
   "refusal": null,
-  "text": "Wrote native-pre-fair-continued.sav (raw DS save).\nRestoration file written: native-pre-fair-continued.sav.restoration.json (it holds what this version cannot store, for the return trip).\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.\nNote: USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.\nLoad slot 1; check your party and inventory, then save and reload in game.",
+  "text": "Wrote native-pre-fair-continued.sav (raw DS save).\nRestoration file written: native-pre-fair-continued.sav.restoration.json (it holds what this version cannot store, for the return trip).\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was added, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.\nNote: USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.\nLoad slot 1; check your party and inventory, then save and reload in game.",
   "actions": [],
   "versionSignals": [
     {
@@ -733,9 +738,10 @@ needed to build a page.
   "output": {
     "file": "native-pre-fair-continued.sav",
     "format": "raw",
-    "loadSlot": 1
+    "loadSlot": 1,
+    "loadInstruction": "Load slot 1; check your party and inventory, then save and reload in game."
   },
-  "text": "Would write native-pre-fair-continued.sav (raw DS save).\nPreview: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.\nNote: USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.\nPreview only: no save or restoration file written. Convert to a new copy, then load slot 1; check your party and inventory, then save and reload in game.",
+  "text": "Would write native-pre-fair-continued.sav (raw DS save).\nPreview: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was added, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.\nNote: USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.\nPreview only: no save or restoration file written. Convert to a new copy, then load slot 1; check your party and inventory, then save and reload in game.",
   "outputArtifact": null,
   "restorationArtifact": null,
   "reportArtifact": {
@@ -1183,7 +1189,7 @@ needed to build a page.
     "written": true,
     "used": null,
     "candidates": [],
-    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
+    "note": "No restoration file from an earlier conversion was added, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
     "actions": [
       {
         "kind": "add_restoration_file",
@@ -1218,7 +1224,7 @@ needed to build a page.
     "written": true,
     "used": null,
     "candidates": [],
-    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
+    "note": "No restoration file from an earlier conversion was added, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
     "actions": [
       {
         "kind": "add_restoration_file",
@@ -1257,7 +1263,7 @@ needed to build a page.
     "written": true,
     "used": null,
     "candidates": [],
-    "note": "No restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
+    "note": "No restoration file from an earlier conversion was added, so this is treated as a first trip. If this save came from the other version before, add its restoration file and convert again.",
     "actions": [
       {
         "kind": "add_restoration_file",

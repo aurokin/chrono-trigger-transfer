@@ -2,7 +2,7 @@
   "version": 1,
   "question": "M43 LONG-SNES",
   "date": "2026-11-19",
-  "status": "incomplete: reached D5; relay8 qualified CF/D3/D5; D6, ending and NG+ remain open",
+  "status": "incomplete; resumable in the Black Omen at map 145 (D5, save100); last qualified checkpoint D5",
   "passed": false,
   "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
   "branch": "t3/play-long-snes",
@@ -58,7 +58,7 @@
     "Ayla naming A pulses temporarily entered AAAAA; corrected to Ayla with controller before Start confirmation. Names match initial export.",
     "Ordinary attacks were slow. Aura, Lightning, Fire, Fire Whirl, Cyclone, Aura Whirl and Ice used; one Ether consumed. KO characters naturally returned with 1 HP after battles.",
     "Escape required a sustained L+R:600 then settling; an earlier L+R:120 attempt did not complete.",
-    "Relay2: handoff called Revives Shelters; one Mid Tonic used on Crono before festival (frozen stock7\u21926). Chief Hut free rest restored active HP/MP after7B. Wait mode selected and battle speed8.",
+    "Relay2: handoff called Revives Shelters; one Mid Tonic used on Crono before festival (frozen stock7→6). Chief Hut free rest restored active HP/MP after7B. Wait mode selected and battle speed8.",
     "Relay2: Nizbel controller policy adjusted to periodic lightning and MP reserve10. One post-victory heal attempt stopped tech-not-executed with Nizbel HP0; victory/level-up then verified. No KO or Revive.",
     "Relay2 supplies: one MidTonic before festival; one MidEther and one MidTonic before Nizbel; two Ethers and three MidTonics in Nizbel. Chief rest and EOT healing used."
   ],
@@ -835,7 +835,7 @@
     "port": 56020,
     "log": "local-data/runtime-probe/audit-20261115/play-long-snes/r8-cleanup.json"
   },
-  "next": "Resume s26/frozen/checkpoint-d5.srm (save73) into an unused session on 56020; Black Omen to D6 (final Queen Zeal), Lavos, ending, NG+ world save. Never reconvert to advance.",
+  "next": "Resume r9-omen145-rested in a fresh process; 146 -> 60 -> 1C2 save; Panels, Queen 1, Mammon Machine, final Queen; Lavos shell modes 1-10; D6 save at 1DA (11,60); then Lavos, ending, New Game+.",
   "diagnostic_note": {
     "path": "return-6f.report.json:story.delta",
     "verdict": "rejected",
@@ -7887,5 +7887,63 @@
       "converter_code_changed": false,
       "scoped_leak_scan_exit": 0
     }
+  },
+  "played_relay9": "Resumed save73 (D5, End of Time) without reconversion. First Black Omen attempt at levels 30-38 wiped at Mega Mutant; then 18 Geno Dome conveyor passes (Robo must lead at the entrance console each pass; about one level and 10000 G per pass) took the party to 50-55. Bought Shelters/Revives at the 1000 AD Truce market, Sonic Arrow, Hurricane, Kaiser Arm and Aeon Suit from the Last Village Nu (a Star Sword was bought by mistake; Crono already had one), consumables at the Omen 13B Nu. In the 12000 BC Black Omen: Mega Mutant, the Ice-only statue pairs (enemy 142), the orb/Lock group, robots, the 13F statue battle, Giga Mutant and the upper-145 statue battle (likely Terra Mutant). The 145 save point became usable only after that battle. Party Marle/Magus/Crono at levels 50/55/53.",
+  "relay9_validation": {
+    "story_checkpoints_this_run": [],
+    "counter_at_stop": "0xD5",
+    "requested_three_checkpoint_aim_met": false,
+    "reason": "D6 needs the whole Black Omen and the Lavos shell modes before the first save; the party had to be levelled from 30-38 first.",
+    "latest_safety_save": {
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s38/frozen/r9-omen145-rested.srm",
+      "save_count": 100,
+      "sha256": "7ca1233bb7b56ceace56bbcce65a94bf0a33ce8bb7eb567293af46f8273d9d66",
+      "location": "Black Omen 12000 BC map 0x145 save point (2,23)"
+    },
+    "other_safety_saves": [
+      "r9-geno-open (74)",
+      "r9-geno-p2 (75)",
+      "r9-geno-p4 (76)",
+      "r9-shopped (77)",
+      "r9-p7..r9-p12 (78-83)",
+      "r9-omen-ready (84)",
+      "r9-post-mega (85)",
+      "r9-omen135 (86)",
+      "r9-omen13b (87)",
+      "r9-omen13b-shop (88)",
+      "r9-geno2 (89)",
+      "r9-p13..r9-p18 (90-95)",
+      "r9-geared (96)",
+      "r9-omen135b (97)",
+      "r9-omen13b-2 (98)",
+      "r9-omen145 (99)"
+    ],
+    "game_overs": 11,
+    "game_over_causes": [
+      "Mega Mutant at levels 30-38 (underlevelled)",
+      "Geno conveyor wave 5 without MP or healing between waves",
+      "135 statue pair twice (entered at low HP/MP; pair takes damage only from Ice)",
+      "137 orb group twice (helper exited on a menu error; the battle then ran unattended; Lock blocked techs)",
+      "13E pair after an over-long automated walk drained MP and the walk was killed by its time limit mid-battle",
+      "13E pair after the walk's heal step crashed (zsh word splitting) and the walk continued at low HP",
+      "144: walk killed by a timeout wrapper; battle unattended; menu macro presses then selected Continue on the title screen (in-game reload of slot 1)",
+      "144: walk exited while a battle was still running; menu macro presses ended in New Game naming screen (nothing saved; reloaded)",
+      "144: battle helper initialization check failed three times; battle unattended; Continue reloaded slot 1"
+    ],
+    "converter_findings": "none: nothing in play looked wrong (no wrong dialogue, items, keys, repeated or skipped scene) between D5 and the 145 save point",
+    "reloads": "every Game Over was replayed from an in-game save in a fresh process or by the game's own Continue; no RAM/save edits, no emulator states",
+    "tools": [
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/travel_live_r9.py",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/zfight_r9.py",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/r9.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/walk_r9.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/cure_r9.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/ether_r9.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/inbattle_r9.py",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/replay13b_r9.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/cycle_r9.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/fly_r9.py"
+    ],
+    "log_overwrite_note": "relay8 log r8-board2.jsonl was overwritten by a relay9 log early in this run (prefix slip); renamed relay9 logs to r9-*."
   }
 }

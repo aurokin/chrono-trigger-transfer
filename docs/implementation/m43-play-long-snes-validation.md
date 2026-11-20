@@ -95,7 +95,22 @@ the name was retyped. No RAM/save edits or emulator states.
 
 Party at D5: Crono/Ayla/Robo active (as native), levels 30–38; gold 10084.
 
-`D6` (Black Omen, final Queen Zeal), Lavos, ending/credits, New Game+, returned-DS
-gameplay, identical-input native replay and hardware/other emulators remain unverified.
-LONG-SNES/M43 remains open. Scratch `stop-note.md` gives the resume command from
-save 73.
+Relay9 (no new checkpoint): resumed save 73 without reconversion. The party (levels
+30–38) wiped at Mega Mutant, the first Black Omen boss, so relay9 levelled with 18
+Geno Dome conveyor passes (Robo must lead at the entrance console on every pass)
+to levels 50–55, and bought gear from the Last Village Nu and supplies in Truce and at
+the Omen's 13B Nu. It then cleared the 12000 BC Black Omen from the entrance to the
+map 145 save point: Mega Mutant, the statue pairs that take damage only from Ice,
+the 13F statue battle, Giga Mutant and the upper-145 statue battle (likely Terra
+Mutant), after which the 145 save point became usable. Latest safety save: save 100
+at 145 (`7ca1233b…`), counter still `D5`. Eleven Game Overs: two from strength
+(Mega Mutant, a conveyor wave), the rest from operator and helper faults (unattended
+battles after a helper exit or a timeout, field-menu presses landing on the title
+screen's Continue/New Game). Each was replayed from an in-game save; no RAM/save
+edits or emulator states. Nothing in play looked wrong between `D5` and save 100;
+no converter finding.
+
+`D6` (rest of the Black Omen, final Queen Zeal, Lavos shell), Lavos, ending/credits,
+New Game+, returned-DS gameplay, identical-input native replay and hardware/other
+emulators remain unverified. LONG-SNES/M43 remains open. Scratch `stop-note.md`
+gives the resume command from save 100.

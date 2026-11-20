@@ -1,6 +1,6 @@
-# M43 LONG-DS: continuous converted play through D4 (required targets through D3)
+# M43 LONG-DS: continuous converted play through D5 (D6 reached unsaved)
 
-November 16, 2026. **Incomplete: ending and New Game+ unverified.**
+November 20, 2026. **Incomplete: D6 checkpoint, ending and New Game+ unverified.**
 Question [LONG-DS](../../plans/playthroughs.md); full evidence index in the
 [JSON result](../../data/playthrough_results.json). Branch
 `t3/audit-long-ds-playthrough`, conversion base
@@ -66,10 +66,73 @@ After D3, Time Egg and Doppel Doll were acquired and frozen 78. Fifty Hi-Potions
 20 Shelters and the deployed Nu helpers are durable in save 80, world 1F2(78,77),
 before Death Peak; active Marle/Ayla/Magus. This intermediate was not fully
 audited. DS maps/scenes looked normal; Bestiary displayed Gato and 75 discovered entries. Menu/navigation corrections,
-helper stops and rejected premature freezes are operator variance. Required D5/D6,
-final Lavos/credits, New Game+ and Arena/treasure menus remain unverified.
+helper stops and rejected premature freezes are operator variance. Arena and treasure menus remain unverified.
 Owned sessions are stopped and assigned ports free. Relay 5 T0 passed (exit 0):
 4,631 tests with private data and 3,322 without, with 100% coverage in both.
 The two publication candidates passed the leak scan; earlier relay checks remain
 historical.
 Private `progress.json` and `stop-note.md` identify the latest durable save and resume.
+
+## Relay 6
+
+D4 resumed from save 80 in a fresh owned session, with eight known character
+clears and all other mapped regions exact. The party crossed Death Peak and
+defeated all three Lavos Spawns without KOs. Every confirmed attack targeted
+the mouth. The three boss wins were frozen at the first reached save point as
+counts 82, 84 and 86. Automatic navigation fell from the windy ledge once.
+The native waypoints crossed it on the next approach.
+
+The party aligned the third shell at (16,15), climbed the ledge, and rescued
+Crono with the Time Egg and Doppel Doll. The game returned directly to the
+End of Time. D5 was frozen at 1D0 (24,22), count 87, SHA-256 prefix
+`8719855b`. Fresh reload reproduced the known character clears and native
+tertiary copy of the primary location. The original-sidecar return exited 0
+with zero losses and 261 changed slot bytes versus D3. Shared story and
+common player fields matched after the documented stash and name crosswalks.
+The return sidecar captures DS-only 1FB. The new native event differences
+are an optional Vedic Blade chest and active-party dialogue selection.
+The old Factory route bit still differs after both saves open the middle cave.
+
+## Relay 7
+
+Relay 6's live session still held an unsaved Mega Mutant win. Relay 7 left the
+Omen and saved it on the world map (count 90). The party was about five levels
+below the native M15 party at the same point (35/36/39 against 40/39/44) and
+lost two Omen hallway fights. Twelve Geno Dome conveyor passes, the native
+method, raised the levels to Crono 46, Marle 44, Robo 44 and Magus 48. Reserve
+members gained experience too. The save count reached the DS cap of 99 during
+these passes. Later saves were frozen under the harness rule for capped saves.
+
+In the Black Omen the lineage beat the Giga Mutant, the Terra Mutant and the
+Elder Lavos Spawn (head only), plus the guard groups. Each boss win was frozen at
+the next save point: 145 (2,23) or 1C2 (3,9). Neither save point is
+visible until its room's guard battle is won. In DS scripts 0x186 and 0x197,
+event 0x5A bit 0x02 (145) and bit 0x04 (1C2) shows the save point and removes
+the guards. Native M15 also saved there only after those fights. This is game
+behavior, not a converter difference.
+
+The Queen Zeal chain has no save between its three fights. The native M15
+Marle/Crono/Robo policy, unchanged apart from session guards and two
+substitutions (below), beat Queen Zeal (1C3, 12000) and the Mammon Machine
+(1A6, 18000) twice. The first run lost to the final Queen (6B, 20000) with her head at 2332 HP.
+The second run beat her. The counter changed from D5 to D6 on the 6B re-entry, and
+scene 0CE went from 3 to 6, matching native. Shell modes 1-9 were then cleared.
+The party was wiped in mode 10 at shell HP 3168 because the mode-9 controller
+carried on into mode 10 and fought it with the wrong party. No save is possible
+in this chain, so D6 was observed but is not durable. The latest durable save
+is D5 at 1C2 (3,9), with Marle, Crono and Robo, SHA-256 prefix `f0ffbb12`.
+
+The native policy needed two substitutions. Cure Wind (Marle+Robo) is not learned
+in this lineage, so Robo's Heal Beam was used instead. Athenian Waters (3) were
+scarce, so Marle's Arise was added as a fallback revive. Guessed cause for Cure
+Wind: Robo learned Heal Beam while Marle was out of the party, so the pair tech
+was never added. This was not verified. Other losses were operator variance
+from controller limits: item-cursor timing on the scrolling battle list, MP
+starvation, and fleeing too long. Each was recovered by reloading the latest
+game-written save; nothing was reconverted. No wrong dialogue, missing or extra
+key item, repeated scene or corruption was seen. The four Nu items shown at 13B matched
+the native ROM listing.
+
+All owned sessions are stopped and ports are free. The D6 save inside Lavos,
+inner Lavos, the ending and New Game+ remain pending. The private
+`stop-note.md` gives exact resume steps and the tool fixes for mode 10.

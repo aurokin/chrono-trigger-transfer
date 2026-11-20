@@ -891,7 +891,7 @@
     },
     {
       "question": "M43 LONG-DS",
-      "date": "2026-11-16",
+      "date": "2026-11-20",
       "source": {
         "corpus": "mel6C:snes-raw",
         "counter": "0x6C",
@@ -901,9 +901,9 @@
       "template": "fair_pre:ds-raw",
       "profile": "chrono_trigger.ds.campaign",
       "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
-      "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s22",
+      "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s30",
       "status": "incomplete",
-      "played": "One converted SNES mel6C lineage reached D4 without reconversion. Prior relays qualified 6F/78/7B/7E/88 and repaired the Masamune/recruited Frog. Relay 5 replayed 126654 unsaved Slash/Flea frames with all 12 captured regions identical, immediately froze save44, then qualified 9F/AB/BD/CF/D3. Mainline bosses and story continued through Blackbird, Magus refusal/recruitment, the Time Egg, the previously won Doppel Doll and the Keeper Dome Nu helpers. Every boss segment was frozen at its first reached saveable point; the forced Golem Boss/King Dalton flight chain was frozen at its first landing. Latest intermediate save80 has Marle/Ayla/Magus and 50 Hi-Potions/20 Shelters, before Death Peak.",
+      "played": "One converted SNES mel6C lineage reached D4 without reconversion. Prior relays qualified 6F/78/7B/7E/88 and repaired the Masamune/recruited Frog. Relay 5 replayed 126654 unsaved Slash/Flea frames with all 12 captured regions identical, immediately froze save44, then qualified 9F/AB/BD/CF/D3. Mainline bosses and story continued through Blackbird, Magus refusal/recruitment, the Time Egg, the previously won Doppel Doll and the Keeper Dome Nu helpers. Every boss segment was frozen at its first reached saveable point; the forced Golem Boss/King Dalton flight chain was frozen at its first landing. Latest intermediate save80 has Marle/Ayla/Magus and 50 Hi-Potions/20 Shelters, before Death Peak. Relay 6 defeated and froze all three Death Peak Lavos Spawns (counts 82, 84, 86), crossed the windy ledge, rescued Crono, and qualified D5 at the End of Time (count 87). Relay 7 saved the Mega Mutant win, ground 12 Geno Dome conveyor passes to native levels, and beat the Giga Mutant, Terra Mutant and Elder Lavos Spawn (all frozen; latest durable D5 save at Omen 1C2). Its second no-save Zeal chain beat Queen Zeal, the Mammon Machine and the final Queen, observed D6 on the 6B re-entry and cleared Lavos shell modes 1-9, then wiped in mode 10, so D6 is not durable.",
       "checks": {
         "forward_exit_code": 0,
         "forward_losses": [],
@@ -929,7 +929,7 @@
         "jit": "disabled",
         "port": 56010,
         "source_names": "Blank Crono and spaced Lucca inherited exactly from native SNES source; offline source control only.",
-        "native_baseline": "Historical baseline-native-diff.json retained. Required9F/AB/BD/CF/D3 native differences individually classified in checkpoint-*-classified.json; no new converter defect established. Classification limits remain explicit.",
+        "native_baseline": "Historical baseline-native-diff.json retained. Required9F/AB/BD/CF/D3 native differences individually classified in checkpoint-*-classified.json; no new converter defect established. Classification limits remain explicit. D5 residuals audited in checkpoint-d5-classified.json.",
         "t0": {
           "exit_code": 0,
           "log": "relay5-t0.txt",
@@ -948,10 +948,10 @@
         ],
         "checkpoint_return_exit_code": 0,
         "checkpoint_return_losses": [],
-        "checkpoint_return_story": "Latest required D3: shared events exact outside platform-encoded confiscation stash; all12 stash pieces match pre-capture gear and SNES crosswalk. Locations, roster, joined, keys and common player fields exact with NFKC Ayla names.",
-        "return_vs_previous_checkpoint_changed_slot_bytes": 243,
+        "checkpoint_return_story": "D5: shared story and player checks qualified. Exact outside the Blackbird equipment stash encoding and DS-only event 1FB (captured in the sidecar).",
+        "return_vs_previous_checkpoint_changed_slot_bytes": 261,
         "fresh_reload_exit_code": 2,
-        "fresh_reload": "Latest audited D3: eight known character clears only, all other mapped regions exact. BD/CF native field-load normalizations retained in checkpoint records.",
+        "fresh_reload": "D5: eight known character clears and native End of Time tertiary location copy. All other mapped regions exact.",
         "native_6f": {
           "event_differences": 8,
           "all_already_present_at_6c": true,
@@ -1905,12 +1905,104 @@
             "scope": "two final publication candidates",
             "log": "relay5-leak-scan.json"
           }
+        },
+        "relay6": {
+          "required_checkpoints": [
+            {
+              "counter": "D5",
+              "session": "s24",
+              "reload": "s25",
+              "frozen": "s24/frozen/checkpoint-d5.sav",
+              "sha256": "8719855b69380d5d06b0aa119675bd73da66d6f73464a12cc44beb299589063b",
+              "save_count": 87,
+              "qualified_reload": true,
+              "fresh_reload_strict_exit": 2,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 261,
+              "native_event_difference_count": 29,
+              "new_event_offsets": [
+                "0x013",
+                "0x067"
+              ],
+              "canonical_player_difference_count": 80,
+              "native_reload_normalization": "Eight character clears and tertiary copy of primary at End of Time. Native s41/reload-d5.log proves same copy, including native saved facing.",
+              "classified": "checkpoint-d5-classified.json",
+              "new_converter_defect": false,
+              "story_identity": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true,
+                "ds_only_event_1fb_captured": true,
+                "event_qualification": "Exact outside0BB..0C6 and DS-only 1FB; all12 confiscated pieces match pre-capture gear and mapped SNES items."
+              },
+              "player_identity": {
+                "character_mismatches": [],
+                "techs": true,
+                "resources": true,
+                "inventory": true,
+                "names_exact": false,
+                "names_normalized": true,
+                "name_encoding": "Game-written full-width Ayla name normalizes to SNES ASCII; original captured in return sidecar.",
+                "qualified_passed": true
+              }
+            }
+          ],
+          "boss_checkpoints_evidence": "relay6-boss-checkpoints.json",
+          "boss_freeze_counts": [
+            82,
+            84,
+            86
+          ],
+          "mouth_only": true,
+          "death_peak_boss_kos": 0,
+          "abandoned_session": "s23 cleanly stopped, unchanged cartridge and evidence folder retained",
+          "crono_revived": true,
+          "wind_crossing": "First two wind shelters passed. Native safe bands crossed the ledge after one navigation fall.",
+          "pending": [
+            "D6",
+            "Final Lavos and complete ending",
+            "New Game+ world save"
+          ]
+        },
+        "relay7": {
+          "latest_durable_save": "s30/frozen/relay7-omen-prezeal-mcr.sav",
+          "latest_durable_sha256": "f0ffbb12f31834cf733b03d9642c1de785f23ba3f9e3cf23b1cd2c060f0dca37",
+          "latest_durable_counter": "D5",
+          "save_count": "99 (DS cap reached during Geno grind; harness capped-save rule used)",
+          "durable_bosses": [
+            "Mega Mutant",
+            "Giga Mutant",
+            "Terra Mutant",
+            "Elder Lavos Spawn (head only)"
+          ],
+          "grind": "12 Geno Dome conveyor passes (native M15 method); party levels at pre-Zeal save Crono 48, Marle 46, Robo 47, Magus 50",
+          "zeal_chain": {
+            "attempts": 2,
+            "queen1_wins": 2,
+            "mammon_wins": 2,
+            "final_queen_wins": 1,
+            "first_attempt": "wiped at final Queen head 2332",
+            "second_attempt": "final Queen won; D6 set on 6B re-entry (0CE 3->6) as native; shell modes 1-9 cleared; wiped in mode 10 at 3168/10000; not durable"
+          },
+          "d6_observed_unsaved": true,
+          "omen_save_point_gate": "145 and 1C2 save points appear only after the room guard battle sets event 0x5A bit 0x02 / 0x04 (DS scripts 0x186 / 0x197); game behavior, matches native order",
+          "policy_substitutions": "Native M/C/R policy reused unchanged except session guards; Cure Wind replaced by Heal Beam (not learned in this lineage, cause guessed and unverified); Marle Arise added as revive fallback",
+          "new_converter_defect": false,
+          "owned_sessions_stopped": true,
+          "pending": [
+            "D6 save inside Lavos (1DA 11,60) and its checkpoint paperwork",
+            "Inner Lavos, ending and credits",
+            "New Game+ first world-map save"
+          ]
         }
       },
       "evidence": "docs/implementation/m43-play-long-ds-validation.md",
       "private_evidence": "local-data/runtime-probe/audit-20261115/play-long-ds/",
       "not_verified": [
-        "Death Peak, Crono revival and required D5/D6 checkpoints",
+        "Durable D6 checkpoint (D6 observed unsaved only)",
         "Final Lavos, complete ending and credits",
         "New Game+ first world-map save",
         "Arena prompt and treasure menus; Bestiary observed only at Gato entry/75 discovered"

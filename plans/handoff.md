@@ -1,6 +1,6 @@
 # Handoff
 
-Updated November 16, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
+Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
 
 ## State
 
@@ -30,33 +30,31 @@ Updated November 16, 2026. Overwrite each session; keep under 80 lines. Older: [
   `owner_ds_s1`.
 - Herb (owner's CachyOS box): Steam stays OFFLINE, never restart or sign out; no display,
   KDE or package changes; Steam evidence in `~/workspace/ct-m37/` on herb.
-- Orchestration: T3 `delegate_task`. Sol 6.1 high for play and fixes (Terra 6.1 for very
+- Orchestration: T3 `delegate_task`. Sol 6.2 high for play (user, Nov 19), Sol for fixes (Terra for very
   simple work), Opus 5.5 high as the only page designer. Agents finish about one stage per
   run: relaunch from their `stop-note.md` in the same worktree (`isolation: shared`).
   Briefs, reports and stop notes: `local-data/runtime-probe/audit-20261115/` (play, fixes)
   and `local-data/runtime-probe/web-20261116/` (page).
 
-## In flight (paused: start nothing new until the user says continue)
+## In flight
 
-1. **M49 new page: built, NOT merged or reviewed** (paused Nov 16 at the user's request to
-   save usage; resume on "continue"). Branch `t3/d84acdf4`, head `29f692f` (from `9c22aeb`);
-   agent report `web-20261116/design9b/report.md`, contact sheet `design9b/contact.png`.
-   Reported: 27/27 byte parity with the CLI in Chromium, Firefox, WebKit; axe AA clean; T0 0.
-   To do: (a) leak scan flags the two woff2 fonts as high-entropy (decide the scanner rule);
-   (b) engine defect: `convert(..., {preview: true})` raises `KeyError: 'detail'`
-   (`saveconv/web.py` ~584) for ds_only_area and damaged_bag refusals, fine without preview;
-   (c) engine payload gaps: no field for the load instruction, warnings without a subject,
-   inspection checks without `nextStep`; (d) review the copy table in `web/DESIGN.md`, look
-   at the page myself, then merge.
+1. **M49 new page: merged** (`58a433a`, direction B "Two Sides"; design notes and copy table
+   in `web/DESIGN.md`, evidence `docs/implementation/m49-page-validation.md`). Lead fixes
+   after review (`ec1a230`, `d040256`): preview refusals no longer crash the browser adapter;
+   new result fields `output.loadInstruction`, `warnings[].subject`, `nextStep` on failed
+   checks; leak scan accepts whole WOFF2 fonts. Follow-up WD9-C (Opus 5.5 high, brief
+   `web-20261116/brief-design9c.md`, scratch `design9c/`) uses those fields, shows the assumed
+   SNES version as selected and tightens the converted state. On completion: T0, leak scan,
+   merge, try the page myself in a browser, then release.
 2. **M43 long continuous playthroughs** (`6C` to the ending and a New Game+ save), both in
    Magus's Castle, evidence on their branches and not yet merged:
    - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,
      branch `t3/audit-long-ds-playthrough`, ports 56010–56019, scratch
-     `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. At `D4` (head `97821cc`; next Death Peak).
+     `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. At `D4` (head `97821cc`; relay 6 running, next session s24).
      (Slash, Flea defeated).
    - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
      branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,
-     relay brief `brief-play-long-snes-relay.md`. At `BD` (head `2457116`; next `CF` onward).
+     relay brief `brief-play-long-snes-relay.md`. At `BD` (head `2457116`; relay 7 running, next session s22).
    No converter defect found by either so far. These worktrees keep the old command names.
    Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
 3. **Release 1.2.0** after M49: `docs/implementation/release-checklist.md` (version bump in

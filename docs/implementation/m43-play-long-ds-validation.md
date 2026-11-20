@@ -1,6 +1,6 @@
-# M43 LONG-DS: continuous converted play through D5 (D6 reached unsaved)
+# M43 LONG-DS: continuous converted play through D6 (inside Lavos)
 
-November 20, 2026. **Incomplete: D6 checkpoint, ending and New Game+ unverified.**
+November 20, 2026. **Incomplete: D6 qualified; Lavos Core, ending and New Game+ unverified.**
 Question [LONG-DS](../../plans/playthroughs.md); full evidence index in the
 [JSON result](../../data/playthrough_results.json). Branch
 `t3/audit-long-ds-playthrough`, conversion base
@@ -133,6 +133,42 @@ game-written save; nothing was reconverted. No wrong dialogue, missing or extra
 key item, repeated scene or corruption was seen. The four Nu items shown at 13B matched
 the native ROM listing.
 
-All owned sessions are stopped and ports are free. The D6 save inside Lavos,
-inner Lavos, the ending and New Game+ remain pending. The private
-`stop-note.md` gives exact resume steps and the tool fixes for mode 10.
+## Relay 8: D6 inside Lavos
+
+Relay 8 did not leave the Omen to restock: 1C1 is the Omen entrance, so a
+round trip means walking the whole Omen twice. It fixed the tools instead. The
+first rerun of the chain lost the final Queen at head 2627. Mid-Ethers ran
+out, then the native policy waited to Haste Robo instead of reviving Crono
+with a Water. With Water-first revives and Ethers as the MP fallback, the second
+rerun beat all three bosses. D5 became D6 on the 6B re-entry and 0CE went from
+3 to 6, as in native. Shell modes 1-9 fell to Marle/Crono/Robo. The driver now
+stops in the field once mode 9 is won. At the post-mode-9 menu, which native
+also found, Frog replaced Marle; Frog took the Ruby Vest and Magus's Schala's
+Amulet, and Robo took Marle's Aeonian Suit. Frog/Crono/Robo beat the 10000-HP
+shell with no knockout.
+
+| Target | Save SHA-256 prefix | Return exit / losses | Changed return-slot bytes |
+|---|---|---|---|
+| D6 (1DA 11,60) | 83fb2b44 | 0 / none | 318 |
+
+The first D6 freeze (`058a6c9b`) reset locals 26 and 510 and normalized the
+tertiary location on a fresh load. Native M15 saw exactly this on its first D6
+freeze (s68), so relay 8 saved again at the same save point, as native did. The
+second freeze reloads with only the eight known character bytes cleared. Its
+return qualifies with the same rules as D5. Against native D6, one event
+difference is new since D5: bit 0x01A.80 is set only in native. It is the flag
+for a chest in Omen room 1C2. Native's Megalixir appeared in the same save step
+(s54), and this lineage never opened that chest, so it is player variance.
+Event 0x1A5 gained 0xC0 in both saves; its older bit-0x01 difference is unchanged.
+
+Inner Lavos opens with one deterministic magic hit before the first command.
+It took 358 HP from Marle (Magic Defense 90) and 750 from Crono (77), and all
+938 from Robo (60). Marle/Crono/Robo were wiped twice. Marle/Crono/Magus beat
+inner Lavos by taking the arms first. The body heals while an arm lives. The
+Lavos Core fight follows with no save in between. It was lost: the party had
+no MP and no Waters left. The blue orb in room 1DA is a time gate to the End of
+Time, so the party can leave Lavos to restock. No wrong dialogue, missing or
+extra key item, repeated scene or corruption was seen in relay 8.
+
+The private `stop-note.md` gives the latest save, resume commands and the
+remaining steps: restock, Lavos Core, ending, New Game+.

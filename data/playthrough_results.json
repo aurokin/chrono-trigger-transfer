@@ -901,9 +901,9 @@
       "template": "fair_pre:ds-raw",
       "profile": "chrono_trigger.ds.campaign",
       "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
-      "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s30",
+      "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s34",
       "status": "incomplete",
-      "played": "One converted SNES mel6C lineage reached D4 without reconversion. Prior relays qualified 6F/78/7B/7E/88 and repaired the Masamune/recruited Frog. Relay 5 replayed 126654 unsaved Slash/Flea frames with all 12 captured regions identical, immediately froze save44, then qualified 9F/AB/BD/CF/D3. Mainline bosses and story continued through Blackbird, Magus refusal/recruitment, the Time Egg, the previously won Doppel Doll and the Keeper Dome Nu helpers. Every boss segment was frozen at its first reached saveable point; the forced Golem Boss/King Dalton flight chain was frozen at its first landing. Latest intermediate save80 has Marle/Ayla/Magus and 50 Hi-Potions/20 Shelters, before Death Peak. Relay 6 defeated and froze all three Death Peak Lavos Spawns (counts 82, 84, 86), crossed the windy ledge, rescued Crono, and qualified D5 at the End of Time (count 87). Relay 7 saved the Mega Mutant win, ground 12 Geno Dome conveyor passes to native levels, and beat the Giga Mutant, Terra Mutant and Elder Lavos Spawn (all frozen; latest durable D5 save at Omen 1C2). Its second no-save Zeal chain beat Queen Zeal, the Mammon Machine and the final Queen, observed D6 on the 6B re-entry and cleared Lavos shell modes 1-9, then wiped in mode 10, so D6 is not durable.",
+      "played": "One converted SNES mel6C lineage reached D4 without reconversion. Prior relays qualified 6F/78/7B/7E/88 and repaired the Masamune/recruited Frog. Relay 5 replayed 126654 unsaved Slash/Flea frames with all 12 captured regions identical, immediately froze save44, then qualified 9F/AB/BD/CF/D3. Mainline bosses and story continued through Blackbird, Magus refusal/recruitment, the Time Egg, the previously won Doppel Doll and the Keeper Dome Nu helpers. Every boss segment was frozen at its first reached saveable point; the forced Golem Boss/King Dalton flight chain was frozen at its first landing. Latest intermediate save80 has Marle/Ayla/Magus and 50 Hi-Potions/20 Shelters, before Death Peak. Relay 6 defeated and froze all three Death Peak Lavos Spawns (counts 82, 84, 86), crossed the windy ledge, rescued Crono, and qualified D5 at the End of Time (count 87). Relay 7 saved the Mega Mutant win, ground 12 Geno Dome conveyor passes to native levels, and beat the Giga Mutant, Terra Mutant and Elder Lavos Spawn (all frozen; latest durable D5 save at Omen 1C2). Its second no-save Zeal chain beat Queen Zeal, the Mammon Machine and the final Queen, observed D6 on the 6B re-entry and cleared Lavos shell modes 1-9, then wiped in mode 10, so D6 is not durable. Relay 8 reran the Zeal chain from the D5 save with fixed tools: the first rerun lost the final Queen (head 2627) after Mid-Ethers ran out, the second beat Queen Zeal, the Mammon Machine and the final Queen, cleared shell modes 1-9 with Marle/Crono/Robo, swapped in Frog at the post-mode-9 menu and beat the 10000-HP shell with Frog/Crono/Robo without a knockout. It saved at the 1DA save point inside Lavos and qualified D6. Inner Lavos was then beaten once (Marle/Crono/Magus) but the Lavos Core fight that follows without a save was lost for lack of MP and revives; nothing after the D6 save is durable.",
       "checks": {
         "forward_exit_code": 0,
         "forward_losses": [],
@@ -1997,29 +1997,60 @@
             "Inner Lavos, ending and credits",
             "New Game+ first world-map save"
           ]
+        },
+        "relay8": {
+          "decision": "No trip out of the Black Omen before the Zeal chain (1C1 is the Omen entrance; leaving means two full traversals); the chain tools were fixed instead.",
+          "zeal_chain": {
+            "attempts": 2,
+            "first_attempt": "Queen 1 and Mammon won; final Queen wiped at head 2627 (Mid-Ethers exhausted; native policy waited to Haste Robo instead of reviving Crono with Water)",
+            "second_attempt": "all three won with Water-first revive and Ether fallback; D5->D6 on the 6B re-entry, 0CE 3->6, as native"
+          },
+          "shell": "modes 1-9 Marle/Crono/Robo (driver now stops in the field once mode 9 is won); post-mode-9 menu: Marle->Frog, Frog Ruby Vest + Schala Amulet, Robo Aeonian Suit; mode 10 (10000 HP) won in 3 batches, no knockout",
+          "checkpoint_d6": {
+            "frozen": "s34/frozen/checkpoint-d6.sav",
+            "sha256": "83fb2b44f0475e2c2ffdc00399fc45c95918d7511ea8b653c08d82fafba49116",
+            "save_count": 99,
+            "first_freeze": "s33 checkpoint-d6 (058a6c9b...) reset locals 26/510 and normalized the tertiary location on fresh load, the same as native s68; resaved at the same save point as native did",
+            "reload": "s35 fresh process: only the known eight character load-zero bytes differ",
+            "return_exit_code": 0,
+            "return_losses": [],
+            "qualified": "events exact outside 0BB..0C6 and DS-only 1FB; locations, roster, joined, keys, characters, techs, resources, inventory exact; names normalize (full-width Ayla)",
+            "native_diff_new_since_d5": "event 0x01A bit 0x80 set natively only: Omen 1C2 chest flag (native collected a Megalixir in the same save step, s54 final-panels-cleared -> pre-zeal-ready-centered); player variance",
+            "native_diff_changed": "0x1A5 gained 0xC0 in both; the existing bit 0x01 difference is unchanged"
+          },
+          "inner_lavos": {
+            "opening": "a deterministic opening magic hit before the first command (Marle MDef 90: 358, Crono MDef 77: 750, Robo MDef 60: all 938); Marle/Crono/Robo wiped twice",
+            "won_with": "Marle/Crono/Magus (Magus MDef 94); arms 8000/12000 first, body 20000 heals while an arm lives",
+            "core": "Lavos Core (center 10000, left 2000, right 30000) lost with no MP and no Water left; not durable"
+          },
+          "lavos_exit": "The blue orb in 1DA is a time gate to the End of Time (map 1D0), so the party can leave Lavos to restock.",
+          "operator_slips": [
+            "fielditem7 fuzzy labels used 2 Potions for Hi-Potion and 4 Ethers for Hi-Ether/Turbo Ether",
+            "first inner-Lavos bot run targeted an unreachable slot and never acted"
+          ],
+          "new_converter_defect": false
         }
       },
       "evidence": "docs/implementation/m43-play-long-ds-validation.md",
       "private_evidence": "local-data/runtime-probe/audit-20261115/play-long-ds/",
       "not_verified": [
-        "Durable D6 checkpoint (D6 observed unsaved only)",
-        "Final Lavos, complete ending and credits",
+        "Lavos Core, complete ending and credits",
         "New Game+ first world-map save",
         "Arena prompt and treasure menus; Bestiary observed only at Gato entry/75 discovered"
       ],
       "result_save": {
-        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s21/frozen/checkpoint-d3.sav",
-        "sha256": "1f3ff1a97100fd634aae6b0a965981b305e70ed7a0284ad0076b5e693e42e5df",
-        "counter": "0xD3",
-        "map": "0x1F6",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s34/frozen/checkpoint-d6.sav",
+        "sha256": "83fb2b44f0475e2c2ffdc00399fc45c95918d7511ea8b653c08d82fafba49116",
+        "counter": "0xD6",
+        "map": "0x1DA",
         "xy": [
-          145,
-          51
+          11,
+          60
         ],
-        "save_count": 77
+        "save_count": 99
       },
-      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s22",
-      "counter_reached": "0xD4"
+      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s35",
+      "counter_reached": "0xD6"
     }
   ]
 }

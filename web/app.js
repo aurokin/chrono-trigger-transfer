@@ -476,13 +476,6 @@
       render();
       return;
     }
-    const blocked = inspectionBlock();
-    if (blocked) {
-      state.planBusy = false;
-      render();
-      announce(COPY.announce.refused(blocked.message));
-      return;
-    }
     state.planBusy = true;
     render();
     try {
@@ -541,6 +534,28 @@
   // ---------------------------------------------------------------- where engine output belongs
   const actionsOf = x => x?.actions ?? [];
   const hasAction = (x, kind) => actionsOf(x).some(a => a.kind === kind);
+
+  /* Warnings that carry a version action are drawn by their question. The rest sit beside the
+     file their subject names; only warnings about the conversion as a whole (subject null) stay
+     above Convert. */
+  function looseWarnings(side) {
+    const subject = side == null ? null : roleOf(side);
+    return (state.plan?.warnings ?? []).filter(w =>
+      !hasAction(w, "choose_snes_version") && !hasAction(w, "choose_ds_version") && (w.subject ?? null) === subject);
+  }
+
+  function warningBlock(warnings) {
+    if (!warnings.length) return null;
+    return h("div", { class: "warnings" }, h("h3", {}, COPY.beforeConvert), warnings.map(w => h("p", { class: "verbatim" }, w.text)));
+  }
+
+  /* The SNES version the engine used without being told: the selected slot's codec when it
+     says "USA SNES is assumed". The question shows it as the selected answer. */
+  function assumedSnesVersion() {
+    const slot = state.files.snes.info.slots[state.files.snes.slot - 1];
+    const signals = [...(state.plan?.versionSignals ?? []), ...(slot?.versionCheck?.signals ?? [])];
+    return signals.find(sig => sig.platform === "snes" && sig.reason === "assumed_version")?.chosenVersion ?? null;
+  }
   const SAVE_REFUSALS = new Set(["ds_only_area", "damaged_bag", "save_point", "story_position", "techniques", "empty_slot", "invalid_slot"]);
 
   /* A refusal is shown next to the thing it is about: a slot, a version question, the
@@ -561,31 +576,12 @@
     return { side: null, where: "crossing" };
   }
 
-  /* Inspection already says when a selected slot cannot take its role in this mode (a save
-     inside a DS-only area, a damaged bag, an empty slot). Then no preview is run; the slot's own
-     check is shown, verbatim, with a slot or file control. */
-  function inspectionBlock() {
-    if (phase() !== "preview") return null;
-    const sFile = state.files[src()];
-    const dFile = state.files[dst()];
-    const sSlot = sFile.info.slots[sFile.slot - 1];
-    const dSlot = dFile.info.slots[dFile.slot - 1];
-    const sCheck = state.keepStory ? sSlot?.keepStorySource : sSlot?.campaignSource;
-    for (const [role, check] of [["source", sCheck], ["destination", dSlot?.destination]]) {
-      if (!check || check.ok) continue;
-      return {
-        kind: check.kind ?? "inspection",
-        message: check.detail ?? check.problems.join(" "),
-        nextStep: null,
-        actions: [{ kind: "choose_slot", role }],
-      };
-    }
-    return null;
-  }
-
+  /* The preview is the final eligibility check: a slot that inspection already marks as
+     unusable (a save inside a DS-only area, a damaged bag) is previewed anyway, and the preview
+     refuses with the same message and next step as the slot's inspection check. */
   function activeRefusal() {
     if (phase() !== "preview") return null;
-    return inspectionBlock() ?? (state.plan?.status === "refused" ? state.plan.refusal : null);
+    return state.plan?.status === "refused" ? state.plan.refusal : null;
   }
 
   function refusalHere(side, where) {
@@ -707,14 +703,15 @@
     if (ph === "preview") {
       if (p === "snes") kids.push(snesQuestion());
       if (p === "ds") kids.push(dsQuestion());
+      kids.push(warningBlock(looseWarnings(p)));
     }
-    if (ph === "done" && roleOf(p) === "destination") kids.push(downloads());
     kids.push(slotQuestion(p, ph));
     return h("div", { class: "ask r3" }, kids);
   }
 
   /* The SNES version question appears only when the engine asks (an action, or names that the
-     selected version cannot read); once answered it stays, so the answer can be changed. */
+     selected version cannot read); once answered it stays, so the answer can be changed. While
+     the engine assumes a version, that version is shown selected: it is what the preview used. */
   function snesQuestion() {
     const plan = state.plan;
     const refusal = refusalHere("snes", "ask");
@@ -723,7 +720,8 @@
     const unreadable = slot?.versionCheck?.ok === false ? slot.versionCheck.problems : [];
     if (!refusal && !warning && !unreadable.length && !state.snesVersion) return null;
     const why = refusal ? null : warning ? [warning.text] : unreadable;
-    const fieldset = choiceSet("snes-version", COPY.snesQuestion, COPY.snesValues, state.snesVersion, value => {
+    const selected = state.snesVersion ?? assumedSnesVersion();
+    const fieldset = choiceSet("snes-version", COPY.snesQuestion, COPY.snesValues, selected, value => {
       state.snesVersion = value;
       clearResult();
       inspectSide("snes").then(refreshPlan);
@@ -846,7 +844,7 @@
       kids.push(restorationControl(ph));
     }
     if ((ph === "preview" || ph === "done") && role === "destination") {
-      if (ph === "done") kids.push(nextStep());
+      if (ph === "done") kids.push(downloads(), nextStep());
       if (report && report.status !== "refused") kids.push(keptLedger(report));
       kids.push(destinationOptions(ph));
       if (ph === "done") kids.push(resultFooter());
@@ -930,8 +928,7 @@
   }
 
   function nextStep() {
-    const lines = (state.result.text ?? "").split("\n");
-    const load = lines.findLast(line => /^Load slot \d/.test(line));
+    const load = state.result.output?.loadInstruction;
     return load ? h("div", { class: "next-step" }, h("h3", {}, COPY.nextHeading), h("p", { class: "verbatim strong" }, load)) : null;
   }
 
@@ -1003,11 +1000,10 @@
     if (activeRefusal()) return [h("p", { class: "hint" }, COPY.notReady)];
     if (state.engine.status === "failed") return [];
     if (state.planBusy || !plan) return [h("p", { class: "checking", role: "status" }, COPY.checking)];
-    const loose = plan.warnings.filter(w => !hasAction(w, "choose_snes_version") && !hasAction(w, "choose_ds_version"));
     return [
       h("h3", {}, COPY.movesHeading),
       h("ul", { class: "moves" }, plan.moved.map(m => h("li", { class: "verbatim" }, m.what))),
-      loose.length ? h("div", { class: "warnings" }, h("h3", {}, COPY.beforeConvert), loose.map(w => h("p", { class: "verbatim" }, w.text))) : null,
+      warningBlock(looseWarnings(null)),
       button(state.converting ? COPY.converting : COPY.convert, convert, { class: "btn go", "data-key": "convert", disabled: state.converting, "aria-describedby": "makes" }),
       h("p", { class: "hint", id: "makes" }, COPY.makes(plan.output?.file ?? "")),
     ];

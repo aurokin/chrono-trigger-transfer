@@ -1,8 +1,20 @@
 {
  "milestone": "M49",
- "status": "page_built_and_validated_with_open_engine_problem",
- "date": "2026-11-16",
- "base": "9c22aeb",
+ "status": "page_built_and_validated",
+ "date": "2026-11-19",
+ "base": "d040256",
+ "history": [
+  {
+   "date": "2026-11-16",
+   "base": "9c22aeb",
+   "run": "WD9-B: page built and validated (27/27 parity rows across three engines)"
+  },
+  {
+   "date": "2026-11-19",
+   "base": "d040256",
+   "run": "WD9-C: assumed SNES version shown selected; output.loadInstruction, warnings[].subject and preview refusals used; downloads moved under the new slot; checks below re-run on this build"
+  }
+ ],
  "engine_version": "1.1.0",
  "server": "python -m http.server on 127.0.0.1:56030 serving scripts/build_web.py output",
  "browsers": {
@@ -10,6 +22,13 @@
   "firefox": "firefox-1543",
   "webkit": "webkit-2359"
  },
+ "page_changes_wd9c": [
+  "The SNES version question shows the assumed version (version signal reason assumed_version) as selected; choosing the other sends it explicitly.",
+  "The Next sentence is output.loadInstruction.",
+  "Warnings without an action sit under the file line of the side their subject names; only subject null stays above Convert.",
+  "No inspection gate: every selected pair is previewed and the preview's refusal is shown (same words as the inspection check).",
+  "After converting, 'Your new files' sits under the new slot on the destination side, so the questions row no longer leaves an empty band on the original side."
+ ],
  "inputs": {
   "baseline.srm": {
    "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
@@ -52,6 +71,14 @@
    "source": "final-pass late-return-restoration source (converted output, ask-state screenshot)"
   }
  },
+ "byte_parity_summary": {
+  "rows": 17,
+  "all_equal": true,
+  "chromium_flows": 9,
+  "firefox_flows": 4,
+  "webkit_flows": 4,
+  "note": "All rows ran on the final build. snes-version-usa now chooses Japanese Super Famicom and then USA SNES, because USA is already shown selected while the engine assumes it; it is compared with --snes-version usa. The return trip shows 47 values restored and no 'Stays on' rows in all three engines."
+ },
  "byte_parity": [
   {
    "browser": "chromium",
@@ -66,6 +93,7 @@
     "sha256": "dc7ce47f55822cc6d22a226879d9866a63f99120b31f21c31858e789335899b2",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -81,6 +109,7 @@
     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -96,6 +125,7 @@
     "sha256": "90c4fca30566167e102c08320324771955a94418bd99552a6b99c1b172d6803d",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -111,6 +141,7 @@
     "sha256": "cb464a05bcd1e67623da694576adf013748949257f981c9c224bbd49e73f6aad",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -126,6 +157,7 @@
     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -141,6 +173,7 @@
     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -156,6 +189,7 @@
     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -171,6 +205,7 @@
     "sha256": "74c79d9fd158188c6b99266d2a01081569084cd05f6285725b36a531de0b3e8e",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -186,6 +221,7 @@
     "sha256": "c1937d4b5a1b0c19353f1dbdcc46a2a39264f4f47183794de74ac2e50cfd6965",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 2; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -201,6 +237,7 @@
     "sha256": "dc7ce47f55822cc6d22a226879d9866a63f99120b31f21c31858e789335899b2",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -216,6 +253,7 @@
     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -231,21 +269,7 @@
     "sha256": "90c4fca30566167e102c08320324771955a94418bd99552a6b99c1b172d6803d",
     "equal_to_cli": true
    },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "firefox",
-   "flow": "snes-version-japan",
-   "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --snes-version japan --source-slot 1 --destination-slot 1",
-   "save": {
-    "file": "baseline-continued.srm",
-    "sha256": "2f91337ef740059adedefb82471332f76658f404206721103c63cf1b5d99d571",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "cb464a05bcd1e67623da694576adf013748949257f981c9c224bbd49e73f6aad",
-    "equal_to_cli": true
-   },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -261,66 +285,7 @@
     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
     "equal_to_cli": true
    },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "firefox",
-   "flow": "ng-plus-taken",
-   "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --unlock-new-game-plus --source-slot 1 --destination-slot 1",
-   "save": {
-    "file": "baseline-continued.srm",
-    "sha256": "44072332652029ab41a03be00d36dee9b3071ab26540a8900d39ab9436395477",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
-    "equal_to_cli": true
-   },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "firefox",
-   "flow": "ng-plus-not-taken",
-   "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --source-slot 1 --destination-slot 1",
-   "save": {
-    "file": "baseline-continued.srm",
-    "sha256": "225ce8fd2359a1560bdf699fe8feabebb19d795d87215890054ff6481bfb638f",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
-    "equal_to_cli": true
-   },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "firefox",
-   "flow": "keep-destination-story",
-   "cli": "ct-convert baseline.srm native-pre-fair.sav --keep-destination-story --source-slot 1 --destination-slot 1",
-   "save": {
-    "file": "native-pre-fair-continued.sav",
-    "sha256": "3c5f8c454aa6e6be641b909fc75f400a9ed85b92602e5960b4737cf8df18951f",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "74c79d9fd158188c6b99266d2a01081569084cd05f6285725b36a531de0b3e8e",
-    "equal_to_cli": true
-   },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "firefox",
-   "flow": "slot3-into-slot2",
-   "cli": "ct-convert 27 - The Final Battle.srm chrono-trigger.22851.raw.sav --source-slot 3 --destination-slot 2",
-   "save": {
-    "file": "chrono-trigger.22851.raw-continued.sav",
-    "sha256": "32acdb3c920a2a562386d1e7d1499f323e73b4c905af7277ed4e01374743b120",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "c1937d4b5a1b0c19353f1dbdcc46a2a39264f4f47183794de74ac2e50cfd6965",
-    "equal_to_cli": true
-   },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -336,6 +301,7 @@
     "sha256": "dc7ce47f55822cc6d22a226879d9866a63f99120b31f21c31858e789335899b2",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -351,6 +317,7 @@
     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
     "equal_to_cli": true
    },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -366,21 +333,7 @@
     "sha256": "90c4fca30566167e102c08320324771955a94418bd99552a6b99c1b172d6803d",
     "equal_to_cli": true
    },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "webkit",
-   "flow": "snes-version-japan",
-   "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --snes-version japan --source-slot 1 --destination-slot 1",
-   "save": {
-    "file": "baseline-continued.srm",
-    "sha256": "2f91337ef740059adedefb82471332f76658f404206721103c63cf1b5d99d571",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "cb464a05bcd1e67623da694576adf013748949257f981c9c224bbd49e73f6aad",
-    "equal_to_cli": true
-   },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   },
   {
@@ -396,76 +349,21 @@
     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
     "equal_to_cli": true
    },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "webkit",
-   "flow": "ng-plus-taken",
-   "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --unlock-new-game-plus --source-slot 1 --destination-slot 1",
-   "save": {
-    "file": "baseline-continued.srm",
-    "sha256": "44072332652029ab41a03be00d36dee9b3071ab26540a8900d39ab9436395477",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
-    "equal_to_cli": true
-   },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "webkit",
-   "flow": "ng-plus-not-taken",
-   "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --source-slot 1 --destination-slot 1",
-   "save": {
-    "file": "baseline-continued.srm",
-    "sha256": "225ce8fd2359a1560bdf699fe8feabebb19d795d87215890054ff6481bfb638f",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
-    "equal_to_cli": true
-   },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "webkit",
-   "flow": "keep-destination-story",
-   "cli": "ct-convert baseline.srm native-pre-fair.sav --keep-destination-story --source-slot 1 --destination-slot 1",
-   "save": {
-    "file": "native-pre-fair-continued.sav",
-    "sha256": "3c5f8c454aa6e6be641b909fc75f400a9ed85b92602e5960b4737cf8df18951f",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "74c79d9fd158188c6b99266d2a01081569084cd05f6285725b36a531de0b3e8e",
-    "equal_to_cli": true
-   },
-   "off_origin_requests": []
-  },
-  {
-   "browser": "webkit",
-   "flow": "slot3-into-slot2",
-   "cli": "ct-convert 27 - The Final Battle.srm chrono-trigger.22851.raw.sav --source-slot 3 --destination-slot 2",
-   "save": {
-    "file": "chrono-trigger.22851.raw-continued.sav",
-    "sha256": "32acdb3c920a2a562386d1e7d1499f323e73b4c905af7277ed4e01374743b120",
-    "equal_to_cli": true
-   },
-   "restoration": {
-    "sha256": "c1937d4b5a1b0c19353f1dbdcc46a2a39264f4f47183794de74ac2e50cfd6965",
-    "equal_to_cli": true
-   },
+   "next_line": "Load slot 1; check your party and inventory, then save and reload in game.",
    "off_origin_requests": []
   }
  ],
- "byte_parity_summary": {
-  "rows": 27,
-  "all_equal": true
+ "assumed_version_choice": {
+  "case": "chrono-trigger.22851.raw.sav -> baseline.srm (SNES destination, version assumed)",
+  "before_choice": "USA SNES selected, engine sentence 'USA SNES is assumed. Choose Japan for a Japanese Super Famicom save.' above the choices",
+  "after_choosing_japan": "Japanese Super Famicom selected, preview re-run with snesVersion japan, assumed-version sentence gone",
+  "chromium": "passed",
+  "firefox": "passed",
+  "webkit": "passed"
  },
  "real_engine_refusals": {
-  "ds_only_area": "sanctum-village-saved.sav slot 1 + baseline.srm: shown from the slot inspection check beside DS slot 1, broken wire; preview not run (see engine_problems[0])",
-  "damaged_bag": "chrono-trigger.18394.raw.sav + baseline.srm: same path as ds_only_area",
+  "ds_only_area": "sanctum-village-saved.sav slot 1 + baseline.srm: preview call refuses ds_only_area; message and nextStep (identical to the slot's campaignSource detail and nextStep) shown beside DS slot 1, broken wire",
+  "damaged_bag": "chrono-trigger.18394.raw.sav + baseline.srm: preview call refuses damaged_bag; message and nextStep identical to the inspection check, shown beside DS slot 1",
   "unreadable_file": "not-save.txt and bad.dsv: inspect() {ok:false} error shown verbatim on the side it was chosen for",
   "same_platform": "baseline.srm + 27 - The Final Battle.srm dropped together: engine same_platform refusal shown on the DS side",
   "restoration_file": "wrong-direction restoration file on baseline.srm -> native-pre-fair.sav: refusal beside the restoration file, with choose and remove controls",
@@ -615,10 +513,17 @@
     "verbatim": null,
     "placed_in": []
    }
-  }
+  },
+  "warning_placement": {
+   "subject source (DS file in DS->SNES)": "side-ds",
+   "subject destination (SNES file)": "side-snes",
+   "subject null": "commit (above Convert)",
+   "no subject (older JSON)": "commit (above Convert)"
+  },
+  "run": "re-run on the final build, Chromium, 1280 and 390 px"
  },
  "accessibility": {
-  "axe_core": "4.x, tags wcag2a wcag2aa wcag21a wcag21aa wcag22aa; 6 states x 1280/390 px x light/dark",
+  "axe_core": "4.x, tags wcag2a wcag2aa wcag21a wcag21aa wcag22aa. Final build: preview, japan, warning, refused, damaged, done x 1280/390 px x light/dark. Empty, partial and ask did not change and were last run on the 2026-11-16 build.",
   "results": {
    "chromium": {
     "page_states": 24,
@@ -638,7 +543,8 @@
   "keyboard_only_conversion": {
    "chromium": "passed",
    "firefox": "passed",
-   "webkit": "passed"
+   "webkit": "passed",
+   "run": "final build; focus lands on 'Your new files' after converting, then Download save"
   },
   "visible_focus": "every focus stop outlined (3 px); the only unmarked stop is focus leaving the document",
   "reflow": {
@@ -647,12 +553,14 @@
    },
    "320px (400%)": {
     "horizontalOverflowPx": 0
-   }
+   },
+   "run": "2026-11-16 build; not re-run"
   },
-  "forced_colors": "Chromium emulation: preview, refused and done screenshots; shapes carry state",
+  "forced_colors": "Chromium emulation: preview, refused and done screenshots; shapes carry state (2026-11-16 build; not re-run)",
   "reduced_motion": {
    "animationsAfterSlotChange": 0,
-   "slotTransition": "0s"
+   "slotTransition": "0s",
+   "run": "2026-11-16 build; not re-run"
   },
   "full_motion": {
    "animationsAfterSlotChange": 1
@@ -673,33 +581,42 @@
   "total_bytes": 44776
  },
  "leak_scan": {
-  "exit": 1,
-  "findings": [
-   "web/assets/fonts/barlow-condensed-700.woff2: high-entropy-binary",
-   "web/assets/fonts/sides-sans.woff2: high-entropy-binary"
-  ],
-  "action": "reported, scanner not edited"
+  "exit": 0,
+  "findings": [],
+  "note": "scripts/leak_scan.py accepts whole WOFF2 files since d040256"
  },
- "engine_problems": [
+ "drag_and_drop": {
+  "method": "synthetic dragenter/dragover/drop with a DataTransfer of real files onto the DS side",
+  "chromium": "passed",
+  "firefox": "passed",
+  "webkit": "passed",
+  "result": "veil shown during drag; baseline.srm placed on SNES, chrono-trigger.22851.raw.sav on DS"
+ },
+ "engine_problems": [],
+ "resolved_engine_problems": [
   {
    "call": "SaveEngine.convert(sanctum-village-saved.sav, baseline.srm, {sourceSlot:1, destinationSlot:1, preview:true}) (and the same with chrono-trigger.18394.raw.sav)",
    "response": "rejects: Traceback ... saveconv/web.py, line 584, in convert: str(cast(dict[str, object], refused['technical'])['detail']) KeyError: 'detail'",
-   "expected": "resolves status refused with kind ds_only_area / damaged_bag, as the same call with preview:false does"
+   "expected": "resolves status refused with kind ds_only_area / damaged_bag, as the same call with preview:false does",
+   "resolved_in": "ec1a230"
   },
   {
    "call": "convert() success/preview result",
    "response": "the in-game load instruction (Load slot N; check your party and inventory, then save and reload in game.) exists only as the last line of text",
-   "expected": "a structured field; the page takes the last text line that starts with Load slot"
+   "expected": "a structured field; the page takes the last text line that starts with Load slot",
+   "resolved_in": "ec1a230"
   },
   {
    "call": "convert() warnings[]",
    "response": "every warning has kind input_warning and no subject (role, slot or topic)",
-   "expected": "a subject, so a warning can sit beside what it is about; the page shows action-less warnings above Convert"
+   "expected": "a subject, so a warning can sit beside what it is about; the page shows action-less warnings above Convert",
+   "resolved_in": "ec1a230"
   },
   {
    "call": "inspect() Check with ok:false",
    "response": "carries detail/problems but no nextStep",
-   "expected": "a nextStep like convert refusals, since the page shows inspection blocks without a preview"
+   "expected": "a nextStep like convert refusals, since the page shows inspection blocks without a preview",
+   "resolved_in": "ec1a230"
   }
  ],
  "not_verified": [
@@ -711,13 +628,8 @@
   "slow devices and first-load time on the new page",
   "Japanese or French names rendering in the shipped fonts beyond the kana output seen in snes-version-japan",
   "an empty source slot reached through the page (not selectable by design)",
-  "axe in WebKit"
- ],
- "drag_and_drop": {
-  "method": "synthetic dragenter/dragover/drop with a DataTransfer of real files onto the DS side",
-  "chromium": "passed",
-  "firefox": "passed",
-  "webkit": "passed",
-  "result": "veil shown during drag; baseline.srm placed on SNES, chrono-trigger.22851.raw.sav on DS"
- }
+  "axe in WebKit",
+  "reflow, forced colours and reduced motion after WD9-C (unchanged CSS for those, last checked 2026-11-16)",
+  "Firefox and WebKit parity for the other five flows (Chromium only on the final build)"
+ ]
 }

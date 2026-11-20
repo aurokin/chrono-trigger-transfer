@@ -67,7 +67,9 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 - Engine API: Firefox, Safari, phones and screen readers untested for this revision.
 - Version guard: name clues only; a renamed party evades it.
 - Reports record absolute file paths (user is fine with that for now).
-- Branch and worktree pruning is pending.
+- Worktrees: 27 merged, clean ones removed Nov 20 (branches kept). Left: the two play
+  worktrees, four merged ones with uncommitted files and six with one unmerged commit
+  (list in the Nov 20 survey, `/tmp/disk-survey/ct-wt-status.txt`); branch pruning pending.
 - Disk (user, Nov 20: clean old unused screenshots): 222,252 automatic `screenshots/*.png`
   cited by no tracked file, note or small result JSON were deleted from pre-Nov-15
   `local-data/runtime-probe/` folders (7.7 GB; list in `deleted-screenshots-20261120.txt`

@@ -17,8 +17,7 @@ uv run ct-convert --version
 
 The examples below use `ct-convert`; prefix it with `uv run` from the checkout.
 A release wheel can instead be installed in a Python 3.13+ virtual environment
-with pip. **1.1.0 is the published release; these instructions describe the next
-1.2.0 command**, currently on master. No ROM or emulator is needed for SNES/DS
+with pip. These instructions describe release **1.2.0**. No ROM or emulator is needed for SNES/DS
 conversion. Supply your own normal battery saves, not emulator states.
 
 ## Continue on the other version
@@ -126,8 +125,8 @@ imports remain open (M40). Windows evidence is CI only. Real hardware and
 emulators other than the declared test cores have not been verified.
 
 The [browser page](https://chrono-trigger-save-transport.vercel.app) converts
-SNES/DS locally without uploading saves. It still runs released 1.1.0; the new
-page for this command/API is pending M49. See the [web guide](docs/implementation/web-page.md),
+SNES/DS locally without uploading saves, with the same engine as this release. See the
+[web guide](docs/implementation/web-page.md),
 [project status](docs/overview/project-status.md) and [documentation index](docs/INDEX.md).
 
 ## Development

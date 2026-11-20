@@ -8,7 +8,7 @@
     let worker;
     let loading;
     let nextId = 0;
-    let version = "1.1.0";
+    let version = "1.2.0";
     let progress = { stage: "runtime", fraction: 0 };
     const listeners = new Set();
     const pending = new Map();
@@ -116,7 +116,7 @@
   let runtime;
   let inspectPython;
   let convertPython;
-  let version = "1.1.0";
+  let version = "1.2.0";
   let progress = { stage: "runtime", fraction: 0 };
   const listeners = new Set();
 

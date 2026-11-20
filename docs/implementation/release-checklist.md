@@ -9,7 +9,7 @@ validated against local `gh ... --help`, not claims that publication was perform
    scope honestly, and review the [player guide](operator-guide.md). The deployed
    page remains 1.1.0 until separately rebuilt/deployed. Review all release changes.
 2. Set version **1.2.0** consistently in `pyproject.toml`, `uv.lock`, release notes
-   and changelog; the current development package still reports 1.1.0. Update
+   and changelog; master was bumped to 1.2.0 on November 19, 2026. Update
    README's release status at publication. Do not call an unbumped build 1.2.0.
 3. Run T0 with the real corpus, and retain its exit code and full log:
 

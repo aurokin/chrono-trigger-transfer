@@ -493,13 +493,19 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   kept transport cases and 840 reload cases are byte-identical; the release check is now 944
   cases; the full-corpus sweep is identical before and after
   ([record](../docs/implementation/m48-retirement-validation.md)).
-- [ ] **M49 New browser page.** User decision (Nov 15): the current page looks generic; discard
+- [x] **M49 New browser page.** User decision (Nov 15): the current page looks generic; discard
   its design and build a new one from scratch (Claude Opus 5.5 high, the only design owner),
   after M47 so it is built once on the final engine payload. Same function: both directions,
   files stay on the player's computer, byte-identical to the CLI, accessible.
-  *In progress (Nov 16):* three directions mocked; the user chose B, "Two Sides" (SNES always
-  left, DS right, the transfer drawn as a line between slots, what cannot cross left on its
-  own side). Build brief and stage A report in `local-data/runtime-probe/web-20261116/`.
+  *Done (Nov 19):* three directions mocked; the user chose B, "Two Sides" (SNES always left,
+  DS right, the transfer drawn as a line between slots, what cannot cross left on its own
+  side). Built and merged (`58a433a`, follow-up `8db672f`); 17 of 17 downloads match the CLI
+  byte for byte across Chromium, Firefox and WebKit, axe WCAG 2.2 AA clean, keyboard-only
+  conversion works ([record](../docs/implementation/m49-page-validation.md)). The lead
+  converted the owner's own saves through the built page in Chromium and WebKit with equal
+  bytes. Engine fixes found by the page: preview refusals, load instruction, warning
+  subject, check next step, SNES version detection during inspection. Untested: physical
+  phones, Safari itself, screen readers.
 - [x] **M46 Game settings.** Played on the owner's saves (Nov 15): a converted save runs with
   the destination's options (battle and message speed, cursor memory), silently. Map the
   options on both platforms and carry the shared ones; report what stays the destination's.

@@ -1,14 +1,14 @@
 # Project status
 
-Updated November 15, 2026. [Index](../INDEX.md) · [Milestones](../../plans/project-completion.md)
+Updated November 19, 2026. [Index](../INDEX.md) · [Milestones](../../plans/project-completion.md)
 
 Master now uses **one player command**, `ct-convert SOURCE DESTINATION [options]`,
 for SNES ↔ DS and bounded DS ↔ Steam (with the owner's pinned executable).
-1.1.0 is released; the next release is **1.2.0**. The live browser page still runs
-1.1.0; M49 replaces it against the new engine API. The current design files are
-not compatible with the changed API and are not a release acceptance result.
+Master is version **1.2.0** (bumped November 19, 2026; see the handoff for whether the
+tag and the live page have been published). The browser page was rebuilt from scratch on
+the new engine API in M49 ([record](../implementation/m49-page-validation.md)).
 
-M1–M39, M41–M42 and M44–M48 are closed. M40 (online Cloud reconciliation and native
+M1–M39, M41–M42 and M44–M49 are closed. M40 (online Cloud reconciliation and native
 Windows/Deck imports) remains open. M43 long continuous playthroughs remain in
 progress; targeted gameplay and owner-save checkpoints do not close those routes.
 The lead maintains the [milestone checklist](../../plans/project-completion.md).

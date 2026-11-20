@@ -70,6 +70,7 @@ Use the [player guide](implementation/operator-guide.md) for current commands.
 - [Hardening round](implementation/hardening-validation.md): M19–M23 fixes, cleanup, polish and play.
 - [Optional title New Game+ unlock](implementation/title-unlock-validation.md) — opt-in ownership, source proofs and native/runtime checks.
 - [Release readiness](implementation/release-readiness-validation.md): M24–M29 and the 1.0.0 release.
+- [1.2.0 release notes](release-notes-1.2.0.md): one command, shared result, new browser page, evidence and known gaps.
 - [1.1.0 release notes](release-notes-1.1.0.md): bounded Steam CLI scope, evidence and remaining limits.
 - [1.1.0 RC audit](implementation/rc-audit-1.1.0-validation.md): installed artifact checks, Steam conversion replay and release qualification.
 - [1.0.0 RC audit](implementation/rc-audit-validation.md): isolated wheel installation, artifact contents, metadata and documentation checks.

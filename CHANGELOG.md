@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.2.0 — November 19, 2026
+
+This release changes the command, the report and the restoration file name. Nothing
+outside the project depended on the old shapes.
+
+- **One command.** `ct-convert SOURCE DESTINATION` works out the direction, the slots
+  and the output name, for SNES ↔ DS and (with `--steam-exe`) DS ↔ Steam. Options use
+  the player's words: `--keep-destination-story`, `--restoration-file`,
+  `--no-restoration-file`, `--preview`, `--report`, `--force`. An existing output is
+  refused unless `--force` is given. Research tools moved to
+  `python -m saveconv.research_cli`.
+- **One result.** The command line, the JSON report and the browser page share one
+  summary: what moved, what the destination kept, each loss with item names, whether a
+  restoration file was written or used, and refusals with their cause and next step.
+  Restoration files are named `<output>.restoration.json`.
+- **DS-only state on returns.** DS-only gear unequipped during SNES play returns to the
+  bag instead of being lost, and is never duplicated. Saves made inside the Arena of the
+  Ages, Lost Sanctum or Dimensional Vortex are refused with a leave-and-save
+  instruction; world saves made after leaving a Vortex convert. Lost Sanctum and the
+  Vortex open for SNES-origin saves by the game's own rule, and Extras movies are derived.
+  The DS clear count returns exactly. DS play time is capped at the game's own 99:59:00.
+- **Settings travel.** Battle speed, message speed and the other shared options move
+  with the game; button layout and platform-only settings stay the destination's.
+- **Techniques.** Unusual technique counts and masks are carried with a warning instead
+  of being normalised; impossible ones refuse.
+- **Versions.** Eight more USA naming symbols are read. When no SNES version is chosen
+  and the names fit one version only, that version is used and the result says so.
+- **Keeping the destination's story** now replaces ordinary inventory exactly, like the
+  default mode.
+- **New browser page**, designed from scratch: the two platforms side by side, the
+  transfer drawn between slots, an automatic preview before converting, and what stays
+  behind shown on its own side. Built on a documented engine API
+  (`docs/implementation/web-page.md`).
+- **Removed:** the fingerprint-bound experimental profiles (Cathedral, rescue,
+  cat/candy, Silver Points, household, safe v1/v2), superseded by the default modes.
+  Release qualification is now 944 cases.
+
 ## 1.1.0 — October 28, 2026
 
 - Add bounded `ds-to-steam` and `steam-to-ds` CLI commands using the

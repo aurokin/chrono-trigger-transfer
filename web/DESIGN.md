@@ -24,14 +24,25 @@ explanation, so the page needs no step numbers, diagrams, mascots or selling.
   Kept rows and options go on the destination side. The SNES version question is on the SNES side
   and the DS version question on the DS side. The restoration file sits with the source. A refusal
   goes beside its slot, question or restoration file. A refusal about the conversion as a whole
-  takes Convert's place.
+  takes Convert's place. A warning without an action goes under the file line of the side its
+  `subject` names; only warnings with `subject: null` stay above Convert.
+- **Questions show what the engine assumed.** While the engine assumes an answer (USA SNES, from a
+  version signal with reason `assumed_version`), that answer is shown selected, because it is
+  what the preview used. Choosing the other answer sends it explicitly and re-runs the preview.
+- **The preview is the eligibility check.** The page previews every selected pair, including a
+  slot whose inspection check already fails; the preview's refusal carries the same message and
+  next step as that check.
+- **Converted, the questions row stays empty.** "Your new files" sits on the destination side
+  under the slots, above "Next", so it never stretches the shared row above the slots and the
+  original side has no empty band.
 - **DOM order is visual order on every width:** SNES side, crossing, DS side, commit. Within a
   side the order is the task: file, question, slots, ledger. Focus moves forward after a file is
   read, and to "Your new files" after converting.
 - **Ask as little as possible.** A control appears only when the engine returns an action for it
   or the inspection shows a real choice (several usable slots). Optional choices (keep this
   save's story, New Game+ unlock, restoration file) stay secondary, in the place they affect.
-- **Engine sentences are verbatim.** Use `what`, `text`, `message`, `nextStep`, `note` and
+- **Engine sentences are verbatim.** Use `what`, `text`, `message`, `nextStep`, `note`,
+  `output.loadInstruction` (the "Next" line) and
   inspection `problems`/`detail` exactly as supplied, with `white-space: pre-line`. Never
   paraphrase a rule. Everything the page writes itself is in the copy table below and in `COPY`
   in `app.js`.
@@ -95,11 +106,12 @@ replaced, amber with hatch plus a text tag = blocked. Forced-colours mode keeps 
 | Refusal | Can't convert this yet · Choose another slot · Choose restoration file · Remove restoration file |
 | Restoration file | Restoration file · None added. Add the one from this game's earlier trip, if it had one. · Added: {name} · Add restoration file |
 | Ledgers | Stays on {DS} · Kept from this save · Returns with the restoration file · Does not come back · {n} kinds, {n} in all |
-| Commit | Moves across · Moved across · Before you convert · Checking what moves… · Convert · Converting… · Makes a new file, {name}. Your files are not changed. · Not ready to convert: see "Can't convert this yet". |
+| Warnings | Before you convert (above Convert for `subject: null`; under the file line for a source or destination warning) |
+| Commit | Moves across · Moved across · Checking what moves… · Convert · Converting… · Makes a new file, {name}. Your files are not changed. · Not ready to convert: see "Can't convert this yet". |
 | Options | Other choices · Unlock New Game+ on this file's title screen · Keep this save's story and location: Keeps its story, location and available party. Items are still replaced. |
 | Downloads | Your new files · New {SNES} save · {size} · Restoration file · {size} · Download save · Download restoration file · Both of your original files are unchanged. |
 | Restoration explanation | The restoration file holds what the {SNES} save cannot store. Keep it with the new save. When you bring this game back to the {DS}, add it here and what stayed behind returns. |
 | Return trip | To come back: choose the {SNES} save you played on, a {DS} save to continue on, and add this restoration file. |
-| Result | Next · Full summary, as the command-line tool prints it · Download detailed report (JSON) · Change choices · Start over |
+| Result | Next (the sentence under it is `output.loadInstruction`) · Full summary, as the command-line tool prints it · Download detailed report (JSON) · Change choices · Start over |
 | Announcements (screen readers) | {SNES} save read: {n} saved games. · Preview updated. · Can't convert this yet. {message} · Converted. Download the new save and the restoration file. / Converted. Download the new save. |
 | Footer | Fan-made and unofficial. Not affiliated with or endorsed by Square Enix. · Steam (PC) saves are converted with the command-line tool only. · Version {n} |

@@ -4,9 +4,11 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## State
 
-- **1.1.0 is the published release** (tag `v1.1.0`); master is 1.2.0, prepared and unpublished. Round opened Nov 15 (project-completion "1.1.1 round, released as 1.2.0").
-  User (Nov 15): no outside consumers, so commands, flags, payload shapes and file names may
-  change freely.
+- **1.2.0 is the published release** (tag `v1.2.0` at `9ea4c84`, GitHub release with wheel,
+  sdist and SHA256SUMS, Nov 19). Round opened Nov 15 (project-completion "1.1.1 round,
+  released as 1.2.0"). User (Nov 15): no outside consumers, so commands, flags, payload
+  shapes and file names may change freely. User (Nov 19): if the long playthroughs find
+  something, it goes into another release.
 - Closed this round: M42 (DS-only gear return, DS-only-area refusal, technique admission, DS
   gate and movie derivation, grouped losses, post-Vortex exports, DS clock cap), M44, M45,
   M46 (settings travel), M47 (one command `ct-convert SOURCE DESTINATION`, restoration file
@@ -14,16 +16,15 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
   engine, research tools at `python -m saveconv.research_cli`), M48 (18 experimental profiles
   retired; release check is now **944 cases**).
 - T0 (`scripts/check.sh`) green at 100% coverage with and without private data; release check
-  944/944 complete; leak scan (`scripts/leak_scan.py`) clean at `9c22aeb`.
+  944/944 complete; leak scan (`scripts/leak_scan.py`) clean at `9ea4c84`.
 - Supported: USA SNES, Japanese Super Famicom (`--snes-version japan`), USA/European DS,
   Japanese DS; world and save-point saves through `D6`, New Game+ included; opt-in
   `--unlock-new-game-plus`. Steam is CLI-only (`--steam-exe`, build 11890051, gated).
-- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.1.0
-  (redeployed Nov 15). The design files on master do NOT work with the new engine API and are
-  being replaced (M49). Deploy folder `~/workspace/chrono-trigger-save-transport-deploy`
-  (outside git; keep the Vercel project disconnected from Git); steps in
-  `docs/implementation/web-page.md`. Deploying needs `with-secret vercel`; a stale session
-  needs the user's approval for `secrets-bootstrap`.
+- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app>, STILL ON 1.1.0:
+  the 1.2.0 page (M49, direction B "Two Sides") is built but not deployed because the
+  `with-secret vercel` session is stale; the user was asked to run `secrets-bootstrap`.
+  Deploy folder `~/workspace/chrono-trigger-save-transport-deploy` (outside git; keep the
+  Vercel project disconnected from Git); steps in `docs/implementation/web-page.md`.
 - Owner assets (ignored `local-data/roms/chrono-trigger/`, hashes in
   `data/version_assets.json`); the owner's own saves are corpus entries `owner_snes_s1`,
   `owner_ds_s1`.
@@ -37,15 +38,14 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## In flight
 
-1. **M49 closed; release 1.2.0 prepared, NOT published.** Master `7655e02` is version 1.2.0
-   (changelog, `docs/release-notes-1.2.0.md`, README). T0 0, release check 944/944, leak scan
-   clean on tree and artifacts. Wheel, sdist and SHA256SUMS built in ignored
-   `local-data/runtime-probe/release-1.2.0/dist/` (wheel 26313203…, sdist 668e717c…); rebuild
-   if master moves. Lead drove the built page with the owner's saves (Chromium, WebKit):
-   bytes equal the CLI. **Waiting for the user's go-ahead** for: manual CI
-   (enable, dispatch, check, disable), tag `v1.2.0`, GitHub release with the three assets,
-   then build and deploy the page (`with-secret vercel`; a stale session needs the user's
-   approval for `secrets-bootstrap`) and live checks.
+1. **Deploy the 1.2.0 page** (the only release step left). Manual CI run 44686290383 passed
+   on Linux, macOS and Windows at `9ea4c84`; workflow disabled again. Published assets
+   were downloaded, hashes checked (wheel 26313203…, sdist 668e717c…), the wheel installed
+   and the owner's saves converted. When `with-secret vercel -- vercel whoami` works:
+   `uv run python scripts/build_web.py`, rsync to the deploy folder, `vercel deploy`
+   (preview), check, `vercel deploy --prod`, then drive the live page
+   (`local-data/runtime-probe/web-20261116/lead-check/drive.mjs`) and compare bytes with
+   the CLI. Then fix this handoff and `docs/overview/project-status.md`.
 2. **M43 long continuous playthroughs** (`6C` to the ending and a New Game+ save), both in
    Magus's Castle, evidence on their branches and not yet merged:
    - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,
@@ -57,7 +57,7 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
      relay brief `brief-play-long-snes-relay.md`. At `BD` (head `2457116`; save 62 at `C6` before the Golem Twins; relay 8 on Opus running).
    No converter defect found by either so far. These worktrees keep the old command names.
    Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
-3. Release steps are in `docs/implementation/release-checklist.md` (from step 6 onward).
+3. Release steps: `docs/implementation/release-checklist.md` (steps 1–7 done; 8 is the deploy).
 4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Control work.
 
 ## Known gaps to watch

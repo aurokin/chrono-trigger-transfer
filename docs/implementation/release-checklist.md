@@ -5,6 +5,15 @@ merged master `1eadb78`. It did **not** tag, publish, deploy, dispatch CI or cha
 GitHub settings. The remote-changing commands below are release-owner instructions,
 validated against local `gh ... --help`, not claims that publication was performed.
 
+**Performed November 19, 2026** by the lead after the owner's approval: steps 1–5 at
+`7655e02`/`9ea4c84` (identical artifacts), step 6 as run `44686290383` (quality and the
+installed-package jobs passed on Linux, macOS and Windows; workflow disabled again),
+step 7 as annotated tag `v1.2.0` on `9ea4c84` with the wheel, sdist and `SHA256SUMS`.
+The release was created through the REST API because `gh release create` hit a GraphQL
+rate limit; the remote tag was confirmed with `git ls-remote` instead of `--verify-tag`.
+The published assets were downloaded, their hashes checked and the wheel installed.
+Step 8 (page deploy) is recorded in the handoff.
+
 1. Finish M49's new page and its browser acceptance, reconcile M43/M40's still-open
    scope honestly, and review the [player guide](operator-guide.md). The deployed
    page remains 1.1.0 until separately rebuilt/deployed. Review all release changes.

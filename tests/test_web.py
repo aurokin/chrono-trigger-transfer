@@ -107,7 +107,9 @@ def test_inspect_version_check_reads_every_name_in_each_slot(
     changed = patch(
         original, {start + name_index * stride: value, start + name_index * stride + 1: 0}
     )
-    slots = cast(list[dict[str, object]], web.inspect(changed.raw, "save")["slots"])
+    slots = cast(
+        list[dict[str, object]], web.inspect(changed.raw, "save", snesVersion="usa")["slots"]
+    )
     check = cast(dict[str, object], slots[1]["versionCheck"])
     assert check["ok"] is False
     assert check["problems"] and "Some names cannot be read" in str(check["problems"])
@@ -115,7 +117,9 @@ def test_inspect_version_check_reads_every_name_in_each_slot(
     assert "names cannot be read" in str(check["detail"])
     if name_index:
         assert slots[1]["party"] == ["Hero"]
-    before = cast(list[dict[str, object]], web.inspect(original.raw, "save")["slots"])
+    before = cast(
+        list[dict[str, object]], web.inspect(original.raw, "save", snesVersion="usa")["slots"]
+    )
     assert slots[0]["versionCheck"] == before[0]["versionCheck"]
     assert slots[2]["versionCheck"] == before[2]["versionCheck"]
 
@@ -124,7 +128,15 @@ def test_japanese_names_flagged_even_when_active_party_looks_latin() -> None:
     raw = bytearray(japanese_save(name="いロノ"))
     raw[snes.PARTY_OFFSET : snes.PARTY_OFFSET + 9] = bytes((0, *([0x80] * 8)))
     source = snes.write_snes_checksums(bytes(raw))
-    wrong = cast(list[dict[str, object]], web.inspect(source, "jp.srm")["slots"])[0]
+    # With no version chosen, names that read only as Japanese decide the version.
+    detected = cast(list[dict[str, object]], web.inspect(source, "jp.srm")["slots"])[0]
+    assert detected["party"] == ["いロノ"]
+    detected_check = cast(dict[str, object], detected["versionCheck"])
+    assert detected_check["ok"] is True and detected_check["detected"] is True
+    assert detected_check["usedVersion"] == "japan"
+    wrong = cast(
+        list[dict[str, object]], web.inspect(source, "jp.srm", snesVersion="usa")["slots"]
+    )[0]
     assert wrong["party"] == ["N!a"]
     check = cast(dict[str, object], wrong["versionCheck"])
     assert check["ok"] is False
@@ -673,7 +685,7 @@ def _assert_title_outcome(
 
 @pytest.mark.parametrize("role", ["source", "destination"])
 def test_inspection_version_signals_identify_file_slot_and_suggestion(role: web.Role) -> None:
-    result = web.inspect(japanese_save(slot=2), "custom.srm", role=role)
+    result = web.inspect(japanese_save(slot=2), "custom.srm", snesVersion="usa", role=role)
     slot = cast(list[dict[str, object]], result["slots"])[2]
     check = cast(dict[str, object], slot["versionCheck"])
     assert check["signals"] == [
@@ -687,6 +699,22 @@ def test_inspection_version_signals_identify_file_slot_and_suggestion(role: web.
             "reason": "name_encoding",
         }
     ]
+
+
+def test_names_that_read_only_as_japanese_decide_the_version_and_say_so() -> None:
+    snes_file = _selected(japanese_save(name="いロノ"), "snes-raw")
+    del snes_file["version"]
+    result = web.convert(snes_file, _selected(save("ds-raw", 0).raw, "ds-raw"), preview=True)
+    assert result["ok"] is True, result
+    assert cast(dict[str, object], result["source"])["version"] == "japan"
+    # Not an assumption: the page must not show USA as the selected answer.
+    signals = cast(list[dict[str, object]], result["versionSignals"])
+    assert [(s["reason"], s["chosenVersion"], s["role"]) for s in signals] == [
+        ("detected_version", "japan", "source")
+    ]
+    warnings = cast(list[dict[str, object]], result["warnings"])
+    said = [w for w in warnings if "Japanese save" in str(w["text"])]
+    assert [(w["subject"], w["actions"]) for w in said] == [("source", [])]
 
 
 @pytest.mark.parametrize("reverse", [False, True])

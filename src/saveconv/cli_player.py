@@ -91,10 +91,8 @@ def _version(args: argparse.Namespace, path: Path, slot: int, role: str) -> None
             f"The {role} names cannot be read using {args.snes_version}. "
             f"Choose --snes-version {detected}."
         )
-    print(
-        f"SNES names read fully only using {detected}; using --snes-version {detected}.",
-        file=sys.stderr,
-    )
+    # The result says so (identity warning), for the command line and the page alike.
+    args.snes_version_detected = args.snes_version is None
     args.snes_version = detected
 
 

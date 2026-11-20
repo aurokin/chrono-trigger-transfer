@@ -148,6 +148,16 @@ def _suggest_name_version(data: bytes, version: snes.SnesVersion) -> snes.SnesVe
     )
 
 
+def _readable_versions(data: bytes) -> list[snes.SnesVersion]:
+    """SNES versions whose name table reads every name in this slot."""
+    versions: tuple[snes.SnesVersion, ...] = ("usa", "japan")
+    return [
+        v
+        for v in versions
+        if not snes.names_have_unknown_bytes(snes.decode_slot_names(data, version=v))
+    ]
+
+
 def _version_check(
     ir: ChronoTriggerIr,
     data: bytes,
@@ -155,18 +165,13 @@ def _version_check(
     version: snes.SnesVersion,
     slot: int,
     role: Role,
+    detected: bool = False,
 ) -> dict[str, object]:
     """Expose the adapters' checks of all seven characters and the Epoch."""
 
     details = [w for w in ir.meta["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
     suggested = _suggest_name_version(data, version) if details and fmt == "snes-raw" else None
-    readable = []
-    if fmt == "snes-raw":
-        readable = [
-            v
-            for v in ("usa", "japan")
-            if not snes.names_have_unknown_bytes(snes.decode_slot_names(data, version=v))
-        ]
+    readable = _readable_versions(data) if fmt == "snes-raw" else []
     language = int.from_bytes(data[0x2208:0x220C], "little") if fmt == "ds-raw" else None
     signals = (
         [
@@ -191,6 +196,9 @@ def _version_check(
         ),
         "suggestedVersion": readable[0] if len(readable) == 1 else suggested,
         "readableVersions": readable,
+        # The SNES name table this slot was read with, and whether the names decided it.
+        "usedVersion": version if fmt == "snes-raw" else None,
+        "detected": detected,
         "dsLanguage": {0: "japanese", 1: "english", 3: "french"}.get(language)
         if language is not None
         else None,
@@ -241,11 +249,15 @@ def _player_summary(ir: ChronoTriggerIr) -> dict[str, object]:
 def _slot(
     save: ds.DsSaveFile | snes.SnesSaveFile,
     index: int,
-    version: snes.SnesVersion = "usa",
+    chosen: snes.SnesVersion | None = "usa",
     role: Role = "source",
 ) -> dict[str, object]:
     fmt: StoryFormat = "ds-raw" if isinstance(save, ds.DsSaveFile) else "snes-raw"
     data = save.slots[index].data
+    # With no version chosen, names that read in one version only decide it (as the CLI does).
+    readable = _readable_versions(data) if chosen is None and fmt == "snes-raw" else []
+    detected = len(readable) == 1
+    version: snes.SnesVersion = readable[0] if detected else chosen or "usa"
     marker = data[ds.SLOT_MARKER_OFFSET : ds.RECORD_LENGTH_OFFSET]
     empty = (
         not any(data) or marker == ds.UNUSED_SLOT_MARKER_BYTES
@@ -293,7 +305,7 @@ def _slot(
             # The default profiles do not admit or transport the source's story.
             # Player values and destination-dependent constraints are checked at conversion.
             "keepStorySource": {"ok": True, "problems": []},
-            "versionCheck": _version_check(ir, data, fmt, version, index + 1, role),
+            "versionCheck": _version_check(ir, data, fmt, version, index + 1, role, detected),
         }
     )
     return result
@@ -337,13 +349,20 @@ def _campaign_check(story: dict[str, object]) -> dict[str, object]:
 
 
 def inspect(
-    raw: bytes, filename: str, snesVersion: snes.SnesVersion = "usa", role: Role = "source"
+    raw: bytes,
+    filename: str,
+    snesVersion: snes.SnesVersion | None = None,
+    role: Role = "source",
 ) -> dict[str, object]:
-    """Inspect three slots without modifying the supplied battery save."""
+    """Inspect three slots without modifying the supplied battery save.
+
+    With no ``snesVersion``, each SNES slot whose names read in one version only is read in
+    that version; otherwise USA is used.
+    """
 
     try:
         normalized, fmt, wrapper = _load(bytes(raw), filename)
-        if fmt == "snes-raw" and snesVersion not in {"usa", "japan"}:
+        if fmt == "snes-raw" and snesVersion not in {None, "usa", "japan"}:
             signal = _version_signal("snes", snesVersion, None, role, "invalid_choice")
             return {
                 "ok": False,
@@ -355,7 +374,7 @@ def inspect(
         save = (
             ds.DsSaveAdapter().parse(normalized)
             if fmt == "ds-raw"
-            else snes.SnesSaveAdapter(version=snesVersion).parse(normalized)
+            else snes.SnesSaveAdapter(version=snesVersion or "usa").parse(normalized)
         )
         return {
             "ok": True,
@@ -476,6 +495,21 @@ def _conversion_version_warnings(
         raw, fmt, _ = _load(bytes(selected["bytes"]), selected["filename"])
         version = cast(snes.SnesVersion, selected.get("version", "usa"))
         assumed = fmt == "snes-raw" and "version" not in selected
+        readable = (
+            _readable_versions(snes.extract_slots(raw)[selected["slot"] - 1].data)
+            if assumed
+            else []
+        )
+        if len(readable) == 1:
+            # The conversion reads this save in the only version its names fit; say so
+            # instead of reporting an assumption the engine did not make.
+            details = selected_identity_warnings(
+                raw, fmt, selected["slot"] - 1, role, readable[0], detected=True
+            )
+            warnings[details[-1]] = _version_signal(
+                "snes", readable[0], selected["slot"], role, "detected_version"
+            )
+            continue
         details = selected_identity_warnings(
             raw, fmt, selected["slot"] - 1, role, None if assumed else version
         )

@@ -8,9 +8,17 @@ from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
 
 
 def selected_identity_warnings(
-    raw: bytes, fmt: str, slot: int | None, role: str, snes_version: SnesVersion | None = "usa"
+    raw: bytes,
+    fmt: str,
+    slot: int | None,
+    role: str,
+    snes_version: SnesVersion | None = "usa",
+    detected: bool = False,
 ) -> tuple[str, ...]:
-    """Return encoding clues for one selected input slot."""
+    """Return encoding clues for one selected input slot.
+
+    ``detected`` means the SNES version was not given and the names read in one version only.
+    """
 
     if slot is None:
         return ()
@@ -41,6 +49,12 @@ def selected_identity_warnings(
             "region. For a Japanese Super Famicom save, add --snes-version japan."
         )
         return (*warnings, assumption)
+    if fmt == "snes-raw" and detected:
+        return (
+            *warnings,
+            f"{VERSION_WARNING_PREFIX} {role} slot {slot + 1}: "
+            f"SNES names read fully only as {snes_version}; that version is used.",
+        )
     return warnings
 
 
@@ -50,11 +64,17 @@ def report_input_identity(
     template: bytes,
     *,
     snes_version: SnesVersion | None = "usa",
+    detected: bool = False,
 ) -> ConversionReport:
     """Inspect the selected source and destination, never unrelated save slots."""
 
     warnings = selected_identity_warnings(
-        source, report.meta.source_format, report.meta.source_slot, "source", snes_version
+        source,
+        report.meta.source_format,
+        report.meta.source_slot,
+        "source",
+        snes_version,
+        detected,
     )
     warnings += selected_identity_warnings(
         template,
@@ -62,5 +82,6 @@ def report_input_identity(
         report.meta.target_slot,
         "destination",
         snes_version,
+        detected,
     )
     return with_input_warnings(report, warnings)

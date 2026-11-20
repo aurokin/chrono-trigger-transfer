@@ -80,7 +80,7 @@ its integrity pin. That is not the current build.
 const bytes = new Uint8Array(await file.arrayBuffer());
 const info = await SaveEngine.inspect(bytes, file.name, {
   role: 'source',       // 'source' (default) | 'destination'
-  snesVersion: 'japan'  // 'usa' (default) | 'japan'
+  snesVersion: 'japan'  // omit to let each slot's names decide; 'usa' | 'japan' forces one
 });
 ```
 
@@ -147,15 +147,20 @@ signals: VersionSignal[]}`. Saved slots also have:
 | `readableVersions` | Array<'usa' \| 'japan'> | SNES codecs reading all eight names; empty for DS. |
 | `suggestedVersion` | `'usa' \| 'japan' \| null` | Unique readable codec, or an alternate fitting an unreadable selection. Not region proof. |
 | `namesContainKana` | boolean | Kana in names decoded using the selected SNES codec. False for DS. |
+| `usedVersion` | `'usa' \| 'japan' \| null` | SNES codec this slot was read with; null for DS. |
+| `detected` | boolean | True when no `snesVersion` was given and the names fit only `usedVersion`. |
 | `dsLanguage` | `'japanese' \| 'english' \| 'french' \| null` | DS slot language 0/1/3; unknown values return null. |
 
 Empty/invalid slots have `versionCheck.ok: null`, empty problems/signals and null
-detail; the four extra saved-slot version fields are absent. Their party is empty,
+detail; the extra saved-slot version fields are absent. Their party is empty,
 resource/story/location fields are null, and cycle/completion flags are false.
 
 A `VersionSignal` is `{kind: 'version', role: 'source'|'destination', platform:
 'snes'|'ds', chosenVersion: string|null, suggestedVersion: 'usa'|'japan'|null,
-slot: number|null, reason: 'name_encoding'|'assumed_version'|'invalid_choice'}`.
+slot: number|null, reason: 'name_encoding'|'assumed_version'|'detected_version'|'invalid_choice'}`.
+`assumed_version` means no version was chosen and the names fit both, so USA is used;
+`detected_version` means no version was chosen and the names fit only `chosenVersion`,
+which is used. A detected version comes with a warning sentence saying so, and no question.
 It describes the supplied/preflight reading; on successful conversion the selected
 versions in `source` and `destination` describe what was actually used.
 

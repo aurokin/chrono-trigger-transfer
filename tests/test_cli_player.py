@@ -191,7 +191,7 @@ def test_omitted_japanese_encoding_is_selected_and_wrong_explicit_choice_refuses
         "japan",
     ]
     assert main(args) == 0
-    assert "using --snes-version japan" in capsys.readouterr().err
+    assert "it is treated as a Japanese save" in capsys.readouterr().err
     assert main([*args, "--snes-version", "usa"]) == 2
     assert "add --snes-version japan" in capsys.readouterr().err
 

@@ -43,6 +43,14 @@ def _plain_warning(warning: str) -> str | None:
         return warning
     if "SNES name encoding defaults to USA" in warning:
         return "USA SNES is assumed. Choose Japan for a Japanese Super Famicom save."
+    if "SNES names read fully only as" in warning:
+        return (
+            "The names in this save read only as Japanese Super Famicom text, "
+            "so it is treated as a Japanese save."
+            if "only as japan" in warning
+            else "The names in this save read only as USA SNES text, "
+            "so it is treated as a USA save."
+        )
     for prefix, text in (
         (
             "Version check:",

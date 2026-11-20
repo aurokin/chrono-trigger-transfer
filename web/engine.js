@@ -176,7 +176,7 @@ from saveconv.web import inspect, browser_convert
     if (version !== manifest.version) throw new Error("The converter version does not match its manifest.");
     // snesVersion ("usa" or "japan") selects the SNES name codec; SNES saves cannot say which.
     inspectPython = runtime.runPython(
-      "lambda request: inspect(bytes(request['bytes']), request['filename'], request.get('snesVersion', 'usa'), role=request.get('role', 'source'))",
+      "lambda request: inspect(bytes(request['bytes']), request['filename'], request.get('snesVersion'), role=request.get('role', 'source'))",
     );
     convertPython = runtime.runPython("lambda request: browser_convert(**request)");
     emit("package", 1);

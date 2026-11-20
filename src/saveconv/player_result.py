@@ -236,7 +236,7 @@ def _warning_subject(text: str, report: ConversionReport) -> str | None:
     """Name the file a warning is about, when it is about one file."""
     if "technique data is unusual" in text:
         return "source"
-    if "USA SNES is assumed" in text:
+    if "USA SNES is assumed" in text or text.startswith("The names in this save read only"):
         return "source" if _file(report, True)["platform"] == "snes" else "destination"
     if text.startswith("The destination keeps"):
         return "destination"

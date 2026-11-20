@@ -45,12 +45,11 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
    the release wheel, and the lead drove the live page with the owner's saves in Chromium,
    Firefox and WebKit (downloads byte-identical to the CLI, no console errors, requests
    only to the site and the pinned CDN).
-2. **M43 long continuous playthroughs** (`6C` to the ending and a New Game+ save), both in
-   Magus's Castle, evidence on their branches and not yet merged:
+2. **M43 long continuous playthroughs** (`6C` to the ending and a New Game+ save), evidence
+   on their branches and not yet merged:
    - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,
      branch `t3/audit-long-ds-playthrough`, ports 56010–56019, scratch
      `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. `D6` qualified inside Lavos (head `2d0d10f`); lost to the Lavos Core twice; relay 9 on Opus running (core, ending, New Game+).
-     (Slash, Flea defeated).
    - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
      branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,
      relay brief `brief-play-long-snes-relay.md`. Still `D5` (head `70756e9`; save 100 mid Black Omen, levels 50–55); relay 10 on Opus running.
@@ -69,3 +68,8 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 - Version guard: name clues only; a renamed party evades it.
 - Reports record absolute file paths (user is fine with that for now).
 - Branch and worktree pruning is pending.
+- Disk (user, Nov 20: clean old unused screenshots): 222,252 automatic `screenshots/*.png`
+  cited by no tracked file, note or small result JSON were deleted from pre-Nov-15
+  `local-data/runtime-probe/` folders (7.7 GB; list in `deleted-screenshots-20261120.txt`
+  there). Saves, logs and named shots kept. `m15-native-ds` (4.3 GB of images) and
+  `audit-20261115` (3.6 GB) were left for the running playthroughs: prune after M43.

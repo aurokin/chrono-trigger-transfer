@@ -903,7 +903,7 @@
       "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
       "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s34",
       "status": "incomplete",
-      "played": "One converted SNES mel6C lineage reached D4 without reconversion. Prior relays qualified 6F/78/7B/7E/88 and repaired the Masamune/recruited Frog. Relay 5 replayed 126654 unsaved Slash/Flea frames with all 12 captured regions identical, immediately froze save44, then qualified 9F/AB/BD/CF/D3. Mainline bosses and story continued through Blackbird, Magus refusal/recruitment, the Time Egg, the previously won Doppel Doll and the Keeper Dome Nu helpers. Every boss segment was frozen at its first reached saveable point; the forced Golem Boss/King Dalton flight chain was frozen at its first landing. Latest intermediate save80 has Marle/Ayla/Magus and 50 Hi-Potions/20 Shelters, before Death Peak. Relay 6 defeated and froze all three Death Peak Lavos Spawns (counts 82, 84, 86), crossed the windy ledge, rescued Crono, and qualified D5 at the End of Time (count 87). Relay 7 saved the Mega Mutant win, ground 12 Geno Dome conveyor passes to native levels, and beat the Giga Mutant, Terra Mutant and Elder Lavos Spawn (all frozen; latest durable D5 save at Omen 1C2). Its second no-save Zeal chain beat Queen Zeal, the Mammon Machine and the final Queen, observed D6 on the 6B re-entry and cleared Lavos shell modes 1-9, then wiped in mode 10, so D6 is not durable. Relay 8 reran the Zeal chain from the D5 save with fixed tools: the first rerun lost the final Queen (head 2627) after Mid-Ethers ran out, the second beat Queen Zeal, the Mammon Machine and the final Queen, cleared shell modes 1-9 with Marle/Crono/Robo, swapped in Frog at the post-mode-9 menu and beat the 10000-HP shell with Frog/Crono/Robo without a knockout. It saved at the 1DA save point inside Lavos and qualified D6. Inner Lavos was then beaten once (Marle/Crono/Magus) but the Lavos Core fight that follows without a save was lost for lack of MP and revives; nothing after the D6 save is durable.",
+      "played": "One converted SNES mel6C lineage reached D4 without reconversion. Prior relays qualified 6F/78/7B/7E/88 and repaired the Masamune/recruited Frog. Relay 5 replayed 126654 unsaved Slash/Flea frames with all 12 captured regions identical, immediately froze save44, then qualified 9F/AB/BD/CF/D3. Mainline bosses and story continued through Blackbird, Magus refusal/recruitment, the Time Egg, the previously won Doppel Doll and the Keeper Dome Nu helpers. Every boss segment was frozen at its first reached saveable point; the forced Golem Boss/King Dalton flight chain was frozen at its first landing. Latest intermediate save80 has Marle/Ayla/Magus and 50 Hi-Potions/20 Shelters, before Death Peak. Relay 6 defeated and froze all three Death Peak Lavos Spawns (counts 82, 84, 86), crossed the windy ledge, rescued Crono, and qualified D5 at the End of Time (count 87). Relay 7 saved the Mega Mutant win, ground 12 Geno Dome conveyor passes to native levels, and beat the Giga Mutant, Terra Mutant and Elder Lavos Spawn (all frozen; latest durable D5 save at Omen 1C2). Its second no-save Zeal chain beat Queen Zeal, the Mammon Machine and the final Queen, observed D6 on the 6B re-entry and cleared Lavos shell modes 1-9, then wiped in mode 10, so D6 is not durable. Relay 8 reran the Zeal chain from the D5 save with fixed tools: the first rerun lost the final Queen (head 2627) after Mid-Ethers ran out, the second beat Queen Zeal, the Mammon Machine and the final Queen, cleared shell modes 1-9 with Marle/Crono/Robo, swapped in Frog at the post-mode-9 menu and beat the 10000-HP shell with Frog/Crono/Robo without a knockout. It saved at the 1DA save point inside Lavos and qualified D6. Inner Lavos was beaten twice with Marle/Crono/Magus, but the Lavos Core that follows without a save was lost both times. The party restocked through the 1DA time gate, the Epoch and the Last Village, re-entered through the End of Time bucket and saved again at 1DA (D6). Nothing after that save is durable.",
       "checks": {
         "forward_exit_code": 0,
         "forward_losses": [],
@@ -2020,15 +2020,27 @@
           },
           "inner_lavos": {
             "opening": "a deterministic opening magic hit before the first command (Marle MDef 90: 358, Crono MDef 77: 750, Robo MDef 60: all 938); Marle/Crono/Robo wiped twice",
-            "won_with": "Marle/Crono/Magus (Magus MDef 94); arms 8000/12000 first, body 20000 heals while an arm lives",
-            "core": "Lavos Core (center 10000, left 2000, right 30000) lost with no MP and no Water left; not durable"
+            "won_with": "Marle/Crono/Magus (Magus MDef 94), twice; arms 8000/12000 first, the 20000-HP body heals while an arm lives",
+            "core": "Lavos Core (center 10000, left 2000, right 30000) lost twice. The right part is not targetable at the start; Luminaire plus Dark Mist took 2669 from the center and 139 from the right part; Crono physical 284 on the center; the center heals. Not durable."
           },
           "lavos_exit": "The blue orb in 1DA is a time gate to the End of Time (map 1D0), so the party can leave Lavos to restock.",
           "operator_slips": [
             "fielditem7 fuzzy labels used 2 Potions for Hi-Potion and 4 Ethers for Hi-Ether/Turbo Ether",
             "first inner-Lavos bot run targeted an unreachable slot and never acted"
           ],
-          "new_converter_defect": false
+          "new_converter_defect": false,
+          "restock": "Left Lavos through the 1DA time gate to the End of Time, flew the Epoch to 12000 BC and bought 15 Athenian Waters and 16 Mid-Ethers at the Last Village Nu (sold the Primeval Blade); re-entered Lavos through the End of Time bucket (1D2, then the cleared shell mouth to 1DA) and saved again at 1DA.",
+          "latest_durable_save": {
+            "path": "s39/frozen/relay8-1da-restocked-mcm.sav",
+            "sha256": "0b878cf64fdeb228c80df59e2283337dc57ef31d3fb98fe7c1b8539a6204350f",
+            "counter": "0xD6",
+            "map": "0x1DA",
+            "xy": [
+              11,
+              60
+            ]
+          },
+          "owned_sessions_stopped": true
         }
       },
       "evidence": "docs/implementation/m43-play-long-ds-validation.md",

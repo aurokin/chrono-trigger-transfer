@@ -164,11 +164,19 @@ Event 0x1A5 gained 0xC0 in both saves; its older bit-0x01 difference is unchange
 Inner Lavos opens with one deterministic magic hit before the first command.
 It took 358 HP from Marle (Magic Defense 90) and 750 from Crono (77), and all
 938 from Robo (60). Marle/Crono/Robo were wiped twice. Marle/Crono/Magus beat
-inner Lavos by taking the arms first. The body heals while an arm lives. The
-Lavos Core fight follows with no save in between. It was lost: the party had
-no MP and no Waters left. The blue orb in room 1DA is a time gate to the End of
-Time, so the party can leave Lavos to restock. No wrong dialogue, missing or
-extra key item, repeated scene or corruption was seen in relay 8.
+inner Lavos twice by taking the arms first; the body heals while an arm lives.
+The Lavos Core fight follows with no save in between, and it was lost both
+times. The first loss came with no MP and no Waters left. The second came with a
+restocked bag, but the controller spent every turn on healing. The 30000-HP
+right part cannot be targeted at first. Luminaire with Dark Mist took 2669 from
+the 10000-HP center and 139 from the right part. Crono's physical attack did
+284. The center heals itself. The blue orb in room 1DA is a time gate to the End
+of Time. From there the party took the Epoch to 12000 BC, bought 15 Waters and
+16 Mid-Ethers at the Last Village, and re-entered Lavos through the End of Time
+bucket: 1D2, then the cleared shell's mouth, then 1DA. It saved again at 1DA
+(D6). No wrong dialogue, missing or extra key item, repeated scene or
+corruption was seen in relay 8. Gaspar's lines after the Omen also fit the story
+state.
 
 The private `stop-note.md` gives the latest save, resume commands and the
-remaining steps: restock, Lavos Core, ending, New Game+.
+remaining steps: more levels and MP items, the Lavos Core, the ending and New Game+.

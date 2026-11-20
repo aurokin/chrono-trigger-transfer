@@ -12,7 +12,10 @@ step 7 as annotated tag `v1.2.0` on `9ea4c84` with the wheel, sdist and `SHA256S
 The release was created through the REST API because `gh release create` hit a GraphQL
 rate limit; the remote tag was confirmed with `git ls-remote` instead of `--verify-tag`.
 The published assets were downloaded, their hashes checked and the wheel installed.
-Step 8 (page deploy) is recorded in the handoff.
+Step 8 was performed November 20: preview deployment checked, then production; all ten
+live files equal the build, the 1.1.0 files return 404, and one SNES-to-DS conversion
+of the owner's saves on the live page matched the command's bytes in Chromium, Firefox
+and WebKit.
 
 1. Finish M49's new page and its browser acceptance, reconcile M43/M40's still-open
    scope honestly, and review the [player guide](operator-guide.md). The deployed

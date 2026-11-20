@@ -4,8 +4,8 @@ Updated November 19, 2026. [Index](../INDEX.md) · [Milestones](../../plans/proj
 
 Master now uses **one player command**, `ct-convert SOURCE DESTINATION [options]`,
 for SNES ↔ DS and bounded DS ↔ Steam (with the owner's pinned executable).
-Version **1.2.0** was released November 19, 2026 (tag `v1.2.0`; see the handoff for
-whether the live page has been redeployed). The browser page was rebuilt from scratch on
+Version **1.2.0** was released November 19, 2026 (tag `v1.2.0`) and the live page was
+redeployed on it on November 20. The browser page was rebuilt from scratch on
 the new engine API in M49 ([record](../implementation/m49-page-validation.md)).
 
 M1–M39, M41–M42 and M44–M49 are closed. M40 (online Cloud reconciliation and native

@@ -20,11 +20,11 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 - Supported: USA SNES, Japanese Super Famicom (`--snes-version japan`), USA/European DS,
   Japanese DS; world and save-point saves through `D6`, New Game+ included; opt-in
   `--unlock-new-game-plus`. Steam is CLI-only (`--steam-exe`, build 11890051, gated).
-- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app>, STILL ON 1.1.0:
-  the 1.2.0 page (M49, direction B "Two Sides") is built but not deployed because the
-  `with-secret vercel` session is stale; the user was asked to run `secrets-bootstrap`.
-  Deploy folder `~/workspace/chrono-trigger-save-transport-deploy` (outside git; keep the
-  Vercel project disconnected from Git); steps in `docs/implementation/web-page.md`.
+- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.2.0
+  (M49 page, direction B "Two Sides"; deployed Nov 20). Deploy folder
+  `~/workspace/chrono-trigger-save-transport-deploy` (outside git; keep the Vercel project
+  disconnected from Git); steps in `docs/implementation/web-page.md`. Deploying needs
+  `with-secret vercel`; user (Nov 20) allowed the lead to run `secrets-bootstrap` that time.
 - Owner assets (ignored `local-data/roms/chrono-trigger/`, hashes in
   `data/version_assets.json`); the owner's own saves are corpus entries `owner_snes_s1`,
   `owner_ds_s1`.
@@ -38,14 +38,13 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## In flight
 
-1. **Deploy the 1.2.0 page** (the only release step left). Manual CI run 44686290383 passed
-   on Linux, macOS and Windows at `9ea4c84`; workflow disabled again. Published assets
-   were downloaded, hashes checked (wheel 26313203…, sdist 668e717c…), the wheel installed
-   and the owner's saves converted. When `with-secret vercel -- vercel whoami` works:
-   `uv run python scripts/build_web.py`, rsync to the deploy folder, `vercel deploy`
-   (preview), check, `vercel deploy --prod`, then drive the live page
-   (`local-data/runtime-probe/web-20261116/lead-check/drive.mjs`) and compare bytes with
-   the CLI. Then fix this handoff and `docs/overview/project-status.md`.
+1. **Release 1.2.0 is complete.** Manual CI run 44686290383 passed on Linux, macOS and
+   Windows at `9ea4c84`; workflow disabled again. Published assets were downloaded, hashes
+   checked (wheel 26313203…, sdist 668e717c…), the wheel installed and the owner's saves
+   converted. Page deployed Nov 20: every live file equals the build, the manifest pins
+   the release wheel, and the lead drove the live page with the owner's saves in Chromium,
+   Firefox and WebKit (downloads byte-identical to the CLI, no console errors, requests
+   only to the site and the pinned CDN).
 2. **M43 long continuous playthroughs** (`6C` to the ending and a New Game+ save), both in
    Magus's Castle, evidence on their branches and not yet merged:
    - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,
@@ -57,7 +56,7 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
      relay brief `brief-play-long-snes-relay.md`. At `D5` (head `ffbdbfe`; save 73 at the End of Time, Crono revived; relay 9 on Opus running: Black Omen, `D6`, ending).
    No converter defect found by either so far. These worktrees keep the old command names.
    Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
-3. Release steps: `docs/implementation/release-checklist.md` (steps 1–7 done; 8 is the deploy).
+3. Release steps: `docs/implementation/release-checklist.md` (all done for 1.2.0).
 4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Control work.
 
 ## Known gaps to watch

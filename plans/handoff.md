@@ -54,7 +54,7 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
      (Slash, Flea defeated).
    - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
      branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,
-     relay brief `brief-play-long-snes-relay.md`. At `BD` (head `2457116`; save 62 at `C6` before the Golem Twins; relay 8 on Opus running).
+     relay brief `brief-play-long-snes-relay.md`. At `D5` (head `ffbdbfe`; save 73 at the End of Time, Crono revived; relay 9 on Opus running: Black Omen, `D6`, ending).
    No converter defect found by either so far. These worktrees keep the old command names.
    Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
 3. Release steps: `docs/implementation/release-checklist.md` (steps 1–7 done; 8 is the deploy).

@@ -102,7 +102,7 @@ also depends on the other file, options and restoration file.
 | `ok` | `true` | File framing was recognized; individual slots can still be invalid. |
 | `platform` | `'snes' \| 'ds'` | Detected from contents. |
 | `wrapper` | `'raw' \| 'dsv'` | DeSmuME footer framing, independent of slot language. |
-| `titleNewGamePlusUnlocked` | boolean | File-level title-screen gate, independent of a slot's cycle. |
+| `titleNewGamePlusUnlocked` | boolean | File-level title-screen gate, independent of a slot's cycle. Always false when no slot holds a readable saved game: no checksum covers the gate byte. |
 | `slots` | Slot[3] | Always slots 1, 2, 3, in that order. |
 
 Each `Slot` has these fields (all present unless explicitly stated):

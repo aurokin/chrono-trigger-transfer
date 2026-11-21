@@ -20,8 +20,9 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
   Japanese DS; world and save-point saves through `D6`, New Game+ included; opt-in
   `--unlock-new-game-plus`. Steam is CLI-only (`--steam-exe`, build 11890051, gated).
 - **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.2.1
-  (deployed Nov 21 in the "Two Sides" look). **Master has the "Two Eras" redesign (WD12,
-  merged Nov 21; engine unchanged): NOT deployed, waiting for the user's go-ahead.** Deploy folder
+  (deployed Nov 21 in the "Two Sides" look). **Master is 1.2.2, prepared and NOT published:
+  the "Two Eras" redesign (WD12) and the title-gate label fix (`web.inspect`); notes
+  `docs/release-notes-1.2.2.md`. Waiting for the user's go-ahead to release and deploy.** Deploy folder
   `~/workspace/chrono-trigger-save-transport-deploy` (outside git; keep the Vercel project
   disconnected from Git); steps in `docs/implementation/web-page.md`. Deploying needs
   `with-secret vercel`; user (Nov 21): the lead may always run `secrets-bootstrap` unasked.

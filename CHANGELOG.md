@@ -1,13 +1,19 @@
 # Changelog
 
-## Browser page, after 1.2.1
+## 1.2.2 — November 21, 2026
 
-- **New look, "Two Eras".** The page keeps its layout, flow and every sentence, and gets a
-  retro surface: a pixel display face (Jersey 15), a time scale under the header and along
-  each side, clock dials round the slot numbers, a ringed gate on the wire and a pixel
-  pointer that marks the continuing slot and follows keyboard focus. The engine is
-  unchanged (1.2.1); downloads still match the command byte for byte
+A new look for the browser page and one small reading fix. Conversions are unchanged.
+
+- **New look for the page, "Two Eras".** The page keeps its layout, flow and every
+  sentence, and gets a retro surface: a pixel display face (Jersey 15), a time scale under
+  the header and along each side, clock dials round the slot numbers, a ringed gate on the
+  wire and a pixel pointer that marks the continuing slot and follows keyboard focus.
+  Downloads still match the command byte for byte
   ([record](docs/implementation/m49-page-validation.md)). Nothing from the game is used.
+- **A file without a saved game no longer shows "New Game+ on the title screen".** The page
+  read that from one byte no checksum covers, so a blank save that an emulator filled with
+  `FF`, or a file that is not a save, was labelled as unlocked. The label now needs a
+  readable saved game in the file.
 
 ## 1.2.1 — November 21, 2026
 

@@ -376,12 +376,16 @@ def inspect(
             if fmt == "ds-raw"
             else snes.SnesSaveAdapter(version=snesVersion or "usa").parse(normalized)
         )
+        slots = [_slot(save, index, snesVersion, role) for index in range(3)]
+        # The gate is one byte no checksum covers. In a file without a readable saved game
+        # (a blank save an emulator filled with 0xFF, or not a save at all) it says nothing.
+        saved = any(slot["state"] == "saved" for slot in slots)
         return {
             "ok": True,
             "platform": fmt.removesuffix("-raw"),
             "wrapper": wrapper,
-            "titleNewGamePlusUnlocked": bool(normalized[title_offset]),
-            "slots": [_slot(save, index, snesVersion, role) for index in range(3)],
+            "titleNewGamePlusUnlocked": saved and bool(normalized[title_offset]),
+            "slots": slots,
         }
     except SaveconvError as exc:
         return {

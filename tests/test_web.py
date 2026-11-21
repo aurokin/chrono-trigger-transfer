@@ -33,6 +33,16 @@ def _artifact(result: dict[str, object], key: str) -> web.Artifact:
     return cast(web.Artifact, result["outputArtifact" if key == "output" else key])
 
 
+def test_inspect_ignores_the_title_gate_of_a_file_without_a_saved_game() -> None:
+    # A blank SNES save some emulators fill with 0xFF: the gate byte is set, but no checksum
+    # covers it and no slot holds a game.
+    result = web.inspect(b"\xff" * 0x2000, "blank.srm")
+    assert result["ok"] is True
+    assert result["titleNewGamePlusUnlocked"] is False
+    slots = cast(list[dict[str, object]], result["slots"])
+    assert [slot["state"] for slot in slots] == ["invalid"] * 3
+
+
 @pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
 def test_inspect_saved_custom_names_and_independent_title_gate(fmt: StoryFormat) -> None:
     original = save(fmt, 0, {0x1CF: 0x10})

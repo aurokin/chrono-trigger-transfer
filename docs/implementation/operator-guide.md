@@ -1,6 +1,6 @@
 # Player guide
 
-This guide describes release 1.2.1. [Install from a checkout](../../README.md#install); with uv, prefix the examples' `ct-convert` with `uv run`.
+This guide describes release 1.2.2. [Install from a checkout](../../README.md#install); with uv, prefix the examples' `ct-convert` with `uv run`.
 All conversion examples below were run with real private saves copied to these
 filenames; use your own files. Keep the original saves and all restoration files.
 

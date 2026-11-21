@@ -17,7 +17,7 @@ uv run ct-convert --version
 
 The examples below use `ct-convert`; prefix it with `uv run` from the checkout.
 A release wheel can instead be installed in a Python 3.13+ virtual environment
-with pip. These instructions describe release **1.2.1**. No ROM or emulator is needed for SNES/DS
+with pip. These instructions describe release **1.2.2**. No ROM or emulator is needed for SNES/DS
 conversion. Supply your own normal battery saves, not emulator states.
 
 ## Continue on the other version

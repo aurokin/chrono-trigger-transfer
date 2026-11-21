@@ -80,10 +80,18 @@ def test_new_game_plus_source_names_the_extras_it_moved_and_those_it_could_not()
         {"outcome_summary": {"transferred": ["characters", "ds_history"]},
          "meta": {"target_profile": "x.campaign"},
          "sidecar": {"input": None}, "losses": [], "warnings": [],
+         "preserved_target_features": [{
+             "field": "canonical.ds_history",
+             "reason": "The output inherits from the destination save: DS records: Extras unlocks",
+         }],
          "assumptions": [completion.to_dict()]},
         False,
     )
     (note,) = cast(list[dict[str, str]], summary["notes"])
+    inherited = [e["what"] for e in cast(list[dict[str, str]], summary["kept"])]
+
+    # The destination's records are an addition to the finished game's, and the row says so.
+    assert any(w.startswith("Beyond the finished game's Extras, the output") for w in inherited)
 
     # The derived DS-only writes are described by the note, not listed as moved.
     assert "ds_history" not in cast(list[str], summary["transferred"])

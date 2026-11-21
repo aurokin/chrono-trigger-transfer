@@ -272,12 +272,23 @@ def _kept_features(report: dict[str, object]) -> list[dict[str, object]]:
     entries: list[dict[str, object]] = [
         {"kind": "save_slots_kept", "what": "The destination keeps its other save slots."}
     ]
+    finished = any(
+        str(entry["reason"]).startswith(ds_completion.REASON_PREFIX)
+        for entry in cast(list[dict[str, object]], report.get("assumptions", []))
+    )
     for feature in cast(list[dict[str, object]], report.get("preserved_target_features", [])):
         field = str(feature["field"])
         if field.startswith("canonical.options"):
             what = "The destination keeps its button layout and platform-only settings."
         elif field == "canonical.ds_history":
             what = str(feature["reason"])
+            if finished:
+                # The note says the Extras now show a finished game; this row is what the
+                # destination adds to that, not all the output holds.
+                what = what.replace(
+                    "The output inherits from", "Beyond the finished game's Extras, the output "
+                    "also inherits from", 1,
+                )
         elif field == "canonical.inventory.ds_only":
             what = (
                 "The destination's DS-only bag items stay. DS-only equipment displaced "

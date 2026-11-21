@@ -1,7 +1,7 @@
 {
  "milestone": "M49",
  "status": "page_built_and_validated",
- "date": "2026-11-19",
+ "date": "2026-11-21",
  "base": "d040256",
  "history": [
   {
@@ -13,6 +13,11 @@
    "date": "2026-11-19",
    "base": "d040256",
    "run": "WD9-C: assumed SNES version shown selected; output.loadInstruction, warnings[].subject and preview refusals used; downloads moved under the new slot; checks below re-run on this build"
+  },
+  {
+   "date": "2026-11-21",
+   "base": "5356456",
+   "run": "WD10 (1.2.1): New Game+ saves make the page ask for the direction and the source slot; engine notes get their own block; checks in followup_1_2_1"
   }
  ],
  "engine_version": "1.1.0",
@@ -631,5 +636,264 @@
   "axe in WebKit",
   "reflow, forced colours and reduced motion after WD9-C (unchanged CSS for those, last checked 2026-11-16)",
   "Firefox and WebKit parity for the other five flows (Chromium only on the final build)"
- ]
+ ],
+ "followup_1_2_1": {
+  "engine_version": "1.2.1",
+  "server": "python -m http.server on 127.0.0.1:56031 serving scripts/build_web.py output",
+  "finding": "The page proposed the direction by play time; New Game+ restarts the clock, so the SNES New Game+ save and its mid-story DS origin were proposed DS to SNES with a play-time reason.",
+  "page_changes": [
+   "If any saved slot in either file is in New Game+ (inspection newGamePlus), the page asks which game continues, unless only one file has a saved game.",
+   "Within a file with several saved slots, any of them in New Game+, no source slot is preselected; the page asks and previews only after the answer.",
+   "Answering the direction question moves focus to the source slot question, or to the direction sentence.",
+   "Engine notes[] sit in their own 'About the new copy' block on the destination side, above 'Kept from this save'.",
+   "The restoration heading keeps focus across the re-render after a restoration file is added."
+  ],
+  "inputs": {
+   "checkpoint-ngplus.srm": {
+    "sha256": "066cf8bef60a12c00c0e33309fc21092af34b0fb10134ea1ac8be6a77091beed",
+    "source": "M43 LONG-SNES s55 New Game+ checkpoint"
+   },
+   "native-hilt6C-world34.sav": {
+    "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+    "source": "DS native counter 6C, origin of the LONG-SNES lineage"
+   },
+   "converted.srm.saveconv.sidecar.json": {
+    "sha256": "d73e3ea2de37ecd641596a06a1319437e6c69bfedef93551204dc177f16a9176",
+    "source": "LONG-SNES restoration file"
+   },
+   "checkpoint-ngplus.sav": {
+    "sha256": "9579cc926f5c997720724bc56539b5026e9c16dacc870b9b48b95d97b56195ef",
+    "source": "M43 LONG-DS s49 New Game+ checkpoint"
+   },
+   "native-melchior-exam6c-world-count34-v1.srm": {
+    "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+    "source": "SNES native counter 6C, origin of the LONG-DS lineage"
+   },
+   "converted-6c.sav.saveconv.sidecar.json": {
+    "sha256": "9e7d0ea207d72aa3d883f5191bd1f710a80b275bbe6767976f82a1d00157b9dc",
+    "source": "LONG-DS restoration file"
+   },
+   "native-melchior-exam6c-world-count34-v1-continued.srm.restoration.json": {
+    "sha256": "858bfd7ca9a3c75036437102374cbec6cb2da3c2ea102a46cd83ea0aba88cd96",
+    "source": "written by DS New Game+ to SNES with its file (used to provoke the New Game+ refusal)"
+   },
+   "chrono-trigger.22851.raw.sav": {
+    "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+    "source": "sample_corpus gamefaqs22851_s1 (slot 1 first cycle, slots 2-3 New Game+)"
+   }
+  },
+  "byte_parity_summary": "11 of 11 equal (Chromium 5, Firefox 3, WebKit 3)",
+  "byte_parity": [
+   {
+    "browser": "chromium",
+    "flow": "snes-ngplus-to-ds-with-file",
+    "cli": "ct-convert checkpoint-ngplus.srm native-hilt6C-world34.sav --restoration-file converted.srm.saveconv.sidecar.json --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-hilt6C-world34-continued.sav",
+     "sha256": "ca2e2259e443c86f2b570c3767b038ce0ba983a5e1bb2090dfd65066a0439b08",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "40aaf49070d050e2559aad579d69f5dc3b3fc5951ea0de20688220818f2d4e8d",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "chromium",
+    "flow": "snes-ngplus-to-ds-no-file",
+    "cli": "ct-convert checkpoint-ngplus.srm native-hilt6C-world34.sav --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-hilt6C-world34-continued.sav",
+     "sha256": "a47e4ff7683798882246e0ce5aec222dbf3f79cba3b40492f6e55ab29304194a",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "40aaf49070d050e2559aad579d69f5dc3b3fc5951ea0de20688220818f2d4e8d",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "chromium",
+    "flow": "ds-ngplus-to-snes-with-file",
+    "cli": "ct-convert checkpoint-ngplus.sav native-melchior-exam6c-world-count34-v1.srm --restoration-file converted-6c.sav.saveconv.sidecar.json --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-melchior-exam6c-world-count34-v1-continued.srm",
+     "sha256": "77d6af9ca12bd837c995f033ae0c6a4282221c6e917c7467a75d8acaf9543ddb",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "858bfd7ca9a3c75036437102374cbec6cb2da3c2ea102a46cd83ea0aba88cd96",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "chromium",
+    "flow": "ds-mixed-slots-to-snes",
+    "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "baseline-continued.srm",
+     "sha256": "225ce8fd2359a1560bdf699fe8feabebb19d795d87215890054ff6481bfb638f",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "chromium",
+    "flow": "snes-to-ds-proposed",
+    "cli": "ct-convert baseline.srm native-pre-fair.sav --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-pre-fair-continued.sav",
+     "sha256": "15fb801071a055b368eee17f83495cd352960573157ea9bf43cfe2ce6c0115db",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "dc7ce47f55822cc6d22a226879d9866a63f99120b31f21c31858e789335899b2",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "firefox",
+    "flow": "snes-ngplus-to-ds-with-file",
+    "cli": "ct-convert checkpoint-ngplus.srm native-hilt6C-world34.sav --restoration-file converted.srm.saveconv.sidecar.json --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-hilt6C-world34-continued.sav",
+     "sha256": "ca2e2259e443c86f2b570c3767b038ce0ba983a5e1bb2090dfd65066a0439b08",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "40aaf49070d050e2559aad579d69f5dc3b3fc5951ea0de20688220818f2d4e8d",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "firefox",
+    "flow": "snes-ngplus-to-ds-no-file",
+    "cli": "ct-convert checkpoint-ngplus.srm native-hilt6C-world34.sav --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-hilt6C-world34-continued.sav",
+     "sha256": "a47e4ff7683798882246e0ce5aec222dbf3f79cba3b40492f6e55ab29304194a",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "40aaf49070d050e2559aad579d69f5dc3b3fc5951ea0de20688220818f2d4e8d",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "firefox",
+    "flow": "ds-ngplus-to-snes-with-file",
+    "cli": "ct-convert checkpoint-ngplus.sav native-melchior-exam6c-world-count34-v1.srm --restoration-file converted-6c.sav.saveconv.sidecar.json --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-melchior-exam6c-world-count34-v1-continued.srm",
+     "sha256": "77d6af9ca12bd837c995f033ae0c6a4282221c6e917c7467a75d8acaf9543ddb",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "858bfd7ca9a3c75036437102374cbec6cb2da3c2ea102a46cd83ea0aba88cd96",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "webkit",
+    "flow": "snes-ngplus-to-ds-with-file",
+    "cli": "ct-convert checkpoint-ngplus.srm native-hilt6C-world34.sav --restoration-file converted.srm.saveconv.sidecar.json --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-hilt6C-world34-continued.sav",
+     "sha256": "ca2e2259e443c86f2b570c3767b038ce0ba983a5e1bb2090dfd65066a0439b08",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "40aaf49070d050e2559aad579d69f5dc3b3fc5951ea0de20688220818f2d4e8d",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "webkit",
+    "flow": "snes-ngplus-to-ds-no-file",
+    "cli": "ct-convert checkpoint-ngplus.srm native-hilt6C-world34.sav --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-hilt6C-world34-continued.sav",
+     "sha256": "a47e4ff7683798882246e0ce5aec222dbf3f79cba3b40492f6e55ab29304194a",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "40aaf49070d050e2559aad579d69f5dc3b3fc5951ea0de20688220818f2d4e8d",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   },
+   {
+    "browser": "webkit",
+    "flow": "ds-ngplus-to-snes-with-file",
+    "cli": "ct-convert checkpoint-ngplus.sav native-melchior-exam6c-world-count34-v1.srm --restoration-file converted-6c.sav.saveconv.sidecar.json --source-slot 1 --destination-slot 1",
+    "save": {
+     "file": "native-melchior-exam6c-world-count34-v1-continued.srm",
+     "sha256": "77d6af9ca12bd837c995f033ae0c6a4282221c6e917c7467a75d8acaf9543ddb",
+     "equal": true
+    },
+    "restoration": {
+     "sha256": "858bfd7ca9a3c75036437102374cbec6cb2da3c2ea102a46cd83ea0aba88cd96",
+     "equal": true
+    },
+    "page_errors": 0,
+    "off_origin_requests": 0
+   }
+  ],
+  "direction": {
+   "ngplus_pair": "asks 'Which game do you want to keep playing?' with the New Game+ hint; no play-time reason shown",
+   "ds_ngplus_pair": "asks",
+   "mixed_slots_22851": "asks for the direction, then no DS slot preselected; Convert replaced by 'Choose the saved game you are continuing to see what moves.' until a slot is chosen",
+   "fair_pre": "still proposed by play time"
+  },
+  "engine_sentences_verbatim": {
+   "ds_records_note": "shown on the DS side under 'About the new copy' (SNES New Game+ to DS, with and without the file)",
+   "left_out_sentence": "shown in the restoration note on the SNES side: '... 8 values restored. 4 values were left out because this save started New Game+ after that conversion, and the new cycle resets them.'",
+   "ngplus_refusal": "real files: checkpoint-ngplus.srm + native-hilt6C-world34.sav with the restoration file written by DS New Game+ to SNES; message and nextStep shown with the restoration file, choose and remove controls"
+  },
+  "accessibility": {
+   "axe": "WCAG 2.0-2.2 A/AA, 0 violations, Chromium, 7 states x 1280/390 x light/dark (28 runs)",
+   "keyboard": "conversion through the direction and slot questions by keyboard alone: Chromium (two pairs), Firefox, WebKit"
+  },
+  "documented_json_harness": "25 scenarios re-run in Chromium after answering the new questions; every refusal and warning in the same place as WD9-C",
+  "engine_problems": [
+   {
+    "call": "convert(checkpoint-ngplus.srm, native-hilt6C-world34.sav, {sourceSlot:1, destinationSlot:1, preview:true}) (no restoration file)",
+    "response": "notes[] ds_records: 'This save is in New Game+, so the game was finished. The DS Extras now show a finished game: ...'; kept[] ds_records what: 'The output inherits from the destination save: DS records: explored maps, area list, music list, technique list, item list, bestiary, Extras unlocks'",
+    "problem": "The structured kept row still lists 'Extras unlocks' as inherited from the destination, beside the note that says the Extras now show a finished game; only the text kept line says 'Extras beyond the finished game's'. The page shows the structured row verbatim."
+   },
+   {
+    "call": "convert(checkpoint-ngplus.sav [LONG-DS], native-melchior-exam6c-world-count34-v1.srm, {restorationFile: restoration file written by checkpoint-ngplus.srm [LONG-SNES] to DS with its file, preview:true})",
+    "response": "status preview; restorationFile.note 'Restoration file used: ...; 1 value restored.'",
+    "problem": "Possibly by design (M43 open decision: a later cycle and another save look the same): a restoration file written during New Game+ binds to an unrelated New Game+ save whose play time is higher. The page shows what the engine returns."
+   }
+  ],
+  "not_verified": [
+   "axe in Firefox and WebKit for these states",
+   "reflow, forced colours, reduced motion, drag and drop (CSS unchanged)",
+   "Firefox/WebKit parity for the 22851 and fair_pre flows",
+   "the in-file rule on a real file whose New Game+ slot is the player's current game (22851 used for the mechanics only)"
+  ]
+ }
 }

@@ -29,6 +29,11 @@ runs the same engine.
   Magus's entry stay as the destination had them: an SNES save does not record which
   ending was seen or whether Magus joined.
 - The summary's "Moved" line no longer shows an internal name on these conversions.
+- **The page asks instead of guessing when New Game+ is involved.** It proposed which
+  game continues by play time, which New Game+ restarts, so a New Game+ save paired with
+  the save it came from was proposed the wrong way round. If any saved game in either
+  file is in New Game+, the page now asks which game you are continuing, and which slot
+  when a file has several.
 
 ## Evidence
 
@@ -43,6 +48,8 @@ runs the same engine.
   SNES save and the returned DS save were each loaded in the emulator: New Game+ opening,
   carried levels and bag, save and reload. The DS Extras menu was compared with a
   DS-played New Game+ save.
+- The page's downloads matched the command byte for byte for the New Game+ flows in
+  Chromium, Firefox and WebKit ([record](implementation/m49-page-validation.md)).
 - Release qualification: 944 frozen cases, all passing with none unavailable; none
   changed. These are byte comparisons, not gameplay.
 

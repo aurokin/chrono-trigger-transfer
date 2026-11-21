@@ -20,7 +20,13 @@ from the middle of the story through the ending on each version.
   least 1). The Ending Log, ending movies and Magus's entry are not invented: an SNES save
   does not record which ending was seen. Found by the long SNES playthrough.
 - The summary's "Moved" line no longer lists an internal name (`ds_history`) on such
-  conversions.
+  conversions, and the kept row about the destination's DS records says it adds to the
+  finished game's Extras.
+- **Browser page.** It proposed which game continues by play time, which New Game+
+  restarts, so a New Game+ save paired with the save it came from was proposed the wrong
+  way round. When any saved game in either file is in New Game+ the page now asks, and it
+  no longer preselects a source slot by play time in such a file. Engine notes moved to
+  their own block, "About the new copy".
 
 ## 1.2.0 — November 19, 2026
 

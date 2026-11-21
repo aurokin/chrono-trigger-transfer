@@ -368,7 +368,7 @@ A label is not a promise that every value in a group transferred.
 | `settings_kept` | The destination keeps its button layout and platform-only settings. | Kept list. |
 | `story_kept` | Kept from the destination: its story, location, available party and their techniques, key items, button layout and platform-only settings, and other save slots. | One consolidated keep-story row. |
 | `party_kept` | The destination's party was kept with its story. | Retention, not an item loss. |
-| `ds_records` | DS records stay on DS; the restoration file brings them back. | Loss row with restoration badge. Kept rows can instead carry a more specific destination-history sentence. |
+| `ds_records` | DS records stay on DS; the restoration file brings them back. | Loss row with restoration badge. Kept rows can instead carry a more specific destination-history sentence ("The output inherits from the destination save: …"; for a New Game+ source it begins "Beyond the finished game's Extras, the output also inherits from…"). |
 | `arena` | Arena monster and training records stay on DS; the restoration file brings them back. / Arena monster and its training in progress stay on DS; the restoration file brings them back. | History loss. |
 | `ds_areas` | Lost Sanctum and Dimensional Vortex progress stay on DS; the restoration file brings them back. | History loss. |
 | `ds_only_item` | DS-only items stay on DS. | Item loss list with quantities. A kept row instead says: The destination's DS-only bag items stay. DS-only equipment displaced by the incoming equipment moves to the bag. |

@@ -35,6 +35,7 @@
     unreadableHeading: "This file can't be read",
     askDirection: "Which game do you want to keep playing?",
     askDirectionHint: "Both files have saved games, and this page can't tell which one you are playing now.",
+    askDirectionNgPlus: "Both files have saved games. New Game+ starts the play time again, so play time can't show which one you are playing now.",
     askChoice: { snes: "The SNES game", ds: "The DS game" },
     continuing: (src, dst) => `Continuing your ${COPY.short[src]} game on the ${COPY.short[dst]}.`,
     continued: (src, dst) => `Your ${COPY.short[src]} game now continues on the ${COPY.short[dst]}.`,
@@ -48,6 +49,8 @@
     wireBroken: "Can't cross yet",
     wireDone: d => `Now in slot ${d}`,
     chooseSourceSlot: n => `${n} saved games in this file. Which one are you continuing?`,
+    chooseSourceSlotNgPlus: "New Game+ starts the play time again, so this page did not choose one.",
+    chooseSourceFirst: "Choose the saved game you are continuing to see what moves.",
     chooseDestinationSlot: "Which slot should the new copy replace?",
     slotName: n => `Slot ${n}`,
     tag: {
@@ -75,6 +78,7 @@
     addRestoration: "Add restoration file",
     staysHeading: p => `Stays on ${COPY.short[p]}`,
     keptHeading: "Kept from this save",
+    notesHeading: "About the new copy",
     returns: "Returns with the restoration file",
     staysLost: "Does not come back",
     itemSummary: (kinds, total) => `${kinds} kinds, ${total} in all`,
@@ -142,6 +146,7 @@
     pairRefusal: null, // {side, refusal}: two files from one platform
     direction: null, // "snes-to-ds" | "ds-to-snes"
     directionReason: null, // "only" | "playtime" | "chosen"
+    askReason: null, // why the page asks for the direction: "ngplus" | null
     snesVersion: null,
     dsVersion: null,
     keepStory: false,
@@ -226,8 +231,16 @@
     return m ? Number(m[1]) * 60 + Number(m[2]) : -1;
   };
   const savedSlots = info => info.slots.filter(s => s.state === "saved");
-  const furthest = info =>
-    savedSlots(info).reduce((best, s) => (!best || minutes(s.playtime) > minutes(best.playtime) ? s : best), null);
+  /* New Game+ restarts the play clock (and the story counter), so play time ranks saved games
+     only when none of those compared is in New Game+. */
+  const ngPlusAmong = slots => slots.length > 1 && slots.some(s => s.newGamePlus);
+  /* The saved game the page preselects as the source: the only one, else the one with the
+     longest play time. Null when New Game+ makes play time meaningless; the page then asks. */
+  const furthest = info => {
+    const saved = savedSlots(info);
+    if (ngPlusAmong(saved)) return null;
+    return saved.reduce((best, s) => (!best || minutes(s.playtime) > minutes(best.playtime) ? s : best), null);
+  };
 
   // ---------------------------------------------------------------- engine
   async function startEngine() {
@@ -394,8 +407,9 @@
 
   // ---------------------------------------------------------------- direction and slots
   /* Which game continues is this page's proposal, never the engine's: the only file with a saved
-     game, else the file whose furthest slot has more play time. Equal times, unknown times, or a
-     story counter that disagrees with play time mean the page asks instead. */
+     game, else the file whose furthest slot has more play time. A saved game in New Game+ in
+     either file, equal times, unknown times, or a story counter that disagrees with play time
+     mean the page asks instead ({ask} names why, for the hint). */
   function proposeDirection() {
     const snes = state.files.snes.info;
     const ds = state.files.ds.info;
@@ -403,13 +417,14 @@
     const dd = savedSlots(ds);
     if (ss.length && !dd.length) return { direction: "snes-to-ds", reason: "only" };
     if (dd.length && !ss.length) return { direction: "ds-to-snes", reason: "only" };
-    if (!ss.length) return null;
+    if (!ss.length) return { ask: null };
+    if (ngPlusAmong([...ss, ...dd])) return { ask: "ngplus" };
     const ps = minutes(furthest(snes).playtime);
     const pd = minutes(furthest(ds).playtime);
-    if (ps < 0 || pd < 0 || ps === pd) return null;
+    if (ps < 0 || pd < 0 || ps === pd) return { ask: null };
     const story = slots => Math.max(...slots.map(s => parseInt(s.counter ?? "0", 16) || 0));
     const leader = ps > pd ? "snes" : "ds";
-    if (story(leader === "snes" ? ss : dd) < story(leader === "snes" ? dd : ss)) return null;
+    if (story(leader === "snes" ? ss : dd) < story(leader === "snes" ? dd : ss)) return { ask: null };
     return { direction: leader === "snes" ? "snes-to-ds" : "ds-to-snes", reason: "playtime" };
   }
 
@@ -419,25 +434,31 @@
     const d = state.files[dst()];
     const sourceOk = slot => slot?.state === "saved";
     const destinationOk = slot => slot?.destination.ok;
-    if (!sourceOk(s.info.slots[(s.slot ?? 0) - 1])) s.slot = furthest(s.info)?.index ?? 1;
+    if (!sourceOk(s.info.slots[(s.slot ?? 0) - 1])) {
+      s.slot = savedSlots(s.info).length ? furthest(s.info)?.index ?? null : 1;
+    }
     if (!destinationOk(d.info.slots[(d.slot ?? 0) - 1])) {
       d.slot = d.info.slots.find(destinationOk)?.index ?? savedSlots(d.info)[0]?.index ?? 1;
     }
   }
 
   function chooseDirection(direction, reason) {
+    const asked = !state.direction;
     state.direction = direction;
     state.directionReason = reason;
     settleSlots();
     clearResult();
     refreshPlan();
+    // Answering the question replaces its buttons: go on to the slot question, or the direction.
+    if (asked) (state.files[src()].slot ? $("direction") : document.querySelector(`#side-${src()} .slots input`))?.focus();
   }
 
   function afterFilesChanged() {
     if (state.files.snes?.info && state.files.ds?.info) {
       if (!state.direction) {
         const proposal = proposeDirection();
-        if (proposal) {
+        state.askReason = proposal.ask ?? null;
+        if (proposal.direction) {
           state.direction = proposal.direction;
           state.directionReason = proposal.reason;
         }
@@ -471,7 +492,7 @@
   async function refreshPlan() {
     const seq = ++planSeq;
     state.plan = null;
-    if (phase() !== "preview") {
+    if (phase() !== "preview" || !state.files[src()].slot) {
       state.planBusy = false;
       render();
       return;
@@ -763,7 +784,7 @@
     const interactive = ph === "preview" && selectableSlots(p).length > 1;
     const blocked = refusalHere(p, "slots");
     const group = h("div", interactive
-      ? { class: "slots", role: "radiogroup", "aria-labelledby": `${p}-slots-q` }
+      ? { class: "slots", role: "radiogroup", "aria-labelledby": `${p}-slots-q`, "aria-describedby": role === "source" && !file.slot ? `${p}-slots-why` : null }
       : { class: "slots" });
     group.append(...info.slots.map(slot => slotCard(p, slot, { ph, role, interactive, blocked })));
     return group;
@@ -773,8 +794,13 @@
   function slotQuestion(p, ph) {
     const count = selectableSlots(p).length;
     if (ph !== "preview" || count < 2) return null;
-    const text = roleOf(p) === "source" ? COPY.chooseSourceSlot(count) : COPY.chooseDestinationSlot;
-    return h("p", { class: "slots-q", id: `${p}-slots-q` }, text);
+    const source = roleOf(p) === "source";
+    const text = source ? COPY.chooseSourceSlot(count) : COPY.chooseDestinationSlot;
+    const unchosen = source && !state.files[p].slot;
+    return [
+      h("p", { class: "slots-q", id: `${p}-slots-q` }, text),
+      unchosen ? h("p", { class: "hint", id: `${p}-slots-why` }, COPY.chooseSourceSlotNgPlus) : null,
+    ];
   }
 
   function slotCard(p, slot, { ph, role, interactive, blocked }) {
@@ -845,7 +871,7 @@
     }
     if ((ph === "preview" || ph === "done") && role === "destination") {
       if (ph === "done") kids.push(downloads(), nextStep());
-      if (report && report.status !== "refused") kids.push(keptLedger(report));
+      if (report && report.status !== "refused") kids.push(notesLedger(report), keptLedger(report));
       kids.push(destinationOptions(ph));
       if (ph === "done") kids.push(resultFooter());
     }
@@ -856,7 +882,7 @@
     const report = ph === "done" ? state.result : state.plan;
     const refusal = refusalHere(src(), "restoration");
     const rf = report?.restorationFile;
-    const kids = [h("h3", { id: "restoration-heading", tabindex: "-1" }, COPY.restorationHeading)];
+    const kids = [h("h3", { id: "restoration-heading", tabindex: "-1", "data-key": "restoration-heading" }, COPY.restorationHeading)];
     if (refusal) {
       kids.push(h("p", {}, COPY.restorationAdded(state.restoration?.name ?? "")));
       kids.push(refusalBlock(refusal));
@@ -892,11 +918,19 @@
   }
 
   function keptLedger(report) {
-    const rows = [...report.kept.map(k => k.what), ...report.notes.map(n => n.text)];
-    if (!rows.length) return null;
+    if (!report.kept.length) return null;
     return h("div", { class: "kept" },
       h("h3", {}, COPY.keptHeading),
-      h("ul", { class: "plain" }, rows.map(text => h("li", { class: "verbatim" }, text))));
+      h("ul", { class: "plain" }, report.kept.map(k => h("li", { class: "verbatim" }, k.what))));
+  }
+
+  /* Engine notes describe the new copy itself (DS bonus areas, the Extras of a finished game),
+     so they get their own block rather than sitting under "Kept from this save". */
+  function notesLedger(report) {
+    if (!report.notes.length) return null;
+    return h("div", { class: "notes" },
+      h("h3", {}, COPY.notesHeading),
+      h("ul", { class: "plain" }, report.notes.map(n => h("li", { class: "verbatim" }, n.text))));
   }
 
   function destinationOptions(ph) {
@@ -963,7 +997,7 @@
     if (ph === "ask") {
       return [h("div", { class: "ask-direction", role: "group", "aria-labelledby": "ask-direction" },
         h("h2", { id: "ask-direction" }, COPY.askDirection),
-        h("p", { class: "hint" }, COPY.askDirectionHint),
+        h("p", { class: "hint" }, state.askReason === "ngplus" ? COPY.askDirectionNgPlus : COPY.askDirectionHint),
         PLATFORMS.map(p => button(COPY.askChoice[p], () => chooseDirection(p === "snes" ? "snes-to-ds" : "ds-to-snes", "chosen"), { class: "btn line", "data-key": `ask-${p}` })))];
     }
     const s = src();
@@ -974,6 +1008,7 @@
       kids.push(button(COPY.reverse, () => chooseDirection(state.direction === "snes-to-ds" ? "ds-to-snes" : "snes-to-ds", "chosen"),
         { class: "btn line reverse", "data-key": "reverse", "aria-label": COPY.reverseName(s, d) }));
     }
+    if (!state.files[s].slot) return kids;
     const refused = Boolean(activeRefusal());
     const line = ph === "done" ? COPY.wireDone(state.result.output?.loadSlot ?? state.files[d].slot)
       : refused ? COPY.wireBroken : COPY.wire(s, state.files[s].slot, d, state.files[d].slot);
@@ -999,6 +1034,7 @@
     if (general) return [refusalBlock(general)];
     if (activeRefusal()) return [h("p", { class: "hint" }, COPY.notReady)];
     if (state.engine.status === "failed") return [];
+    if (!state.files[src()].slot) return [h("p", { class: "hint" }, COPY.chooseSourceFirst)];
     if (state.planBusy || !plan) return [h("p", { class: "checking", role: "status" }, COPY.checking)];
     return [
       h("h3", {}, COPY.movesHeading),
@@ -1016,7 +1052,7 @@
   function startOver() {
     for (const p of PLATFORMS) { state.files[p] = null; state.fileError[p] = null; state.notice[p] = null; }
     Object.assign(state, {
-      pairRefusal: null, direction: null, directionReason: null, snesVersion: null, dsVersion: null,
+      pairRefusal: null, direction: null, directionReason: null, askReason: null, snesVersion: null, dsVersion: null,
       keepStory: false, unlock: false, restoration: null, plan: null,
     });
     clearResult();

@@ -55,8 +55,10 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
      than the destination's. FIXED on master (FIX-NGPLUS-2 plus the lead's Dojo-list and
      "Moved"-line additions, Nov 21): a New Game+ source proves a finished game; nothing
      ending-specific is invented (Ending Log, ending movies, Magus's entry stay).
-   Both fixes are in the changelog under "Unreleased"; T0 0, release check 944/944.
-   NEXT: prepare 1.2.1 (version, notes, artifacts), then ask the user before tagging.
+   Page follow-up WD10 merged (asks for direction and slot when New Game+ is involved).
+   **Master is 1.2.1, prepared and NOT published**: notes `docs/release-notes-1.2.1.md`,
+   artifacts in ignored `local-data/runtime-probe/release-1.2.1/dist/`. Waiting for the
+   user's go-ahead; then release-checklist steps 6–8 (see its 1.2.1 note).
    Play worktrees (`t3-001c4959…`, `t3-eb735395…`) can be removed; scratch stays in
    `audit-20261115/play-long-{ds,snes}/`. Close M43 in project-completion at release.
 3. Release steps: `docs/implementation/release-checklist.md` (all done for 1.2.0).

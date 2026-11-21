@@ -1,5 +1,14 @@
 # Changelog
 
+## Browser page, after 1.2.1
+
+- **New look, "Two Eras".** The page keeps its layout, flow and every sentence, and gets a
+  retro surface: a pixel display face (Jersey 15), a time scale under the header and along
+  each side, clock dials round the slot numbers, a ringed gate on the wire and a pixel
+  pointer that marks the continuing slot and follows keyboard focus. The engine is
+  unchanged (1.2.1); downloads still match the command byte for byte
+  ([record](docs/implementation/m49-page-validation.md)). Nothing from the game is used.
+
 ## 1.2.1 — November 21, 2026
 
 Two fixes for saves that have started New Game+, both found by playing a converted save

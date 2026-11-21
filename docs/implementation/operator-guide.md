@@ -1,7 +1,6 @@
 # Player guide
 
-Use the command from master for the next 1.2.0 release. The published 1.1.0
-release has the older command names. [Install from a checkout](../../README.md#install); with uv, prefix the examples' `ct-convert` with `uv run`.
+This guide describes release 1.2.1. [Install from a checkout](../../README.md#install); with uv, prefix the examples' `ct-convert` with `uv run`.
 All conversion examples below were run with real private saves copied to these
 filenames; use your own files. Keep the original saves and all restoration files.
 

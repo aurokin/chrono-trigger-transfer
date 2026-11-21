@@ -17,6 +17,12 @@ live files equal the build, the 1.1.0 files return 404, and one SNES-to-DS conve
 of the owner's saves on the live page matched the command's bytes in Chromium, Firefox
 and WebKit.
 
+**1.2.1 (New Game+ fixes)** follows the same steps with `1.2.1` in place of `1.2.0`
+(notes: `docs/release-notes-1.2.1.md`). Lessons from 1.2.0: the option that names the
+output is `--out`; if `gh release create` hits the GraphQL rate limit, create the release
+and upload the assets through the REST API and confirm the remote tag with
+`git ls-remote`; the repository is private, so download assets with `gh api`, not `curl`.
+
 1. Finish M49's new page and its browser acceptance, reconcile M43/M40's still-open
    scope honestly, and review the [player guide](operator-guide.md). The deployed
    page remains 1.1.0 until separately rebuilt/deployed. Review all release changes.

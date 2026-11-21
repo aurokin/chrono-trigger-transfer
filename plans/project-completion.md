@@ -457,10 +457,16 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   the DS clear count and the native play-clock cap are handled. Records: `m42-validation.md`,
   `m42-dsgates-validation.md`, `m42-small-validation.md`, `m42-vortex-validation.md`. Known
   differences: DS-only bag order can change on return; one Arena flag (`2137&02`) is not carried.
-- [ ] **M43 Real saves and continuous play.** The owner's two saves load and play after
+- [x] **M43 Real saves and continuous play.** The owner's two saves load and play after
   conversion in both directions; one converted save per direction plays continuously from
   `6C` to the ending; DS-only content opens from a SNES-origin `D5` save on a fresh and on a
   used DS template. Questions in [playthroughs.md](playthroughs.md).
+  *Done (Nov 21):* owner saves, DS-only returns, Sanctum and Vortex were played earlier in
+  the round; both long lineages then played from `6C` through the ending into New Game+
+  ([DS](../docs/implementation/m43-play-long-ds-validation.md),
+  [SNES](../docs/implementation/m43-play-long-snes-validation.md)) with nothing wrong in
+  play. Their New Game+ returns found two defects, fixed for 1.2.1
+  ([record](../docs/implementation/m43-ngplus-return-validation.md)).
 - [x] **M44 CLI parity with the page.** Existing outputs are refused without `--force`; the
   CLI says whether a restoration file was used or not found; a detected-direction command,
   default source slot and output name; a readable summary instead of plan JSON; refusals lead

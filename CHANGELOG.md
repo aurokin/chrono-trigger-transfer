@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.2.1 — November 21, 2026
+
+Two fixes for saves that have started New Game+, both found by playing a converted save
+from the middle of the story through the ending on each version.
 
 - **New Game+ keeps its restoration file.** A save that started New Game+ after it was
   converted was refused with its own restoration file, because New Game+ restarts the play

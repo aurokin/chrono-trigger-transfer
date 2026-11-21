@@ -1,6 +1,6 @@
-# M43 LONG-SNES: continuous play through `D5`
+# M43 LONG-SNES: continuous play through `D6`
 
-November 15–19, 2026. **Incomplete; relay6 qualified `9F`, `AB`, `BD`; relay8 qualified `CF`, `D3`, `D5`.**
+November 15–20, 2026. **Incomplete; relay6 qualified `9F`, `AB`, `BD`; relay8 qualified `CF`, `D3`, `D5`; relay10 qualified `D6`.**
 [Question](../../plans/playthroughs.md#m43-real-saves-and-continuous-play-november-15-2026) ·
 [Evidence](../../data/m43_play_long_snes_validation.json) ·
 [Playthrough index](../../data/playthrough_results.json).
@@ -110,7 +110,45 @@ screen's Continue/New Game). Each was replayed from an in-game save; no RAM/save
 edits or emulator states. Nothing in play looked wrong between `D5` and save 100;
 no converter finding.
 
-`D6` (rest of the Black Omen, final Queen Zeal, Lavos shell), Lavos, ending/credits,
-New Game+, returned-DS gameplay, identical-input native replay and hardware/other
-emulators remain unverified. LONG-SNES/M43 remains open. Scratch `stop-note.md`
-gives the resume command from save 100.
+## Relay10: Black Omen to `D6` inside Lavos
+
+Relay10 resumed save 100 without reconversion. It beat Elder Lavos Spawn (head only)
+and the five 1C2 guards and saved at 1C2 (101/102, Magus/Marle/Crono, levels 50–55).
+The SNES menu offers no reserve exchange outside the End of Time. The Zeal chain took
+five attempts from save 102. Area spells on the final Queen hit her hands, which
+answer with Life Shaver/MP Buster. The fifth attempt won: Queen 1, Mammon Machine,
+then the final Queen, attacked on the head only. The counter became `D6` on the 6B
+re-entry, as natively. The party then cleared Lavos shell modes 1–10 and reached the
+1DA save point (save 103). A fresh load of that save normalized the tertiary location
+from the entry tuple to the save tile, as native M15 s68 did. The resave at the same
+point (104) is the `D6` checkpoint.
+
+| Checkpoint | SHA-256 | Fresh SNES reload | Return to original DS |
+| --- | --- | --- | --- |
+| `D6` save104 (1DA 11,60) | `e1583645…d79b` | all ten regions exact | exit 0; one lossy warning: save count 104 → 99 (DS cap) |
+
+Compared with native M15 DS `D6` (same Omen route), locations are equal and nothing is
+unexplained. Two Black Omen difference groups were already set at the pre-Zeal save 102
+and were 0 at `D5`, so SNES play wrote them, not the converter. `072/073/13F/14E` are
+route flags whose played bits are a subset of the public native SNES `D6` save.
+`166/168/16A` equal the public SNES values exactly; both DS lineages differ there
+(platform value). Also: `01A.80`, the 1C2 chest, was opened only natively (player
+variance), and `1A5` gained `C0` in both, with the old `01` difference unchanged. The
+save-count clamp is the documented DS limit; native M15 `D6` also stops at 99.
+
+Relay10 then restocked: 1DA time gate → End of Time → Epoch → Last Village Nu. The Nu's
+shop `0x09` lists gear first, then Mid Ether 2000, Full Tonic 700 and Revive 200.
+Medina charges humans about 90× normal prices. The party returned by the End of Time
+bucket and the shell mouth (saves 105–107). Inner Lavos fell three times. The Lavos
+Core (center 10000, left 2000 healer, right 30000) beat the party five times within
+7–18 actions; single hits reached ~860 and party-wide hits ~400–950. Robo replaced
+Marle, and 30 Barriers and a spare Star Sword were sold for an Aeon Suit, two Aeon
+Helms and supplies (saves 108/109). Survival improved, but the best damage dealt was
+~2600 of 42000. The latest save is 109 at 1DA.
+Operator slips, one line each: stray A presses re-entered the Medina pillar; a Bronze
+Bow was sold by mistake; a menu was left open during a scripted walk (no change). No
+RAM/save edits or emulator states. No converter finding.
+
+Lavos Core, the ending/credits, New Game+, returned-DS gameplay, identical-input native
+replay and hardware/other emulators remain unverified. LONG-SNES/M43 remains open.
+Scratch `stop-note.md` gives the resume command from save 109.

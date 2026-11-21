@@ -1,8 +1,8 @@
 {
   "version": 1,
   "question": "M43 LONG-SNES",
-  "date": "2026-11-19",
-  "status": "incomplete; resumable in the Black Omen at map 145 (D5, save100); last qualified checkpoint D5",
+  "date": "2026-11-20",
+  "status": "incomplete; D6 qualified inside Lavos (1DA, save104); resumable at 1DA save109 (party Magus/Robo/Crono); Lavos Core not beaten",
   "passed": false,
   "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
   "branch": "t3/play-long-snes",
@@ -50,7 +50,17 @@
     "local-data/runtime-probe/audit-20261115/play-long-snes/s24",
     "local-data/runtime-probe/audit-20261115/play-long-snes/s25",
     "local-data/runtime-probe/audit-20261115/play-long-snes/s26",
-    "local-data/runtime-probe/audit-20261115/play-long-snes/s27"
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s27",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s39",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s40",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s41",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s42",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s43",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s44",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s45",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s46",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s47",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s48"
   ],
   "port": 56020,
   "played": "One continuous export from DS6C: Medina/EOT/Mystic6F (prior runner), festival/Dreamstone/theft/Ayla78, Kino7B, one forest and six cave fights, Nizbel defeated without KO or Revive, GateKey recovered, Chief farewell7D/Ayla leaves/Lucca returns, three mountain encounters escaped, gate jump7E, EOT heal/save. Returned DS never advances lineage.",
@@ -816,26 +826,28 @@
   },
   "defects": [],
   "not_verified": [
-    "D6 and later campaign consumers",
-    "Lavos, ending/credits and New Game+ world save",
+    "Lavos Core, ending/credits and New Game+ world save",
     "Native gameplay of returned DS files",
     "Identical-input native replay of the entire lineage",
     "Real hardware or other emulators"
   ],
   "cleanup": {
     "sessions_stopped": [
-      "s21",
-      "s22",
-      "s23",
-      "s24",
-      "s25",
-      "s26",
-      "s27"
+      "s39",
+      "s40",
+      "s41",
+      "s42",
+      "s43",
+      "s44",
+      "s45",
+      "s46",
+      "s47",
+      "s48"
     ],
     "port": 56020,
-    "log": "local-data/runtime-probe/audit-20261115/play-long-snes/r8-cleanup.json"
+    "log": "local-data/runtime-probe/audit-20261115/play-long-snes/r10-stop-s48.json"
   },
-  "next": "Resume r9-omen145-rested in a fresh process; 146 -> 60 -> 1C2 save; Panels, Queen 1, Mammon Machine, final Queen; Lavos shell modes 1-10; D6 save at 1DA (11,60); then Lavos, ending, New Game+.",
+  "next": "Resume r10-1da-aeon (s48, save109) at 1DA. Lavos Core needs a stronger party: e.g. Geno Dome passes for levels/gold, more Aeon gear, keep Marle for Haste/Life 2; then inner Lavos (top up before the end), Lavos Core, ending, New Game+ world save.",
   "diagnostic_note": {
     "path": "return-6f.report.json:story.delta",
     "verdict": "rejected",
@@ -3804,6 +3816,26 @@
         "snes": true,
         "ds_return": true
       }
+    },
+    {
+      "counter": "0xD6",
+      "label": "d6",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s44/frozen/checkpoint-d6.srm",
+      "save_count": 104,
+      "save_sha256": "e15836456195958149db8395b191cd2c37620b2b348d4682db3972e92e88d79b",
+      "return_exit": 0,
+      "losses": [
+        {
+          "field": "canonical.resources.save_count",
+          "reason": "DS save count stops at 99 and clamps larger SNES values",
+          "source_value": 104,
+          "written_value": 99,
+          "severity": "warning",
+          "class": "lossy"
+        }
+      ],
+      "fresh_reload_qualified": true,
+      "qualification": "local-data/runtime-probe/audit-20261115/play-long-snes/r10-d6-qualification.json"
     }
   ],
   "relay2_checkpoints": [
@@ -3835,7 +3867,7 @@
     "sessions_stopped": true,
     "four_checkpoint_aim_met": false
   },
-  "checkpoint": "D5",
+  "checkpoint": "D6",
   "played_relay4": "Relay4: resumed frozen88, learned Frog Water from Spekkio, healed at EOT, won two outward canyon encounters; escaped one return encounter and won the other after failed escape attempts. Bought41 Tonics/11 Heals/11 Revives/12 Shelters. Visited both castle wings, completed Ozzie introduction, won hall/corridor/room formations and both Slash forms, collected Slasher, used one Shelter, saved43. No reconversion advanced the lineage. Flea and later story remain unplayed.",
   "relay4_validation": {
     "story_checkpoints_this_run": [],
@@ -7945,5 +7977,217 @@
       "local-data/runtime-probe/audit-20261115/play-long-snes/tools/fly_r9.py"
     ],
     "log_overwrite_note": "relay8 log r8-board2.jsonl was overwritten by a relay9 log early in this run (prefix slip); renamed relay9 logs to r9-*."
+  },
+  "played_relay10": "Resumed save100 (Omen 145) without reconversion. Elder Lavos Spawn (head only), five 1C2 guards, 1C2 save point (101/102). Zeal chain from save102, five attempts: c1 final Queen wipe (area spells hit the hands, Life Shaver/MP Buster counters); c2 shell mode-10 wipe at 397/10000; c3 final Queen wipe at head 36; c4 mode-10 wipe; c5 won: Queen 1, Mammon Machine, final Queen (head-only physical), D6 written on the 6B re-entry as native, Lavos shell modes 1-10 (Elixir/Hyper Ether refills in the field between modes), 1DA save103; fresh reload normalized the location as native; resaved 104 = D6 checkpoint. Restocked: 1DA time gate -> End of Time (heal, save105) -> Epoch -> Last Village Nu (shop 0x09: Mid Ether 2000, Full Tonic 700, Revive 200) -> EOT (save106) -> bucket -> 1D2 -> 1DA (save107). Inner Lavos won three times; Lavos Core lost five times (Magus/Marle/Crono x4, Magus/Robo/Crono x1). Re-geared between: Marle->Robo at EOT, sold 30 Barriers and a spare Star Sword, bought Aeon Suit/Helm x2, 20 Mid Ethers, 11 Full Tonics (EOT save108, 1DA save109). Operator slips: a Medina pillar re-entry from stray A presses; a Bronze Bow sold by mistake; a menu left open during a scripted walk (no change). No RAM/save edits or emulator states.",
+  "relay10_validation": {
+    "story_checkpoints_this_run": [
+      "D6"
+    ],
+    "counter_at_stop": "D6",
+    "requested_three_checkpoint_aim_met": false,
+    "reason": "Lavos Core defeated the party five times; it needs a stronger party (levels/gear/group healing) than this lineage has at levels 51-55.",
+    "checkpoint_records": [
+      {
+        "checkpoint": "D6",
+        "save_count": 104,
+        "sha256": "e15836456195958149db8395b191cd2c37620b2b348d4682db3972e92e88d79b",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s44/frozen/checkpoint-d6.srm",
+        "first_save": {
+          "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s43/frozen/r10-1da-first.srm",
+          "save_count": 103,
+          "sha256": "da4dc35d8856334bad327d472f0abc10c90f5abe312292961ab2c4a60c18a135",
+          "fresh_reload": "s44: location normalized from the entry tuple (7,58,0) to the save tile (11,60,1), as native M15 s68; resaved at the same save point (count104)"
+        },
+        "return_exit": 0,
+        "losses": [
+          {
+            "field": "canonical.resources.save_count",
+            "reason": "DS save count stops at 99 and clamps larger SNES values",
+            "source_value": 104,
+            "written_value": 99,
+            "severity": "warning",
+            "class": "lossy"
+          }
+        ],
+        "reload_session": "local-data/runtime-probe/audit-20261115/play-long-snes/s45",
+        "reload_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "checks": {
+          "return_exit_zero": true,
+          "no_losses": false,
+          "outcome_summary_unchanged": true,
+          "unselected_snes_slots_exact": true,
+          "unselected_ds_slots_exact": true,
+          "return_roster_joined_keys_equal_played": true,
+          "return_locations_equal_played": true,
+          "reload_checksum_valid": true,
+          "reload_regions_exact_except_location": true
+        },
+        "no_losses_classification": "Only loss: save count 104 -> 99 (lossy warning, DS save count stops at 99). First checkpoint past save 99; native M15 DS D6 is itself capped at 99. Expected platform limit reported by the converter.",
+        "native_m15": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+        "native_event_differences_new_since_d5": [
+          {
+            "offset": "01A",
+            "played": 0,
+            "native": 128,
+            "prev_played": 0,
+            "prev_native": 0,
+            "carried_from_previous": false,
+            "played_changed": false,
+            "native_changed": true,
+            "classification": "Black Omen 1C2 chest (chest rule: byte 1+(i>>3)) opened natively only; this player did not open it. Same finding in LONG-DS relay8. Player variance."
+          },
+          {
+            "offset": "072",
+            "played": 160,
+            "native": 168,
+            "prev_played": 0,
+            "prev_native": 0,
+            "carried_from_previous": false,
+            "played_changed": true,
+            "native_changed": true,
+            "classification": "Black Omen route flag written in SNES play during relay9's Omen traversal (0 at D5, already set in the pre-Zeal save count102 before any D6 play; no conversion since 6C). Played bits are a subset of the public native SNES D6 save (srm_lavos_s1: 072=F5,073=10,13F=FF,14E=1F); both DS lineages (converted relay8 and native M15) carry 072=A8,073=00,13F=02,14E=07. Route/platform variance."
+          },
+          {
+            "offset": "073",
+            "played": 17,
+            "native": 0,
+            "prev_played": 0,
+            "prev_native": 0,
+            "carried_from_previous": false,
+            "played_changed": true,
+            "native_changed": false,
+            "classification": "Black Omen route flag written in SNES play during relay9's Omen traversal (0 at D5, already set in the pre-Zeal save count102 before any D6 play; no conversion since 6C). Played bits are a subset of the public native SNES D6 save (srm_lavos_s1: 072=F5,073=10,13F=FF,14E=1F); both DS lineages (converted relay8 and native M15) carry 072=A8,073=00,13F=02,14E=07. Route/platform variance."
+          },
+          {
+            "offset": "13F",
+            "played": 0,
+            "native": 2,
+            "prev_played": 0,
+            "prev_native": 0,
+            "carried_from_previous": false,
+            "played_changed": false,
+            "native_changed": true,
+            "classification": "Black Omen route flag written in SNES play during relay9's Omen traversal (0 at D5, already set in the pre-Zeal save count102 before any D6 play; no conversion since 6C). Played bits are a subset of the public native SNES D6 save (srm_lavos_s1: 072=F5,073=10,13F=FF,14E=1F); both DS lineages (converted relay8 and native M15) carry 072=A8,073=00,13F=02,14E=07. Route/platform variance."
+          },
+          {
+            "offset": "14E",
+            "played": 3,
+            "native": 7,
+            "prev_played": 0,
+            "prev_native": 0,
+            "carried_from_previous": false,
+            "played_changed": true,
+            "native_changed": true,
+            "classification": "Black Omen route flag written in SNES play during relay9's Omen traversal (0 at D5, already set in the pre-Zeal save count102 before any D6 play; no conversion since 6C). Played bits are a subset of the public native SNES D6 save (srm_lavos_s1: 072=F5,073=10,13F=FF,14E=1F); both DS lineages (converted relay8 and native M15) carry 072=A8,073=00,13F=02,14E=07. Route/platform variance."
+          },
+          {
+            "offset": "166",
+            "played": 12,
+            "native": 117,
+            "prev_played": 117,
+            "prev_native": 117,
+            "carried_from_previous": false,
+            "played_changed": true,
+            "native_changed": false,
+            "classification": "Set before D6 (pre-Zeal save count102). Played 0C/38/08 equals the public native SNES D6 save exactly; both DS lineages hold 75/27/0C. Platform-specific value for the same state, not converter-written."
+          },
+          {
+            "offset": "168",
+            "played": 56,
+            "native": 39,
+            "prev_played": 39,
+            "prev_native": 39,
+            "carried_from_previous": false,
+            "played_changed": true,
+            "native_changed": false,
+            "classification": "Set before D6 (pre-Zeal save count102). Played 0C/38/08 equals the public native SNES D6 save exactly; both DS lineages hold 75/27/0C. Platform-specific value for the same state, not converter-written."
+          },
+          {
+            "offset": "16A",
+            "played": 8,
+            "native": 12,
+            "prev_played": 12,
+            "prev_native": 12,
+            "carried_from_previous": false,
+            "played_changed": true,
+            "native_changed": false,
+            "classification": "Set before D6 (pre-Zeal save count102). Played 0C/38/08 equals the public native SNES D6 save exactly; both DS lineages hold 75/27/0C. Platform-specific value for the same state, not converter-written."
+          },
+          {
+            "offset": "1A5",
+            "played": 192,
+            "native": 193,
+            "prev_played": 0,
+            "prev_native": 1,
+            "carried_from_previous": false,
+            "played_changed": true,
+            "native_changed": true,
+            "classification": "Both lineages gained 0xC0 between D5 and D6 (Mammon/final-Queen sequence); the old 0x01 difference (native DS initial Rubble encounter) is unchanged since BD."
+          }
+        ],
+        "native_locations_equal": true,
+        "unexplained": [],
+        "qualified": true,
+        "qualification": "local-data/runtime-probe/audit-20261115/play-long-snes/r10-d6-qualification.json",
+        "classes": "local-data/runtime-probe/audit-20261115/play-long-snes/r10-classes-d6.json",
+        "public_native_snes_diff": "local-data/runtime-probe/audit-20261115/play-long-snes/audit-d6.json (srm_lavos_s1, another player with side quests; context only)"
+      }
+    ],
+    "latest_safety_save": {
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s48/frozen/r10-1da-aeon.srm",
+      "save_count": 109,
+      "sha256": "49cfc59ec3f39b7700745e129f149d60291f2e5842d382f047c5b96d776d0eec",
+      "where": "1DA save point (11,60), party Magus/Robo/Crono, full HP/MP"
+    },
+    "other_safety_saves": [
+      "local-data/runtime-probe/audit-20261115/play-long-snes/s39/frozen/r10-omen1c2-first.srm (101)",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/s39/frozen/r10-omen1c2-prezeal.srm (102)",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/s45/frozen/r10-eot-healed.srm (105)",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/s45/frozen/r10-eot-restocked.srm (106)",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/s45/frozen/r10-1da-restocked.srm (107)",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/s48/frozen/r10-eot-aeon.srm (108)"
+    ],
+    "game_overs": 13,
+    "game_over_causes": "final Queen x2 (one controller fault: Life 2 could not target a fallen ally), shell mode 10 x2, Lavos Core x5, plus four aborted/reloaded Core retries counted in the five; all replayed from in-game saves in fresh processes",
+    "converter_findings": "none; D6 qualified with no unexplained difference; save-count clamp 104->99 is the documented DS limit",
+    "reloads": [
+      "s40",
+      "s41",
+      "s42",
+      "s43",
+      "s44",
+      "s45",
+      "s46",
+      "s47",
+      "s48"
+    ],
+    "tools": [
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/boss_r10.py",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/zealchain_r10.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/shell_r10.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/innercore_r10.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/fielditem_r10.sh",
+      "local-data/runtime-probe/audit-20261115/play-long-snes/tools/bag_r10.py"
+    ],
+    "core_observations": "Parts: center 206 (10000, slot 3), left 237 (2000, slot 7, heals the center), right 239 (30000, slot 9). Within 7-18 actions the party took single hits up to ~860 and party-wide hits of ~400-950; Shield/Barrier openers and Aeon gear lengthened survival but best damage dealt was ~2600.",
+    "t0": {
+      "exit": 0,
+      "with_private_passed": 4631,
+      "with_private_skipped": 5,
+      "without_private_passed": 3322,
+      "without_private_skipped": 1314,
+      "coverage_both": "100%"
+    }
   }
 }

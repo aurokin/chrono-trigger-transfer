@@ -74,8 +74,7 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 - Worktrees: 27 merged, clean ones removed Nov 20 (branches kept). Left: the two play
   worktrees, four merged ones with uncommitted files and six with one unmerged commit
   (list in the Nov 20 survey, `/tmp/disk-survey/ct-wt-status.txt`); branch pruning pending.
-- Disk (user, Nov 20: clean old unused screenshots): 222,252 automatic `screenshots/*.png`
-  cited by no tracked file, note or small result JSON were deleted from pre-Nov-15
-  `local-data/runtime-probe/` folders (7.7 GB; list in `deleted-screenshots-20261120.txt`
-  there). Saves, logs and named shots kept. `m15-native-ds` (4.3 GB of images) and
-  `audit-20261115` (3.6 GB) were left for the running playthroughs: prune after M43.
+- Disk (user, Nov 20): 222,252 uncited automatic `screenshots/*.png` deleted from pre-Nov-15
+  `local-data/runtime-probe/` folders (list: `deleted-screenshots-20261120.txt` there).
+  `m15-native-ds`, `early-arc-20260928` (running emulator binary) and `audit-20261115` were
+  left for the running playthrough: prune and compress logs after M43.

@@ -49,11 +49,13 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
    on their branches and not yet merged:
    - DS: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-001c4959-25fd2b9fbabf60bf`,
      branch `t3/audit-long-ds-playthrough`, ports 56010–56019, scratch
-     `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. `D6` qualified inside Lavos (head `2d0d10f`); lost to the Lavos Core twice; relay 9 on Opus running (core, ending, New Game+).
+     `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. COMPLETE (ending, New Game+ save); evidence merged Nov 20.
    - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
      branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,
      relay brief `brief-play-long-snes-relay.md`. Still `D5` (head `70756e9`; save 100 mid Black Omen, levels 50–55); relay 10 on Opus running.
-   No converter defect found by either so far. User (Nov 20): let both run to the ending, no cap. These worktrees keep the old command names.
+   Finding (DS run): a New Game+ save is refused with its original restoration file (timer
+   reset trips the lineage guard); fix agent FIX-NGPLUS running (brief `brief-fix-ngplus.md`,
+   scratch `audit-20261115/fix-ngplus/`, ports 56040–56049); goes into a follow-up release. User (Nov 20): let both run to the ending, no cap. These worktrees keep the old command names.
    Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
 3. Release steps: `docs/implementation/release-checklist.md` (all done for 1.2.0).
 4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Control work.

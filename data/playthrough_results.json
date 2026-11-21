@@ -984,6 +984,1225 @@
         "Every pre-existing independent-native event meaning; no blanket input-matched T1 equality",
         "Extras movie/audio playback and exhaustive registries (prior runner checked menu access only)"
       ]
+    },
+    {
+      "question": "M43 LONG-DS",
+      "date": "2026-11-20",
+      "source": {
+        "corpus": "mel6C:snes-raw",
+        "counter": "0x6C",
+        "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
+      "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s49",
+      "status": "complete",
+      "played": "One converted SNES mel6C lineage reached D4 without reconversion. Prior relays qualified 6F/78/7B/7E/88 and repaired the Masamune/recruited Frog. Relay 5 replayed 126654 unsaved Slash/Flea frames with all 12 captured regions identical, immediately froze save44, then qualified 9F/AB/BD/CF/D3. Mainline bosses and story continued through Blackbird, Magus refusal/recruitment, the Time Egg, the previously won Doppel Doll and the Keeper Dome Nu helpers. Every boss segment was frozen at its first reached saveable point; the forced Golem Boss/King Dalton flight chain was frozen at its first landing. Latest intermediate save80 has Marle/Ayla/Magus and 50 Hi-Potions/20 Shelters, before Death Peak. Relay 6 defeated and froze all three Death Peak Lavos Spawns (counts 82, 84, 86), crossed the windy ledge, rescued Crono, and qualified D5 at the End of Time (count 87). Relay 7 saved the Mega Mutant win, ground 12 Geno Dome conveyor passes to native levels, and beat the Giga Mutant, Terra Mutant and Elder Lavos Spawn (all frozen; latest durable D5 save at Omen 1C2). Its second no-save Zeal chain beat Queen Zeal, the Mammon Machine and the final Queen, observed D6 on the 6B re-entry and cleared Lavos shell modes 1-9, then wiped in mode 10, so D6 is not durable. Relay 8 reran the Zeal chain from the D5 save with fixed tools: the first rerun lost the final Queen (head 2627) after Mid-Ethers ran out, the second beat Queen Zeal, the Mammon Machine and the final Queen, cleared shell modes 1-9 with Marle/Crono/Robo, swapped in Frog at the post-mode-9 menu and beat the 10000-HP shell with Frog/Crono/Robo without a knockout. It saved at the 1DA save point inside Lavos and qualified D6. Inner Lavos was beaten twice with Marle/Crono/Magus, but the Lavos Core that follows without a save was lost both times. The party restocked through the 1DA time gate, the Epoch and the Last Village, re-entered through the End of Time bucket and saved again at 1DA (D6). Nothing after that save is durable. Relay 9 sold 25 Shield Spheres for 31 Mid-Ethers, ran 11 Geno Dome passes (Marle 51/Crono 54/Magus 56) and bought Aeonian Helms. After nine lost core attempts, Marle/Crono/Magus beat inner Lavos and the Lavos Core: the left part (it absorbs magic) was killed with Frenzy and attacks, then Luminaire and Dark Matter hit the right part while its defence byte was lowered. The Beyond Time ending (Ending No. 01) played through both credit rolls; completion data was saved; New Game+ loaded it, kept levels and gear, reset the counter to 0x03, and the first world-map save was made outside Crono's house.",
+      "checks": {
+        "forward_exit_code": 0,
+        "forward_losses": [],
+        "initial_return_exit_code": 0,
+        "initial_return_losses": [],
+        "initial_return_story": "exact source story record",
+        "initial_return_file_differences": [
+          "0x5E3 (16 -> 0)",
+          "0x1FF1 checksum (252 -> 236)"
+        ],
+        "boot_exit_code": 2,
+        "boot_character_clear_offsets": [
+          7,
+          26,
+          27,
+          94,
+          95,
+          103,
+          122,
+          123
+        ],
+        "boot_other_mapped_regions": "exact",
+        "jit": "disabled",
+        "port": 56010,
+        "source_names": "Blank Crono and spaced Lucca inherited exactly from native SNES source; offline source control only.",
+        "native_baseline": "Historical baseline-native-diff.json retained. Required9F/AB/BD/CF/D3 native differences individually classified in checkpoint-*-classified.json; no new converter defect established. Classification limits remain explicit. D5 residuals audited in checkpoint-d5-classified.json.",
+        "t0": {
+          "exit_code": 0,
+          "log": "relay5-t0.txt",
+          "private_passed": 4631,
+          "private_skipped": 5,
+          "public_passed": 3322,
+          "public_skipped": 1314,
+          "coverage": "100.00% both",
+          "scope": "Final relay5 T0; no conversion code changed."
+        },
+        "operator_variance": [
+          "Two letters accidentally typed on Ayla naming screen; deleted using B and visually confirmed Ayla before Start acceptance.",
+          "Generic fight helper interrupted at descent Item cursor; possible item consumption must remain operator variance. Menu-aware basic-attack helper substituted.",
+          "One Mid-Potion targeted Lucca instead of Marle; Marle KO, then verified Athenian Water revival.",
+          "Multiple ordinary encounters, extra potion use and MP consumption; final party alive but needs healing/MP recovery."
+        ],
+        "checkpoint_return_exit_code": 0,
+        "checkpoint_return_losses": [],
+        "checkpoint_return_story": "D5: shared story and player checks qualified. Exact outside the Blackbird equipment stash encoding and DS-only event 1FB (captured in the sidecar).",
+        "return_vs_previous_checkpoint_changed_slot_bytes": 261,
+        "fresh_reload_exit_code": 2,
+        "fresh_reload": "D5: eight known character clears and native End of Time tertiary location copy. All other mapped regions exact.",
+        "native_6f": {
+          "event_differences": 8,
+          "all_already_present_at_6c": true,
+          "player_variance_event_offsets": [
+            "0x004",
+            "0x051",
+            "0x054",
+            "0x055",
+            "0x058"
+          ],
+          "unexplained_event_offsets": [
+            "0x011",
+            "0x013",
+            "0x0A4"
+          ],
+          "canonical_player_differences": 83,
+          "player_classification": "Independent existing stats/gear/names/history, battles, healing and operator inputs; full field/value list retained privately.",
+          "roster_joined_keys_secondary_tertiary": "exact",
+          "primary_location": "saved50,90 vs native49,89: world movement during failed automatic save attempt; DS world working coordinates follow each location."
+        },
+        "owned_sessions_stopped": true,
+        "port_free": true,
+        "failed_save_attempt": "Save count34 instead of35; manually saved and freeze accepted35.",
+        "helper_interruption": "One subsequent input rejected for5 vs4 frames; stable paused status checked before resuming; logs retained.",
+        "relay2": {
+          "checkpoints": [
+            {
+              "counter": "0x78",
+              "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s03/frozen/checkpoint-78.sav",
+              "sha256": "da1133660d82b2e0fd197c73a3eb9f7df0fe88297d1996d49dabb9b75eeb8246",
+              "return_exit_code": 0,
+              "return_losses": [],
+              "changed_return_slot_bytes": 41,
+              "reload_exit_code": 2,
+              "reload": "all mapped regions exact except verified eight known character clears",
+              "native_event_residual_count": 8,
+              "canonical_player_differences": 83
+            },
+            {
+              "counter": "0x7B",
+              "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s05/frozen/checkpoint-7b.sav",
+              "sha256": "41564af75ee872f124d32145ed2e440be84e72aafcd8deb352684e1287829413",
+              "return_exit_code": 0,
+              "return_losses": [],
+              "changed_return_slot_bytes": 15,
+              "reload_exit_code": 2,
+              "reload": "all mapped regions exact except verified eight known character clears",
+              "native_event_residual_count": 8,
+              "canonical_player_differences": 83
+            },
+            {
+              "counter": "0x7D",
+              "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s06/frozen/checkpoint-7d.sav",
+              "sha256": "aba980a5da741dde28caddc220c636d08f6d68a779ac8df636da83616a498141",
+              "return_exit_code": 0,
+              "return_losses": [],
+              "changed_return_slot_bytes": 175,
+              "reload_exit_code": 2,
+              "reload": "all mapped regions exact except verified eight known character clears",
+              "native_event_residual_count": 9,
+              "canonical_player_differences": 73
+            },
+            {
+              "counter": "0x7E",
+              "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s07/frozen/checkpoint-7e.sav",
+              "sha256": "86fab60597e144cfbe31cf57a37e6ac191c5dcc1b0be021eb614ae8a72253756",
+              "return_exit_code": 0,
+              "return_losses": [],
+              "changed_return_slot_bytes": 55,
+              "reload_exit_code": 2,
+              "reload": "Eight character clears plus five local clears and two tertiary-coordinate changes, reproduced exactly by native-eot01.",
+              "native_event_residual_count": 9,
+              "canonical_player_differences": 74
+            }
+          ],
+          "native_event_classification": "Eight original source-pair residuals unchanged; additional 1D1.10 reproduced natively as Hunting Range route-local state",
+          "native_hunt_control": {
+            "result": "local-data/runtime-probe/audit-20261115/play-long-ds/hunt-control-result.json",
+            "sha256": "cf2eab206a43765593ce6521574adeee51b5f0d08a047fb18df06ab4e156cde1",
+            "before": 0,
+            "saved_and_fresh_reloaded": 16,
+            "no_battle": true,
+            "both_roms_script": "0x8A",
+            "snes_map": "0x123"
+          },
+          "operator_variance": [
+            "Navigation/menu retries; refused 7B save and accidental double save; resumed accepted 78 rather than editing saves",
+            "Heavy Mid-Potion use; one mistargeted Lightning; Marle KO during Nizbel, automatic 1 HP return, Shelter recovery",
+            "Battle speed 5->3, messages 5->1, Wait retained"
+          ],
+          "converter_code_changed": false,
+          "wall_time_minutes": 137,
+          "all_shared_story_returns_exact": [
+            "events",
+            "three locations",
+            "roster",
+            "joined mask",
+            "key multiset"
+          ],
+          "return_story_proof": "local-data/runtime-probe/audit-20261115/play-long-ds/relay-return-story-checks.json",
+          "all_owned_sessions_stopped": true,
+          "ports_free": [
+            56010,
+            56011
+          ],
+          "native_field_reload_control": {
+            "result": "local-data/runtime-probe/audit-20261115/play-long-ds/native-eot-control-result.json",
+            "native_source_sha256": "6716fd2842076fc443c46ed467dce9a3d33687c618e7bab8dd0924ad14c6668c",
+            "local_clear_offsets": [
+              14,
+              24,
+              26,
+              28,
+              510
+            ],
+            "tertiary_changed_offsets": [
+              2,
+              3
+            ],
+            "matches_converted_exactly": true
+          },
+          "t0": {
+            "exit_code": 0,
+            "log": "relay2-t0.txt",
+            "private_passed": 4631,
+            "private_skipped": 5,
+            "public_passed": 3322,
+            "public_skipped": 1314,
+            "coverage": "100.00% both"
+          }
+        },
+        "relay3": {
+          "status": "complete_run_incomplete_campaign",
+          "session": null,
+          "checkpoints": [
+            {
+              "counter": "0x81",
+              "session": "s09",
+              "reload": "s10",
+              "checkpoint": "s09/frozen/checkpoint-81.sav",
+              "sha256": "9c06872a4c373726c58d828729ff0cde3e8874817648bb249f2c031bed40a951",
+              "return_exit": 0,
+              "return_losses": [],
+              "native_event_differences": [
+                {
+                  "offset": "0x004",
+                  "played": 1,
+                  "native": 129,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x011",
+                  "played": 0,
+                  "native": 7,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x013",
+                  "played": 0,
+                  "native": 24,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x051",
+                  "played": 1,
+                  "native": 3,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x054",
+                  "played": 13,
+                  "native": 14,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x055",
+                  "played": 132,
+                  "native": 180,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x058",
+                  "played": 5,
+                  "native": 37,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x0A4",
+                  "played": 97,
+                  "native": 65,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x1D1",
+                  "played": 0,
+                  "native": 16,
+                  "classification": "native Hunting Range route residue, reproduced by native-hunt01; both ROMs script8A/map123 write bit4"
+                }
+              ],
+              "canonical_player_differences": 74,
+              "return_bytes_changed": 34
+            },
+            {
+              "counter": "0x84",
+              "session": "s11",
+              "reload": "s12",
+              "checkpoint": "s11/frozen/checkpoint-84.sav",
+              "sha256": "7577db7426315c950cf4802b038f93a101bf29868a510a0d0b8faabbc3dadb2e",
+              "return_exit": 0,
+              "return_losses": [],
+              "native_event_differences": [
+                {
+                  "offset": "0x004",
+                  "played": 1,
+                  "native": 129,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x011",
+                  "played": 0,
+                  "native": 7,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x013",
+                  "played": 0,
+                  "native": 24,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x051",
+                  "played": 1,
+                  "native": 3,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x054",
+                  "played": 13,
+                  "native": 14,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x055",
+                  "played": 132,
+                  "native": 180,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x058",
+                  "played": 5,
+                  "native": 37,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x0A4",
+                  "played": 97,
+                  "native": 65,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x1D1",
+                  "played": 0,
+                  "native": 16,
+                  "classification": "native Hunting Range route residue, reproduced by native-hunt01; both ROMs script8A/map123 write bit4"
+                }
+              ],
+              "canonical_player_differences": 70,
+              "return_bytes_changed": 59
+            },
+            {
+              "counter": "0x87",
+              "session": "s12",
+              "reload": "s13",
+              "checkpoint": "s12/frozen/checkpoint-87.sav",
+              "sha256": "87d93b3011004aa47cca23a05f7b1eead6705e6d08ccbadc4d99ae4a3a630db9",
+              "return_exit": 0,
+              "return_losses": [],
+              "native_event_differences": [
+                {
+                  "offset": "0x004",
+                  "played": 1,
+                  "native": 129,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x011",
+                  "played": 0,
+                  "native": 7,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x013",
+                  "played": 0,
+                  "native": 24,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x051",
+                  "played": 1,
+                  "native": 3,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x054",
+                  "played": 13,
+                  "native": 14,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x055",
+                  "played": 132,
+                  "native": 180,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x058",
+                  "played": 5,
+                  "native": 37,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x0A4",
+                  "played": 97,
+                  "native": 65,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x1D1",
+                  "played": 0,
+                  "native": 16,
+                  "classification": "native Hunting Range route residue, reproduced by native-hunt01; both ROMs script8A/map123 write bit4"
+                },
+                {
+                  "offset": "0x1EE",
+                  "played": 7,
+                  "native": 0,
+                  "classification": "documented excluded battle-result scratch; story_state.EXCLUDED_EVENTS and docs/research/story-transport-design.md"
+                }
+              ],
+              "canonical_player_differences": 71,
+              "return_bytes_changed": 50
+            },
+            {
+              "counter": "0x88",
+              "session": "s13",
+              "reload": "s14",
+              "checkpoint": "s13/frozen/checkpoint-88.sav",
+              "sha256": "9bc73ad7f2376646470853d338fdf5d6ad4dac015d8d4d535a96dd4960debb04",
+              "return_exit": 0,
+              "return_losses": [],
+              "native_event_differences": [
+                {
+                  "offset": "0x004",
+                  "played": 1,
+                  "native": 129,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x011",
+                  "played": 0,
+                  "native": 7,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x013",
+                  "played": 0,
+                  "native": 24,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x051",
+                  "played": 1,
+                  "native": 3,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x054",
+                  "played": 13,
+                  "native": 14,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x055",
+                  "played": 132,
+                  "native": 180,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x058",
+                  "played": 5,
+                  "native": 37,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x0A4",
+                  "played": 97,
+                  "native": 65,
+                  "classification": "unchanged source-pair variance"
+                },
+                {
+                  "offset": "0x1D1",
+                  "played": 0,
+                  "native": 16,
+                  "classification": "native Hunting Range route residue, reproduced by native-hunt01; both ROMs script8A/map123 write bit4"
+                },
+                {
+                  "offset": "0x1EE",
+                  "played": 7,
+                  "native": 0,
+                  "classification": "documented excluded battle-result scratch; story_state.EXCLUDED_EVENTS and docs/research/story-transport-design.md"
+                }
+              ],
+              "canonical_player_differences": 71,
+              "return_bytes_changed": 12
+            }
+          ],
+          "counter": "0x88",
+          "operator_variance": [
+            "s10 optional Cursed Woods Fangtooth/Edible Frog fight wiped with basic attacks; resumed accepted81 in s11, no save advanced on failed branch.",
+            "Party selector and bush entrance required live corrections.",
+            "s11 first woods fight won with Lightning and Fire, all alive; two return fights escaped."
+          ],
+          "played": [
+            "Medina gate and Melchior Dreamstone/Masamune repair81",
+            "Frog recruitment and Cyrus flashback84; all7 HP/MP restored",
+            "Magic Cave flashbacks, DS animated movie and rock opening87"
+          ],
+          "owned_sessions_stopped": true,
+          "required_checkpoints": [
+            "0x88"
+          ],
+          "extra_checkpoints": [
+            "0x81",
+            "0x84",
+            "0x87"
+          ],
+          "ending_and_ng_plus": false,
+          "battle_scratch": {
+            "offset": "0x1EE",
+            "played": 7,
+            "native": 0,
+            "classification": "documented excluded battle-result scratch",
+            "evidence": "src/saveconv/games/chrono_trigger/story_state.py EXCLUDED_EVENTS; docs/research/story-transport-design.md",
+            "native_control_attempt": "relay3-cave-control-result.json; inconclusive, not used as proof"
+          },
+          "wall_time_minutes": 75,
+          "return_story_checks": [
+            {
+              "counter": "0x81",
+              "canonical_shared_state_equal": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true
+              }
+            },
+            {
+              "counter": "0x84",
+              "canonical_shared_state_equal": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true
+              }
+            },
+            {
+              "counter": "0x87",
+              "canonical_shared_state_equal": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true
+              }
+            },
+            {
+              "counter": "0x88",
+              "canonical_shared_state_equal": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true
+              }
+            }
+          ],
+          "t0": {
+            "exit_code": 0,
+            "log": "relay3-t0.txt",
+            "private_passed": 4631,
+            "private_skipped": 5,
+            "public_passed": 3322,
+            "public_skipped": 1314,
+            "coverage": "100.00% both"
+          }
+        },
+        "relay4": {
+          "status": "incomplete_no_required_checkpoint",
+          "session": null,
+          "port": 56010,
+          "counter": "0x88",
+          "required_checkpoints": [],
+          "operator_variance": [
+            "Combat helper menu-index and readiness corrections; no wrong tech submitted at label stops",
+            "Marle KO once in Slashsecond form; oneAthenianWater revived her; all3alive at battle end",
+            "Transient finalEther assertion: menu displays40MP and settled field record confirms40; no corruption claim",
+            "Children encounter accepted instead of bypass; ordinary Shadow immunity required magic",
+            "Physical helper interrupted in a neutral step; harness recorded_steps accepts the full log and frame sum equals126654",
+            "Illusion navigation/menu transitions required live correction; ordinary additional encounters retained"
+          ],
+          "latest_durable_checkpoint": "s13/frozen/checkpoint-88.sav",
+          "live_progress_not_yet_saved": true,
+          "ending_and_ng_plus": false,
+          "stopped_session": "s15",
+          "checkpoints": [],
+          "owned_sessions_stopped": true,
+          "port_free": true,
+          "wall_time_minutes": 99,
+          "final_location": {
+            "map": "0xAD",
+            "xy": [
+              7.5,
+              26.0
+            ]
+          },
+          "final_party": {
+            "Crono": {
+              "hp": [
+                152,
+                337
+              ],
+              "mp": [
+                0,
+                46
+              ]
+            },
+            "Frog": {
+              "hp": [
+                197,
+                286
+              ],
+              "mp": [
+                5,
+                41
+              ]
+            },
+            "Marle": {
+              "hp": [
+                127,
+                284
+              ],
+              "mp": [
+                4,
+                48
+              ]
+            }
+          },
+          "new_checkpoint_return_conversions": 0,
+          "new_native_checkpoint_audits": 0,
+          "fresh_replay_verified": true,
+          "findings": "At the relay4 stop, no converter defect was established and replay equivalence remained unverified. Relay5 subsequently replayed all recorded frames with all12 captured regions identical, then saved recovered progress44.",
+          "input_replay": {
+            "session": "s15",
+            "input": "s13/frozen/checkpoint-88.sav",
+            "input_sha256": "9bc73ad7f2376646470853d338fdf5d6ad4dac015d8d4d535a96dd4960debb04",
+            "log": "local-data/runtime-probe/audit-20261115/play-long-ds/s15/actions.jsonl",
+            "log_sha256": "80df99e2353203d905fd2330458d6f3dfda2549f4dcd6a3ab9a2ad178bc34706",
+            "steps": 5249,
+            "boot_steps": 13,
+            "resume_first": 13,
+            "resume_count": 5236,
+            "frames": 126654,
+            "capture_frame": 126654,
+            "capture": "local-data/runtime-probe/audit-20261115/play-long-ds/s15/captures/relay4-stop",
+            "fresh_replay_verified": false,
+            "note": "recorded_steps accepts the complete log, including the interrupted neutral step; actual replay/capture equivalence remains unverified"
+          },
+          "boot_character_clear_offsets": [
+            7,
+            26,
+            27,
+            94,
+            95,
+            103,
+            122,
+            123
+          ],
+          "boot_other_mapped_regions": "exact",
+          "t0": {
+            "exit_code": 0,
+            "log": "relay4-t0.txt",
+            "private_passed": 4631,
+            "private_skipped": 5,
+            "public_passed": 3322,
+            "public_skipped": 1314,
+            "coverage": "100.00% both"
+          },
+          "leak_scan": {
+            "exit_code": 0,
+            "scope": "two publication candidates",
+            "log": "relay4-leak-scan.json"
+          },
+          "replay_verification_followup": "Relay5 exact replay/capture equivalence; recovered progress saved44 before further play."
+        },
+        "relay5": {
+          "status": "incomplete_at_D4_pre_death_peak",
+          "sessions": [
+            "s16",
+            "s17",
+            "s18",
+            "s19",
+            "s20",
+            "s21",
+            "s22"
+          ],
+          "port": 56010,
+          "recovered_relay4": {
+            "frames": 126654,
+            "all_12_region_hashes_equal": true,
+            "saved_count": 44,
+            "proof": "relay5-replay-equivalence.json"
+          },
+          "checkpoints": [
+            {
+              "counter": "9F",
+              "session": "s17",
+              "reload": "s18",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s17/frozen/checkpoint-9f.sav",
+              "sha256": "80e763440e352bf0423b6637d1e72bc537a8b49b9b71499e8bad2691657417a0",
+              "save_count": 58,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 261,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "all_other_mapped_regions": "exact",
+              "return_story_identity": "exact",
+              "return_player_identity": "exact common fields; full-width Ayla name encoded with sidecar capture",
+              "native_event_difference_count": 16,
+              "new_event_difference_offsets": [
+                "0x00A",
+                "0x00B",
+                "0x01F",
+                "0x0A3",
+                "0x0AC",
+                "0x0AD",
+                "0x0D5"
+              ],
+              "classified": "checkpoint-9f-classified.json"
+            },
+            {
+              "counter": "AB",
+              "session": "s18",
+              "reload": "s19",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s18/frozen/checkpoint-ab.sav",
+              "sha256": "5db881a6416ffc0616514b71bd7addf2eaec5866d65c0eea59a984a93fb33f43",
+              "save_count": 59,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 20,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "all_other_mapped_regions": "exact",
+              "return_story_identity": "exact",
+              "return_player_identity": "exact common fields; Ayla name normalized and sidecar capture",
+              "native_event_difference_count": 16,
+              "new_event_difference_offsets": [],
+              "canonical_player_difference_count": 69,
+              "classified": "checkpoint-ab-classified.json"
+            },
+            {
+              "counter": "BD",
+              "session": "s19",
+              "reload": "s20",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s19/frozen/checkpoint-bd.sav",
+              "sha256": "1185fb64298d030385774218f7d8f64915bbbbf63bba995b8a355a9e08b6bf64",
+              "save_count": 69,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 236,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "native_field_reload_normalization": {
+                "local_clear": [
+                  12,
+                  244,
+                  0
+                ],
+                "tertiary_xy": [
+                  [
+                    8,
+                    11
+                  ],
+                  [
+                    10,
+                    23
+                  ]
+                ],
+                "evidence": "native s31/captures/fresh-load-confirmed; relay5-bd-boot-clears.json"
+              },
+              "all_other_mapped_regions": "exact",
+              "return_story_identity": "exact",
+              "return_player_identity": "exact commonfields; NFKC Ayla/capturedoriginalname",
+              "native_event_difference_count": 18,
+              "new_event_difference_offsets": [
+                "0x052",
+                "0x1A5"
+              ],
+              "canonical_player_difference_count": 100,
+              "classified": "checkpoint-bd-classified.json"
+            },
+            {
+              "counter": "CF",
+              "session": "s20",
+              "reload": "s21",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s20/frozen/checkpoint-cf.sav",
+              "sha256": "b731cab0c834a78d2c815a11e2a0266e5c14fdc9529d5ff2c7238d676bcf39b7",
+              "save_count": 74,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 251,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "native_field_reload_normalization": "24 local offsets clear to0, same set as native s34; tertiary copies primary location including facing; all other mapped regions exact.",
+              "return_story_identity": "Exact outside platform-encoded stash; all12 pieces match pre-capture gear and mapped SNES items.",
+              "return_player_identity": "Exact common fields, with empty equipment crosswalk and NFKC Ayla name qualification.",
+              "native_event_difference_count": 24,
+              "new_event_difference_offsets": [
+                "0x0BD",
+                "0x0C5",
+                "0x0CA",
+                "0x0CB",
+                "0x0FD",
+                "0x163"
+              ],
+              "canonical_player_difference_count": 83,
+              "classified": "checkpoint-cf-classified.json",
+              "new_converter_defect": false,
+              "limits": "No fresh native UI flag control; ROM producers and independent native game-written lineage used for new residual classification."
+            },
+            {
+              "counter": "D3",
+              "session": "s21",
+              "reload": "s22",
+              "frozen": "local-data/runtime-probe/audit-20261115/play-long-ds/s21/frozen/checkpoint-d3.sav",
+              "sha256": "1f3ff1a97100fd634aae6b0a965981b305e70ed7a0284ad0076b5e693e42e5df",
+              "save_count": 77,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 243,
+              "fresh_reload_strict_exit": 2,
+              "qualified_reload": true,
+              "known_character_clear_offsets": [
+                7,
+                26,
+                27,
+                94,
+                95,
+                103,
+                122,
+                123
+              ],
+              "all_other_mapped_reload_regions_exact": true,
+              "return_story_identity": "Exact outside platform-encoded stash; all12 pieces match pre-capture gear and mapped SNES items.",
+              "return_player_identity": "Exact common fields, equipment crosswalk and NFKC Ayla name qualification.",
+              "native_event_difference_count": 28,
+              "new_event_difference_offsets": [
+                "0x0D1",
+                "0x0D3",
+                "0x0D6",
+                "0x0D7"
+              ],
+              "canonical_player_difference_count": 69,
+              "classified": "checkpoint-d3-classified.json",
+              "new_converter_defect": false,
+              "limits": "Read-only primary SNES script producers plus recorded played route and native frozen lineage; no new fresh native UI flag control."
+            }
+          ],
+          "boss_freeze_evidence": "relay5-boss-checkpoints.json; relay5-krawlie-save.json",
+          "required_wins": "Ozzie, Magus, NizbelII, Azala/BlackTyrano, GigaGaia, ZealDalton and KingDalton won first attempts; MudImp/beasts cleared first attempt, Imp fled. GolemTwins first win with two opening Crono KOs revived. SirKrawlie first win with one Crono KO. Scripted Golem/Lavos defeats and GolemBoss flee followed native branches.",
+          "first_golem": "One normal defeat/exile branch, all three KO, no retry; first saveable world frozen59 at requiredAB",
+          "sir_krawlie": "First attempt won; Crono KO before Cure resolved, automatic1HP field return, Shelter restored3; frozen61 before rest",
+          "native_residuals": "AB same16 event offsets/values as9F; eight original source-pair offsets and1D1 HuntingRange residue unchanged. New9F seven bytes: skipped chests00A/00B/01F, castle NPC/battle/field flagsA3/AC/AD, optional MagicCapsuleD5. Producer tracing and nativeSNES variants retained. A3 NPC identity/AD gameplay label unassigned; no fresh native UI flag controls. No observed wrong gameplay/new converter defect.",
+          "name_encoding": "Game-written full-width Ayla name normalized for SNES and original captured in return sidecar; NFKC identity verified.",
+          "player_return_identity": "All common fields and shared story identity qualified at9F/AB/BD/CF/D3. CF/D3 use per-item stash crosswalk for all12 pieces, independently matched to pre-capture gear. Empty equipment and NFKC Ayla name normalized.",
+          "known_boot_clears": [
+            7,
+            26,
+            27,
+            94,
+            95,
+            103,
+            122,
+            123
+          ],
+          "all_other_checkpoint_reload_regions": "9F/AB/D3 exact outside eight character clears; BD local12 clearing and tertiary copy; CF native24-local clear set and tertiary copy; all other mapped regions exact.",
+          "frog_magic": "Water granted at Spekkio; Heal learned in ordinary castle combat",
+          "latest_intermediate_save": {
+            "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s22/frozen/relay5-death-peak-helpers.sav",
+            "sha256": "40d38aba91d214ee39291f2159fe18c9fe6df8b2992e7fd64e2eb5cf3fd1ab32",
+            "counter": "0xD4",
+            "map": "0x1F2",
+            "xy": [
+              78,
+              77
+            ],
+            "save_count": 80,
+            "required_checkpoint_paperwork": false,
+            "notes": "Nu helpers deployed; Time Egg/Doppel Doll acquired; 50 Hi-Potions/20 Shelters; active Marle/Ayla/Magus. No Death Peak boss attempted."
+          },
+          "operator_variance": "Navigation/menu corrections, bounded helper stops, two revived Twins Crono KOs, SirKrawlie Crono KO, and rejected premature freezes retained. Source blank Crono/space-padded Lucca names verified inherited; no observed gameplay corruption.",
+          "owned_sessions_stopped": true,
+          "port_free": true,
+          "t0": {
+            "exit_code": 0,
+            "log": "relay5-t0.txt",
+            "private_passed": 4631,
+            "private_skipped": 5,
+            "public_passed": 3322,
+            "public_skipped": 1314,
+            "coverage": "100.00% both",
+            "scope": "Final relay5 T0; no conversion code changed."
+          },
+          "epoch": "Both charged Keeper doors and five recordings completed; default Epoch name preserved; boarded/warped to12000BC; on-foot save62. Present-day Crono doll detour in progress.",
+          "crono_doll": "Three Gato wins:5->50 Silver Points. One 40-point Bekkler attempt,22 displayed poses acknowledged, Crono leader0. Doll flag5E01 verified,10points remaining; doll left at home and game-written save63 frozen.",
+          "mud_imp": {
+            "attempts": 1,
+            "KOs": 0,
+            "save_count": 65,
+            "sha256": "a6c2a6f35ed5bca54f30273c0cdd2c33632b910e0d6a563d33fcf5961fa373e9",
+            "outcome": "Both beasts defeated; isolated Imp fled; first Algetty save point frozen."
+          },
+          "giga_gaia": {
+            "attempts": 1,
+            "KOs": 0,
+            "save_count": 68,
+            "sha256": "dfae9ad33e57542a3c1db582646a49d46264bef717e8c6edad4e2949dd2340c1",
+            "outcome": "Forced rescue/collapse and Schala/Dalton aftermath; Ruby Knife BB, then first reached Algetty save point frozen.",
+            "party": "Crono28/Marle28/Ayla28; native route fights supplied levels and Ayla Boulder Toss/Falcon Strike.",
+            "boss_end_HP": [
+              293,
+              412,
+              270
+            ]
+          },
+          "zeal_dalton": {
+            "attempts": 1,
+            "KOs": 0,
+            "boss_end_HP": [
+              338,
+              316,
+              91
+            ],
+            "save_count": 69,
+            "first_save": "Ocean Palace lobby19410,23 beforeanyOceanencounter"
+          },
+          "native_residuals_bd": {
+            "event_count": 18,
+            "unchanged_since_AB": 16,
+            "new": [
+              {
+                "offset": "0x052",
+                "played": 10,
+                "native": 0,
+                "classification": "ordinaryfairSilverPoints history; threeGatowins/oneBekklerfee left10"
+              },
+              {
+                "offset": "0x1A5",
+                "played": 0,
+                "native": 1,
+                "classification": "one-timeMtWoeRubble57,56; nativeencountertaken/playedskipped",
+                "evidence": "pairedROMscript1FCobject1fn3 writer beforebattle; SNESobject11init testsflag andloads5F57,56; nativeMudImp->firstMtWoeSP0->1"
+              }
+            ],
+            "classified": "checkpoint-bd-classified.json"
+          },
+          "ocean_palace": "All encountered ordinary fights won without KOs; free Empyrean Blade obtained and equipped. Golem Twins first attempt won with two opening Crono KOs revived; all alive at finish. Immediate C9 save/freeze72 before Mammon/Lavos; scripted Lavos loss, Crono sacrifice, Last Village CD save/freeze73, then CF capture/save/freeze74.",
+          "native_residuals_cf": {
+            "count": 24,
+            "new_since_bd": [
+              "0x0BD",
+              "0x0C5",
+              "0x0CA",
+              "0x0CB",
+              "0x0FD",
+              "0x163"
+            ],
+            "classifications": "Marle/Lucca confiscated armor, stashed gold, sacrifice-scene actor-coordinate residue and optional Ocean Palace Battle10 flag. Eighteen BD residuals unchanged.",
+            "evidence": "checkpoint-cf-classified.json; relay5-cf-capture-context.json; relay5-cf-more-context.json; relay5-cf-newflag-functions.json; relay5-cf-fd-writers.json",
+            "limits": "ROM producers and independent native game-written history; no fresh native UI flag control."
+          },
+          "blackbird": "All5 recovery chests; all12 equipment pieces and gold42974 match pre-capture. Ten ordinary encounters, wing Turret and King Dalton first win without KOs. Golem Boss first fear/flee; forced flight chain saved at first available landing, count76.",
+          "d3": "North Cape fight explicitly refused; Magus joined, default name retained; checkpoint77 before TimeEgg/doll collection/Nu/extraEpoch boarding.",
+          "d3_new_residuals": "D1 conveyor switch settings; D3 optional interior encounters; D6 wing on-screen enemy flag; D7 sleeping gear-room guard skipped. Primary script producers and recorded route support classification; no new fresh native UI flag control.",
+          "after_d3": "Time Egg and previously won Doppel Doll acquired normally, durable78; active Marle/Ayla/Magus and Nu purchase50HiPotions20Shelters durable79. Bestiary Gato entry and75discovered observed; Arena/treasure menus remain unverified.",
+          "session": "s22",
+          "counter": "0xD4",
+          "latest_required_checkpoint": "D3",
+          "elapsed_wall_minutes_approx": 1110,
+          "elapsed_scope": "Relay5 only, approximately2026-11-16 03:45 through22:15 UTC; earlier relay durations not added.",
+          "bestiary": {
+            "entry": "Gato",
+            "discovered": 75,
+            "screenshot": "s22/screenshots/0220-game-261116-145546.png",
+            "scope": "One visible entry/count; no exhaustive bestiary validation."
+          },
+          "leak_scan": {
+            "exit_code": 0,
+            "scope": "two final publication candidates",
+            "log": "relay5-leak-scan.json"
+          }
+        },
+        "relay6": {
+          "required_checkpoints": [
+            {
+              "counter": "D5",
+              "session": "s24",
+              "reload": "s25",
+              "frozen": "s24/frozen/checkpoint-d5.sav",
+              "sha256": "8719855b69380d5d06b0aa119675bd73da66d6f73464a12cc44beb299589063b",
+              "save_count": 87,
+              "qualified_reload": true,
+              "fresh_reload_strict_exit": 2,
+              "return_exit": 0,
+              "return_losses": [],
+              "return_slot_changed_bytes": 261,
+              "native_event_difference_count": 29,
+              "new_event_offsets": [
+                "0x013",
+                "0x067"
+              ],
+              "canonical_player_difference_count": 80,
+              "native_reload_normalization": "Eight character clears and tertiary copy of primary at End of Time. Native s41/reload-d5.log proves same copy, including native saved facing.",
+              "classified": "checkpoint-d5-classified.json",
+              "new_converter_defect": false,
+              "story_identity": {
+                "events": true,
+                "locations": true,
+                "roster": true,
+                "joined": true,
+                "keys": true,
+                "ds_only_event_1fb_captured": true,
+                "event_qualification": "Exact outside0BB..0C6 and DS-only 1FB; all12 confiscated pieces match pre-capture gear and mapped SNES items."
+              },
+              "player_identity": {
+                "character_mismatches": [],
+                "techs": true,
+                "resources": true,
+                "inventory": true,
+                "names_exact": false,
+                "names_normalized": true,
+                "name_encoding": "Game-written full-width Ayla name normalizes to SNES ASCII; original captured in return sidecar.",
+                "qualified_passed": true
+              }
+            }
+          ],
+          "boss_checkpoints_evidence": "relay6-boss-checkpoints.json",
+          "boss_freeze_counts": [
+            82,
+            84,
+            86
+          ],
+          "mouth_only": true,
+          "death_peak_boss_kos": 0,
+          "abandoned_session": "s23 cleanly stopped, unchanged cartridge and evidence folder retained",
+          "crono_revived": true,
+          "wind_crossing": "First two wind shelters passed. Native safe bands crossed the ledge after one navigation fall.",
+          "pending": [
+            "D6",
+            "Final Lavos and complete ending",
+            "New Game+ world save"
+          ]
+        },
+        "relay7": {
+          "latest_durable_save": "s30/frozen/relay7-omen-prezeal-mcr.sav",
+          "latest_durable_sha256": "f0ffbb12f31834cf733b03d9642c1de785f23ba3f9e3cf23b1cd2c060f0dca37",
+          "latest_durable_counter": "D5",
+          "save_count": "99 (DS cap reached during Geno grind; harness capped-save rule used)",
+          "durable_bosses": [
+            "Mega Mutant",
+            "Giga Mutant",
+            "Terra Mutant",
+            "Elder Lavos Spawn (head only)"
+          ],
+          "grind": "12 Geno Dome conveyor passes (native M15 method); party levels at pre-Zeal save Crono 48, Marle 46, Robo 47, Magus 50",
+          "zeal_chain": {
+            "attempts": 2,
+            "queen1_wins": 2,
+            "mammon_wins": 2,
+            "final_queen_wins": 1,
+            "first_attempt": "wiped at final Queen head 2332",
+            "second_attempt": "final Queen won; D6 set on 6B re-entry (0CE 3->6) as native; shell modes 1-9 cleared; wiped in mode 10 at 3168/10000; not durable"
+          },
+          "d6_observed_unsaved": true,
+          "omen_save_point_gate": "145 and 1C2 save points appear only after the room guard battle sets event 0x5A bit 0x02 / 0x04 (DS scripts 0x186 / 0x197); game behavior, matches native order",
+          "policy_substitutions": "Native M/C/R policy reused unchanged except session guards; Cure Wind replaced by Heal Beam (not learned in this lineage, cause guessed and unverified); Marle Arise added as revive fallback",
+          "new_converter_defect": false,
+          "owned_sessions_stopped": true,
+          "pending": [
+            "D6 save inside Lavos (1DA 11,60) and its checkpoint paperwork",
+            "Inner Lavos, ending and credits",
+            "New Game+ first world-map save"
+          ]
+        },
+        "relay8": {
+          "decision": "No trip out of the Black Omen before the Zeal chain (1C1 is the Omen entrance; leaving means two full traversals); the chain tools were fixed instead.",
+          "zeal_chain": {
+            "attempts": 2,
+            "first_attempt": "Queen 1 and Mammon won; final Queen wiped at head 2627 (Mid-Ethers exhausted; native policy waited to Haste Robo instead of reviving Crono with Water)",
+            "second_attempt": "all three won with Water-first revive and Ether fallback; D5->D6 on the 6B re-entry, 0CE 3->6, as native"
+          },
+          "shell": "modes 1-9 Marle/Crono/Robo (driver now stops in the field once mode 9 is won); post-mode-9 menu: Marle->Frog, Frog Ruby Vest + Schala Amulet, Robo Aeonian Suit; mode 10 (10000 HP) won in 3 batches, no knockout",
+          "checkpoint_d6": {
+            "frozen": "s34/frozen/checkpoint-d6.sav",
+            "sha256": "83fb2b44f0475e2c2ffdc00399fc45c95918d7511ea8b653c08d82fafba49116",
+            "save_count": 99,
+            "first_freeze": "s33 checkpoint-d6 (058a6c9b...) reset locals 26/510 and normalized the tertiary location on fresh load, the same as native s68; resaved at the same save point as native did",
+            "reload": "s35 fresh process: only the known eight character load-zero bytes differ",
+            "return_exit_code": 0,
+            "return_losses": [],
+            "qualified": "events exact outside 0BB..0C6 and DS-only 1FB; locations, roster, joined, keys, characters, techs, resources, inventory exact; names normalize (full-width Ayla)",
+            "native_diff_new_since_d5": "event 0x01A bit 0x80 set natively only: Omen 1C2 chest flag (native collected a Megalixir in the same save step, s54 final-panels-cleared -> pre-zeal-ready-centered); player variance",
+            "native_diff_changed": "0x1A5 gained 0xC0 in both; the existing bit 0x01 difference is unchanged"
+          },
+          "inner_lavos": {
+            "opening": "a deterministic opening magic hit before the first command (Marle MDef 90: 358, Crono MDef 77: 750, Robo MDef 60: all 938); Marle/Crono/Robo wiped twice",
+            "won_with": "Marle/Crono/Magus (Magus MDef 94), twice; arms 8000/12000 first, the 20000-HP body heals while an arm lives",
+            "core": "Lavos Core (center 10000, left 2000, right 30000) lost twice. The right part is not targetable at the start; Luminaire plus Dark Mist took 2669 from the center and 139 from the right part; Crono physical 284 on the center; the center heals. Not durable."
+          },
+          "lavos_exit": "The blue orb in 1DA is a time gate to the End of Time (map 1D0), so the party can leave Lavos to restock.",
+          "operator_slips": [
+            "fielditem7 fuzzy labels used 2 Potions for Hi-Potion and 4 Ethers for Hi-Ether/Turbo Ether",
+            "first inner-Lavos bot run targeted an unreachable slot and never acted"
+          ],
+          "new_converter_defect": false,
+          "restock": "Left Lavos through the 1DA time gate to the End of Time, flew the Epoch to 12000 BC and bought 15 Athenian Waters and 16 Mid-Ethers at the Last Village Nu (sold the Primeval Blade); re-entered Lavos through the End of Time bucket (1D2, then the cleared shell mouth to 1DA) and saved again at 1DA.",
+          "latest_durable_save": {
+            "path": "s39/frozen/relay8-1da-restocked-mcm.sav",
+            "sha256": "0b878cf64fdeb228c80df59e2283337dc57ef31d3fb98fe7c1b8539a6204350f",
+            "counter": "0xD6",
+            "map": "0x1DA",
+            "xy": [
+              11,
+              60
+            ]
+          },
+          "owned_sessions_stopped": true
+        },
+        "relay9": {
+          "ending": {
+            "save_sha256": "2f399da5435531c55336b6cd52bd87212163efb93e2e93a0501b8ab91e2a1cf9",
+            "counter": "0xD6",
+            "return_exit_code": 0,
+            "return_losses": [],
+            "sidecar": "original",
+            "changed_return_bytes_vs_d6": 455,
+            "observed": "Ending No. 01 Beyond Time; clear count 01; Dimensional Vortex unlock; Ending Log added to Extras; completion data saved to slot 1"
+          },
+          "ngplus": {
+            "save_sha256": "9579cc926f5c997720724bc56539b5026e9c16dacc870b9b48b95d97b56195ef",
+            "counter": "0x03",
+            "map": "0x1F0",
+            "world_xy": [
+              55,
+              35
+            ],
+            "reload": "only the eight known character load-zero bytes differ",
+            "return_original_sidecar": {
+              "exit_code": 2,
+              "message": "source canonical.progress.timer is 162, below the exported 18803; the source is not a continuation of the export"
+            },
+            "return_without_sidecar": {
+              "exit_code": 0,
+              "losses": [],
+              "story": "locations, roster, joined, keys exact; events differ only at DS-only 0x1FB",
+              "player": "characters, techs, resources, inventory exact; names normalized equal",
+              "changed_return_bytes_vs_d6": 274
+            }
+          },
+          "core_mechanics_ram": "Right part slot 9 defence +0x3E 0xFF/0xFD and magic defence +0x3C 0x64 drop to 0x7F/0x32 once the left part (slot 7) dies; left part absorbs magic.",
+          "operator_variance": [
+            "Walked into Spekkio's room at the End of Time and left",
+            "Extra letter typed on Lucca's New Game+ name screen, deleted before acceptance",
+            "New Game+ battle mode set to Wait"
+          ],
+          "native_comparison": "No native ending or New Game+ save exists in the corpus; audits against native D6 are recorded privately for completeness only."
+        }
+      },
+      "evidence": "docs/implementation/m43-play-long-ds-validation.md",
+      "private_evidence": "local-data/runtime-probe/audit-20261115/play-long-ds/",
+      "not_verified": [
+        "Return of the New Game+ save with the original restoration sidecar (refused by the converter; see findings)",
+        "Fresh reload of the completion-data save (the title loads it only through New Game+)",
+        "Arena prompt and treasure menus; Bestiary observed only at Gato entry/75 discovered",
+        "Dimensional Vortex content after the ending"
+      ],
+      "result_save": {
+        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s49/frozen/checkpoint-ngplus.sav",
+        "sha256": "9579cc926f5c997720724bc56539b5026e9c16dacc870b9b48b95d97b56195ef",
+        "counter": "0x03",
+        "map": "0x1F0",
+        "world_xy": [
+          55,
+          35
+        ],
+        "save_count": 99,
+        "cycle": "New Game+"
+      },
+      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s50",
+      "counter_reached": "ending + New Game+ 0x03",
+      "findings": [
+        "New Game+ return with the original conversion sidecar is refused by the sidecar lineage guard (play timer reset at New Game+); the same save returns without a sidecar with zero losses and exact shared identity. Needs a lead decision on whether New Game+ counts as a continuation."
+      ]
     }
   ]
 }

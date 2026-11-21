@@ -18,6 +18,11 @@
    "date": "2026-11-21",
    "base": "5356456",
    "run": "WD10 (1.2.1): New Game+ saves make the page ask for the direction and the source slot; engine notes get their own block; checks in followup_1_2_1"
+  },
+  {
+   "date": "2026-11-21",
+   "base": "f3f1eec",
+   "run": "WD12: Two Eras surface (WD11 direction C) with the pixel pointer; Jersey 15 replaces Barlow Condensed; checks in redesign_two_eras"
   }
  ],
  "engine_version": "1.1.0",
@@ -580,10 +585,11 @@
  },
  "fonts": {
   "files": {
-   "barlow-condensed-700.woff2": "8032b7c256c3e69aa343772b01d09f9fe669847415d2a2a38041d58f6c49a731",
+   "jersey15.woff2": "5cbd9eca3dd4870c5655a933ab241afe71488b8d62ce6319859354ed7021477e",
    "sides-sans.woff2": "2228dbdeb3d92f089812887f1a40b20dadf754cfede36467749cd6cd40f0cfa5"
   },
-  "total_bytes": 44776
+  "total_bytes": 39136,
+  "note": "Since WD12: Jersey 15 (OFL 1.1, display only, 27/54 px) and Sides Sans (Source Sans 3 renamed). Barlow Condensed (8032b7c2…) removed."
  },
  "leak_scan": {
   "exit": 0,
@@ -895,5 +901,802 @@
    "Firefox/WebKit parity for the 22851 and fair_pre flows",
    "the in-file rule on a real file whose New Game+ slot is the player's current game (22851 used for the mechanics only)"
   ]
+ },
+ "redesign_two_eras": {
+  "run": "WD12",
+  "date": "2026-11-21",
+  "base": "f3f1eec",
+  "engine_version": "1.2.1",
+  "server": "python -m http.server on 127.0.0.1:56031 serving scripts/build_web.py output",
+  "design_files": {
+   "web/index.html": "62c262f139852d9f7ec56a154439f9941ac069d2a0b6a2f68f2410e81c28f8b0",
+   "web/styles.css": "f7a4c1694df9448726bdf30e76e995dc4d246dbc632378433de6e06717fc082f",
+   "web/app.js": "6c4ca4290877bcb4d14e5cb85796de95990c290d3bc010172fa5b91651a83a7a",
+   "web/assets/favicon.svg": "481a165667b5a8561b72c7acd8365df675fd22397e4cc2dd1d23d1528a85d6ce"
+  },
+  "changes": [
+   "Surface only: era tones, rulers, slot dials, a gate of three rings at the wire midpoint (dashed amber with a cross when refused; a closed gate before the direction and source slot are known), a pixel hourglass while the converter works, a new favicon.",
+   "A drawn 5x9 pixel pointer marks the slot whose outline says it continues (the new slot once converted) and moves beside the control that has keyboard focus; one pointer at a time; outside the focus ring; mirrored on the outer edge of DS slots on wide screens.",
+   "Jersey 15 replaces Barlow Condensed, set only at 27 px and 54 px (its 27-pixel em); grayscale smoothing on macOS keeps its pixels square.",
+   "Phone: the vertical route carries the gate. Forced colours: a blocked slot has a double outline.",
+   "No page-authored string and no engine call changed."
+  ],
+  "inputs": {
+   "Chrono Trigger (USA).srm": {
+    "sha256": "bc320e6097b079b0696a29b5574744b5626fba282d275741551b0e347a86bcb2",
+    "source": "sample_corpus owner_snes_s1"
+   },
+   "Chrono Trigger (USA) (En,Fr).sav": {
+    "sha256": "34f303b5caa215467ff3c1773934a4a8a77dbe12bd92811dd46fda9ba5f75a57",
+    "source": "sample_corpus owner_ds_s1"
+   },
+   "baseline.srm": {
+    "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+    "source": "sample_corpus fair_pre (SNES)"
+   },
+   "native-pre-fair.sav": {
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "source": "sample_corpus fair_pre (DS)"
+   },
+   "checkpoint-ngplus.srm": {
+    "sha256": "066cf8bef60a12c00c0e33309fc21092af34b0fb10134ea1ac8be6a77091beed",
+    "source": "M43 LONG-SNES s55 New Game+ checkpoint"
+   },
+   "native-hilt6C-world34.sav": {
+    "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+    "source": "DS native counter 6C, origin of the LONG-SNES lineage"
+   },
+   "converted.srm.saveconv.sidecar.json": {
+    "sha256": "d73e3ea2de37ecd641596a06a1319437e6c69bfedef93551204dc177f16a9176",
+    "source": "LONG-SNES restoration file"
+   },
+   "chrono-trigger.22851.raw.sav": {
+    "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+    "source": "sample_corpus gamefaqs22851_s1"
+   },
+   "sanctum-village-saved.sav": {
+    "sha256": "306bb3a533223c70898920bad7bd642b297c9a29cf18b1d12d83693d0a581c74",
+    "source": "M43 DS-only play evidence"
+   },
+   "native-kana.sav": {
+    "sha256": "93e51fc80270686e3578ca415dcec3f47d104e8158b148644794d1dc2925bd96",
+    "source": "sample_corpus jp_kana03 (DS)"
+   },
+   "native-french.sav": {
+    "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+    "source": "sample_corpus eu_french03 (DS)"
+   },
+   "not-save.txt": {
+    "sha256": "378a87175372f3bca4aa7e738f4020b4f772fa68fa52a69720f6351527222742",
+    "source": "synthetic non-save text file (final-pass case not-save)"
+   }
+  },
+  "byte_parity_summary": {
+   "rows": 12,
+   "all_equal": true
+  },
+  "byte_parity": [
+   {
+    "browser": "chromium",
+    "flow": "owner-snes-to-ds",
+    "cli": "ct-convert Chrono Trigger (USA).srm Chrono Trigger (USA) (En,Fr).sav --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "Chrono Trigger (USA) (En,Fr)-continued.sav",
+     "sha256": "573c6d9bd21faeb12840567a970086e83301a1b51f20418d462b25fadfec049a",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "d377f97aa32c7b5a76af9e8a72d792cd658b51ea016319c00f3a7ed46fbdc037",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "chromium",
+    "flow": "ds-to-snes-proposed",
+    "cli": "ct-convert native-pre-fair.sav baseline.srm --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "baseline-continued.srm",
+     "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "000e06f9e839efb92eb3a0c574a4a9125a06b46e920d4b3c4a2958bd68847473",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "chromium",
+    "flow": "snes-ngplus-to-ds-with-file",
+    "cli": "ct-convert checkpoint-ngplus.srm native-hilt6C-world34.sav --restoration-file converted.srm.saveconv.sidecar.json --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "native-hilt6C-world34-continued.sav",
+     "sha256": "ca2e2259e443c86f2b570c3767b038ce0ba983a5e1bb2090dfd65066a0439b08",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "40aaf49070d050e2559aad579d69f5dc3b3fc5951ea0de20688220818f2d4e8d",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "chromium",
+    "flow": "ds-multislot-asked-to-snes",
+    "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "baseline-continued.srm",
+     "sha256": "225ce8fd2359a1560bdf699fe8feabebb19d795d87215890054ff6481bfb638f",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "firefox",
+    "flow": "owner-snes-to-ds",
+    "cli": "ct-convert Chrono Trigger (USA).srm Chrono Trigger (USA) (En,Fr).sav --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "Chrono Trigger (USA) (En,Fr)-continued.sav",
+     "sha256": "573c6d9bd21faeb12840567a970086e83301a1b51f20418d462b25fadfec049a",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "d377f97aa32c7b5a76af9e8a72d792cd658b51ea016319c00f3a7ed46fbdc037",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "firefox",
+    "flow": "ds-to-snes-proposed",
+    "cli": "ct-convert native-pre-fair.sav baseline.srm --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "baseline-continued.srm",
+     "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "000e06f9e839efb92eb3a0c574a4a9125a06b46e920d4b3c4a2958bd68847473",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "firefox",
+    "flow": "snes-ngplus-to-ds-with-file",
+    "cli": "ct-convert checkpoint-ngplus.srm native-hilt6C-world34.sav --restoration-file converted.srm.saveconv.sidecar.json --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "native-hilt6C-world34-continued.sav",
+     "sha256": "ca2e2259e443c86f2b570c3767b038ce0ba983a5e1bb2090dfd65066a0439b08",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "40aaf49070d050e2559aad579d69f5dc3b3fc5951ea0de20688220818f2d4e8d",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "firefox",
+    "flow": "ds-multislot-asked-to-snes",
+    "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "baseline-continued.srm",
+     "sha256": "225ce8fd2359a1560bdf699fe8feabebb19d795d87215890054ff6481bfb638f",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "webkit",
+    "flow": "owner-snes-to-ds",
+    "cli": "ct-convert Chrono Trigger (USA).srm Chrono Trigger (USA) (En,Fr).sav --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "Chrono Trigger (USA) (En,Fr)-continued.sav",
+     "sha256": "573c6d9bd21faeb12840567a970086e83301a1b51f20418d462b25fadfec049a",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "d377f97aa32c7b5a76af9e8a72d792cd658b51ea016319c00f3a7ed46fbdc037",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "webkit",
+    "flow": "ds-to-snes-proposed",
+    "cli": "ct-convert native-pre-fair.sav baseline.srm --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "baseline-continued.srm",
+     "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "000e06f9e839efb92eb3a0c574a4a9125a06b46e920d4b3c4a2958bd68847473",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "webkit",
+    "flow": "snes-ngplus-to-ds-with-file",
+    "cli": "ct-convert checkpoint-ngplus.srm native-hilt6C-world34.sav --restoration-file converted.srm.saveconv.sidecar.json --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "native-hilt6C-world34-continued.sav",
+     "sha256": "ca2e2259e443c86f2b570c3767b038ce0ba983a5e1bb2090dfd65066a0439b08",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "40aaf49070d050e2559aad579d69f5dc3b3fc5951ea0de20688220818f2d4e8d",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   },
+   {
+    "browser": "webkit",
+    "flow": "ds-multislot-asked-to-snes",
+    "cli": "ct-convert chrono-trigger.22851.raw.sav baseline.srm --source-slot 1 --destination-slot 1 --out <file>",
+    "save": {
+     "file": "baseline-continued.srm",
+     "sha256": "225ce8fd2359a1560bdf699fe8feabebb19d795d87215890054ff6481bfb638f",
+     "equal_to_cli": true
+    },
+    "restoration": {
+     "sha256": "a75649d26ffa440484253e6df4023aa90a65d9aa843f74700fe68f761ec1c5ca",
+     "equal_to_cli": true
+    },
+    "page_errors": [],
+    "off_origin_requests": []
+   }
+  ],
+  "accessibility": {
+   "axe_core": "tags wcag2a wcag2aa wcag21a wcag21aa wcag22aa; each state at 1280 and 390 px in light and dark",
+   "results": {
+    "chromium": {
+     "real_engine_runs": 76,
+     "violations": 0,
+     "states": [
+      "ask-dest-slot",
+      "ask-direction",
+      "ask-slot",
+      "done",
+      "done-ds-to-snes",
+      "done-ngplus",
+      "drop-veil",
+      "empty",
+      "names-french",
+      "names-kana",
+      "partial",
+      "preview",
+      "preview-ds-to-snes",
+      "refused-ds-only",
+      "restoration-refused",
+      "restoration-used",
+      "same-platform",
+      "unreadable",
+      "wrong-side"
+     ]
+    },
+    "firefox": {
+     "real_engine_runs": 28,
+     "violations": 0,
+     "states": [
+      "ask-direction",
+      "ask-slot",
+      "done",
+      "empty",
+      "preview",
+      "refused-ds-only",
+      "restoration-refused"
+     ]
+    },
+    "webkit": {
+     "real_engine_runs": 28,
+     "violations": 0,
+     "states": [
+      "ask-direction",
+      "ask-slot",
+      "done",
+      "empty",
+      "preview",
+      "refused-ds-only",
+      "restoration-refused"
+     ]
+    },
+    "chromium_harness": {
+     "runs": 124,
+     "violations": 0
+    }
+   }
+  },
+  "documented_json_harness": {
+   "scenarios": 31,
+   "refusals_verbatim": 20,
+   "refusals": 20,
+   "placement": {
+    "refusal-ds_only_area": [
+     "side-ds"
+    ],
+    "refusal-damaged_bag": [
+     "side-ds"
+    ],
+    "refusal-restoration_file": [
+     "side-ds"
+    ],
+    "refusal-invalid_slot": [
+     "side-ds"
+    ],
+    "refusal-same_platform": [
+     "commit"
+    ],
+    "refusal-save_record": [
+     "commit"
+    ],
+    "refusal-version": [
+     "side-ds"
+    ],
+    "refusal-empty_slot": [
+     "side-ds"
+    ],
+    "refusal-save_point": [
+     "side-ds"
+    ],
+    "refusal-story_position": [
+     "side-ds"
+    ],
+    "refusal-techniques": [
+     "side-ds"
+    ],
+    "refusal-wrapper": [
+     "commit"
+    ],
+    "refusal-output_exists": [
+     "commit"
+    ],
+    "refusal-strict_loss": [
+     "commit"
+    ],
+    "refusal-steam_gate": [
+     "commit"
+    ],
+    "refusal-output_conflict": [
+     "commit"
+    ],
+    "refusal-conversion": [
+     "commit"
+    ],
+    "refusal-version-kana": [
+     "side-ds"
+    ],
+    "refusal-version-snes": [
+     "side-snes"
+    ],
+    "refusal-unknown": [
+     "commit"
+    ],
+    "action-warnings": [
+     "side-snes",
+     "side-ds",
+     "commit",
+     "commit"
+    ],
+    "action-ng-offer": [],
+    "action-ng-taken": [],
+    "action-kana-non-jp": [],
+    "action-return-restoration": [],
+    "loading": [],
+    "load-failure": [],
+    "internal-error": [],
+    "converting": [],
+    "done-no-restoration": [],
+    "done-with-restoration": []
+   }
+  },
+  "keyboard": {
+   "kbd-chromium-mixed-1280": {
+    "stops": 13,
+    "without_focus_ring": [],
+    "pointer_missing_on_focused_control": [],
+    "more_than_one_pointer": [],
+    "downloaded": "downloaded baseline-continued.srm",
+    "errors": []
+   },
+   "kbd-chromium-mixed-390": {
+    "stops": 13,
+    "without_focus_ring": [],
+    "pointer_missing_on_focused_control": [],
+    "more_than_one_pointer": [],
+    "downloaded": "downloaded baseline-continued.srm",
+    "errors": []
+   },
+   "kbd-chromium-ngplus-1280": {
+    "stops": 13,
+    "without_focus_ring": [],
+    "pointer_missing_on_focused_control": [],
+    "more_than_one_pointer": [],
+    "downloaded": "downloaded native-hilt6C-world34-continued.sav",
+    "errors": []
+   },
+   "kbd-firefox-mixed-1280": {
+    "stops": 10,
+    "without_focus_ring": [],
+    "pointer_missing_on_focused_control": [],
+    "more_than_one_pointer": [],
+    "downloaded": "downloaded baseline-continued.srm",
+    "errors": []
+   },
+   "kbd-firefox-ngplus-1280": {
+    "stops": 10,
+    "without_focus_ring": [],
+    "pointer_missing_on_focused_control": [],
+    "more_than_one_pointer": [],
+    "downloaded": "downloaded native-hilt6C-world34-continued.sav",
+    "errors": []
+   },
+   "kbd-webkit-mixed-1280": {
+    "stops": 13,
+    "without_focus_ring": [],
+    "pointer_missing_on_focused_control": [],
+    "more_than_one_pointer": [],
+    "downloaded": "downloaded baseline-continued.srm",
+    "errors": []
+   },
+   "kbd-webkit-ngplus-1280": {
+    "stops": 13,
+    "without_focus_ring": [],
+    "pointer_missing_on_focused_control": [],
+    "more_than_one_pointer": [],
+    "downloaded": "downloaded native-hilt6C-world34-continued.sav",
+    "errors": []
+   }
+  },
+  "reflow_overflow_px": {
+   "reflow-640-preview": 0,
+   "reflow-640-refused": 0,
+   "reflow-320-preview": 0,
+   "reflow-320-refused": 0,
+   "reflow-390-preview": 0,
+   "reflow-390-refused": 0
+  },
+  "forced_colours_pointer": {
+   "forced-light-1280-empty": [],
+   "forced-light-1280-ask": [
+    "rgb(0, 0, 0)"
+   ],
+   "forced-light-1280-preview": [
+    "rgb(0, 0, 0)"
+   ],
+   "forced-light-1280-refused": [],
+   "forced-light-1280-done": [
+    "rgb(0, 0, 0)"
+   ],
+   "forced-light-390-preview": [
+    "rgb(0, 0, 0)"
+   ],
+   "forced-light-390-refused": [],
+   "forced-dark-1280-empty": [],
+   "forced-dark-1280-ask": [
+    "rgb(255, 255, 255)"
+   ],
+   "forced-dark-1280-preview": [
+    "rgb(255, 255, 255)"
+   ],
+   "forced-dark-1280-refused": [],
+   "forced-dark-1280-done": [
+    "rgb(255, 255, 255)"
+   ],
+   "forced-dark-390-preview": [
+    "rgb(255, 255, 255)"
+   ],
+   "forced-dark-390-refused": []
+  },
+  "motion": {
+   "motion-reduce": {
+    "duringLoad": [],
+    "duringPreview": [],
+    "afterFocus": [],
+    "runningAfter3s": [],
+    "slotTransition": "0s"
+   },
+   "motion-no-preference": {
+    "duringLoad": [
+     "turn"
+    ],
+    "duringPreview": [],
+    "afterFocus": [
+     "nudge",
+     "draw",
+     "open",
+     "open",
+     "open"
+    ],
+    "runningAfter3s": [],
+    "slotTransition": "0.12s"
+   }
+  },
+  "network_origins": [
+   "http://127.0.0.1:56031",
+   "https://cdn.jsdelivr.net/pyodide/v314.0.7/full"
+  ],
+  "contrast_token_pairs": {
+   "light | ink (body text) | on page": 14.98,
+   "light | ink (body text) | on snes": 13.16,
+   "light | ink (body text) | on ds": 13.48,
+   "light | ink (body text) | on slot": 16.21,
+   "light | ink (body text) | on slot-ds": 16.26,
+   "light | ink (body text) | on stay-tint": 13.21,
+   "light | mute (secondary text) | on page": 7.7,
+   "light | mute (secondary text) | on snes": 6.77,
+   "light | mute (secondary text) | on ds": 6.94,
+   "light | mute (secondary text) | on slot": 8.34,
+   "light | mute (secondary text) | on slot-ds": 8.36,
+   "light | mute (secondary text) | on stay-tint": 6.8,
+   "light | stay (amber \"does not cross\" text) | on page": 6.46,
+   "light | stay (amber \"does not cross\" text) | on snes": 5.67,
+   "light | stay (amber \"does not cross\" text) | on ds": 5.81,
+   "light | stay (amber \"does not cross\" text) | on slot": 6.99,
+   "light | stay (amber \"does not cross\" text) | on slot-ds": 7.01,
+   "light | stay (amber \"does not cross\" text) | on stay-tint": 5.69,
+   "light | pointer | on page": 14.98,
+   "light | pointer | on snes": 13.16,
+   "light | pointer | on ds": 13.48,
+   "light | focus ring | on page": 14.98,
+   "light | focus ring | on snes": 13.16,
+   "light | focus ring | on ds": 13.48,
+   "light | edge (choosable outline) | on page": 4.66,
+   "light | edge (choosable outline) | on snes": 4.1,
+   "light | edge (choosable outline) | on ds": 4.2,
+   "light | edge (choosable outline) | on slot": 5.05,
+   "light | edge (choosable outline) | on slot-ds": 5.06,
+   "light | gate-1 ring | on page": 6.61,
+   "light | gate-2 ring | on page": 4.21,
+   "light | wire | on page": 14.98,
+   "light | wire | on snes": 13.16,
+   "light | wire | on ds": 13.48,
+   "light | page text on ink (Convert, buttons) | on ink": 14.98,
+   "dark | ink (body text) | on page": 16.49,
+   "dark | ink (body text) | on snes": 14.5,
+   "dark | ink (body text) | on ds": 14.0,
+   "dark | ink (body text) | on slot": 11.95,
+   "dark | ink (body text) | on slot-ds": 11.15,
+   "dark | ink (body text) | on stay-tint": 10.62,
+   "dark | mute (secondary text) | on page": 10.06,
+   "dark | mute (secondary text) | on snes": 8.84,
+   "dark | mute (secondary text) | on ds": 8.54,
+   "dark | mute (secondary text) | on slot": 7.29,
+   "dark | mute (secondary text) | on slot-ds": 6.8,
+   "dark | mute (secondary text) | on stay-tint": 6.48,
+   "dark | stay (amber \"does not cross\" text) | on page": 10.69,
+   "dark | stay (amber \"does not cross\" text) | on snes": 9.4,
+   "dark | stay (amber \"does not cross\" text) | on ds": 9.08,
+   "dark | stay (amber \"does not cross\" text) | on slot": 7.75,
+   "dark | stay (amber \"does not cross\" text) | on slot-ds": 7.23,
+   "dark | stay (amber \"does not cross\" text) | on stay-tint": 6.88,
+   "dark | pointer | on page": 16.49,
+   "dark | pointer | on snes": 14.5,
+   "dark | pointer | on ds": 14.0,
+   "dark | focus ring | on page": 16.49,
+   "dark | focus ring | on snes": 14.5,
+   "dark | focus ring | on ds": 14.0,
+   "dark | edge (choosable outline) | on page": 6.25,
+   "dark | edge (choosable outline) | on snes": 5.49,
+   "dark | edge (choosable outline) | on ds": 5.3,
+   "dark | edge (choosable outline) | on slot": 4.53,
+   "dark | edge (choosable outline) | on slot-ds": 4.23,
+   "dark | gate-1 ring | on page": 9.12,
+   "dark | gate-2 ring | on page": 12.25,
+   "dark | wire | on page": 16.49,
+   "dark | wire | on snes": 14.5,
+   "dark | wire | on ds": 14.0,
+   "dark | page text on ink (Convert, buttons) | on ink": 16.49
+  },
+  "pixel_type_at_1x": {
+   "method": "device scale factor 1 crops of each Jersey 15 element; share of glyph pixels blended between text and background colour (crop may include neighbouring non-pixel text or icons)",
+   "rows": [
+    {
+     "kind": "chromium",
+     "name": "title",
+     "size": "27px",
+     "x": 28,
+     "y": 16,
+     "blendedShare": 0.068
+    },
+    {
+     "kind": "chromium",
+     "name": "platform",
+     "size": "54px",
+     "x": 792,
+     "y": 68.59375,
+     "blendedShare": 0.206
+    },
+    {
+     "kind": "chromium",
+     "name": "numeral",
+     "size": "54px",
+     "x": 45.890625,
+     "y": 377.078125,
+     "blendedShare": 0.047
+    },
+    {
+     "kind": "chromium",
+     "name": "heading",
+     "size": "27px",
+     "x": 30,
+     "y": 663.703125,
+     "blendedShare": 0.0
+    },
+    {
+     "kind": "chromium",
+     "name": "direction",
+     "size": "27px",
+     "x": 548,
+     "y": 94.171875,
+     "blendedShare": 0.184
+    },
+    {
+     "kind": "chromium",
+     "name": "convert",
+     "size": "27px",
+     "x": 548,
+     "y": 1004.609375,
+     "blendedShare": 0.091
+    },
+    {
+     "kind": "chromium",
+     "name": "label",
+     "size": "27px",
+     "x": 536,
+     "y": 454.59375,
+     "blendedShare": 0.099
+    },
+    {
+     "kind": "firefox",
+     "name": "title",
+     "size": "27px",
+     "x": 28,
+     "y": 16,
+     "blendedShare": 0.068
+    },
+    {
+     "kind": "firefox",
+     "name": "platform",
+     "size": "54px",
+     "x": 792,
+     "y": 68.60000610351562,
+     "blendedShare": 0.206
+    },
+    {
+     "kind": "firefox",
+     "name": "numeral",
+     "size": "54px",
+     "x": 45.899993896484375,
+     "y": 377.2166748046875,
+     "blendedShare": 0.047
+    },
+    {
+     "kind": "firefox",
+     "name": "heading",
+     "size": "27px",
+     "x": 30,
+     "y": 663.9166870117188,
+     "blendedShare": 0.0
+    },
+    {
+     "kind": "firefox",
+     "name": "direction",
+     "size": "27px",
+     "x": 548,
+     "y": 94.19999694824219,
+     "blendedShare": 0.364
+    },
+    {
+     "kind": "firefox",
+     "name": "convert",
+     "size": "27px",
+     "x": 548,
+     "y": 1005.11669921875,
+     "blendedShare": 0.086
+    },
+    {
+     "kind": "firefox",
+     "name": "label",
+     "size": "27px",
+     "x": 536,
+     "y": 455.6000061035156,
+     "blendedShare": 0.104
+    },
+    {
+     "kind": "webkit",
+     "name": "title",
+     "size": "27px",
+     "x": 28,
+     "y": 16,
+     "blendedShare": 0.068
+    },
+    {
+     "kind": "webkit",
+     "name": "platform",
+     "size": "54px",
+     "x": 792,
+     "y": 68.59375,
+     "blendedShare": 0.207
+    },
+    {
+     "kind": "webkit",
+     "name": "numeral",
+     "size": "54px",
+     "x": 45.890625,
+     "y": 377.015625,
+     "blendedShare": 0.319
+    },
+    {
+     "kind": "webkit",
+     "name": "heading",
+     "size": "27px",
+     "x": 30,
+     "y": 663.640625,
+     "blendedShare": 0.0
+    },
+    {
+     "kind": "webkit",
+     "name": "direction",
+     "size": "27px",
+     "x": 548,
+     "y": 94.171875,
+     "blendedShare": 0.184
+    },
+    {
+     "kind": "webkit",
+     "name": "convert",
+     "size": "27px",
+     "x": 548,
+     "y": 1004.546875,
+     "blendedShare": 0.09
+    },
+    {
+     "kind": "webkit",
+     "name": "label",
+     "size": "27px",
+     "x": 536,
+     "y": 454.59375,
+     "blendedShare": 0.11
+    }
+   ]
+  },
+  "names": {
+   "kana": "あいうえお (jp_kana03) falls back to the system Japanese face; the name uses the Sides Sans stack",
+   "accented": "no accented names in the active parties of the corpus saves tried; injected names stay in Sides Sans"
+  },
+  "t0": "scripts/check.sh exit 0",
+  "leak_scan": "exit 0",
+  "not_verified": [
+   "real phones and tablets",
+   "Windows and Linux rendering of the pixel face",
+   "screen readers",
+   "Safari proper (only Playwright WebKit)",
+   "a real Japanese SNES save raising the DS version question (rendered from documented JSON)",
+   "a distinct reading state (none exists; inspection takes about 30 ms)"
+  ],
+  "engine_problems": []
  }
 }

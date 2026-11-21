@@ -17,8 +17,10 @@ live files equal the build, the 1.1.0 files return 404, and one SNES-to-DS conve
 of the owner's saves on the live page matched the command's bytes in Chromium, Firefox
 and WebKit.
 
-**1.2.1 (New Game+ fixes)** follows the same steps with `1.2.1` in place of `1.2.0`
-(notes: `docs/release-notes-1.2.1.md`). Lessons from 1.2.0: the option that names the
+**1.2.1 (New Game+ fixes)** followed the same steps with `1.2.1` in place of `1.2.0`
+(notes: `docs/release-notes-1.2.1.md`): performed November 21, 2026 as annotated tag
+`v1.2.1` on `79927fa` after CI run 44939637527 on three systems; the page was deployed and
+driven live in Chromium, Firefox and WebKit. Lessons from 1.2.0: the option that names the
 output is `--out`; if `gh release create` hits the GraphQL rate limit, create the release
 and upload the assets through the REST API and confirm the remote tag with
 `git ls-remote`; the repository is private, so download assets with `gh api`, not `curl`.

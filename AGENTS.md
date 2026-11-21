@@ -10,7 +10,7 @@
 - Restoration files use `<output>.restoration.json`; `--restoration-file` selects one explicitly, `--no-restoration-file` disables IO, `--preview` writes no files and `--report` writes the shared result JSON on real runs.
 - Research/inspection lives in `python -m saveconv.research_cli`, separate from the player command. Removed command names survive only in historical evidence.
 - Only campaign and `*.default` profiles ship for SNES/DS; obsolete experiments were retired November 15, 2026. Steam profiles are separate.
-- Milestones: M1–M39 and M41–M49 closed; M40 (Cloud/Windows/Deck import) open; 1.2.0 is released (tag `v1.2.0`) and the live page runs it; master is 1.2.1 (`plans/handoff.md` says whether it is tagged and deployed). See `plans/project-completion.md` for the lead-maintained checklist.
+- Milestones: M1–M39 and M41–M49 closed; M40 (Cloud/Windows/Deck import) open; 1.2.1 is released (tag `v1.2.1`, November 21, 2026) and the live page runs it. See `plans/project-completion.md` for the lead-maintained checklist.
 - Release qualification has 944 cases; require `passed` and `complete`, not merely exit 0. Windows evidence is CI only; no real hardware or other emulators qualified.
 - Keep multi-game support out of scope.
 

@@ -4,11 +4,10 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## State
 
-- **1.2.0 is the published release** (tag `v1.2.0` at `9ea4c84`, GitHub release with wheel,
-  sdist and SHA256SUMS, Nov 19). Round opened Nov 15 (project-completion "1.1.1 round,
-  released as 1.2.0"). User (Nov 15): no outside consumers, so commands, flags, payload
-  shapes and file names may change freely. User (Nov 19): if the long playthroughs find
-  something, it goes into another release.
+- **1.2.1 is the published release** (tag `v1.2.1` at `79927fa`, GitHub release with wheel,
+  sdist and SHA256SUMS, Nov 21; CI run 44939637527 on three systems). 1.2.0 was Nov 19
+  (`v1.2.0` at `9ea4c84`). User (Nov 15): no outside consumers, so commands, flags, payload
+  shapes and file names may change freely.
 - Closed this round: M42 (DS-only gear return, DS-only-area refusal, technique admission, DS
   gate and movie derivation, grouped losses, post-Vortex exports, DS clock cap), M44, M45,
   M46 (settings travel), M47 (one command `ct-convert SOURCE DESTINATION`, restoration file
@@ -16,15 +15,15 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
   engine, research tools at `python -m saveconv.research_cli`), M48 (18 experimental profiles
   retired; release check is now **944 cases**).
 - T0 (`scripts/check.sh`) green at 100% coverage with and without private data; release check
-  944/944 complete; leak scan (`scripts/leak_scan.py`) clean at `9ea4c84`.
+  944/944 complete; leak scan (`scripts/leak_scan.py`) clean at `79927fa`.
 - Supported: USA SNES, Japanese Super Famicom (`--snes-version japan`), USA/European DS,
   Japanese DS; world and save-point saves through `D6`, New Game+ included; opt-in
   `--unlock-new-game-plus`. Steam is CLI-only (`--steam-exe`, build 11890051, gated).
-- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.2.0
-  (M49 page, direction B "Two Sides"; deployed Nov 20). Deploy folder
+- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.2.1
+  (M49 page, direction B "Two Sides"; deployed Nov 21). Deploy folder
   `~/workspace/chrono-trigger-save-transport-deploy` (outside git; keep the Vercel project
   disconnected from Git); steps in `docs/implementation/web-page.md`. Deploying needs
-  `with-secret vercel`; user (Nov 20) allowed the lead to run `secrets-bootstrap` that time.
+  `with-secret vercel`; user (Nov 21): the lead may always run `secrets-bootstrap` unasked.
 - Owner assets (ignored `local-data/roms/chrono-trigger/`, hashes in
   `data/version_assets.json`); the owner's own saves are corpus entries `owner_snes_s1`,
   `owner_ds_s1`.
@@ -38,26 +37,19 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## In flight
 
-1. **Release 1.2.0 is complete** (CI run 44686290383 on three systems; assets verified; page
-   deployed Nov 20 and driven live in Chromium, Firefox and WebKit with bytes equal to the CLI).
-2. **M43 long continuous playthroughs: both COMPLETE** (`6C` to the ending and a New Game+
-   save on each platform); evidence merged Nov 20–21. No defect in play. Two findings on the
-   New Game+ return:
-   - A New Game+ save was refused with its original restoration file. FIXED on master
-     (FIX-NGPLUS; record `docs/implementation/m43-ngplus-return-validation.md`). User
-     (Nov 21): a file written during New Game+ is also accepted after a later cycle (lower
-     clock, EXP not lower); done on master, stand-in pair and unit tests only.
-   - An SNES New Game+ source gave DS Extras, movie bits, Dojo list and clear count no higher
-     than the destination's. FIXED on master (FIX-NGPLUS-2 plus the lead's Dojo-list and
-     "Moved"-line additions, Nov 21): a New Game+ source proves a finished game; nothing
-     ending-specific is invented (Ending Log, ending movies, Magus's entry stay).
-   Page follow-up WD10 merged (asks for direction and slot when New Game+ is involved).
-   **Master is 1.2.1, prepared and NOT published**: notes `docs/release-notes-1.2.1.md`,
-   artifacts in ignored `local-data/runtime-probe/release-1.2.1/dist/`. Waiting for the
-   user's go-ahead; then release-checklist steps 6–8 (see its 1.2.1 note).
+1. **Release 1.2.1 is complete** (assets downloaded and verified; page deployed and driven
+   live in Chromium, Firefox and WebKit with bytes equal to the CLI, for the owner's saves and
+   a New Game+ pair with a restoration file written in New Game+).
+2. **M43 is closed**: both long playthroughs ran `6C` to the ending and a New Game+ save with
+   no defect in play. Their New Game+ returns led to 1.2.1: the restoration file follows a
+   save into New Game+ (FIX-NGPLUS; user, Nov 21: also a file written during New Game+, on a
+   lower clock with EXP not lower; stand-in pair and unit tests only), an SNES New Game+
+   source shows a finished game on DS without inventing ending-specific entries
+   (FIX-NGPLUS-2), and the page asks for direction and slot when New Game+ is involved
+   (WD10). Record: `docs/implementation/m43-ngplus-return-validation.md`.
    Play worktrees (`t3-001c4959…`, `t3-eb735395…`) can be removed; scratch stays in
-   `audit-20261115/play-long-{ds,snes}/`. Close M43 in project-completion at release.
-3. Release steps: `docs/implementation/release-checklist.md` (all done for 1.2.0).
+   `audit-20261115/play-long-{ds,snes}/`.
+3. Release steps: `docs/implementation/release-checklist.md` (all done for 1.2.1).
 4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Control work.
 
 ## Known gaps to watch

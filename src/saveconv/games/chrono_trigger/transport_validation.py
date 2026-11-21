@@ -455,6 +455,7 @@ def _bind_sidecar(
         target_format=spec.target_format,
         source_slot=case.source.slot,
         source_lineage=lambda: direction.source_lineage(source, case.source.slot),
+        source_new_game_plus=lambda: direction.source_new_game_plus(source, case.source.slot),
     )
 
 

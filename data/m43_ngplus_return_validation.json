@@ -1,0 +1,80 @@
+{
+  "question": "FIX-NGPLUS: a save that started New Game+ after its conversion returns with its restoration file",
+  "date": "2026-11-20",
+  "status": "fixed; both directions verified offline on real lineages; SNES return played (load, walk, menu, save, fresh reload)",
+  "base_commit": "496e0c0",
+  "evidence_root": "local-data/runtime-probe/audit-20261115/fix-ngplus",
+  "native_facts": {
+    "pairs": {
+      "snes": ["local-data/runtime-probe/t3-story-20261017/m13/c2-snes8/frozen/pre-lavos-equipped.srm c3a0335c9fd17ecc3512e4f0da8ac5f03ff8a0503bf18c455488337f018ebf14", "local-data/runtime-probe/t3-story-20261017/m13/c2-snes10-ngplus-check/frozen/ngplus-world.srm 872b4c59413b8ce7cf4ff34257ffd0918b6cf7eafe87f89e3f4bd89b95e82cc1"],
+      "ds_case1": ["local-data/runtime-probe/t3-story-20261017/m13/c1-ds2/frozen/clear-data.sav 358db7b0fda3d20455ade32358dda5526eae2ecd3885dd0bc3380e118cf7752f", "local-data/runtime-probe/t3-story-20261017/m13/c1-ds3/frozen/ngplus-world.sav 5689d32934d00c4ab222cdb80b0e4d874f775b0ddbbca4718ec92ad8bdb87167"],
+      "ds_case3": ["local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/clear-data.sav 4163bc57685a3cc0ffba9128a42ab27da55fa9a46363c9ff37f2ab6eebd81e6f", "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav 622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4"],
+      "ds_m43": ["local-data/runtime-probe/audit-20261115/play-long-ds/s49/frozen/relay9-ending-clear.sav 2f399da5435531c55336b6cd52bd87212163efb93e2e93a0501b8ab91e2a1cf9", "local-data/runtime-probe/audit-20261115/play-long-ds/s49/frozen/checkpoint-ngplus.sav 9579cc926f5c997720724bc56539b5026e9c16dacc870b9b48b95d97b56195ef"]
+    },
+    "timer": {"snes": [113921, 114], "ds_case1": [77956, 122], "ds_m43": [64406, 162]},
+    "save_count": {"snes": [101, 2], "ds_case1": [63, 64], "note": "SNES start resets the count to 1 (title-unlock-validation.md); DS keeps it"},
+    "exp": "all seven characters unchanged in every pair",
+    "gold": {"snes": [810276, 400], "ds_case1": [76966, 400]},
+    "worn_gear": "moved to the bag and starter gear equipped (ARM9 0x02029DF8, starter table 0x020551A6); c3-ds kept all 12 worn DS-only pieces in the bag",
+    "bag": "kept except items whose ROM record byte 0 has flag 0x10 (ARM9 0x02029F38 removes each entry)",
+    "ds_only_items_removed_at_start": {
+      "rom_tables": {"consumable": "0x02060110 (6-byte records)", "key_item": "0x02060214 (6-byte records)"},
+      "ids": ["0x401C", "0x401D", "0x401E", "0x401F", "0x4020", "0x5019", "0x501A", "0x501B", "0x501C", "0x501D", "0x501E", "0x501F", "0x5020", "0x5021", "0x5022", "0x5023", "0x5024"],
+      "native_check": "c3-ds lost exactly 0x401C, 0x401D, 0x401F, 0x4020 and 0x501D and kept 0x4014..0x401B; shared flagged keys 0x5006..0x5009, 0x5010, 0x5012 and weapon 0x0010 left c1, unflagged 0x5001..0x5004, 0x500E, 0x5016, 0x5018 stayed",
+      "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+    },
+    "events": "the DS start clears the 0x200-byte event buffer (ARM9 0x02029CB8), so DS-only chests 021..02B (c3-ds FF..7B -> 00) and 1FA&09; it stores 1FB=45 and 1CF=10",
+    "blackbird_stash": "events 0BA..0C6 and DS block 0x216D cleared in all three pairs",
+    "persistent_ds_history": "music, tech and item registries, bestiary, Extras and clear count kept (item registry only gained bits)",
+    "cycle_recognition": "event 0x1CF&10, set by each start (SNES FFFBB9, DS 0x02029DC8), held by every later-cycle corpus save and no first-cycle save; DS 0x2129&1 copies it",
+    "unknown": ["a cycle number on SNES (none known)", "whether any script clears 0x1CF&10", "the SNES ROM's own item-removal rule (not needed: SNES applies it to shared items)"]
+  },
+  "acceptance_rule": "Exported latch from the file's story ancestor events[0x1CF]&10. First-cycle export and returning latch set: timer (both) and save count (SNES return) may be lower; EXP may not. Export already in New Game+ with a lower timer: refused with its own reason. No readable story ancestor: no cycle evidence, timer must not regress.",
+  "returns": {
+    "snes_origin_m43": {
+      "command": "ct-convert ngplus.sav snes.srm --restoration-file orig.restoration.json --out returned-ngplus.srm",
+      "inputs": {
+        "source": "checkpoint-ngplus.sav 9579cc92 (timer 162, latch set)",
+        "destination": "native-melchior-exam6c-world-count34-v1.srm 591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+        "file": "play-long-ds/converted-6c.sav.saveconv.sidecar.json 9e7d0ea207d72aa3d883f5191bd1f710a80b275bbe6767976f82a1d00157b9dc (exported timer 18803, latch clear)"
+      },
+      "before": "exit 2: It belongs to a different save or slot",
+      "after": "exit 0; 1 value restored (canonical.inventory.snes_full_bag_order); same result as the ending save relay9-ending-clear",
+      "output_sha256": "77d6af9ca12bd837c995f033ae0c6a4282221c6e917c7467a75d8acaf9543ddb"
+    },
+    "ds_origin_m13_case2": {
+      "command": "ct-convert snes-ngplus.srm ds-origin.sav --source-slot 1 --destination-slot 1 --restoration-file orig.restoration.json --out returned-final.sav",
+      "inputs": {
+        "source": "c2-snes10-ngplus-check/frozen/ngplus-world.srm (SNES New Game+, timer 114)",
+        "destination": "m13/inputs/gamefaqs22851.sav 95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1 (slot 1 = export source, 1FB=4F, latch clear)",
+        "file": "m13/inputs/c2-snes.srm.saveconv.sidecar.json 10db8de59b2b856bed378a51d085163d65bd82cb3b0a57b9095c65fcc47946e9 (exported timer 113770)"
+      },
+      "before": "exit 2 (timer 114 below the exported 113770)",
+      "after": "exit 0; 43 restored (22 DS-only items, 8 names, 12 DS-only gear pieces to the bag, extras), 10 left out by name (5 New Game+-removed items, minimap, area registry, Arena, DS areas, DS-only events)",
+      "output_sha256": "d78d45642f2191474a7972aea1ea6e98d6a4124a7779b21ac6e67f1d8a85cd0f",
+      "oracle": "c3-ds/frozen/ngplus-world.sav (same DS save played natively into New Game+)",
+      "against_oracle": {
+        "equal": ["minimap", "area_registry", "music_history", "tech_registry", "item_registry", "bestiary", "extras_unlocks", "extras_endings", "arena", "ds_areas", "ds_only_events", "1FB=45", "2129", "blackbird stash", "DS-only bag (all 33 entries)", "no worn DS-only gear"],
+        "differ": {"clear_count": "2 vs 3: the ending was played on SNES, which has no counter", "events": "060, 14C, 1EE only (060 the known M13 residual; 14C/1EE excluded)"},
+        "slot_bytes_differing": {"this_fix": 362, "previous_no_file_return": 2024, "remaining": "character blocks and other shared state from the different SNES play"}
+      }
+    },
+    "still_refused": [
+      "M43 file against native-pre-fair DS (first cycle, lower clock and EXP): not a continuation",
+      "M13 case 1 file c1-ngplus-back (3c0aab6b...; written during New Game+) against case 2's SNES New Game+ save (lower clock, higher EXP): written during a New Game+ cycle"
+    ]
+  },
+  "gameplay_t3": {
+    "question": "Does the returned SNES New Game+ save (M43 DS lineage, original restoration file) start in the New Game+ opening with its carried levels and gear, walk, open the menu, save and reload?",
+    "session": "local-data/runtime-probe/audit-20261115/fix-ngplus/t3-snes-ngplus (UDP 56040), reload t3-snes-ngplus-reload",
+    "result": "pass: boot checker exact in all 10 regions; 1000 A.D. world map at counter 03; walked (55,35)->(50,39); menu showed Crono level 54, EXP 310455, starter gear, time 00:02, 400G; bag held the carried items; saved slot 1 (count 99->100), frozen 18c4358dd3cf17947f26bce7d701a29698a2d13f26b4a66f7221cfbd672dbb94; fresh reload exact in all 10 regions and walked again; sessions stopped, port free",
+    "title_new_game_plus": "the SNES destination's title gate was not carried (no --unlock-new-game-plus); not part of this question"
+  },
+  "release_check": {"passed": true, "complete": true, "cases": {"pass": 944, "fail": 0, "unavailable": 0}, "manifests": {"pass": 41, "fail": 0, "unavailable": 0}, "frozen_cases_changed": 0},
+  "not_verified": [
+    "a file exported during a New Game+ cycle returning from a later cycle (refuses; open decision)",
+    "DS-origin lineage played on SNES beyond the New Game+ opening after the return; DS-side play of the returned DS save",
+    "keep-destination-story returns across a cycle (unit-tested only)",
+    "Blackbird stash entries across a cycle (unit-tested only: no real lineage holds them)"
+  ]
+}

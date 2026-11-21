@@ -70,8 +70,10 @@ history OR and progress replacement. Different cycles restore each captured
 replacement, including captured zero bytes; restoration reasons explicitly say the
 output adopted the captured cycle. Arena timestamps still use the restored output clock.
 This comparison distinguishes first-cycle from marked saves; it is not a unique cycle
-number. Native SNES New Game+ resets the play clock, so a capture predating that start
-fails the existing lineage check even when save-count wrap is otherwise permitted.
+number. Native SNES New Game+ resets the play clock; since November 20, 2026 a
+first-cycle capture still binds to such a return, and the capture's own latch (the
+sidecar story's origin) leaves out the cycle-reset regions and DS-only events whatever
+its marker ([New Game+ return](m43-ngplus-return-validation.md)).
 
 Since October 24, 2026 a first-cycle source captures its `00` marker too (hardening review
 P1): before, its event region was all zero and omitted, so a return onto a New Game+
@@ -213,8 +215,10 @@ later gameplay effects were not tested. Listings are under the private output di
   itself on load in both Blackbird smoke sessions.
 - M13 crossed the ending and New Game+ on both platforms. Case 1 and native case 3
   agree in all 512 New Game+ events; case 2 exposed the missing DS marker after the
-  SNES leg. The original DS sidecar correctly refused that leg after SNES New Game+
-  reset the timer. Later converted New Game+ progression remains unplayed.
+  SNES leg. The original DS sidecar refused that leg after SNES New Game+ reset the
+  timer until November 20, 2026; it now binds and matches native case 3's DS-only state
+  ([New Game+ return](m43-ngplus-return-validation.md)). Later converted New Game+
+  progression remains unplayed.
   Evidence: `local-data/runtime-probe/t3-story-20261017/m13/result.json`.
 
 ## M42 first-trip gate derivation (November 15, 2026)

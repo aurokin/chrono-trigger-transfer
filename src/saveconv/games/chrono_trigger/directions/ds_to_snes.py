@@ -45,7 +45,11 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
 from saveconv.games.chrono_trigger.planners.loss_reporting import history_loss, named_losses
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock
-from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
+from saveconv.games.chrono_trigger.sidecar_lineage import (
+    cycle_evidence,
+    lineage_markers,
+    slot_new_game_plus,
+)
 from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
 from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
 from saveconv.games.chrono_trigger.story_report import (
@@ -209,8 +213,13 @@ class DsToSnesDirection:
         source_slot_bytes: bytes | None = None,
         template_slot_bytes: bytes | None = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
+        sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
     ) -> ConversionPlan:
-        """Build the reverse plan from parsed DS source IR."""
+        """Build the reverse plan from parsed DS source IR.
+
+        ``sidecar_story`` tells whether the returning save began New Game+ after the
+        export; entries a new cycle resets are then left out (``sidecar_restore``).
+        """
 
         if not isinstance(source, ChronoTriggerIr):
             raise TypeError("DS-to-SNES direction expects ChronoTriggerIr source")
@@ -237,7 +246,12 @@ class DsToSnesDirection:
                 profile=profile,
             )
         if sidecar_entries:
-            plan = apply_sidecar_restoration(plan, source=source, entries=sidecar_entries)
+            new_cycle = source_slot_bytes is not None and cycle_evidence(
+                sidecar_story, slot_new_game_plus(source_slot_bytes, "ds-raw")
+            ).started_since_export
+            plan = apply_sidecar_restoration(
+                plan, source=source, entries=sidecar_entries, new_cycle=new_cycle
+            )
         if template_slot_bytes is not None:
             plan = _guard_destination_names(plan, template_slot_bytes, self._snes_adapter.version)
         if source_slot_bytes is not None:
@@ -262,6 +276,7 @@ class DsToSnesDirection:
         target_bytes: bytes | None = None,
         target_slot: int = 1,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
+        sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
     ) -> ConversionPlan:
         """Parse DS bytes and return the unresolved reverse plan."""
 
@@ -280,6 +295,7 @@ class DsToSnesDirection:
             source_slot_bytes=extract_ds_slots(source_bytes)[source_slot].data,
             template_slot_bytes=template_slot_bytes,
             sidecar_entries=sidecar_entries,
+            sidecar_story=sidecar_story,
         )
 
     def source_lineage(self, source_bytes: bytes, source_slot: int) -> dict[str, int]:
@@ -287,6 +303,10 @@ class DsToSnesDirection:
 
         return lineage_markers(_load_source_ir(self._ds_adapter, source_bytes, source_slot))
 
+    def source_new_game_plus(self, source_bytes: bytes, source_slot: int) -> bool:
+        """Whether the DS source slot is in a New Game+ cycle, for sidecar binding."""
+
+        return slot_new_game_plus(extract_ds_slots(source_bytes)[source_slot].data, "ds-raw")
 
     def execute_conversion(
         self,
@@ -306,8 +326,8 @@ class DsToSnesDirection:
 
         ``sidecar_entries`` must come from a sidecar already bound to this
         return trip; each entry is restored only into an existing planned write.
-        ``sidecar_story`` from the same sidecar feeds the ``story`` report section only;
-        campaign profiles carry the source's story without an ancestor.
+        ``sidecar_story`` from the same sidecar feeds the ``story`` report section and the
+        New Game+ cycle check; campaign profiles carry the source's story without an ancestor.
         """
 
         validate_snes_slot_index(target_slot)
@@ -324,6 +344,7 @@ class DsToSnesDirection:
             source_slot_bytes=source_slot_bytes,
             template_slot_bytes=template_slot_bytes,
             sidecar_entries=sidecar_entries,
+            sidecar_story=sidecar_story,
         )
         plan = apply_title_unlock(
             plan, source=source_bytes, source_slot=source_slot_bytes,

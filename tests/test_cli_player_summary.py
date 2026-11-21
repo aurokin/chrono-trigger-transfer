@@ -6,6 +6,7 @@ from typing import cast
 import pytest
 
 from saveconv import cli_player, player_summary
+from saveconv.cli_sidecar import SidecarInput
 from saveconv.core.plans.report import ConversionReport
 from saveconv.player_refusals import classify_refusal
 from saveconv.player_result import (
@@ -133,3 +134,28 @@ def test_a_technique_warning_is_about_the_source_save() -> None:
     report = cast(ConversionReport, SimpleNamespace())
     assert _warning_subject("Frog: technique data is unusual in this save.", report) == "source"
     assert _warning_subject("Names use the destination game's text style.", report) is None
+
+
+@pytest.mark.parametrize(
+    ("statuses", "expected"),
+    [
+        (["restored", "restored"], "2 values restored."),
+        (["restored", "new-cycle", "new-cycle"],
+         "1 value restored. 2 values were left out because this save started New Game+"),
+        (["new-cycle"], "no values needed restoring. 1 value was left out because"),
+    ],
+    ids=["same-cycle", "new-cycle", "only-dropped"],
+)
+def test_restoration_note_counts_values_a_new_cycle_left_out(
+    statuses: list[str], expected: str
+) -> None:
+    rows = [
+        SimpleNamespace(status="not_written", reason="captured in another New Game+ cycle; x")
+        if status == "new-cycle" else SimpleNamespace(status=status, reason="restored")
+        for status in statuses
+    ]
+    report = cast(ConversionReport, SimpleNamespace(sidecar_restorations=rows))
+    used = SidecarInput(report={"path": "a/old.restoration.json", "origin": "explicit",
+                                "status": "applied", "reason": None})
+
+    assert expected in player_summary.restoration_message(report, used, True)

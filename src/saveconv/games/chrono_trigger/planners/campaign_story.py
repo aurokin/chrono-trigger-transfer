@@ -149,6 +149,11 @@ DS_ONLY_EVENT_BITS: Final[dict[int, int]] = {
     0x1FA: 0x09,
     0x1FB: 0xFF,
 }
+# The DS New Game+ start clears the whole event buffer (ARM9 0x02029CB8) before it stores
+# 1FB=45; ds_derived_bytes owns 1FB, so a bound cycle start zeroes the other DS-only bits.
+_CYCLE_START_CLEARED: Final[dict[int, int]] = {
+    index: mask for index, mask in DS_ONLY_EVENT_BITS.items() if index != 0x1FB
+}
 _MAGIC_ACCESS: Final[int] = 0x1E0
 
 # A field save is made on a save point, whose latch 0x1CF&80 the save keeps. DS field saves
@@ -196,8 +201,13 @@ def apply_campaign_story(
     target: ChronoTriggerIr,
     profile: CapabilityProfile,
     ds_cycle_marker: int | None = None,
+    ds_new_cycle: bool = False,
 ) -> ConversionPlan:
-    """Carry the source's story state, or block the story group with every reason."""
+    """Carry the source's story state, or block the story group with every reason.
+
+    ``ds_new_cycle`` says that a bound sidecar's captured DS state predates a New Game+
+    cycle the source began on SNES; the DS cycle regions then hold the start values.
+    """
 
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
@@ -241,14 +251,16 @@ def apply_campaign_story(
     owned = {write.offset for write in carried.writes}
     owned.update(offset for write in stash_writes for offset in (write.offset, write.offset + 1))
     writes = [
-        *_event_writes(expected, template, owned),
+        *_event_writes(expected, template, owned, ds_new_cycle),
         *_location_writes(source, template),
         *_party_writes(source, template_format),
         *stash_writes,
         *vehicle_writes(source_slot, source_format, template_slot, template_format, CAMPAIGN_GROUP),
     ]
     if template_format == "ds-raw":
-        writes.extend(_ds_derived_writes(source, template_slot, stash.block, ds_cycle_marker))
+        writes.extend(
+            _ds_derived_writes(source, template_slot, stash.block, ds_cycle_marker, ds_new_cycle)
+        )
     planned = _with_story(
         carried, writes, (source_slot, template_slot), template_format, source.locations[0].map_id
     )
@@ -351,17 +363,22 @@ def carried_mask(index: int) -> int:
     return 0xFF & ~DS_ONLY_EVENT_BITS.get(index, 0)
 
 
-def _event_writes(source: StoryRecord, template: StoryRecord, owned: set[int]) -> list[PatchWrite]:
+def _event_writes(
+    source: StoryRecord, template: StoryRecord, owned: set[int], ds_new_cycle: bool
+) -> list[PatchWrite]:
     """Every event whose carried bits differ, except the excluded ones and bytes another
-    planner writes (the tech unit's magic access 0x1E0); ``output_failures`` checks those."""
+    planner writes (the tech unit's magic access 0x1E0); ``output_failures`` checks those.
+    A bound New Game+ cycle start zeroes the template's DS-only bits instead of keeping them."""
 
     base = EVENTS_OFFSET[template.format_id]
+    cleared = _CYCLE_START_CLEARED if ds_new_cycle else {}
     writes: list[PatchWrite] = []
     for index in range(EVENT_COUNT):
         if index in EXCLUDED_EVENTS or base + index in owned:
             continue
         carried = carried_mask(index)
-        value = (source.events[index] & carried) | (template.events[index] & ~carried & 0xFF)
+        kept = template.events[index] & ~carried & ~cleared.get(index, 0) & 0xFF
+        value = (source.events[index] & carried) | kept
         if value != template.events[index]:
             writes.append(_write(f"{_STORY}.events[0x{index:03X}]", base + index, "u8", value))
     return writes
@@ -470,9 +487,15 @@ def reversed_joined(joined: int) -> int:
 
 
 def ds_derived_bytes(
-    source: StoryRecord, template_slot: bytes, cycle_marker: int | None = None
+    source: StoryRecord, template_slot: bytes, cycle_marker: int | None = None,
+    new_cycle: bool = False,
 ) -> dict[int, int]:
-    """The DS-only join, era, script-block and engine bytes for the source's progress."""
+    """The DS-only join, era, script-block and engine bytes for the source's progress.
+
+    ``new_cycle`` (bound sidecar evidence that the source's New Game+ cycle began after the
+    capture) starts the cycle even on a template that already holds the cycle bits: no
+    DS-only progress can have happened on SNES since that start.
+    """
 
     counter = source.events[_COUNTER]
     marker, mask = ds_cycle.CYCLE_EVENT
@@ -492,7 +515,7 @@ def ds_derived_bytes(
     if (
         cycle_marker is None
         and source.events[_SAVE_POINT_LATCH] & _NEW_GAME_PLUS
-        and template_slot[EVENTS_OFFSET["ds-raw"] + marker] & mask != mask
+        and (new_cycle or template_slot[EVENTS_OFFSET["ds-raw"] + marker] & mask != mask)
     ):
         # The ordinary derivation already owns the whole early-game script block;
         # its zeroes must not resurrect template scratch bits through a masked reset.
@@ -603,11 +626,12 @@ def _script_flags(source: StoryRecord, template: int) -> int:
 
 def _ds_derived_writes(
     source: StoryRecord, template_slot: bytes, stash_block: dict[int, int],
-    cycle_marker: int | None,
+    cycle_marker: int | None, new_cycle: bool,
 ) -> list[PatchWrite]:
     """Derived DS bytes; the stash's script-block bytes come from ``_stash_writes``."""
 
-    values = ds_derived_bytes(source, template_slot, cycle_marker) | stash_block
+    marker = None if new_cycle else cycle_marker
+    values = ds_derived_bytes(source, template_slot, marker, new_cycle) | stash_block
     names: dict[int, str] = dict(_DS_JOIN_BYTES)
     return [
         _write(

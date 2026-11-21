@@ -49,7 +49,12 @@ from saveconv.games.chrono_trigger.planners.loss_reporting import (
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock
-from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
+from saveconv.games.chrono_trigger.sidecar_lineage import (
+    captured_new_game_plus,
+    cycle_evidence,
+    lineage_markers,
+    slot_new_game_plus,
+)
 from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
 from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
 from saveconv.games.chrono_trigger.story_report import (
@@ -276,10 +281,12 @@ def _with_return_trip(
     profile: CapabilityProfile,
     sidecar_entries: tuple[SidecarCapture, ...],
     sidecar_story: SidecarStory | UnreadableSidecarStory | None,
+    new_cycle: bool,
 ) -> ConversionPlan:
     """Restore scalars before history so Arena timestamps use the final output clock.
 
-    Move displaced DS-only gear last, after captured loadouts have returned.
+    Move displaced DS-only gear last, after captured loadouts have returned. ``new_cycle``
+    says the source began New Game+ after the export (``sidecar_restore``).
     """
 
     bound_return = bool(sidecar_entries) or isinstance(sidecar_story, SidecarStory)
@@ -300,9 +307,12 @@ def _with_return_trip(
             plan, source=source_ir, entries=sidecar_entries,
             key_template=template_slot,
             exported_stash_flags=_exported_stash_flags(sidecar_story),
+            new_cycle=new_cycle,
         )
     if restore_history:
-        plan = ds_history.merge(plan, cast(bytes, template_slot), history)
+        plan = ds_history.merge(
+            plan, cast(bytes, template_slot), history, captured_new_game_plus(sidecar_story)
+        )
     if not bound_return:
         plan = inherited_items(keep_displaced_gear(plan, target_ir), target_ir)
         if template_slot is not None:
@@ -426,6 +436,9 @@ class SnesToDsDirection:
             policy=policy,
         )
 
+        source_new_game_plus = source_slot_bytes is not None and slot_new_game_plus(
+            source_slot_bytes, "snes-raw"
+        )
         if profile.can_write(CAMPAIGN_GROUP):
             if source_slot_bytes is None or template_slot_bytes is None:
                 raise SnesToDsDirectionError(
@@ -442,9 +455,12 @@ class SnesToDsDirection:
                 target=target,
                 profile=profile,
                 ds_cycle_marker=ds_history.captured_marker(sidecar_entries),
+                ds_new_cycle=source_new_game_plus
+                and captured_new_game_plus(sidecar_story) is False,
             )
         return _with_return_trip(
-            plan, source, target, template_slot_bytes, profile, sidecar_entries, sidecar_story
+            plan, source, target, template_slot_bytes, profile, sidecar_entries, sidecar_story,
+            cycle_evidence(sidecar_story, source_new_game_plus).started_since_export,
         )
 
     def build_plan_from_bytes(
@@ -488,6 +504,11 @@ class SnesToDsDirection:
 
         return lineage_markers(_load_source_ir(self._snes_adapter, source_bytes, source_slot))
 
+    def source_new_game_plus(self, source_bytes: bytes, source_slot: int) -> bool:
+        """Whether the SNES source slot is in a New Game+ cycle, for sidecar binding."""
+
+        return slot_new_game_plus(extract_snes_slots(source_bytes)[source_slot].data, "snes-raw")
+
 
     def execute_conversion(
         self,
@@ -509,8 +530,8 @@ class SnesToDsDirection:
 
         ``sidecar_entries`` must come from a sidecar already bound to this
         return trip; each entry is restored only into an existing planned write.
-        ``sidecar_story`` from the same sidecar feeds the ``story`` report section only;
-        campaign profiles carry the source's story without an ancestor.
+        ``sidecar_story`` from the same sidecar feeds the ``story`` report section and the
+        New Game+ cycle checks; campaign profiles carry the source's story without an ancestor.
         """
 
         source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)

@@ -11,6 +11,7 @@ from typing import cast
 
 from saveconv.cli_sidecar import SidecarInput
 from saveconv.core.plans.report import ConversionReport
+from saveconv.games.chrono_trigger.sidecar_lineage import NEW_CYCLE_REASON
 
 _ITEM_NAME = re.compile(r"(.+?) \(0x[0-9A-Fa-f]{4}\): ")
 _NAMES_SHOWN = 12
@@ -450,10 +451,21 @@ def restoration_message(report: ConversionReport, restoration: SidecarInput, ena
         )
     if used["status"] == "applied":
         restored = sum(item.status == "restored" for item in report.sidecar_restorations)
+        reset = sum(
+            item.reason.startswith(NEW_CYCLE_REASON) for item in report.sidecar_restorations
+        )
+        cycle = (
+            f" {reset} {'value was' if reset == 1 else 'values were'} left out because this "
+            "save started New Game+ after that conversion, and the new cycle resets them."
+            if reset else ""
+        )
         if not restored:
-            return "Restoration file checked; no values needed restoring."
+            return "Restoration file checked; no values needed restoring." + cycle
         noun = "value" if restored == 1 else "values"
-        return f"Restoration file used: {Path(str(used['path'])).name}; {restored} {noun} restored."
+        return (
+            f"Restoration file used: {Path(str(used['path'])).name}; {restored} {noun} restored."
+            + cycle
+        )
     return f"Restoration file found but ignored: {used['reason']}"
 
 

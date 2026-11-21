@@ -399,6 +399,9 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             target_format=_FORWARD_SPEC.target_format,
             source_slot=args.snes_slot - 1,
             source_lineage=lambda: direction.source_lineage(source_bytes, args.snes_slot - 1),
+            source_new_game_plus=lambda: direction.source_new_game_plus(
+                source_bytes, args.snes_slot - 1
+            ),
         )
         profile = get_target_profile(getattr(args, "target_profile", None))
         template_bytes = template_path.read_bytes()
@@ -502,6 +505,9 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             target_format=_REVERSE_SPEC.target_format,
             source_slot=args.ds_slot - 1,
             source_lineage=lambda: direction.source_lineage(source_bytes, args.ds_slot - 1),
+            source_new_game_plus=lambda: direction.source_new_game_plus(
+                source_bytes, args.ds_slot - 1
+            ),
         )
         profile = get_write_target_profile(getattr(args, "target_profile", None))
         template_bytes = template_path.read_bytes()

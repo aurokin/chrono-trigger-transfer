@@ -222,3 +222,29 @@ def test_late_movie_history_merges_with_story_derived_bits() -> None:
     )
     plan = ds_history.merge(_plan(derived), template, ds_history.capture(source))
     assert next(write.value_preview for write in plan.writes if write.offset == 0x20AD) == 0x83
+
+
+@pytest.mark.parametrize(("captured_latch", "adopted"), [(False, False), (None, True)])
+def test_a_clear_data_capture_predates_a_new_game_plus_started_on_snes(
+    captured_latch: bool | None, adopted: bool
+) -> None:
+    """A clear-data save holds marker 4F without the latch (M13 case 2). The capture's own
+    latch shows that the output's New Game+ cycle began later, so the regions and events the
+    start clears stay out; only the marker cannot show that (legacy sidecars)."""
+
+    latch = PatchWrite("slot", "latch", _EVENTS + 0x1CF, 1, "u8", "campaign_story", 0x10)
+    marker = PatchWrite("slot", "cycle", _EVENTS + 0x1FB, 1, "u8", "campaign_story", 0x45)
+    clear_data = _slot(o0D8A=0x01, o217C=0x05, o20FD=0x80, o249=0xFF, o423=0x4F)
+
+    plan = ds_history.merge(
+        _plan(latch, marker), _slot(o423=0x4F), ds_history.capture(clear_data), captured_latch
+    )
+
+    values = {w.offset: w.value_preview for w in plan.writes}
+    assert values[0x20FD] == 0x80  # the bestiary survives New Game+
+    assert values[_EVENTS + 0x1FB] == (0x4F if adopted else 0x45)
+    assert (0xD8A in values, 0x217C in values, _EVENTS + 0x21 in values) == (adopted,) * 3
+    if not adopted:
+        reasons = {r.field.rpartition(".")[2]: r.reason for r in plan.sidecar_restorations}
+        assert "chest and ending events" in reasons["ds_only_events"]
+        assert reasons["arena"].startswith("captured in another New Game+ cycle")

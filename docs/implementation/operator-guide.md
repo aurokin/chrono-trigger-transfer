@@ -70,6 +70,14 @@ applied. After play or a rename you may need `--restoration-file PATH` explicitl
 Rename its companion to match the new save name, or keep its old name and select it. Older restoration files with the historical suffix are still readable.
 
 Binding checks the game, opposite direction, selected slot and non-decreasing play time, save count and character EXP. A matching name alone is not proof.
+New Game+ continues the same playthrough: a save that started New Game+ after a
+first-cycle conversion still binds, though its play time (and, on SNES, its save count)
+restarted; EXP must still not decrease. What the new cycle resets comes from the save,
+not the file: play time, gold, the Blackbird stash, DS-only quest items, DS-only chests
+and the cycle's DS map, area, Arena and Lost Sanctum/Vortex progress are left out, and
+the summary counts them. DS-only gear returns to the bag, as New Game+ unequips it. A
+file written during a New Game+ cycle cannot follow the save into a later cycle and
+refuses; convert without it ([evidence](m43-ngplus-return-validation.md)).
 For ordinary captured fields, restoration requires that the returning save still
 holds the exported value and the plan owns the field. Played values win; the report explains skipped restorations. Folder discovery requires exact progress
 markers; an explicit file can bind after progress under the non-decreasing rule. Keep the right file with its save: these checks cannot prove ancestry.

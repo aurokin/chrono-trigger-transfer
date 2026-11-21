@@ -430,3 +430,80 @@ def test_bound_return_clears_only_exclusive_key_ids_and_counts() -> None:
     assert [write.value_preview for write in writes] == [0, 0]
     assert [write.offset for write in writes] == [KEY_ITEMS_OFFSET, KEY_ITEMS_OFFSET + 2]
     assert without_template_exclusives(writes, bytes(raw)) == writes
+
+
+# A return that began New Game+ after the export follows the game's own start: clock,
+# gold and stash reset, flagged DS-only items removed, worn gear moved to the bag.
+@pytest.mark.parametrize(
+    ("entry", "writes"),
+    [
+        (SidecarCapture("canonical.progress.timer", 400_000, 359_940, "clamped"),
+         (_write("canonical.progress.timer", "u32le", 4, 359_940),)),
+        (SidecarCapture("canonical.resources.gold", 20_000_000, 0xFFFFFF, "clamped"),
+         (_write("canonical.resources.gold", "u32le", 4, 0xFFFFFF),)),
+        (_ds_only(0x4020, 2), _entry_pair("consumable", 0, 0, 0)),
+        (_ds_only(0x501D, 1), _entry_pair("key_item", 0, 0, 0)),
+        (_STASH_ENTRY, (_write(_STASH, "u16le", 2, 0), *_entry_pair("weapon", 0, 0, 0))),
+    ],
+    ids=["timer", "gold", "quest-item", "quest-key", "stash"],
+)
+def test_a_new_cycle_leaves_out_what_new_game_plus_resets(
+    entry: SidecarCapture, writes: tuple[PatchWrite, ...]
+) -> None:
+    plan = apply_sidecar_restoration(
+        _plan(*writes), source=_source(), entries=(entry,), new_cycle=True,
+        exported_stash_flags=0x86,
+    )
+
+    assert plan.writes == writes
+    restoration = plan.sidecar_restorations[0]
+    assert restoration.status == "not_written"
+    assert restoration.reason.startswith("captured in another New Game+ cycle")
+
+
+def test_a_new_cycle_keeps_unflagged_ds_only_items() -> None:
+    plan = apply_sidecar_restoration(
+        _plan(*_entry_pair("consumable", 0, 0, 0)), source=_source(),
+        entries=(_ds_only(0x401B, 2),), new_cycle=True,
+    )
+
+    assert _values(plan)["canonical.inventory.consumable[0].ds_id"] == 0x401B
+    assert plan.sidecar_restorations[0].status == "restored"
+
+
+def test_a_new_cycle_returns_worn_ds_only_gear_to_the_bag_not_the_character() -> None:
+    plan = apply_sidecar_restoration(
+        _plan(*_character_writes(), *_entry_pair("armor", 0, 0, 0)),
+        source=_gear_source(0x5A), entries=(_ARMOR,), new_cycle=True,
+    )
+
+    values = _values(plan)
+    assert values["canonical.inventory.armor[0].ds_id"] == 0x1021
+    assert values[f"{_CRONO}equipment.armor"] == 0x1000
+    assert plan.sidecar_restorations[0].status == "restored"
+
+
+@pytest.mark.parametrize(("bag", "status"), [(True, "restored"), (False, "unrepresentable")])
+def test_a_new_cycle_returns_gear_confiscated_at_export_to_the_bag(
+    bag: bool, status: str
+) -> None:
+    writes = (_write(_STASH, "u16le", 2, 0), *(_entry_pair("weapon", 0, 0, 0) if bag else ()))
+    plan = apply_sidecar_restoration(
+        _plan(*writes), source=_source(), entries=(_STASH_ENTRY,),
+        exported_stash_flags=_LIVE, new_cycle=True,
+    )
+
+    values = _values(plan)
+    assert values[_STASH] == 0  # New Game+ cleared the stash
+    assert values.get("canonical.inventory.weapon[0].ds_id", 0) == (0x005D if bag else 0)
+    assert plan.sidecar_restorations[0].status == status
+
+
+def test_a_new_cycle_restores_a_kept_name_as_within_a_cycle() -> None:
+    plan = apply_sidecar_restoration(
+        _plan(_write(_FROG, "ds_name", 10, "Frog")), source=_source(),
+        entries=(SidecarCapture(_FROG, "\uff26rog", "Frog", "narrowed"),), new_cycle=True,
+    )
+
+    assert _values(plan)[_FROG] == "\uff26rog"
+    assert plan.sidecar_restorations[0].status == "restored"

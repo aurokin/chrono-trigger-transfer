@@ -7,6 +7,11 @@ the field on the other platform, so the played value wins.
 
 Bag-order restoration only permutes planned item/count pairs; returning
 membership and counts always win, even when the DS bag changed after export.
+
+When the returning save began New Game+ after the export, each entry follows what the
+game's own New Game+ start does: the play clock, gold and Blackbird stash are reset and
+DS-only quest items removed, so those captures are left out; worn gear moves to the bag,
+so captured DS-only gear returns there instead of to the character.
 """
 
 from __future__ import annotations
@@ -36,11 +41,13 @@ from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.confiscation_stash import FLAG_EVENT, live, returned
 from saveconv.games.chrono_trigger.planners.ds_bag import Placement, place, place_preserved_key
+from saveconv.games.chrono_trigger.planners.ds_cycle import REMOVED_AT_START
 from saveconv.games.chrono_trigger.planners.snes_bag import (
     FULL_ORDER_FIELD,
     ORDER_FIELDS,
     restore_order,
 )
+from saveconv.games.chrono_trigger.sidecar_lineage import NEW_CYCLE_REASON
 from saveconv.games.chrono_trigger.story_state import EVENTS_OFFSET
 
 _IrGetter = Callable[[ChronoTriggerIr], object]
@@ -265,6 +272,50 @@ def _stash_returned(writes: tuple[PatchWrite, ...], template: bytes | None) -> b
     return isinstance(flags, int) and returned(flags)
 
 
+_RESET_SCALARS: dict[str, str] = {
+    "canonical.progress.timer": "New Game+ restarts the play clock",
+    "canonical.resources.gold": "New Game+ resets gold",
+}
+
+
+def _to_bag(
+    plan: ConversionPlan, item: int, reason: str
+) -> tuple[tuple[PatchWrite, ...], SidecarRestorationStatus, str]:
+    writes, placement = place(plan.writes, item, 1, stack=True)
+    if placement in ("placed", "stacked"):
+        return writes, "restored", reason
+    return plan.writes, "unrepresentable", "no DS bag capacity for the captured DS-only piece"
+
+
+def _new_cycle_entry(
+    plan: ConversionPlan, entry: SidecarCapture, exported_stash_flags: int | None
+) -> tuple[tuple[PatchWrite, ...], SidecarRestorationStatus, str] | None:
+    """The outcome of an entry the returning save's later New Game+ start changed, or
+    ``None`` when the entry restores as in the same cycle."""
+
+    if entry.field in _RESET_SCALARS:
+        return plan.writes, "not_written", f"{NEW_CYCLE_REASON}; {_RESET_SCALARS[entry.field]}"
+    if entry.field.startswith(_DS_ONLY_PREFIX):
+        if int(entry.field[len(_DS_ONLY_PREFIX) : -1], 16) in REMOVED_AT_START:
+            return plan.writes, "not_written", (
+                f"{NEW_CYCLE_REASON}; the DS New Game+ start removes this item"
+            )
+        return None
+    if _gear_field(entry.field):
+        return _to_bag(plan, cast(int, entry.original_value), (
+            "New Game+ started after the export and moves worn gear to the bag; "
+            "the DS-only piece returned to the bag"
+        ))
+    if entry.field.startswith(_STASH_PREFIX):
+        if exported_stash_flags is not None and live(exported_stash_flags):
+            return _to_bag(plan, cast(int, entry.original_value), (
+                "the confiscated gear was given back before New Game+ started; "
+                "the DS-only piece returned to the bag"
+            ))
+        return plan.writes, "not_written", f"{NEW_CYCLE_REASON}; New Game+ clears the stash"
+    return None
+
+
 def _restore_entry(
     plan: ConversionPlan,
     source: ChronoTriggerIr,
@@ -349,6 +400,7 @@ def apply_sidecar_restoration(
     entries: tuple[SidecarCapture, ...],
     key_template: bytes | None = None,
     exported_stash_flags: int | None = None,
+    new_cycle: bool = False,
 ) -> ConversionPlan:
     """Offer bound sidecar entries to a return-trip plan and record each outcome.
 
@@ -359,6 +411,7 @@ def apply_sidecar_restoration(
     are dropped; the next sidecar then reflects what was actually written.
     ``exported_stash_flags`` is event 0x0BA of the sidecar's source record, when the
     sidecar has one; without it no Blackbird stash piece is added to the bag.
+    ``new_cycle`` says that the returning save began New Game+ after the export.
     """
 
     # Only campaign ownership permits adding writes to a preserved equivalent key list.
@@ -370,9 +423,16 @@ def apply_sidecar_restoration(
         not item.field.startswith(_DS_ONLY_PREFIX), item.field == FULL_ORDER_FIELD
     ))
     for entry in ordered:
-        writes, restoration = _restore_entry(
-            plan, source, entry, key_template, exported_stash_flags
-        )
+        changed = _new_cycle_entry(plan, entry, exported_stash_flags) if new_cycle else None
+        if changed is not None:
+            writes, status, reason = changed
+            restoration = SidecarRestoration(
+                entry.field, status, entry.original_value, entry.exported_value, None, reason
+            )
+        else:
+            writes, restoration = _restore_entry(
+                plan, source, entry, key_template, exported_stash_flags
+            )
         plan = replace(plan, writes=writes)
         restorations.append(restoration)
     restored = {item.field for item in restorations if item.status == "restored"}

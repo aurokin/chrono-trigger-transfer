@@ -166,7 +166,11 @@ Each outcome is a `sidecar_restorations` plan entry.
 Binding also requires lineage: monotonic progress markers recorded from the
 exported slot must not have decreased in the returning save. SNES's one-byte save
 count wraps: a lower count is allowed when play time has not regressed, including
-at the saturated clock. Ignored discovered sidecars report their reason on stderr
+at the saturated clock. A New Game+ start resets the clock on both platforms and the
+SNES save count; when the story ancestor shows a first-cycle export and the returning
+slot holds the New Game+ latch `0x1CF&10`, those markers may be lower, EXP may not, and
+captures the new cycle resets are left out by name
+([evidence](m43-ngplus-return-validation.md)). Ignored discovered sidecars report their reason on stderr
 and in JSON. `auto` writes and
 reads sidecars. `required` additionally rejects any loss that no capture covers,
 an unreadable discovered sidecar, and any unusable explicit one. `off` neither

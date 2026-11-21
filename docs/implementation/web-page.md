@@ -290,6 +290,8 @@ empty arrays. Render `refusal` first whenever status is refused.
 |null, candidates: string[], note: string|null, actions?: Action[]}`. `written` describes this call's
 new restoration artifact. `used` describes the earlier uploaded restoration file;
 these are distinct. `restoredCount` counts restored values, not bag quantities.
+After a New Game+ started since the earlier conversion, `note` also says how many
+values the new cycle left out.
 The browser cannot discover neighboring disk files, so `candidates` is normally
 empty. Display `note` once, without also paraphrasing the same paragraph in `text`.
 
@@ -418,7 +420,7 @@ Unknown planner messages remain technical and are not automatically shown.
 |---|---|---|
 | `ds_only_area` | This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum or Dimensional Vortex). Leave the area, save on the world map or at another save point, and convert that save. | Ask for a new save outside the area. |
 | `damaged_bag` | The item bag in this save is damaged: N entries have a missing item or a quantity outside 1-99. The game itself does not produce this. | Choose an undamaged save. |
-| `restoration_file` | The restoration file could not be used. [binding reason] | Choose the matching earlier file, or explicitly remove it and preview again. Reasons: other direction; different save/slot; unmatched history; unreadable file. |
+| `restoration_file` | The restoration file could not be used. [binding reason] | Choose the matching earlier file, or explicitly remove it and preview again. Reasons: other direction; different save/slot; a file written during New Game+ whose save has a lower play time; unmatched history; unreadable file. |
 | `same_platform` | Both files are from the same platform. Choose one SNES save and one DS save. | Replace one file. Browser supports only SNES/DS. |
 | `empty_slot` | The selected slot is empty. | Choose a saved slot. Generic early form: The selected slot is empty. |
 | `invalid_slot` | No usable save in this slot (never saved, or unreadable). Or a role/slot-specific unusable/checksum sentence. | Save again in game; choose a saved slot 1–3. |

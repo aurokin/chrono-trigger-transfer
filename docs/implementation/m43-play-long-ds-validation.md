@@ -224,7 +224,8 @@ the sidecar lineage guard (`_lineage_problem` in
 New Game+ resets the play timer, so the restoration file cannot follow a
 converted save into its next cycle. The [mapping matrix](../overview/mapping-matrix.md)
 limits DS-only history to one cycle, but it does not say that the whole return
-is refused. **This needs a lead decision.** No native New Game+ or post-ending
+is refused. **This needs a lead decision.** (Decided and fixed November 20, 2026: the
+return now binds; see [New Game+ return](m43-ngplus-return-validation.md).) No native New Game+ or post-ending
 save exists in the corpus. The native-D6 diffs for these two saves only show
 how far they are past D6, not converter behavior.
 

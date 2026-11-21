@@ -215,11 +215,14 @@ captures them in the restoration sidecar; SNES → DS ORs a bound capture into t
 the DS-only areas' script bytes) is captured the same way and restored exactly, with Arena
 training times moved by the play time spent on SNES. The adventure clear count
 (`D54..D55`) is captured, including zero, and restored exactly rather than OR-merged;
-it neither sets nor clears the file-level New Game+ title gate. The minimap, area registry and
-progress return only within one New Game+ cycle. Without a sidecar they stay the
-template's, except the campaign's qualified New Game+ cycle initialization above. The
-cycle guard reads the planned marker before captured events merge. Rules and evidence:
-[DS-only history](../implementation/ds-history-validation.md).
+it neither sets nor clears the file-level New Game+ title gate. The minimap, area registry,
+progress and DS-only events return only within one New Game+ cycle. A return that began
+New Game+ on SNES after a first-cycle capture still binds; those captures are left out by
+name and the campaign writes the New Game+ start values, even onto a marked template
+([New Game+ return](../implementation/m43-ngplus-return-validation.md)). Without a sidecar
+they stay the template's, except the campaign's qualified New Game+ cycle initialization
+above. The cycle guard reads the planned marker before captured events merge. Rules and
+evidence: [DS-only history](../implementation/ds-history-validation.md).
 
 ## DS → SNES boundary
 

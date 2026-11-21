@@ -752,3 +752,18 @@ def test_campaign_reports_do_not_apply_retired_admission(baseline_kind: str) -> 
     assert report["delta"]["status"] == "not_applicable"
     assert report["delta"]["verdict"] is None
     assert report["delta"]["events"] == report["delta"]["reasons"] == []
+
+
+def test_delta_does_not_apply_after_a_new_game_plus_started_since_the_export() -> None:
+    """The game reset the story the first-cycle ancestor describes; a fallen counter is
+    the new cycle, not a rejected return. A file written in New Game+ still compares."""
+
+    origin = _ds_slot()
+    first_cycle = _story(origin, _snes_slot(events={0x000: 0xD6}))
+    in_cycle = _story(origin, _snes_slot(events={0x000: 0xD6, 0x1CF: 0x10}))
+    new_cycle = _snes_slot(events={0x000: 0x03, 0x1CF: 0x10})
+
+    delta = _return_report(new_cycle, origin, first_cycle)
+    assert (delta["status"], delta["verdict"]) == ("not_applicable", None)
+    assert "began New Game+ after the export" in str(delta["reason"])
+    assert _return_report(new_cycle, origin, in_cycle)["verdict"] == "rejected"

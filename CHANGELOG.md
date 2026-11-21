@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **New Game+ keeps its restoration file.** A save that started New Game+ after it was
+  converted was refused with its own restoration file, because New Game+ restarts the play
+  clock. It now converts in both directions: what the new cycle keeps comes back (DS-only
+  items and records; DS-only worn gear returns to the bag), and what New Game+ resets is
+  left out and counted in the summary. A file written during a New Game+ cycle still
+  refuses once a later cycle has started. Found by the long DS playthrough
+  ([record](docs/implementation/m43-ngplus-return-validation.md)).
+
 ## 1.2.0 — November 19, 2026
 
 This release changes the command, the report and the restoration file name. Nothing

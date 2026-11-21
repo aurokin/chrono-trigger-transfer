@@ -13,7 +13,9 @@ of the per-window story planners retired on 2026-10-17 (``"1a"`` through ``"3b"`
   source lacks.
 - The **delta** (return trip) lists event indices where the source differs from
   the sidecar ancestor, each with its admission verdict, plus the fork check
-  (template settled-slot hash against the recorded origin) and the story counter.
+  (template settled-slot hash against the recorded origin) and the story counter. A
+  source that began New Game+ after a first-cycle export reports ``not_applicable``:
+  the game reset the story the ancestor describes.
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ from typing import Final, Literal, TypedDict
 from saveconv.core.plans.conversion_plan import PatchWrite
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
+from saveconv.games.chrono_trigger.sidecar_lineage import record_new_game_plus
 from saveconv.games.chrono_trigger.story_admission import (
     AdmissionTable,
     ChangeVerdict,
@@ -50,6 +53,8 @@ STAGE_WRITES: Final[str] = "none (stage 0)"
 STORY_PLANNERS: Final[tuple[str, ...]] = ("campaign_story",)
 _EVENT_FIELD: Final[str] = "canonical.progress.story_state.events["
 _STORY_COUNTER: Final[int] = 0x000
+# Event 0x1CF bit 0x10, set by each New Game+ start (sidecar_lineage).
+_CYCLE_LATCH: Final[int] = 0x1CF
 
 
 class WorldSavePayload(TypedDict):
@@ -349,6 +354,11 @@ def compute_delta(
         return _no_delta("no_ancestor", "no bound sidecar records a story ancestor")
     if isinstance(baseline, UnreadableSidecarStory):
         return _no_delta("unreadable", baseline.reason)
+    if record_new_game_plus(baseline.ancestor) is False and source.events[_CYCLE_LATCH] & 0x10:
+        delta = _no_delta("no_ancestor", "the source began New Game+ after the export, so the "
+                          "earlier cycle's ancestor does not describe its story")
+        delta["status"] = "not_applicable"
+        return delta
     try:
         ancestor = record_from_regions(baseline.ancestor, source.format_id)
         record_from_regions(baseline.origin, template.format_id)

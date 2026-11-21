@@ -25,6 +25,14 @@ PROGRESS_REGIONS: Final[dict[str, dict[int, int]]] = {
     "ds_areas": {0x2133: 0xFF, **dict.fromkeys(range(0x2139, 0x215B), 0xFF), 0x2167: 0xFF},
 }
 CLEARED_PER_CYCLE: Final[frozenset[str]] = frozenset({*HISTORY_REGIONS, *PROGRESS_REGIONS})
+# DS-only items the New Game+ start takes out of the bag: ARM9 0x02029F38 removes every entry
+# whose item record (tables 0x02060110 consumables, 0x02060214 keys) has flag 0x10 in byte 0.
+# DS-only gear has no such flag; worn gear goes to the bag first (0x02029DF8). Native c3-ds
+# lost exactly 0x401C, 0x401D, 0x401F, 0x4020 and 0x501D
+# (data/m43_ngplus_return_validation.json).
+REMOVED_AT_START: Final[frozenset[int]] = frozenset(
+    (*range(0x401C, 0x4021), *range(0x5019, 0x5025))
+)
 
 
 def start_values(current: bytes) -> dict[int, int]:

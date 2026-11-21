@@ -1,11 +1,27 @@
-"""Monotonic progress markers that tie a restoration sidecar to one save lineage."""
+"""Progress markers and New Game+ cycle evidence that tie a restoration sidecar to one
+save lineage.
+
+A New Game+ start sets event ``0x1CF`` bit ``0x10`` on both ROMs (SNES init ``FFFBB9``,
+DS ``0x02029DC8``), and every corpus save of a later cycle holds it; no first-cycle save
+does. It does not number cycles, so only a first-cycle export returning with the bit set
+proves that a cycle began after the export. Evidence:
+docs/implementation/m43-ngplus-return-validation.md.
+"""
 
 from __future__ import annotations
 
-from typing import cast
+from collections.abc import Mapping
+from typing import Final, cast
 
+from saveconv.core.sidecars.document import CycleEvidence, SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
+from saveconv.games.chrono_trigger.story_state import EVENT_COUNT, EVENTS_OFFSET, StoryFormat
+
+_LATCH: Final[tuple[int, int]] = (0x1CF, 0x10)
+# Every restoration row a new cycle leaves out starts with this phrase; the player summary
+# counts them.
+NEW_CYCLE_REASON: Final[str] = "captured in another New Game+ cycle"
 
 
 def lineage_markers(ir: ChronoTriggerIr) -> dict[str, int]:
@@ -31,3 +47,33 @@ def lineage_markers(ir: ChronoTriggerIr) -> dict[str, int]:
         if isinstance(value, int) and not isinstance(value, bool):
             markers[key] = value
     return markers
+
+
+def slot_new_game_plus(slot: bytes, format_id: StoryFormat) -> bool:
+    """Whether a native slot holds the New Game+ latch ``0x1CF&10``."""
+
+    return bool(slot[EVENTS_OFFSET[format_id] + _LATCH[0]] & _LATCH[1])
+
+
+def record_new_game_plus(record: Mapping[str, bytes]) -> bool | None:
+    """The latch of a sidecar story record, or ``None`` when it holds no full event buffer."""
+
+    events = record.get("events")
+    if events is None or len(events) != EVENT_COUNT:
+        return None
+    return bool(events[_LATCH[0]] & _LATCH[1])
+
+
+def cycle_evidence(
+    story: SidecarStory | UnreadableSidecarStory | None, returning: bool
+) -> CycleEvidence:
+    """Compare the exported slot (the story ancestor) with the returning slot's latch."""
+
+    exported = record_new_game_plus(story.ancestor) if isinstance(story, SidecarStory) else None
+    return CycleEvidence(exported=exported, returning=returning)
+
+
+def captured_new_game_plus(story: SidecarStory | UnreadableSidecarStory | None) -> bool | None:
+    """The latch of the export's source (the story origin), whose state the sidecar captured."""
+
+    return record_new_game_plus(story.origin) if isinstance(story, SidecarStory) else None

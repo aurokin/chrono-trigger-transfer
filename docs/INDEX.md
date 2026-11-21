@@ -60,7 +60,8 @@ Use the [player guide](implementation/operator-guide.md) for current commands.
 - [Evidence guide](implementation/evidence-guide.md): every validation record, current and historical.
 - [Steam cleanup](implementation/cleanup4-validation.md): behavior-preserving refactor, output fingerprints and documentation checks.
 - [M17 review fixes](implementation/m17-review-fixes.md): confirmed findings, regressions and reproduction outcomes.
-- [M43 LONG-DS](implementation/m43-play-long-ds-validation.md): continuous converted DS lineage from `6C` through the ending and a New Game+ save; the New Game+ return with the original restoration file is refused (open finding).
+- [M43 LONG-DS](implementation/m43-play-long-ds-validation.md): continuous converted DS lineage from `6C` through the ending and a New Game+ save; its New Game+ return with the original restoration file was refused (fixed below).
+- [M43 New Game+ return](implementation/m43-ngplus-return-validation.md): a save that started New Game+ after its conversion returns with its restoration file in both directions; what the new cycle resets is left out by name.
 - [M18 late play](implementation/m18-late-play-validation.md): the late pairs smoked and played after conversion.
 - [M43 owner saves](implementation/m43-owner-validation.md): initial load/save/reload and round trips; story routes remain open.
 - [M43 OWNER-1 continuation](implementation/m43-owner1-validation.md): continuous owner-save play through D5 revival and Cyrus’s reward, inspected menus and classified event residuals.

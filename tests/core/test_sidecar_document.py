@@ -17,6 +17,7 @@ from saveconv.core.plans.conversion_plan import (
 from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.mismatch_policy import SidecarMode, compatible_policy
 from saveconv.core.sidecars.document import (
+    CycleEvidence,
     SidecarError,
     SidecarStory,
     UnreadableSidecarStory,
@@ -282,8 +283,9 @@ def test_snes_save_count_wrap_requires_a_nonregressed_clock(
     assert (problem is None) == accepted
 
 
-def test_new_game_plus_clock_reset_refuses_a_pre_start_capture() -> None:
-    # Even a wrapped count and retained EXP cannot override the native NG+ clock reset.
+def test_new_game_plus_clock_reset_refuses_without_cycle_evidence() -> None:
+    # Without the game's cycle evidence, a wrapped count and retained EXP cannot override
+    # the regressed clock.
     document = build_sidecar_document(
         _META, (_ENTRY,), _LINEAGE | {"canonical.resources.save_count": 99}
     )
@@ -318,3 +320,43 @@ def test_legacy_export_native_clock_saturation(
         document, game="chrono-trigger", source_format=source, target_format=target,
         source_slot=1, source_lineage={_TIMER: current, _EXP: 9999998},
     ) is not None
+
+
+_COUNT = "canonical.resources.save_count"
+_NEW_CYCLE = CycleEvidence(exported=False, returning=True)
+
+
+@pytest.mark.parametrize(
+    ("source_format", "returning", "cycle", "message"),
+    [
+        ("snes-raw", {_TIMER: 10, _COUNT: 1, _EXP: 440}, _NEW_CYCLE, None),
+        ("ds-raw", {_TIMER: 10, _COUNT: 99, _EXP: 500}, _NEW_CYCLE, None),
+        # A DS start keeps the save count, and no start lowers EXP.
+        ("ds-raw", {_TIMER: 10, _COUNT: 1, _EXP: 440}, _NEW_CYCLE, "save_count is 1"),
+        ("snes-raw", {_TIMER: 10, _COUNT: 1, _EXP: 439}, _NEW_CYCLE, "exp is 439"),
+        # Without a first-cycle export, the lower clock is another save.
+        ("snes-raw", {_TIMER: 10, _COUNT: 99, _EXP: 440}, CycleEvidence(None, True),
+         "not a continuation"),
+        ("snes-raw", {_TIMER: 10, _COUNT: 99, _EXP: 440}, CycleEvidence(False, False),
+         "not a continuation"),
+        ("snes-raw", {_TIMER: 10, _COUNT: 1, _EXP: 440}, CycleEvidence(True, True),
+         "written during a New Game+ cycle"),
+        ("ds-raw", {_TIMER: 10, _COUNT: 99, _EXP: 440}, CycleEvidence(True, True),
+         "written during a New Game+ cycle"),
+    ],
+    ids=["snes", "ds", "ds-count", "exp", "unknown", "first-cycle", "snes-in-cycle",
+         "ds-in-cycle"],
+)
+def test_a_new_cycle_since_export_admits_only_the_markers_new_game_plus_resets(
+    source_format: str, returning: dict[str, int], cycle: CycleEvidence, message: str | None
+) -> None:
+    other = "ds-raw" if source_format == "snes-raw" else "snes-raw"
+    document = build_sidecar_document(
+        replace(_META, source_format=other, target_format=source_format), (),
+        {_TIMER: 3600, _COUNT: 99, _EXP: 440},
+    )
+    problem = sidecar_binding_problem(
+        document, game="chrono-trigger", source_format=source_format, target_format=other,
+        source_slot=1, source_lineage=returning, cycle=cycle,
+    )
+    assert problem is None if message is None else problem is not None and message in problem

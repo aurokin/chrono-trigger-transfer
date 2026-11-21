@@ -30,6 +30,7 @@ from saveconv.core.sidecars.document import (
     sidecar_binding_problem,
     sidecar_path_for,
 )
+from saveconv.games.chrono_trigger.sidecar_lineage import cycle_evidence, record_new_game_plus
 from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
 
 SidecarOrigin = Literal["explicit", "discovered"]
@@ -123,6 +124,7 @@ def _discover_bound(
     target_format: str,
     source_slot: int,
     lineage: Mapping[str, int],
+    new_game_plus: bool,
 ) -> tuple[Path | None, tuple[str, ...]]:
     """Find a renamed restoration file in the source's folder.
 
@@ -153,6 +155,7 @@ def _discover_bound(
                 target_format=target_format,
                 source_slot=source_slot,
                 source_lineage=lineage,
+                cycle=cycle_evidence(document.story, new_game_plus),
             )
             is None
         ):
@@ -171,6 +174,7 @@ def load_sidecar_input(
     target_format: str,
     source_slot: int,
     source_lineage: Callable[[], Mapping[str, int]],
+    source_new_game_plus: Callable[[], bool] = lambda: False,
 ) -> SidecarInput:
     """Read and bind the located sidecar.
 
@@ -178,13 +182,16 @@ def load_sidecar_input(
     discovered sidecar that is bound elsewhere (another game, platform or slot,
     or a save whose lineage markers regressed) is ignored and reported in every
     mode; an unreadable discovered sidecar is an error only under ``required``.
+    ``source_new_game_plus`` reads the source slot's New Game+ latch: with a first-cycle
+    export it admits the markers a New Game+ start resets.
     """
 
     path = paths.input_path
     candidates: tuple[str, ...] = ()
     if path is None and paths.mode is not SidecarMode.OFF:
         path, candidates = _discover_bound(
-            paths, source_format, target_format, source_slot, source_lineage()
+            paths, source_format, target_format, source_slot, source_lineage(),
+            source_new_game_plus(),
         )
     if path is None:
         return SidecarInput(candidates=candidates)
@@ -210,6 +217,7 @@ def load_sidecar_input(
         target_format=target_format,
         source_slot=source_slot,
         source_lineage=source_lineage(),
+        cycle=cycle_evidence(document.story, source_new_game_plus()),
     )
     if problem is not None:
         if explicit:
@@ -225,12 +233,15 @@ def load_sidecar_input(
     )
 
 
-def _refuse_stale_pairing(path: Path, meta: PlanMeta, lineage: Mapping[str, int]) -> None:
+def _refuse_stale_pairing(
+    path: Path, meta: PlanMeta, lineage: Mapping[str, int], new_game_plus: bool
+) -> None:
     """Reject ``off`` writes whose output would bind an existing, older sidecar.
 
     A later return trip would discover that sidecar beside the new output. It is
     left untouched when it could not bind there anyway (unreadable, another
     platform or slot, or lineage the new output does not descend from).
+    ``new_game_plus`` is the new output slot's New Game+ latch.
     """
 
     if not path.exists():
@@ -247,6 +258,7 @@ def _refuse_stale_pairing(path: Path, meta: PlanMeta, lineage: Mapping[str, int]
         target_format=meta.source_format,
         source_slot=meta.target_slot,
         source_lineage=lineage,
+        cycle=cycle_evidence(document.story, new_game_plus),
     )
     if problem is None:
         raise SaveconvError(
@@ -272,12 +284,14 @@ def sidecar_file(
     if path is None:
         return None
     if paths.mode is SidecarMode.OFF:
-        _refuse_stale_pairing(path, report.meta, lineage)
+        # The written story's ancestor is the new output slot's own record.
+        new_game_plus = story is not None and bool(record_new_game_plus(story.ancestor))
+        _refuse_stale_pairing(path, report.meta, lineage, new_game_plus)
         # Only positional SNES/DS writes use this transaction; also protect legacy artifacts.
         legacy = path.with_name(
             path.name.removesuffix(".restoration.json") + ".saveconv.sidecar.json"
         )
-        _refuse_stale_pairing(legacy, report.meta, lineage)
+        _refuse_stale_pairing(legacy, report.meta, lineage, new_game_plus)
         return None
     document = build_sidecar_document(report.meta, report.sidecar_captures, lineage, story)
     payload = json.dumps(document.to_dict(), ensure_ascii=False, indent=2) + "\n"

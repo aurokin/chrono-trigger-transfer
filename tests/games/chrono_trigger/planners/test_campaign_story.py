@@ -1081,3 +1081,26 @@ def test_post_vortex_world_latch_exports_without_copying_ds_mode(mode: int) -> N
     assert slot[0x5F3:0x5F7] == source.slot[0x428:0x42C]
     inside = patch(source, {0x428: 0x98, 0x429: 2})
     assert "Dimensional Vortex" in _error(_plan(inside, template))
+
+
+@pytest.mark.parametrize("new_cycle", [False, True])
+def test_bound_new_cycle_starts_the_ds_cycle_even_on_a_marked_template(new_cycle: bool) -> None:
+    """With a sidecar captured before the SNES New Game+ start, the DS cycle regions and
+    DS-only events hold the start values (ARM9 0x02029C28) whatever the template's marker;
+    without that evidence a marked template keeps them (M13 rule)."""
+
+    source, template = _pair("ds-raw")
+    source = patch(source, {0x603 + 0x1CF: 0x10})
+    template = patch(template, {0x423: 0x4F, 0x249: 0xA5, 0x422: 0x09, 0xD8A: 0x01})
+    profile = _CAMPAIGN["ds-raw"]
+    plan = apply_campaign_story(
+        ordinary_plan(source, template, profile), source_slot=source.slot,
+        source_format=source.fmt, source_ir=source.ir, template_slot=template.slot,
+        template_format=template.fmt, target=template.ir, profile=profile,
+        ds_cycle_marker=0x4F, ds_new_cycle=new_cycle,
+    )
+    output = ds.extract_slots(write_checked(plan, template))[TEMPLATE_SLOT].data
+    assert (output[0x249], output[0x422] & 0x09, output[0xD8A]) == (
+        (0, 0, 0) if new_cycle else (0xA5, 0x09, 0x01)
+    )
+    assert output[0x423] == (0x45 if new_cycle else 0x4F)

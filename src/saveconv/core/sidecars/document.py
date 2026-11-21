@@ -9,9 +9,12 @@ exported value.
 Lineage markers are monotonic progress counters (for example play time, save
 count and total EXP) read from the exported slot. The native SNES save count
 wraps; a lower count is consistent with continuation when the clock has not
-regressed. Other counters cannot decrease during continuation, so a decrease
-shows the sidecar belongs to a different or overwritten save. This is plausibility,
-not cryptographic proof; the per-field value check still applies.
+regressed. A New Game+ start resets the play clock on both platforms and the SNES
+save count, so those markers may be lower when the game shows that the returning
+save began a new cycle after the export (:class:`CycleEvidence`). Other counters
+cannot decrease during continuation, so a decrease shows the sidecar belongs to a
+different or overwritten save. This is plausibility, not cryptographic proof; the
+per-field value check still applies.
 
 Schema version 2 adds a ``story`` object: the story record exactly as written
 to the exported slot (the ancestor), the source's full story record (the
@@ -46,6 +49,23 @@ _LINEAGE_MARKERS = frozenset({
 
 class SidecarError(SaveconvError):
     """Raised when a sidecar document is malformed or bound to another export."""
+
+
+@dataclass(frozen=True, slots=True)
+class CycleEvidence:
+    """Whether the exported and the returning slot are in a New Game+ cycle.
+
+    ``exported`` is ``None`` when the document does not show the exported slot's cycle
+    (no readable story ancestor). Only a first-cycle export returning in a New Game+
+    cycle proves that a cycle started since the export.
+    """
+
+    exported: bool | None
+    returning: bool
+
+    @property
+    def started_since_export(self) -> bool:
+        return self.exported is False and self.returning
 
 
 @dataclass(frozen=True, slots=True)
@@ -333,28 +353,42 @@ def _identity_problem(
     return None
 
 
+_TIMER = "canonical.progress.timer"
+_SAVE_COUNT = "canonical.resources.save_count"
+
+
 def _lineage_problem(
     exported: Mapping[str, int], returning: Mapping[str, int], *,
-    snes_count_wrap: bool, timer_cap: int | None,
+    snes_count_wrap: bool, timer_cap: int | None, cycle: CycleEvidence | None,
 ) -> str | None:
     if not exported:
         return "sidecar records no lineage markers, so descent cannot be checked"
     # Older exports could exceed a native clock cap; the game normalizes them
     # on save. Normalize only this marker, retaining every other lineage guard.
-    timer = "canonical.progress.timer"
-    if timer_cap is not None and returning.get(timer) == timer_cap:
-        exported = {**exported, timer: min(exported.get(timer, timer_cap), timer_cap)}
+    if timer_cap is not None and returning.get(_TIMER) == timer_cap:
+        exported = {**exported, _TIMER: min(exported.get(_TIMER, timer_cap), timer_cap)}
+    # New Game+ resets the clock on both platforms and the save count on SNES only.
+    reset = {_TIMER, *((_SAVE_COUNT,) if snes_count_wrap else ())}
+    new_cycle = cycle is not None and cycle.started_since_export
+    in_cycle_export = cycle is not None and bool(cycle.exported) and cycle.returning
     for marker, value in exported.items():
         current = returning.get(marker)
         if current is None:
             return f"source lacks lineage marker {marker}"
-        if current < value and not _count_wrapped(marker, exported, returning, snes_count_wrap):
+        if current < value and not (new_cycle and marker in reset) and not _count_wrapped(
+            marker, exported, returning, snes_count_wrap
+        ):
+            if in_cycle_export and marker in reset:
+                return (
+                    f"source {marker} is {current}, below the exported {value}; the sidecar "
+                    "was written during a New Game+ cycle, and a later cycle cannot be told "
+                    "apart from another save"
+                )
             return (
                 f"source {marker} is {current}, below the exported {value}; "
                 "the source is not a continuation of the export"
             )
     return None
-
 
 
 def _count_wrapped(
@@ -365,12 +399,11 @@ def _count_wrapped(
     Equality also admits a saturated clock, which native SNES play cannot advance.
     """
 
-    timer = "canonical.progress.timer"
     return (
         allowed
-        and marker == "canonical.resources.save_count"
-        and timer in exported
-        and returning.get(timer, -1) >= exported[timer]
+        and marker == _SAVE_COUNT
+        and _TIMER in exported
+        and returning.get(_TIMER, -1) >= exported[_TIMER]
     )
 
 def sidecar_binding_problem(
@@ -381,12 +414,14 @@ def sidecar_binding_problem(
     target_format: str,
     source_slot: int,
     source_lineage: Mapping[str, int],
+    cycle: CycleEvidence | None = None,
 ) -> str | None:
     """Return why a sidecar does not belong to this return trip, or ``None``.
 
     A return trip reads the exported platform and slot, writes back to the
     platform the export came from, and must not have regressed any lineage
-    marker recorded at export.
+    marker recorded at export, except the markers a New Game+ start resets when
+    ``cycle`` shows that one began since the export.
     """
 
     return _identity_problem(
@@ -400,4 +435,5 @@ def sidecar_binding_problem(
         timer_cap=({"ds": 359_940, "snes": 359_999}.get(_platform(source_format))
                    if game == "chrono-trigger" else None),
         snes_count_wrap=game == "chrono-trigger" and _platform(source_format) == "snes",
+        cycle=cycle if game == "chrono-trigger" else None,
     )

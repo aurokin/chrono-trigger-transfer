@@ -53,9 +53,11 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
    - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
      branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,
      relay brief `brief-play-long-snes-relay.md`. Still `D5` (head `70756e9`; save 100 mid Black Omen, levels 50–55); relay 10 on Opus running.
-   Finding (DS run): a New Game+ save is refused with its original restoration file (timer
-   reset trips the lineage guard); fix agent FIX-NGPLUS running (brief `brief-fix-ngplus.md`,
-   scratch `audit-20261115/fix-ngplus/`, ports 56040–56049); goes into a follow-up release. User (Nov 20): let both run to the ending, no cap. These worktrees keep the old command names.
+   Finding (DS run): a New Game+ save was refused with its original restoration file. FIXED
+   on master (FIX-NGPLUS merged Nov 20, changelog "Unreleased"; record
+   `docs/implementation/m43-ngplus-return-validation.md`). NOT released: wait for the SNES run's
+   New Game+ save (a real DS-origin case), re-check, then prepare 1.2.1 and ask the user.
+   Open choice for the user: a file written during a New Game+ cycle still refuses after a later cycle. User (Nov 20): let both run to the ending, no cap. These worktrees keep the old command names.
    Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
 3. Release steps: `docs/implementation/release-checklist.md` (all done for 1.2.0).
 4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Control work.

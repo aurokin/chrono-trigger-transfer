@@ -84,7 +84,7 @@
   "predicates": {
     "0xD5A": "0x05 | (0x02 if counter>=0x08) | (J & 0x58) | (0x20 if counter>=0x6F or J&0x20) | (0x80 if ev[0x0EE]&0x80)",
     "0xD5B": "0x01 | (0x02 if D5A&0x02)",
-    "0x20AE": "(template & 0x80) | (rev(J) & 0x7F)  [optionally | template&0x7F for Extras carried from earlier cycles]",
+    "0x20AE": "(template & 0x80) | (rev(J) & 0x7F) for a first-cycle source; template | (rev(J) & 0x7F) for a New Game+ source (1CF&10), whose restarted joined mask proves nothing about earlier joins; ds_completion then adds 0x3F",
     "0x20AC": "template | (0x08 if counter>=0x3C) | (0x10 if counter>=0x6F) | (0x20 if counter>=0x87) | (0x40 if counter>=0x8A) | (0x80 if counter>=0x93); OR every bit, never clear template history; bits0..2 not derived",
     "0x2138": "bit0 counter>=0x48; bit1 counter>=0x0C; bit2 counter>=0x33; bit3 counter>=0x6F (0x6C: set iff located in 65M BC); bit4 counter>=0x9F; bits5-7 0",
     "0x2166": "bit0 counter>=0x0C or on world 0x1F1; bit1 counter>=0x33 or on 0x1F2; bit2 ev[0x199]&0x04 or ev[0x0A8]&0x40; bit3 counter>=0xA2 or on world 0x1F4 (0x9F otherwise ambiguous); bit4 ev[0x0AF]&0x20; bit5 ev[0x1A3]&0x80; bits6-7 0",
@@ -157,5 +157,53 @@
     "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
     "analysis": "local-data/rom-analysis/m15-t1-fixes/ (movies.py, movies.txt, movie_refs.py, movie_refs.txt, movie_ctx.py, movie_ctx_arm.py, more.py)"
   },
-  "late_movie_update": "2026-11-15"
+  "late_movie_update": "2026-11-15",
+  "new_game_plus_completion": {
+    "date": "2026-11-21",
+    "implemented_in": "src/saveconv/games/chrono_trigger/planners/ds_completion.py",
+    "record": "docs/implementation/m43-ngplus-return-validation.md#finished-game-extras",
+    "applies": "SNES -> DS, source slot holds the New Game+ latch 0x1CF&10, every DS profile (group ds_history), with or without a bound sidecar, after restoration; OR into planned/template values, clear count only rises",
+    "writers": {
+      "ending": "ov6 0x02122AC4 (callers 0x02124984, 0x02124C20, the two ending sequences): Extras setter 0x0202DC5C bits 0x10..0x16; test 0x0202DCB0 bit 0x0F, if already set bits 0x17..0x1E; then bit 0x0F; endings setter 0x0202DF6C (game+0x24D0 = slot 0x20F6..0x20F7, bit ending-1); 0x0202DD00 memset(game+0x248C = slot 0x20B2, 0xFF, 9)",
+      "clear_count": "arm9 0x0202C8FC: game+0x1184 (slot 0xD54, u16) += 1, capped at 99; called only by the ending sequences ov6 0x021248F0 and 0x02124BB0. ov6 0x021222CC: count == 1 flags the first-clear branch (0x021248FC sets event 1FA&01, routes to map 0x1F0)",
+      "ending_movies": "movie 10 only for ending 1 (ov6 0x021248A8), movie 11 only for ending 13 (0x021248B4, 0x02124BEC) -> 0x20AC bits 1/2; ov9 0x021235E8..0x02123624 re-derives them from endings bits 0 and 12",
+      "completion_save": "ov6 0x02122FD0..0x02123064: last save + 0x7D-byte history block 0x20AC..0x2128 + clear count; 1FB |= 45",
+      "structured_copy": "arm9 0x0202CF40: game+0x2486 -> slot 0x20AC: +0 movies 2, +2 Extras 4, +6 music 9, +0xF tech 15, +0x1E items 0x2C, +0x4A..0x4C endings/viewer 3, +0x4D bestiary 0x30",
+      "viewer_mask": "0x20F8 = game+0x24D2, set only by ov9 Extras screens (0x0202E010); the destination's",
+      "ending_log_entry": "ov9 0x021235B0..0x021235E4 flags the Extras list when any endings bit 0..12 is set (inferred to be the Ending Log entry)"
+    },
+    "derived": {
+      "every_completion": {
+        "0x20AF": "0x80",
+        "0x20B0": "0x7F",
+        "0x20B2..0x20BA": "0xFF"
+      },
+      "main_path_lead_rule": {
+        "0x20AC": "0xF8",
+        "0x20AD": "0x03",
+        "0x20AE": "0x3F"
+      },
+      "second_completion_when_two_proven": {
+        "0x20B0": "0x80",
+        "0x20B1": "0x7F"
+      },
+      "clear_count": "max(output after restoration, proven); proven = max(1, captured count + 1 if the bound capture's origin latch is clear and its 1FB&45 is clear, else captured count); 1 without a capture; capped at 99"
+    },
+    "never_derived": [
+      "0x20AC&01 opening movie",
+      "0x20AC&06 ending movies 10/11",
+      "0x20AE&40 Magus (optional)",
+      "0x20AE&80",
+      "0x20AF&7F Extras viewer bits",
+      "0x20F6..0x20F7 endings log",
+      "0x20F8 viewer mask",
+      "bestiary, item and tech registries"
+    ],
+    "native_check": "all 21 corpus DS saves with 1CF&10 or 1FB&45 already hold every derived bit (second-clear bits where their count >= 2); M43 DS completion data (count 1) holds 20AF..20B1 = 80 7F 00; tests/games/chrono_trigger/test_campaign_differential.py::test_completion_rule_adds_nothing_to_a_native_finished_ds_save",
+    "unknown": [
+      "the byte behind the post-ending Dimensional Vortex notice",
+      "readers of the clear count outside overlay 6",
+      "whether early (End of Time bucket) endings, which skip later story, are covered by the main-path rule: lead's decision, not save evidence"
+    ]
+  }
 }

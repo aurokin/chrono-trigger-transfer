@@ -112,8 +112,9 @@ _COUNTER: Final[int] = 0x000
 # the primary map. The movie rules are checked against every native DS corpus entry.
 #
 # 0xD5A/0xD5B: the name-entry mask; 0x20AE: the Extras character unlocks the join path sets
-# (bit 7 untraced, the template's); 0x20AC..0x20AD: the movie log, OR-merged with
-# story-proven movies (bits 3..9). (offset, report field)
+# (bit 7 untraced, the template's; every template bit for a New Game+ source);
+# 0x20AC..0x20AD: the movie log, OR-merged with story-proven movies (bits 3..9).
+# (offset, report field)
 _DS_JOIN_BYTES: Final[tuple[tuple[int, str], ...]] = (
     (0xD5A, "canonical.party.ds_name_entry_mask"),
     (0xD5B, "canonical.party.ds_name_entry_mask_high"),
@@ -545,10 +546,13 @@ def _bits(*pairs: tuple[int, bool]) -> int:
 def _join_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
     """Names are entered as members join (Lucca's in the opening, Marle's in the scene that
     sets counter 08, Ayla's in the meeting that ends at 6F, the Epoch's with 0x0EE&80); the
-    join path unlocks each member's Extras entry; movie history only gains watched bits."""
+    join path unlocks each member's Extras entry; movie history only gains watched bits.
+    New Game+ restarts the joined mask but no DS code clears an Extras entry, so a New Game+
+    source keeps the template's (ds_completion adds what the finished game proves)."""
 
     counter, events = source.events[_COUNTER], source.events
     members = reversed_joined(source.joined)  # bit i is character ID i
+    kept_extras = 0xFF if events[_SAVE_POINT_LATCH] & _NEW_GAME_PLUS else 0x80
     marle = counter >= 0x08
     return {
         0xD5A: 0x05
@@ -559,7 +563,7 @@ def _join_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
             (0x80, bool(events[0x0EE] & 0x80)),
         ),
         0xD5B: 0x01 | _bits((0x02, marle)),
-        0x20AE: (template_slot[0x20AE] & 0x80) | (members & 0x7F),
+        0x20AE: (template_slot[0x20AE] & kept_extras) | (members & 0x7F),
         0x20AC: template_slot[0x20AC] | _movie_bits(counter),
         # First Epoch departure sets EF&10 before the movie-triggering warp.
         # CF is the first saveable post-Ocean-Palace counter (movie 9).

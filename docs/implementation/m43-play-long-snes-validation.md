@@ -178,6 +178,7 @@ Game+. The bytes are derived from the current cycle's joins and counters, which 
 restarts, and the restoration file only holds the `6C` values. The DS clear count
 `0xD54` also returns 0 (DS: 1). Repro: `ct-convert s55/frozen/checkpoint-ngplus.srm
 native-hilt6C-world34.sav --restoration-file converted.srm.saveconv.sidecar.json`.
+(Fixed November 21, 2026: the return now holds `F8 03 3F 80 7F 00`, the full music list and clear count 1; see [finished-game Extras](m43-ngplus-return-validation.md#finished-game-extras).)
 `--unlock-new-game-plus` changes only `0x7859` and its settings checksum.
 Operator slips: an A batch typed "AAAAA" over Lucca's New Game+ name entry (deleted and
 re-entered "Lucca" before saving); one attempt was launched while the previous fight was

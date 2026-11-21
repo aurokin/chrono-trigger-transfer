@@ -7,7 +7,9 @@ import pytest
 
 from saveconv import cli_player, player_summary
 from saveconv.cli_sidecar import SidecarInput
+from saveconv.core.plans.conversion_plan import PlanAssumption
 from saveconv.core.plans.report import ConversionReport
+from saveconv.games.chrono_trigger.planners import ds_completion
 from saveconv.player_refusals import classify_refusal
 from saveconv.player_result import (
     _warning_subject,  # pyright: ignore[reportPrivateUsage]
@@ -15,12 +17,18 @@ from saveconv.player_result import (
 )
 
 
-def _report(losses: list[tuple[str, str]], target_format: str, profile: str) -> ConversionReport:
+def _report(
+    losses: list[tuple[str, str]],
+    target_format: str,
+    profile: str,
+    assumptions: tuple[PlanAssumption, ...] = (),
+) -> ConversionReport:
     return cast(
         ConversionReport,
         SimpleNamespace(
             losses=[SimpleNamespace(field=field, reason=reason) for field, reason in losses],
             meta=SimpleNamespace(target_format=target_format, target_profile=profile),
+            assumptions=assumptions,
         ),
     )
 
@@ -59,6 +67,26 @@ def test_destination_line_names_ds_content_only_when_it_is_inherited() -> None:
     assert "DS-only content" not in kept(forward, True)
     assert "DS-only content" not in kept(_report([], "snes-raw", "x.campaign"), False)
     assert "story, location" in kept(_report([], "snes-raw", "chrono_trigger.snes.default"), False)
+
+
+def test_new_game_plus_source_names_the_extras_it_moved_and_those_it_could_not() -> None:
+    completion = PlanAssumption(
+        ds_completion.FIELD, "derived", f"{ds_completion.REASON_PREFIX} x", chosen_value=3
+    )
+    report = _report([], "ds-raw", "chrono_trigger.ds.campaign", (completion,))
+
+    kept = player_summary.kept_line(report, False)  # pyright: ignore[reportPrivateUsage]
+    summary = player_summary.summarize(
+        {"outcome_summary": {"transferred": []}, "meta": {"target_profile": "x.campaign"},
+         "sidecar": {"input": None}, "losses": [], "warnings": [],
+         "assumptions": [completion.to_dict()]},
+        False,
+    )
+    (note,) = cast(list[dict[str, str]], summary["notes"])
+
+    assert "Extras beyond the finished game's" in kept
+    assert note["kind"] == "ds_records"
+    assert "clear count 3" in note["text"] and "Ending Log" in note["text"]
 
 
 def test_refusal_inside_a_ds_only_area_is_only_the_player_instruction() -> None:

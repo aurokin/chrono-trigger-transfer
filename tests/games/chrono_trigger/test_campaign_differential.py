@@ -16,7 +16,7 @@ from typing import Literal, cast
 
 import pytest
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, SidecarCapture
+from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta, SidecarCapture
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.core.sidecars.document import (
     build_sidecar_document,
@@ -39,7 +39,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
 )
 from saveconv.games.chrono_trigger.equipment_stats import derive
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
-from saveconv.games.chrono_trigger.planners import confiscation_stash
+from saveconv.games.chrono_trigger.planners import confiscation_stash, ds_completion
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     SUPPORTED_THROUGH,
     carried_mask,
@@ -47,6 +47,7 @@ from saveconv.games.chrono_trigger.planners.campaign_story import (
     save_kind_problems,
 )
 from saveconv.games.chrono_trigger.story_state import (
+    EVENTS_OFFSET,
     EXCLUDED_EVENTS,
     StoryRecord,
     extract_story_record,
@@ -512,6 +513,24 @@ def test_movie_rule_matches_all_native_ds_cycles(name: str, save: CorpusSave) ->
         assert ds_derived_bytes(source, native)[offset] == native[offset], name
         if not source.events[0x1FB] & 0x45:
             assert derived == native[offset], name
+
+
+
+def test_completion_rule_adds_nothing_to_a_native_finished_ds_save() -> None:
+    """Every native DS save of a finished game (New Game+ latch or cleared cycle 1FB&45:
+    19 public, EU and JP New Game+) already holds each bit ds_completion derives, with the
+    second-clear bits wherever its own clear count reaches 2."""
+
+    finished: list[str] = []
+    for name, save in _NATIVE_DS:
+        native = save.slot_bytes(_file(save))
+        events = EVENTS_OFFSET["ds-raw"]
+        if native[events + 0x1CF] & 0x10 or native[events + 0x1FB] & 0x45 == 0x45:
+            clears = int.from_bytes(native[0xD54:0xD56], "little")
+            plan = ConversionPlan(PlanMeta("chrono-trigger", "snes-raw", "ds-raw", "t", 0, 0))
+            assert ds_completion.apply_completion(plan, native, clears).writes == (), name
+            finished.append(name)
+    assert len(finished) == 21
 
 
 _THIRD_EYE = 0x3014

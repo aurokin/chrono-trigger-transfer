@@ -16,6 +16,8 @@ region, plus the Extras unlock and endings bits and the DS-only event bits; a st
 confirmed the regions are only ever ORed in play, except that a New Game+ cycle clears the
 minimap and area registry. See [DS-only history](../implementation/ds-history-validation.md).
 
+**Update, November 21, 2026:** an SNES source in New Game+ now adds what every DS ending sets (`0x20AF&80`, `0x20B0&7F`, the music list) and the clear count; the endings bits stay template-owned ([finished-game Extras](../implementation/m43-ngplus-return-validation.md#finished-game-extras)).
+
 ## Answers first
 
 In the [DS-origin chain](../implementation/ds-switch-chain-validation.md),

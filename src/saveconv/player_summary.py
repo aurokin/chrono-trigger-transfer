@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import cast
 
 from saveconv.cli_sidecar import SidecarInput
+from saveconv.core.plans.conversion_plan import PlanAssumption
 from saveconv.core.plans.report import ConversionReport
+from saveconv.games.chrono_trigger.planners import ds_completion
 from saveconv.games.chrono_trigger.sidecar_lineage import NEW_CYCLE_REASON
 
 _ITEM_NAME = re.compile(r"(.+?) \(0x[0-9A-Fa-f]{4}\): ")
@@ -304,17 +306,35 @@ def _kept_features(report: dict[str, object]) -> list[dict[str, object]]:
     return entries
 
 
+def completion_note(clears: object) -> str:
+    """What a New Game+ source puts into the DS Extras, and what it cannot."""
+    return (
+        "This save is in New Game+, so the game was finished. The DS Extras now show a "
+        f"finished game: clear count {clears}, the story movies, the music list and the "
+        "entries every ending unlocks. An SNES save does not record which ending you saw, so "
+        "the Ending Log, the ending movies and Magus's Extras entry stay as the destination "
+        "had them."
+    )
+
+
 def _derived_notes(report: dict[str, object]) -> list[dict[str, str]]:
-    return [
-        {
-            "kind": "ds_gates",
-            "text": "DS bonus areas open as the shared story reaches "
-            "the Black Omen. The destination keeps its bonus-area quest and chest progress.",
-            "detail": str(entry["reason"]),
-        }
-        for entry in cast(list[dict[str, object]], report.get("assumptions", []))
-        if str(entry["reason"]).startswith("DS unlock rule:")
-    ]
+    notes: list[dict[str, str]] = []
+    for entry in cast(list[dict[str, object]], report.get("assumptions", [])):
+        reason = str(entry["reason"])
+        if reason.startswith("DS unlock rule:"):
+            notes.append({
+                "kind": "ds_gates",
+                "text": "DS bonus areas open as the shared story reaches "
+                "the Black Omen. The destination keeps its bonus-area quest and chest progress.",
+                "detail": reason,
+            })
+        elif reason.startswith(ds_completion.REASON_PREFIX):
+            notes.append({
+                "kind": "ds_records",
+                "text": completion_note(entry["chosen_value"]),
+                "detail": reason,
+            })
+    return notes
 
 
 def transferred_groups(
@@ -404,6 +424,12 @@ def loss_lines(report: ConversionReport) -> list[str]:
     return lines
 
 
+def _completion(report: ConversionReport) -> PlanAssumption | None:
+    return next(
+        (a for a in report.assumptions if a.reason.startswith(ds_completion.REASON_PREFIX)), None
+    )
+
+
 def kept_description_all() -> str:
     return (
         "Kept from the destination: its story, location, available party and their "
@@ -415,7 +441,8 @@ def kept_line(report: ConversionReport, restored: bool) -> str:
     """What the destination save keeps, in the words the page uses."""
     kept = ["its button layout and platform-only settings", "its other save slots"]
     if report.meta.target_format == "ds-raw" and not restored:
-        kept.insert(0, "its DS-only content (Arena, Lost Sanctum, Extras)")
+        extras = "Extras beyond the finished game's" if _completion(report) else "Extras"
+        kept.insert(0, f"its DS-only content (Arena, Lost Sanctum, {extras})")
     if report.meta.target_profile.endswith(".default"):
         return kept_description_all()
     return f"Kept from the destination: {', '.join(kept)}."
@@ -488,6 +515,8 @@ def player_summary(
         kept_line(report, applied),
         *loss_lines(report),
     ]
+    if (completion := _completion(report)) is not None:
+        lines.append(f"Note: {completion_note(completion.chosen_value)}")
     lines.append(restoration_message(report, restoration, enabled))
     if report.sidecar_written and report.losses:
         lines.append("Keep the restoration file for the return trip.")

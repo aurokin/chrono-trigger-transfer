@@ -76,5 +76,62 @@
     "DS-origin lineage played on SNES beyond the New Game+ opening after the return; DS-side play of the returned DS save",
     "keep-destination-story returns across a cycle (unit-tested only)",
     "Blackbird stash entries across a cycle (unit-tested only: no real lineage holds them)"
-  ]
+  ],
+  "finished_game_extras": {
+    "question": "FIX-NGPLUS-2: an SNES save in New Game+ proves a finished game; the DS result must show it",
+    "date": "2026-11-21",
+    "base_commit": "1c29b47",
+    "evidence_root": "local-data/runtime-probe/audit-20261115/fix-ngplus2",
+    "rules": "data/ds_derived_byte_rules.json new_game_plus_completion",
+    "native_pair": {
+      "before_ending": "local-data/runtime-probe/audit-20261115/play-long-ds/s46/frozen/relay9-1da-lv54.sav 199845933e8f4151",
+      "completion_data": "local-data/runtime-probe/audit-20261115/play-long-ds/s49/frozen/relay9-ending-clear.sav 2f399da5435531c5",
+      "new_game_plus": "local-data/runtime-probe/audit-20261115/play-long-ds/s49/frozen/checkpoint-ngplus.sav 9579cc926f5c9977",
+      "completion_diff": "17 slot bytes: checksum 0000/0001, 1FB (0x423) 0A->4F, D54 00->01, 20AC F8->FA, 20AF 00->80, 20B0 00->7F, 20B3..20BA ->FF, 20F6 00->01, bestiary 2112/2116; file gate 0x7859 0->1",
+      "new_game_plus_diff": "20AC..20B1, endings and D54 unchanged; D5A/D5B FF/03 -> 05/01 (already derived)"
+    },
+    "reproduction": {
+      "source_ngplus": "audit-20261115/play-long-snes/s55/frozen/checkpoint-ngplus.srm 066cf8bef60a12c0",
+      "source_d6": "audit-20261115/play-long-snes/s44/frozen/checkpoint-d6.srm e158364561959581",
+      "destination": "native-denadoro-summit-20261008/.../native-hilt6C-world34.sav 400a35ee6bd92062",
+      "restoration_file": "audit-20261115/play-long-snes/converted.srm.saveconv.sidecar.json d73e3ea2de37ecd6",
+      "slot_bytes": {
+        "columns": "20AC..20B1 | 20B2..20BA | 20F6..20F8 | D54",
+        "destination_6c": "08 00 1F 00 00 00 | partial | 00 00 00 | 0",
+        "d6_return_before_and_after": "F8 03 7F 00 00 00 | partial | 00 00 00 | 0 (byte-identical output eff680260c8b2c74)",
+        "ngplus_return_before": "08 00 1F 00 00 00 | partial | 00 00 00 | 0 (49a16ee5cbe2577a)",
+        "ngplus_return_after": "F8 03 3F 80 7F 00 | all FF | 00 00 00 | 1 (07997ede1ee60783)",
+        "ngplus_first_trip_after": "F8 03 3F 80 7F 00 | all FF | 00 00 00 | 1 (no file; e1adc6f6745643b7)",
+        "ds_played_ngplus": "FA 03 7F 80 7F 00 | all FF | 01 00 00 | 1"
+      },
+      "changed_bytes_before_to_after": "15: checksum 2, D54, 20AC, 20AD, 20AE, 20AF, 20B0, 20B3, 20B5..20BA",
+      "remaining_gap_to_ds_played": "20AC&02 (ending 1 movie), 20AE&40 (Magus), 20F6&01 (ending 1): ending-specific or optional, named in the player note"
+    },
+    "clear_count_rule": "max(output after restoration, proven); proven = 1 for any New Game+ source, or the bound capture's count + 1 when its origin latch and 1FB&45 are clear (no completion in the exported cycle), else the captured count; capped at 99. M13 case 2 stays 2 against native 3: its capture is cleared-cycle data (1FB=4F), from which SNES New Game+ could also start",
+    "gameplay_t3": {
+      "session": "fix-ngplus2/t3-ds-ngplus (UDP 56040), reload t3-ds-ngplus-reload",
+      "result": "boot: all regions exact except the eight opaque character bytes the DS clears on load (Crono 7/26/27, Marle 94/95/103/122/123); 1000 A.D. world map; walked x 54->49; menu Crono Lv 53, 969 HP, 400 G; bag carried; saved slot 1 (count 1->2, frozen bfc101fd37e0e0ff, Extras bytes kept by the game's own save); fresh reload exact except the same eight bytes",
+      "extras_converted": "fix-ngplus2/t3-ds-extras-converted (56041): title New Game/Load Game/Extras/Arena; Extras: Theater, Art Gallery, Music Box, Dojo, Bestiary, Item Encyclopedia, ???, ???; Theater 001-008 named, 009-010 ???; Art Gallery 001-005 named (006-012 not viewed), 013-015 ???, 016 Wedding Ceremony, 017-023 Crono..Magus Sketch, 024-030 ???; Music Box 001-069 all named",
+      "extras_ds_played": "fix-ngplus2/t3-ds-extras-native (56042): title adds New Game +; Extras adds Ending Log and Treasure Atlas; Theater 009 What Comes to Pass; Art Gallery also 014 Into the Maw of Darkness",
+      "gate_probes": "research copies of the converted save: 20F6|=01 shows Ending Log; 20F8|=01 shows Treasure Atlas (t3-ds-atlas-probe, -probe2, UDP 56043). ov9 fills 20F8 on Extras entry from item-registry checks (0x021233A0..0x02123560) and Gallery bits 7..14 from collection percentages (0x02123780.., 0x02123A20.., 0x02123AD0..): lineage collection, not completion",
+      "screenshots": "fix-ngplus2/t3-ds-*/screenshots"
+    },
+    "tests": [
+      "tests/games/chrono_trigger/planners/test_ds_completion.py",
+      "tests/games/chrono_trigger/test_ngplus_return.py::test_snes_new_game_plus_shows_a_finished_game_on_ds",
+      "tests/games/chrono_trigger/test_ngplus_return.py::test_first_cycle_return_adds_no_completion",
+      "tests/games/chrono_trigger/test_campaign_differential.py::test_completion_rule_adds_nothing_to_a_native_finished_ds_save",
+      "tests/games/chrono_trigger/test_ngplus_cycle.py::test_snes_ngplus_preserves_ds_global_title_settings_and_raises_clear_count",
+      "tests/test_cli_player_summary.py::test_new_game_plus_source_names_the_extras_it_moved_and_those_it_could_not"
+    ],
+    "release_check": "944 cases, 41 manifests, passed and complete, none unavailable; no frozen case changed: none of the 52 SNES->DS transport cases has a source holding 1CF&10, and reload cases compare frozen saves",
+    "ds_to_snes": "no mirror defect: an SNES slot keeps characters, bag and the 1CF latch across New Game+ (carried); the SNES title gate is file-level and opt-in",
+    "not_verified": [
+      "the byte behind the post-ending Dimensional Vortex notice (ov6 first-clear branch at count 1 is transient)",
+      "readers of the clear count outside overlay 6",
+      "early (End of Time bucket) completions, which can finish before counters 93/CF; main-path movies and joins follow the lead's rule",
+      "keep-destination-story New Game+ conversions in game (unit tests only)",
+      "finishing the game again on DS from the converted save (second-clear bits, first-clear notices)"
+    ]
+  }
 }

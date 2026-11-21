@@ -93,6 +93,11 @@ On a bound DS return, captured DS-only bag items replace the destination's set, 
 changed; displaced captured gear goes into the DS bag if there is space. Capacity losses are reported. Captured DS history merges by its stated rules
 (registries by OR; Arena and DS-area data within their cycle rules).
 Without a bound file the destination's exclusive set/history stays instead.
+An SNES save in New Game+ proves a finished game, with or without a file: the DS
+Extras gain what every ending unlocks, the story movies and the music list, and the
+clear count becomes at least 1. Which ending was seen is not in an SNES save, so the
+Ending Log, the ending movies and Magus's Extras entry stay the destination's; the
+summary says so.
 A restoration file is private save data, separate from a JSON report.
 
 ## Keep the destination's story

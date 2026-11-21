@@ -78,5 +78,53 @@ regions exact (`t3-snes-ngplus`, UDP 56040).
 frozen case changed.
 
 **Not verified.** A file written during New Game+ returning from a later cycle (refuses);
-DS-side play of the returned DS save; keep-story and stash cases across a cycle (unit
-tests only).
+DS-side play of the case 2 returned DS save; keep-story and stash cases across a cycle (unit tests only).
+
+<a id="finished-game-extras"></a>
+## Finished-game Extras (FIX-NGPLUS-2, November 21)
+
+**Finding.** The [M43 SNES lineage](m43-play-long-snes-validation.md)'s New Game+ save
+returned with DS Extras `20AC..20B1 = 08 00 1F 00 00 00` and clear count 0: the
+destination's own, below the same lineage's `D6` return (`F8 03 7F …`). The movie and join
+rules read the current counter and joined mask, which New Game+ restarts.
+
+**What the DS writes.** Every ending runs ov6 `0x02122AC4`: Extras bits `0x10..0x16`
+(`20B0&7F`), then the cleared bit `0x0F` (`20AF&80`); from the second clear also
+`0x17..0x1E` (`20B0&80`, `20B1&7F`). It sets the ending's bit in `20F6..20F7`, fills the
+music list `20B2..20BA` with FF and adds one to the clear count `D54` (cap 99). Movies 10/11
+(`20AC&06`) play only for endings 1 and 13. The completion-data save is the last save plus
+this history and `1FB|=45`; New Game+ changes none of it. The native pair (`relay9-1da-lv54 →
+relay9-ending-clear → checkpoint-ngplus`) and all 21 finished corpus DS saves agree.
+
+**Rule.** A source holding `1CF&10` proves a finished game, so for every DS profile, with or
+without a file, the output ORs in the bits every ending sets, the main-path movies and joins
+(`20AC&F8`, `20AD&03`, `20AE&3F`) and a clear count of at least 1. With a bound file the count
+is at least the captured count + 1 when the exported first-cycle slot had no clear
+(`1FB&45` clear). Otherwise New Game+ could start from the captured clear itself, as in M13
+case 2 (count 2, native 3). Second-clear bits need two proven clears. The endings log, ending
+movies, Magus's entry (`20AE&40`) and Extras viewer state stay the destination's. The summary
+says so in a `Note:` line, and its kept line reads "Extras beyond the finished game's".
+
+| `20AC..20B1`, music, endings, `D54` | Before | After |
+|---|---|---|
+| New Game+ return (file) | `08 00 1F 00 00 00`, partial, `00`, 0 | `F8 03 3F 80 7F 00`, all FF, `00`, 1 |
+| New Game+, first trip onto 6C | same as the destination | same as the return |
+| `D6` return | `F8 03 7F 00 00 00` | byte-identical |
+| DS-played New Game+ | `FA 03 7F 80 7F 00`, all FF, `01`, 1 | |
+
+**T3** (`fix-ngplus2/t3-ds-*`, UDP 56040–56043). The fixed return booted on the 1000 A.D.
+map: every region was exact except the eight character bytes the DS clears on load. Crono was
+Lv 53 with the carried bag; the party walked, saved (count 1 → 2, Extras kept) and reloaded
+the same way. Its Extras listed Theater 001–008, Art Gallery 001–005 (006–012 not viewed), Wedding
+Ceremony and the seven sketches, and all 69 Music Box tracks. Ending Log, Treasure Atlas,
+Theater 009 and Gallery 013–015 and 024–030 showed `???`. The DS-played save also showed Ending Log, Treasure Atlas,
+Theater 009 "What Comes to Pass" and Gallery 014. Probe copies placed the remaining gates:
+`20F6` (any ending) opens Ending Log and `20F8` opens Treasure Atlas. ov9 fills `20F8` and
+Gallery 008–015 from item and collection checks when Extras opens. The title shows no New
+Game+ entry: the file gate stays opt-in (`--unlock-new-game-plus`).
+
+**Release check.** 944 cases pass, complete; no frozen case changed (no SNES → DS case has a
+New Game+ source). DS → SNES needs no mirror: the SNES carries only the latch across cycles.
+**Not verified:** the byte behind the post-ending Vortex notice; finishing again on DS from
+a converted save; keep-story New Game+ in game; early (bucket) endings, where the main-path
+bits rest on the lead's rule.

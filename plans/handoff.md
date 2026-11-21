@@ -38,13 +38,8 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## In flight
 
-1. **Release 1.2.0 is complete.** Manual CI run 44686290383 passed on Linux, macOS and
-   Windows at `9ea4c84`; workflow disabled again. Published assets were downloaded, hashes
-   checked (wheel 26313203…, sdist 668e717c…), the wheel installed and the owner's saves
-   converted. Page deployed Nov 20: every live file equals the build, the manifest pins
-   the release wheel, and the lead drove the live page with the owner's saves in Chromium,
-   Firefox and WebKit (downloads byte-identical to the CLI, no console errors, requests
-   only to the site and the pinned CDN).
+1. **Release 1.2.0 is complete** (CI run 44686290383 on three systems; assets verified; page
+   deployed Nov 20 and driven live in Chromium, Firefox and WebKit with bytes equal to the CLI).
 2. **M43 long continuous playthroughs: both COMPLETE** (`6C` to the ending and a New Game+
    save on each platform); evidence merged Nov 20–21. No defect in play. Two findings on the
    New Game+ return:

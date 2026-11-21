@@ -1,6 +1,8 @@
-# M43 LONG-DS: continuous converted play through D6 (inside Lavos)
+# M43 LONG-DS: continuous converted play from 6C to the ending and New Game+
 
-November 20, 2026. **Incomplete: D6 qualified; Lavos Core, ending and New Game+ unverified.**
+November 20, 2026. **Complete: the lineage beat Lavos, showed the "Beyond Time" ending through the credits and
+reached the first New Game+ world-map save.** One finding: the original sidecar refuses the New Game+ return
+(see Relay 9).
 Question [LONG-DS](../../plans/playthroughs.md); full evidence index in the
 [JSON result](../../data/playthrough_results.json). Branch
 `t3/audit-long-ds-playthrough`, conversion base
@@ -178,5 +180,54 @@ bucket: 1D2, then the cleared shell's mouth, then 1DA. It saved again at 1DA
 corruption was seen in relay 8. Gaspar's lines after the Omen also fit the story
 state.
 
-The private `stop-note.md` gives the latest save, resume commands and the
-remaining steps: more levels and MP items, the Lavos Core, the ending and New Game+.
+## Relay 9: Lavos, the ending and New Game+
+
+Relay 9 started from relay 8's 1DA save. At the Last Village it sold 25 Shield
+Spheres (2500 G each) and bought 31 Mid-Ethers. After six lost Lavos Core
+attempts it ran 11 Geno Dome conveyor passes. Each pass gave about 7100 EXP per
+character and 10000 G. The party reached Marle 51, Crono 54 and Magus 56, and
+bought Aeonian Helms for all three. Inner Lavos was won every time with
+Marle/Crono/Magus. Robo/Crono/Magus lost it, because Robo (magic defense 60)
+kept dying. One branch had sold Barrier Spheres; it was abandoned. Inner Lavos
+replays the same way for the same inputs. HP and MP carry into the core, so the
+party topped up MP before the body's last hit.
+
+The core's part records (battle slots 3, 7, 9) show the published mechanics in
+RAM. The right part's defense is 255 and its magic defense 100 until the left
+part dies. Both then drop to 127 and 50, and stay low for a while after the
+right part revives the others. The left part absorbs magic, so Crono's Frenzy
+(about 1290) and plain attacks killed it. Luminaire (about 1800) and Dark Matter
+(about 2000) then went into the right part. The center's big attacks did about
+2666 × (256 − defense) / 256 physical damage to each member. Two of them close
+together wiped full-HP parties several times. Attempt 10 won.
+
+The ending was "Beyond Time" (Ending No. 01): the castle, the night fair, the
+farewell at Lucca's telepods, the King and the bell with Taban's fireworks,
+then both credit rolls. The game then reported clear count 01, the Dimensional
+Vortex unlock and the new Ending Log entry under Extras. Its "Save game
+completion data?" prompt wrote slot 1. New Game+ loaded that file, kept levels
+and gear (Crono 54, 979 HP) and reset the story counter to 0x03. Mom's opening
+played normally, and the first world-map save was made outside Crono's house.
+
+| Target | Save SHA-256 prefix | Return exit / losses | Changed return-slot bytes vs D6 return |
+|---|---|---|---|
+| Ending completion data (D6) | 2f399da5 | 0 / none (original sidecar) | 455 |
+| New Game+ world (03) | 9579cc92 | **2: refused** (original sidecar); 0 / none without a sidecar | 274 (no-sidecar return) |
+
+The fresh New Game+ reload cleared only the eight known character bytes. The
+no-sidecar return matches the DS save in locations, roster, joined mask, keys,
+characters, techs, resources and inventory. Names match after normalization. Its
+events differ only at DS-only 0x1FB. The original-sidecar return stopped at
+the sidecar lineage guard (`_lineage_problem` in
+`src/saveconv/core/sidecars/document.py`): "source canonical.progress.timer is
+162, below the exported 18803; the source is not a continuation of the export".
+New Game+ resets the play timer, so the restoration file cannot follow a
+converted save into its next cycle. The [mapping matrix](../overview/mapping-matrix.md)
+limits DS-only history to one cycle, but it does not say that the whole return
+is refused. **This needs a lead decision.** No native New Game+ or post-ending
+save exists in the corpus. The native-D6 diffs for these two saves only show
+how far they are past D6, not converter behavior.
+
+Operator slips: one walk into Spekkio's room at the End of Time, and one extra
+letter on Lucca's New Game+ name screen, deleted before acceptance. No wrong
+dialogue, missing or extra key item, repeated scene or corruption was seen.

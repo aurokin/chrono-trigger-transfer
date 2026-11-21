@@ -61,8 +61,13 @@
     },
     "still_refused": [
       "M43 file against native-pre-fair DS (first cycle, lower clock and EXP): not a continuation",
-      "M13 case 1 file c1-ngplus-back (3c0aab6b...; written during New Game+) against case 2's SNES New Game+ save (lower clock, higher EXP): written during a New Game+ cycle"
-    ]
+      "M13 case 1 file c1-ngplus-back (3c0aab6b...; written during New Game+) against the M43 SNES New Game+ save (lower clock, lower EXP): not a continuation"
+    ],
+    "in_cycle_file_later_cycle": {
+      "decision": "owner, November 21, 2026: between two New Game+ slots a play clock below the recorded one, with no EXP lower, is a later cycle",
+      "stand_in": "M13 case 1 file c1-ngplus-back (timer 122) against case 2's SNES New Game+ save (timer 114, EXP not lower) onto DS 22851: exit 0; 8 values restored; area_registry, arena and ds_only_events left out as captured in another New Game+ cycle",
+      "limit": "case 2's save is not a descendant of case 1's export; no real save was converted in New Game+ and then played through another ending"
+    }
   },
   "gameplay_t3": {
     "question": "Does the returned SNES New Game+ save (M43 DS lineage, original restoration file) start in the New Game+ opening with its carried levels and gear, walk, open the menu, save and reload?",
@@ -72,7 +77,7 @@
   },
   "release_check": {"passed": true, "complete": true, "cases": {"pass": 944, "fail": 0, "unavailable": 0}, "manifests": {"pass": 41, "fail": 0, "unavailable": 0}, "frozen_cases_changed": 0},
   "not_verified": [
-    "a file exported during a New Game+ cycle returning from a later cycle (refuses; open decision)",
+    "a file exported during a New Game+ cycle returning from a true later cycle (accepted since November 21; stand-in pair and unit tests only, output not played)",
     "DS-origin lineage played on SNES beyond the New Game+ opening after the return; DS-side play of the returned DS save",
     "keep-destination-story returns across a cycle (unit-tested only)",
     "Blackbird stash entries across a cycle (unit-tested only: no real lineage holds them)"

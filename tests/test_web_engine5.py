@@ -63,8 +63,6 @@ def test_bag_refusal_counts_every_entry_and_retains_technical_detail() -> None:
         ("sidecar restores ds-raw values", "other conversion direction"),
         ("sidecar describes exported slot 3", "different save or slot"),
         ("source is not a continuation of the export", "different save or slot"),
-        ("below the exported 3600; the sidecar was written during a New Game+ cycle",
-         "started another New Game+"),
         ("sidecar records no lineage markers", "play history"),
         ("sidecar schema must be x", "not a readable restoration file"),
     ],

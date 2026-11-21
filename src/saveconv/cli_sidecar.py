@@ -67,6 +67,8 @@ class SidecarInput:
     report: SidecarInputPayload | None = None
     # Story ancestor/origin (schema version 2): the story report's delta reads it.
     story: SidecarStory | UnreadableSidecarStory | None = None
+    # Progress markers recorded at export; planners compare the play clock with the source's.
+    lineage: Mapping[str, int] | None = None
 
 
 def locate_sidecars(
@@ -230,6 +232,7 @@ def load_sidecar_input(
         entries=document.entries,
         report=_input_record(paths, path, "applied", None),
         story=document.story,
+        lineage=document.lineage,
     )
 
 

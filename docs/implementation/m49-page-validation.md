@@ -107,7 +107,9 @@ Rules and copy: `web/DESIGN.md`.
   conversion, and the new cycle resets them." and the refusal "It was written during a New Game+
   cycle, and this save's play time is now lower: …" appear verbatim. The note is on the DS side,
   and the other two are with the restoration file. The refusal came from real files: the SNES New
-  Game+ save given the restoration file written by the DS New Game+ → SNES conversion.
+  Game+ save given the restoration file written by the DS New Game+ → SNES conversion. (The
+  engine dropped that refusal sentence later on November 21: such a file is now read as a later
+  cycle, or refused as a different save when EXP is lower.)
 - axe-core WCAG 2.0–2.2 A/AA: 0 violations in Chromium across seven changed states (ask, preview
   with and without the file, converted, refused, DS New Game+ preview, unpreselected slot) at
   1280/390 px, light and dark (28 runs). Keyboard-only conversion through the direction and slot

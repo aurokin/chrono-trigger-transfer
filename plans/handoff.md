@@ -1,6 +1,6 @@
 # Handoff
 
-Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
+Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
 
 ## State
 
@@ -44,8 +44,9 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
    save on each platform); evidence merged Nov 20–21. No defect in play. Two findings on the
    New Game+ return:
    - A New Game+ save was refused with its original restoration file. FIXED on master
-     (FIX-NGPLUS; record `docs/implementation/m43-ngplus-return-validation.md`). Open choice
-     for the user: a file written during a New Game+ cycle still refuses after a later cycle.
+     (FIX-NGPLUS; record `docs/implementation/m43-ngplus-return-validation.md`). User
+     (Nov 21): a file written during New Game+ is also accepted after a later cycle (lower
+     clock, EXP not lower); done on master, stand-in pair and unit tests only.
    - An SNES New Game+ source gave DS Extras, movie bits, Dojo list and clear count no higher
      than the destination's. FIXED on master (FIX-NGPLUS-2 plus the lead's Dojo-list and
      "Moved"-line additions, Nov 21): a New Game+ source proves a finished game; nothing

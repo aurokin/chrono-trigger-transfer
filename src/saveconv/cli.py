@@ -423,6 +423,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             input_wrapper_hint=None,
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
+            sidecar_lineage=sidecar_input.lineage,
             unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
         )
         preview = execute(dry_run=True)
@@ -527,6 +528,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             policy=policy,
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
+            sidecar_lineage=sidecar_input.lineage,
             unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
         )
         preview = execute(dry_run=True)

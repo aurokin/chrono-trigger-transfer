@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 from typing import Literal, cast
 
@@ -314,7 +315,8 @@ def _with_return_trip(
         )
     if restore_history:
         plan = ds_history.merge(
-            plan, cast(bytes, template_slot), history, captured_new_game_plus(sidecar_story)
+            plan, cast(bytes, template_slot), history, captured_new_game_plus(sidecar_story),
+            new_cycle=new_cycle,
         )
     if completed and template_slot is not None:
         clears = ds_completion.proven_clears(history, captured_new_game_plus(sidecar_story))
@@ -421,6 +423,7 @@ class SnesToDsDirection:
         template_slot_bytes: bytes | None = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
+        sidecar_lineage: Mapping[str, int] | None = None,
     ) -> ConversionPlan:
         """Build a field-planner-driven plan from parsed source and target IR."""
 
@@ -445,6 +448,11 @@ class SnesToDsDirection:
         source_new_game_plus = source_slot_bytes is not None and slot_new_game_plus(
             source_slot_bytes, "snes-raw"
         )
+        # The file's recorded markers show a later cycle when it was written in New Game+.
+        new_cycle = cycle_evidence(
+            sidecar_story, source_new_game_plus, sidecar_lineage, lineage_markers(source),
+            source_format="snes-raw",
+        ).started_since_export
         if profile.can_write(CAMPAIGN_GROUP):
             if source_slot_bytes is None or template_slot_bytes is None:
                 raise SnesToDsDirectionError(
@@ -461,13 +469,12 @@ class SnesToDsDirection:
                 target=target,
                 profile=profile,
                 ds_cycle_marker=ds_history.captured_marker(sidecar_entries),
-                ds_new_cycle=source_new_game_plus
-                and captured_new_game_plus(sidecar_story) is False,
+                ds_new_cycle=new_cycle
+                or (source_new_game_plus and captured_new_game_plus(sidecar_story) is False),
             )
         return _with_return_trip(
             plan, source, target, template_slot_bytes, profile, sidecar_entries, sidecar_story,
-            cycle_evidence(sidecar_story, source_new_game_plus).started_since_export,
-            source_new_game_plus,
+            new_cycle, source_new_game_plus,
         )
 
     def build_plan_from_bytes(
@@ -482,6 +489,7 @@ class SnesToDsDirection:
         input_wrapper_hint: InputWrapperHint = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
+        sidecar_lineage: Mapping[str, int] | None = None,
     ) -> ConversionPlan:
         """Parse source/template bytes and return the unresolved conversion plan."""
 
@@ -504,6 +512,7 @@ class SnesToDsDirection:
             template_slot_bytes=template.raw_save.slots[target_slot].data,
             sidecar_entries=sidecar_entries,
             sidecar_story=sidecar_story,
+            sidecar_lineage=sidecar_lineage,
         )
 
     def source_lineage(self, source_bytes: bytes, source_slot: int) -> dict[str, int]:
@@ -532,6 +541,7 @@ class SnesToDsDirection:
         input_wrapper_hint: InputWrapperHint = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
+        sidecar_lineage: Mapping[str, int] | None = None,
     ) -> SnesToDsExecution:
         """Run SNES-to-DS planning, resolution, and optional patch execution.
 
@@ -562,6 +572,7 @@ class SnesToDsDirection:
             template_slot_bytes=template_slot_bytes,
             sidecar_entries=sidecar_entries,
             sidecar_story=sidecar_story,
+            sidecar_lineage=sidecar_lineage,
         )
         plan = apply_title_unlock(
             plan, source=source_bytes, source_slot=source_slot_bytes,

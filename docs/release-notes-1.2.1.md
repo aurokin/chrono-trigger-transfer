@@ -21,6 +21,9 @@ runs the same engine.
   names, the SNES bag order; DS-only gear that was worn returns to the bag). What New
   Game+ resets is left out (play time, gold, the Blackbird stash, a few DS-only quest
   items, Arena and bonus-area progress), and the summary says how many values that was.
+  A file written while already in New Game+ follows the save into a later cycle the
+  same way: a play time below the recorded one, with no character's EXP lower, is read
+  as a new cycle.
 - **An SNES save in New Game+ shows a finished game on DS.** In 1.2.0 its DS result held
   no more movie, Extras and Dojo entries than the destination file, and a clear count
   of 0. It now gets what any completed game sets: the Extras entries every ending
@@ -55,9 +58,11 @@ runs the same engine.
 
 ## Known gaps
 
-- A restoration file written while already in a New Game+ cycle is refused once the save
-  has started a later cycle: nothing in the file tells a later cycle from a different
-  save. Converting without the file works.
+- The restoration file check is plausibility, not proof. The game does not number New
+  Game+ cycles, so a file written in New Game+ also fits another New Game+ save whose
+  characters all have at least the recorded EXP. Keep each file with its save. No real
+  save was converted in New Game+ and then played through another ending: that return
+  was checked on a stand-in pair and by tests.
 - The story movies and main-cast entries assume the first completion played the whole
   story. A game first finished early through the End of Time bucket is credited with
   movies it did not pass.

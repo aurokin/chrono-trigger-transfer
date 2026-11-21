@@ -44,6 +44,7 @@ _SNES_6C = (
     "native-melchior-exam6c-world-count34-v1.srm"
 )
 _M13 = "t3-story-20261017/m13/"
+_M13_CYCLE_FILE = _M13 + "outputs/c1-ngplus-back.srm.saveconv.sidecar.json"
 _EVENTS = 0x228
 
 
@@ -126,11 +127,56 @@ def test_unrelated_saves_still_refuse_the_file() -> None:
     early = _path("fair-history-20260927/ds-runtime/native-pre-fair.sav").read_bytes()
     with pytest.raises(SaveconvError, match="not a continuation of the export"):
         _bind(reverse, early, _M43_FILE)
-    # M13 case 1's file was written during New Game+; case 2's New Game+ save has a lower
-    # clock and higher EXP, which a later cycle would also show.
-    other = _path(f"{_M13}c2-snes10-ngplus-check/frozen/ngplus-world.srm").read_bytes()
-    with pytest.raises(SaveconvError, match="written during a New Game\\+ cycle"):
-        _bind(forward, other, f"{_M13}outputs/c1-ngplus-back.srm.saveconv.sidecar.json")
+    # M13 case 1's file was written during New Game+. The M43 SNES New Game+ save is
+    # another playthrough: its clock is lower, as after a later cycle, but so is its EXP.
+    other = _path("audit-20261115/play-long-snes/s55/frozen/checkpoint-ngplus.srm").read_bytes()
+    with pytest.raises(SaveconvError, match=r"exp is .* not a continuation of the export"):
+        _bind(forward, other, _M13_CYCLE_FILE)
+
+
+def test_a_file_written_in_new_game_plus_follows_the_save_into_a_later_cycle() -> None:
+    """Two New Game+ slots show no cycle number. A play clock below the recorded one with
+    no lost EXP is taken as a later cycle, and what a cycle resets is left out. The save
+    here is M13 case 2's (clock 114 against the recorded 122): no real save was converted
+    in New Game+ and then played through another ending."""
+
+    direction = SnesToDsDirection()
+    source = _path(f"{_M13}c2-snes10-ngplus-check/frozen/ngplus-world.srm").read_bytes()
+    bound = _bind(direction, source, _M13_CYCLE_FILE)
+    execution = direction.execute_conversion(
+        source_bytes=source, source_slot=0,
+        target_bytes=_path(f"{_M13}inputs/gamefaqs22851.sav").read_bytes(), target_slot=0,
+        profile=get_target_profile("chrono_trigger.ds.campaign"), policy=compatible_policy(),
+        output_wrapper="raw", sidecar_entries=bound.entries, sidecar_story=bound.story,
+        sidecar_lineage=bound.lineage,
+    )
+    restorations = execution.plan.sidecar_restorations
+    dropped = {r.field for r in restorations if r.reason.startswith(NEW_CYCLE_REASON)}
+    assert dropped == {
+        f"canonical.ds_history.{name}" for name in ("area_registry", "arena", "ds_only_events")
+    }
+    assert sum(r.status == "restored" for r in restorations) == 8
+
+
+def test_a_clock_stopped_at_the_cap_is_not_a_later_cycle() -> None:
+    latch = bytearray(512)
+    latch[0x1CF] = 0x10
+    story = SidecarStory({"events": bytes(latch)}, {"events": bytes(latch)}, "ab" * 32)
+    timer = "canonical.progress.timer"
+
+    def started(recorded: int, current: int) -> bool:
+        return cycle_evidence(
+            story, True, {timer: recorded}, {timer: current}, source_format="snes-raw"
+        ).started_since_export
+
+    assert started(3600, 10)
+    assert not started(3600, 3600)
+    # Older files could record more than the SNES cap of 359,999 seconds.
+    assert not started(400_000, 359_999)
+    # A file that recorded no clock gives nothing to compare.
+    assert not cycle_evidence(
+        story, True, {}, {timer: 10}, source_format="snes-raw"
+    ).started_since_export
 
 
 def test_cycle_evidence_needs_a_full_event_record() -> None:

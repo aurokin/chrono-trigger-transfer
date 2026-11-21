@@ -116,18 +116,22 @@ def merge(
     template_slot: bytes,
     entries: tuple[SidecarCapture, ...],
     captured_new_game_plus: bool | None = None,
+    *,
+    new_cycle: bool = False,
 ) -> ConversionPlan:
     """Put each bound capture into the output, OR-merging history and replacing progress:
     into the plan's own u8 write of a byte where there is one, otherwise as a new write.
 
-    ``captured_new_game_plus`` is the capture's own latch 0x1CF&10, ``None`` if unknown."""
+    ``captured_new_game_plus`` is the capture's own latch 0x1CF&10, ``None`` if unknown.
+    ``new_cycle`` says the binding found a cycle started after the capture, which the
+    latches alone cannot show when the capture was itself taken in New Game+."""
 
     masks = capture_masks()
     writes = list(plan.writes)
     by_offset = {write.offset: i for i, write in enumerate(writes) if write.length == 1}
     restorations: list[SidecarRestoration] = []
     marker, same_cycle, started = _cycle(
-        writes, by_offset, template_slot, entries, captured_new_game_plus
+        writes, by_offset, template_slot, entries, captured_new_game_plus, new_cycle
     )
     clock = _arena_shift(plan, template_slot, entries)
     for entry in entries:
@@ -172,6 +176,7 @@ def _cycle(
     template_slot: bytes,
     entries: tuple[SidecarCapture, ...],
     captured_new_game_plus: bool | None,
+    new_cycle: bool,
 ) -> tuple[int | None, bool, bool]:
     """The adopted captured marker (None keeps the planned one), whether the captured
     history belongs to the output's cycle, and whether that cycle began after the capture."""
@@ -192,7 +197,9 @@ def _cycle(
         not captured_new_game_plus if captured_new_game_plus is not None
         else marker is not None and not marker & _CYCLE_EVENT[1]
     )
-    started = first_cycle_capture and _planned_new_game_plus(writes, by_offset, template_slot)
+    started = new_cycle or (
+        first_cycle_capture and _planned_new_game_plus(writes, by_offset, template_slot)
+    )
     if started:
         marker = None
     # Older captures may omit the event region. Keep their conservative cycle guard.

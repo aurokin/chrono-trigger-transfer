@@ -226,7 +226,8 @@ second-clear bits `0x20B0&80`, `0x20B1&7F` only when two clears are proven. The 
 destination's or the sidecar's; the player summary says so
 ([New Game+ return](../implementation/m43-ngplus-return-validation.md#finished-game-extras)). The minimap, area registry,
 progress and DS-only events return only within one New Game+ cycle. A return that began
-New Game+ on SNES after a first-cycle capture still binds; those captures are left out by
+New Game+ on SNES after the capture still binds (after a capture taken in New Game+, a
+lower play clock shows it); those captures are left out by
 name and the campaign writes the New Game+ start values, even onto a marked template
 ([New Game+ return](../implementation/m43-ngplus-return-validation.md)). Without a sidecar
 they stay the template's, except the campaign's qualified New Game+ cycle initialization

@@ -42,12 +42,6 @@ def restoration_reason(detail: str) -> str:
     """Explain binding failures without paths, schema names or CLI instructions."""
     if "sidecar describes a " in detail or "sidecar restores " in detail:
         return "It belongs to the other conversion direction."
-    if "during a New Game+ cycle" in detail:
-        return (
-            "It was written during a New Game+ cycle, and this save's play time is now lower: "
-            "either the save has started another New Game+ since, which the file cannot "
-            "follow, or it is a different save."
-        )
     if any(
         key in detail
         for key in (

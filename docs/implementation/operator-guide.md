@@ -75,8 +75,9 @@ restarted; EXP must still not decrease. What the new cycle resets comes from the
 not the file: play time, gold, the Blackbird stash, DS-only quest items, DS-only chests
 and the cycle's DS map, area, Arena and Lost Sanctum/Vortex progress are left out, and
 the summary counts them. DS-only gear returns to the bag, as New Game+ unequips it. A
-file written during a New Game+ cycle cannot follow the save into a later cycle and
-refuses; convert without it ([evidence](m43-ngplus-return-validation.md)).
+file written during a New Game+ cycle follows the save into a later cycle too: a play
+time below the recorded one is read as a new cycle when no character's EXP is lower
+([evidence](m43-ngplus-return-validation.md)).
 For ordinary captured fields, restoration requires that the returning save still
 holds the exported value and the plan owns the field. Played values win; the report explains skipped restorations. Folder discovery requires exact progress
 markers; an explicit file can bind after progress under the non-decreasing rule. Keep the right file with its save: these checks cannot prove ancestry.

@@ -30,10 +30,11 @@ later-cycle corpus save. It does not number cycles; no SNES cycle counter is kno
 The exported slot's latch is read from the file's story ancestor (every SNES/DS file
 since schema 2). **A first-cycle export returning with the latch set began New Game+
 since the export:** the clock, and on an SNES return the save count, may be lower; EXP
-may not; game, direction and slot checks are unchanged. Otherwise a lower clock still
-refuses, including a file without a readable ancestor. A file written during New Game+
-whose save now has a lower clock refuses with its own reason: a later cycle and another
-save look the same (open decision).
+may not; game, direction and slot checks are unchanged. **A file written during New
+Game+ whose save has the latch and a lower clock is read the same way** (owner's decision,
+November 21): the latch does not number cycles, continued play never lowers the clock, and
+EXP must still not decrease. Otherwise a lower clock still refuses, including a file
+without a readable ancestor.
 
 Across a new cycle (the same signal applies when the clock did not regress):
 
@@ -60,7 +61,8 @@ cycle resets them."
 |---|---|---|
 | SNES origin, M43: DS New Game+ (timer 162) → SNES 6C template | exit 2 | exit 0; SNES bag order restored, as for the ending save |
 | DS origin, M13 case 2: SNES New Game+ (timer 114) → DS 22851 | exit 2 | exit 0; 43 restored, 10 left out by name |
-| M13 case 1 file (written in New Game+) ← case 2's New Game+ save | refused | refused: "written during a New Game+ cycle" |
+| M13 case 1 file (written in New Game+, timer 122) ← case 2's New Game+ save (timer 114, EXP not lower) | refused | exit 0 as a later cycle; 8 restored, 3 left out by name |
+| M13 case 1 file ← M43 SNES New Game+ save (lower EXP) | refused | refused: not a continuation |
 | M43 file ← early first-cycle DS save | refused | refused: not a continuation |
 
 Against `c3-ds` (the same DS save played natively into New Game+), the DS-origin output
@@ -77,7 +79,8 @@ regions exact (`t3-snes-ngplus`, UDP 56040).
 **Release check.** 944 cases and 41 manifests pass, none unavailable, complete; no
 frozen case changed.
 
-**Not verified.** A file written during New Game+ returning from a later cycle (refuses);
+**Not verified.** A file written during New Game+ returning from a true later cycle (no such
+save exists; the M13 pair above is a stand-in and its output was not played);
 DS-side play of the case 2 returned DS save; keep-story and stash cases across a cycle (unit tests only).
 
 <a id="finished-game-extras"></a>

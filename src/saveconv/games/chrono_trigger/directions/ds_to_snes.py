@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 
 from saveconv.core.byte_diff import build_changed_ranges
@@ -214,11 +215,13 @@ class DsToSnesDirection:
         template_slot_bytes: bytes | None = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
+        sidecar_lineage: Mapping[str, int] | None = None,
     ) -> ConversionPlan:
         """Build the reverse plan from parsed DS source IR.
 
-        ``sidecar_story`` tells whether the returning save began New Game+ after the
-        export; entries a new cycle resets are then left out (``sidecar_restore``).
+        ``sidecar_story`` and ``sidecar_lineage`` (the file's recorded progress markers)
+        tell whether the returning save began New Game+ after the export; entries a new
+        cycle resets are then left out (``sidecar_restore``).
         """
 
         if not isinstance(source, ChronoTriggerIr):
@@ -247,7 +250,8 @@ class DsToSnesDirection:
             )
         if sidecar_entries:
             new_cycle = source_slot_bytes is not None and cycle_evidence(
-                sidecar_story, slot_new_game_plus(source_slot_bytes, "ds-raw")
+                sidecar_story, slot_new_game_plus(source_slot_bytes, "ds-raw"),
+                sidecar_lineage, lineage_markers(source), source_format="ds-raw",
             ).started_since_export
             plan = apply_sidecar_restoration(
                 plan, source=source, entries=sidecar_entries, new_cycle=new_cycle
@@ -277,6 +281,7 @@ class DsToSnesDirection:
         target_slot: int = 1,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
+        sidecar_lineage: Mapping[str, int] | None = None,
     ) -> ConversionPlan:
         """Parse DS bytes and return the unresolved reverse plan."""
 
@@ -296,6 +301,7 @@ class DsToSnesDirection:
             template_slot_bytes=template_slot_bytes,
             sidecar_entries=sidecar_entries,
             sidecar_story=sidecar_story,
+            sidecar_lineage=sidecar_lineage,
         )
 
     def source_lineage(self, source_bytes: bytes, source_slot: int) -> dict[str, int]:
@@ -321,6 +327,7 @@ class DsToSnesDirection:
         unlock_new_game_plus: bool = False,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
+        sidecar_lineage: Mapping[str, int] | None = None,
     ) -> DsToSnesExecution:
         """Run DS->SNES planning, resolution, and optional patch execution.
 
@@ -345,6 +352,7 @@ class DsToSnesDirection:
             template_slot_bytes=template_slot_bytes,
             sidecar_entries=sidecar_entries,
             sidecar_story=sidecar_story,
+            sidecar_lineage=sidecar_lineage,
         )
         plan = apply_title_unlock(
             plan, source=source_bytes, source_slot=source_slot_bytes,

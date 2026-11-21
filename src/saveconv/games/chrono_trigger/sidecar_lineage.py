@@ -3,9 +3,10 @@ save lineage.
 
 A New Game+ start sets event ``0x1CF`` bit ``0x10`` on both ROMs (SNES init ``FFFBB9``,
 DS ``0x02029DC8``), and every corpus save of a later cycle holds it; no first-cycle save
-does. It does not number cycles, so only a first-cycle export returning with the bit set
-proves that a cycle began after the export. Evidence:
-docs/implementation/m43-ngplus-return-validation.md.
+does. It does not number cycles: a first-cycle export returning with the bit set proves
+that a cycle began after the export, and between two New Game+ slots a play clock below
+the exported one is taken as a later cycle (owner's decision, November 21, 2026).
+Evidence: docs/implementation/m43-ngplus-return-validation.md.
 """
 
 from __future__ import annotations
@@ -13,7 +14,12 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Final, cast
 
-from saveconv.core.sidecars.document import CycleEvidence, SidecarStory, UnreadableSidecarStory
+from saveconv.core.sidecars.document import (
+    CycleEvidence,
+    SidecarStory,
+    UnreadableSidecarStory,
+    clock_restarted,
+)
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.story_state import EVENT_COUNT, EVENTS_OFFSET, StoryFormat
@@ -65,12 +71,27 @@ def record_new_game_plus(record: Mapping[str, bytes]) -> bool | None:
 
 
 def cycle_evidence(
-    story: SidecarStory | UnreadableSidecarStory | None, returning: bool
+    story: SidecarStory | UnreadableSidecarStory | None,
+    returning: bool,
+    exported_lineage: Mapping[str, int] | None = None,
+    returning_lineage: Mapping[str, int] | None = None,
+    *,
+    source_format: str = "",
 ) -> CycleEvidence:
-    """Compare the exported slot (the story ancestor) with the returning slot's latch."""
+    """Compare the exported slot (the story ancestor) with the returning slot's latch.
+
+    With both lineages (the file's recorded markers and the returning slot's) it also
+    says whether the play clock restarted, which planners need for a file written
+    during New Game+. Binding fills that in itself.
+    """
 
     exported = record_new_game_plus(story.ancestor) if isinstance(story, SidecarStory) else None
-    return CycleEvidence(exported=exported, returning=returning)
+    restarted = (
+        exported_lineage is not None
+        and returning_lineage is not None
+        and clock_restarted(exported_lineage, returning_lineage, source_format=source_format)
+    )
+    return CycleEvidence(exported=exported, returning=returning, clock_restarted=restarted)
 
 
 def captured_new_game_plus(story: SidecarStory | UnreadableSidecarStory | None) -> bool | None:

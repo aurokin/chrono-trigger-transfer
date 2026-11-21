@@ -339,13 +339,14 @@ _NEW_CYCLE = CycleEvidence(exported=False, returning=True)
          "not a continuation"),
         ("snes-raw", {_TIMER: 10, _COUNT: 99, _EXP: 440}, CycleEvidence(False, False),
          "not a continuation"),
-        ("snes-raw", {_TIMER: 10, _COUNT: 1, _EXP: 440}, CycleEvidence(True, True),
-         "written during a New Game+ cycle"),
-        ("ds-raw", {_TIMER: 10, _COUNT: 99, _EXP: 440}, CycleEvidence(True, True),
-         "written during a New Game+ cycle"),
+        # Between two New Game+ slots the lower clock itself shows a later cycle.
+        ("snes-raw", {_TIMER: 10, _COUNT: 1, _EXP: 440}, CycleEvidence(True, True), None),
+        ("ds-raw", {_TIMER: 10, _COUNT: 99, _EXP: 440}, CycleEvidence(True, True), None),
+        ("ds-raw", {_TIMER: 10, _COUNT: 99, _EXP: 439}, CycleEvidence(True, True),
+         "exp is 439"),
     ],
     ids=["snes", "ds", "ds-count", "exp", "unknown", "first-cycle", "snes-in-cycle",
-         "ds-in-cycle"],
+         "ds-in-cycle", "in-cycle-exp"],
 )
 def test_a_new_cycle_since_export_admits_only_the_markers_new_game_plus_resets(
     source_format: str, returning: dict[str, int], cycle: CycleEvidence, message: str | None

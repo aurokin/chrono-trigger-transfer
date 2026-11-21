@@ -1,6 +1,6 @@
-# M43 LONG-SNES: continuous play through `D6`
+# M43 LONG-SNES: continuous play to the ending and New Game+
 
-November 15–20, 2026. **Incomplete; relay6 qualified `9F`, `AB`, `BD`; relay8 qualified `CF`, `D3`, `D5`; relay10 qualified `D6`.**
+November 15–21, 2026. **Complete: relay6 qualified `9F`, `AB`, `BD`; relay8 `CF`, `D3`, `D5`; relay10 `D6`; relay11 beat Lavos, watched the ending and qualified the New Game+ world save. One converter finding on the New Game+ return (DS Extras bytes).**
 [Question](../../plans/playthroughs.md#m43-real-saves-and-continuous-play-november-15-2026) ·
 [Evidence](../../data/m43_play_long_snes_validation.json) ·
 [Playthrough index](../../data/playthrough_results.json).
@@ -149,6 +149,39 @@ Operator slips, one line each: stray A presses re-entered the Medina pillar; a B
 Bow was sold by mistake; a menu was left open during a scripted walk (no change). No
 RAM/save edits or emulator states. No converter finding.
 
-Lavos Core, the ending/credits, New Game+, returned-DS gameplay, identical-input native
-replay and hardware/other emulators remain unverified. LONG-SNES/M43 remains open.
-Scratch `stop-note.md` gives the resume command from save 109.
+Relay11 (saves 110 and New Game+ 1). The SNES Core records use the DS layout
+(`0x5E2D + slot×0x80`): the right part's defence `+0x3E` reads `FF` and magic defence
+`+0x3C` `64`, both drop to `7F`/`32` when the left part dies and stay low for a while after
+it revives. A relay controller (`tools/boss_r11.py --core`) used Crono's Confuse and plain
+attacks on the left part and Luminaire/Dark Matter on the right only in that window. Robo
+went back to reserve for Marle (Haste, Life 2); 44 spare Shields paid for Aeon Suit/Helm on
+Marle (defence 108→148), an Aeon Helm on Magus, 35 Mid Ethers and 30 Full Tonics (save
+110 at 1DA). The Core fell on the sixth relay11 attempt (Magus 55/Marle 50/Crono 53).
+The ending at Guardia and the night fair ran through the credits to "The End"; the only
+SRAM change was the title gate `0x1FE2` `00→FF`. New Game+ from slot 1 reset gold to
+200 (+200 from Mom), moved worn gear to the bag and restarted the save count at 1, as the
+native evidence in [New Game+ return](m43-ngplus-return-validation.md) describes. The
+world save outside Crono's house (`1F0` 55,35, counter `03`) was frozen with a relay copy
+of the harness freeze that accepts the restarted count (SHA-256 `066cf8be…`); its fresh
+reload was exact in all ten regions.
+
+| Return of the New Game+ save | Exit | Result |
+|---|---|---|
+| Worktree `d70e3d6`, original sidecar | 2 | refused: timer 134 below exported 21446 (fixed on master) |
+| Worktree, no sidecar (control) | 0 | no losses; shared identity exact except equipment-id encoding and DS-only `0x1FB` |
+| Master `95a57e2`, original restoration file | 0 | no losses; 9 restored (7 names, Epoch name, Extras byte), 4 left out by the new cycle (minimap, area registry, Arena, DS-only events) |
+
+**Finding (master, New Game+ return).** DS Extras/movie bytes `0x20AC..0x20AF` come back
+as `08 00 1F 00`. This lineage's own `D6` return wrote `F8 00 7F 00`, and real DS play of
+the same route (LONG-DS) holds `FA 03 7F 80` after the ending and keeps it through New
+Game+. The bytes are derived from the current cycle's joins and counters, which New Game+
+restarts, and the restoration file only holds the `6C` values. The DS clear count
+`0xD54` also returns 0 (DS: 1). Repro: `ct-convert s55/frozen/checkpoint-ngplus.srm
+native-hilt6C-world34.sav --restoration-file converted.srm.saveconv.sidecar.json`.
+`--unlock-new-game-plus` changes only `0x7859` and its settings checksum.
+Operator slips: an A batch typed "AAAAA" over Lucca's New Game+ name entry (deleted and
+re-entered "Lucca" before saving); one attempt was launched while the previous fight was
+still running (the reload was refused; no effect).
+
+Returned-DS gameplay, identical-input native replay, a native SNES New Game+ save for
+comparison and hardware/other emulators remain unverified.

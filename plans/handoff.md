@@ -52,7 +52,7 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
      `audit-20261115/play-long-ds/`, relay brief `brief-play-long-ds-relay.md`. COMPLETE (ending, New Game+ save); evidence merged Nov 20.
    - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
      branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,
-     relay brief `brief-play-long-snes-relay.md`. Still `D5` (head `70756e9`; save 100 mid Black Omen, levels 50–55); relay 10 on Opus running.
+     relay brief `brief-play-long-snes-relay.md`. `D6` qualified inside Lavos (head `d70e3d6`, save 109); Lavos Core lost five times; relay 11 on Opus running.
    Finding (DS run): a New Game+ save was refused with its original restoration file. FIXED
    on master (FIX-NGPLUS merged Nov 20, changelog "Unreleased"; record
    `docs/implementation/m43-ngplus-return-validation.md`). NOT released: wait for the SNES run's
@@ -68,8 +68,7 @@ Updated November 19, 2026. Overwrite each session; keep under 80 lines. Older: [
 - Stored derived stats the source menu would not reproduce are carried as stored.
 - DS-only bag order can change on a return trip; Arena flag `2137&02` is not carried; DS byte
   `2167` bit 1 is unresolved; an inherited unfinished Sanctum quest reward is unproved.
-- Engine API: Firefox, Safari, phones and screen readers untested for this revision.
-- Version guard: name clues only; a renamed party evades it.
+- Page: phones, Safari itself and screen readers untested. Version guard reads names only.
 - Reports record absolute file paths (user is fine with that for now).
 - Worktrees: 27 merged, clean ones removed Nov 20 (branches kept). Left: the two play
   worktrees, four merged ones with uncommitted files and six with one unmerged commit

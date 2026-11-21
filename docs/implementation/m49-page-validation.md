@@ -1,8 +1,9 @@
-# M49 — browser page, Two Sides
+# M49 — browser page, Two Sides (surface: Two Eras)
 
 Built November 16, 2026 on `9c22aeb`; follow-up November 19 on `d040256` (engine 1.1.0), after
 which every check marked "final build" below was re-run. A 1.2.1 follow-up on November 21
-(`5356456`) is described in its own section at the end. The old page, mock engine and help page
+(`5356456`) and the Two Eras redesign the same day (WD12, on `f3f1eec`) are described in their own
+sections at the end; the redesign replaced the fonts and stylesheet described below. The old page, mock engine and help page
 are replaced by one page built on [the browser engine API](web-page.md); design notes and the
 page-authored copy table are in `web/DESIGN.md`. [Machine record](../../data/m49_page_validation.json)
 has every hash, flow, harness scenario and result. The page was served from the
@@ -61,8 +62,8 @@ the labelled bad DeSmuME footer, and a wrong-direction restoration file from the
   On the first build, there was no horizontal overflow at 640 px and 320 px (200% and 400% zoom),
   forced colours kept slot state by outline shape, and reduced motion left no running animation.
 - **Network.** The only origins were the page's own and `cdn.jsdelivr.net/pyodide/v314.0.7/full`.
-  Fonts are self-hosted: Barlow Condensed 700 and Source Sans 3, renamed Sides Sans as its reserved
-  font name requires, about 45 KB in total.
+  Fonts were self-hosted: Barlow Condensed 700 and Source Sans 3, renamed Sides Sans as its
+  reserved font name requires, about 45 KB in total. (WD12 replaced Barlow Condensed with Jersey 15.)
 - **Drag and drop.** Synthetic drop events carrying the real files place each file on its own side
   in all three engines.
 
@@ -119,3 +120,54 @@ Rules and copy: `web/DESIGN.md`.
 **Not checked in this follow-up:** axe in Firefox and WebKit, reflow, forced colours, reduced
 motion and drag and drop (CSS unchanged), and Firefox/WebKit parity for the two non-New Game+
 flows.
+
+## Two Eras redesign (WD12, November 21, on `f3f1eec`, engine 1.2.1)
+
+**Change.** The owner chose WD11 direction C, "Two Eras", with direction A's pixel pointer. Only
+the surface changed: `web/styles.css` rewritten, the gate drawn on the wire in `web/app.js`, the
+favicon, and Jersey 15 (OFL, 14 KB, set only at 27 px and 54 px) in place of Barlow Condensed.
+Layout, flow, copy and engine sentences are unchanged. Rules: `web/DESIGN.md`.
+
+**Checked on the final build** (Chromium, Firefox and WebKit as above; names and hashes in
+`redesign_two_eras` of the record):
+
+- **Byte parity, 12 of 12 equal.** Four flows in each engine: the owner's pair (`owner_snes_s1` →
+  `owner_ds_s1`), DS → SNES as proposed (`fair_pre`), the SNES New Game+ save → DS with its
+  restoration file, and GameFAQs 22851 (several saved games, nothing preselected) → SNES after
+  answering both questions. Save and restoration file equal `ct-convert --out` output.
+- **States.** 19 real-engine states (first visit, one file, wrong side, unreadable file, two SNES
+  files, drop veil, both questions about direction and slot, destination slot question,
+  previews both ways, restoration file used and refused, DS-only refusal, three converted states,
+  kana and French saves) and 31 harness states (every documented refusal and action kind, the DS
+  version question, warnings beside each side and above Convert, loading, converting,
+  converted without a restoration file, engine load failure, internal error). All at 1280 and
+  390 px in light and dark. The real-engine states had no page error, no horizontal overflow and
+  no origin other than the page and the CDN path. Every harness refusal is verbatim and placed
+  as before.
+- **axe-core WCAG 2.0–2.2 A and AA: 0 violations in 256 runs.** Chromium ran 76 real-engine runs
+  and 124 harness runs. Firefox and WebKit each ran 28: seven main states at both widths and in
+  both schemes.
+- **Contrast** (token pairs): body 11.1:1 or better. Muted 6.4:1 or better. Amber "does not
+  cross" 5.67:1 or better, the lowest pair being the light SNES side; on its hatch it is 5.69. The
+  pointer and focus ring are 13:1 or better on every surface they sit on. Gate rings are 4.2:1 or
+  better, and choosable edges 4.1:1.
+- **Keyboard only.** Two full conversions per engine, one answering the direction question and
+  one answering the slot question, plus the slot flow at 390 px in Chromium. Every focus stop
+  showed the focus ring. The pointer was beside every focused control and never in two places.
+- **Forced colours, motion and zoom.** In forced colours, shapes survive and decoration drops;
+  the pointer is `CanvasText` and a blocked slot gets a double outline. Under reduced motion no
+  animation runs at any step. With motion allowed, everything stops within 3 s except the
+  loading hourglass. At 640 and 320 px (200% and 400% of 1280) and at 390 px nothing scrolls
+  sideways.
+- **Pixel type at 1x.** Left-aligned Jersey 15 at whole-pixel positions renders with no blended
+  pixels in all three engines, once macOS smoothing is set to grayscale. Centred lines (direction
+  sentence, Convert) can start on a half pixel and get a one-pixel soft edge.
+- **Names.** Kana from a real Japanese DS save (`jp_kana03`) fall back to the system Japanese
+  face. In that save and in `eu_french03`, the accented names are not in the active party.
+  Injected accented names stay in Sides Sans.
+- `scripts/check.sh` and `scripts/leak_scan.py` exit 0.
+
+**Not checked in this redesign:** real phones, Windows and Linux rendering of the pixel face,
+screen readers, Safari proper, and a real Japanese SNES save for the DS version question (it
+was rendered from the documented JSON). The page has no separate "reading" state: inspection
+returns in about 30 ms, so nothing is drawn between choosing a file and seeing it.

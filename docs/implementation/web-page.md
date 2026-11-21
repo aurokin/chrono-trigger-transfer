@@ -412,6 +412,13 @@ families. These are informative, not a second refusal classification:
 `notes[].kind` is `ds_gates`, with text: “DS bonus areas open as the shared story
 reaches the Black Omen. The destination keeps its bonus-area quest and chest
 progress.” Present as context, not as a claim to have completed bonus quests.
+An SNES → DS conversion of a New Game+ save adds a `ds_records` note: “This save is
+in New Game+, so the game was finished. The DS Extras now show a finished game: clear
+count N, the story movies, the music list and the entries every ending unlocks. An SNES
+save does not record which ending you saw, so the Ending Log, the ending movies and
+Magus's Extras entry stay as the destination had them.” The same sentence appears in
+`text` as a `Note:` line, and the kept line then reads “Extras beyond the finished
+game's” instead of “Extras”.
 Unknown planner messages remain technical and are not automatically shown.
 
 ### Refusals and recovery

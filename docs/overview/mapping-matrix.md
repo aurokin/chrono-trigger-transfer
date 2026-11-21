@@ -193,7 +193,7 @@ and the `campaign_story` group (`planners/campaign_story.py`).
 | Roster, joined mask | source | The party planner's reorder-only writes are replaced |
 | Bag arrangement (ordinary and key items) | source; SNES order → sidecar | DS category/list order carries to SNES; a bound SNES-origin order capture restores surviving ordinary and key items in their original order, then new items in returning DS order, with returning counts, membership and flags; applies to `*.default` too. No capture keeps existing behavior |
 | Key items | source | DS template key-list bytes kept when ordered `(ID,count)` entries already equal the plan, ignoring holes; otherwise rewritten in source order (flags byte 0). Without a full-bag sidecar, SNES writes ordinary items in DS category/list order followed by source keys; a full capture restores their interleaving |
-| DS join bytes `0xD5A 0xD5B 0x20AE 0x20AC 0x20AD` | derived | From each bit's writer in the DS ROM: names entered with joins (Marle `08`, Ayla `6F`, the Epoch `0x0EE&80`), Extras unlocks with joins; `0x20AE` bit 7 stays the template's. Movie `0x20AC` ORs bits 3–7 after counters `3C`, `6F`, `87`, `8A`, `93`; high byte `0x20AD` ORs bit 0 from shared `EF&10` (first Epoch departure), bit 1 at counter `CF` (Ocean Palace); other bits stay the template's or merge captured history ([M42 census](../implementation/m42-small-validation.md), [rules](../implementation/campaign-differential-validation.md#derived-ds-bytes)) |
+| DS join bytes `0xD5A 0xD5B 0x20AE 0x20AC 0x20AD` | derived | From each bit's writer in the DS ROM: names entered with joins (Marle `08`, Ayla `6F`, the Epoch `0x0EE&80`), Extras unlocks with joins; `0x20AE` bit 7 stays the template's, and for a New Game+ source (which restarts the joined mask) bits 0–6 too. Movie `0x20AC` ORs bits 3–7 after counters `3C`, `6F`, `87`, `8A`, `93`; high byte `0x20AD` ORs bit 0 from shared `EF&10` (first Epoch departure), bit 1 at counter `CF` (Ocean Palace); other bits stay the template's or merge captured history ([M42 census](../implementation/m42-small-validation.md), [rules](../implementation/campaign-differential-validation.md#derived-ds-bytes)) |
 | DS script block `0x212A..0x2178`, engine bytes `0x43A/0x43B` | derived | 0 through `A2`, except the era bytes; later sources keep the template's. A bound sidecar restores DS-only area and Arena bytes exactly ([DS-only history](#ds-only-history)) |
 | DS era bytes `0x2138 0x2166` | derived | From each bit's writer: era arrivals (`48`/`0x0A8&40`, `0C`, `33`, `6D`, `9F`), worlds reached by the minimap loader, and the scenes behind `0x199&04`, `0x0AF&20`, `0x1A3&80`; other bits 0 ([rules](../implementation/campaign-differential-validation.md#derived-ds-bytes)) |
 | Blackbird stash (events `0x0BB..0x0C6`, DS `0x216D..0x2178`) | source, translated | Per-platform encodings mapped item by item once `0x0BA&81` is set; a stashed DS-only item becomes the SNES empty placeholder, a reported, sidecar-captured loss restored on return (to the stash, and to the DS bag when the gear was already given back on SNES) |
@@ -202,7 +202,7 @@ and the `campaign_story` group (`planners/campaign_story.py`).
 | DS tech registry | derived | Re-derived from the written joined mask and tech state |
 | Epoch and Dactyls (SNES `0x803..0x815`, DS `0x204C`/`0x204D`, `0x205E..0x2073`) | source | Copied field by field; a vehicle's position only while it is present; DS `0x205E` derived from the vehicle state ([Epoch state](../implementation/epoch-state-validation.md)) |
 | DS-only history, opaque bytes | template, qualified cycle initialization | Opaque bytes unchanged; campaign initializes the DS cycle-reset regions only under the `1FB` rule above |
-| Title New Game+ unlock (both directions) | template by default; opt-in `title_unlock`, file-level | Only `--unlock-new-game-plus` grants ownership: SNES raw `0x1FE2` (`00→FF`), DS absolute `0x7859` (`00→01`, settings `0x7828 + 0x31`) plus its recomputed settings checksum. Source proof: its own valid title gate, selected slot `1CF&10`, or selected DS slot `1FB&45 == 45`. Writers refuse every other file write. Already nonzero gates and adventure clear counts are preserved. No proof: warning, conversion written without the unlock ([operator guide](../implementation/operator-guide.md#optional-title-new-game-unlock), [native evidence](../../data/ngplus_title_evidence.json)) |
+| Title New Game+ unlock (both directions) | template by default; opt-in `title_unlock`, file-level | Only `--unlock-new-game-plus` grants ownership: SNES raw `0x1FE2` (`00→FF`), DS absolute `0x7859` (`00→01`, settings `0x7828 + 0x31`) plus its recomputed settings checksum. Source proof: its own valid title gate, selected slot `1CF&10`, or selected DS slot `1FB&45 == 45`. Writers refuse every other file write. Already nonzero gates are preserved; the adventure clear count follows the DS-only history rule below, not this option. No proof: warning, conversion written without the unlock ([operator guide](../implementation/operator-guide.md#optional-title-new-game-unlock), [native evidence](../../data/ngplus_title_evidence.json)) |
 
 Sources must be world saves or field saves made on a save point (`0x1CF&80`), at counters up to `D6`. A campaign world save must hold `0x1ED` at 0 and `0x1CF` at 0 apart from its New Game+ bit `0x10`; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
 
@@ -215,7 +215,16 @@ captures them in the restoration sidecar; SNES → DS ORs a bound capture into t
 the DS-only areas' script bytes) is captured the same way and restored exactly, with Arena
 training times moved by the play time spent on SNES. The adventure clear count
 (`D54..D55`) is captured, including zero, and restored exactly rather than OR-merged;
-it neither sets nor clears the file-level New Game+ title gate. The minimap, area registry,
+it neither sets nor clears the file-level New Game+ title gate. **An SNES source holding the
+New Game+ latch `1CF&10` proves a finished game** (every DS profile, with or without a
+sidecar, after restoration): the output ORs in what every DS ending sets (`0x20AF&80`,
+`0x20B0&7F`, music list `0x20B2..0x20BA` = FF), the main-path movies and joins
+(`0x20AC&F8`, `0x20AD&03`, `0x20AE&3F`) and a clear count of at least 1, or the bound
+capture's count + 1 when its first-cycle slot had no completion (`1FB&45` clear); the
+second-clear bits `0x20B0&80`, `0x20B1&7F` only when two clears are proven. The endings log
+`0x20F6..0x20F8`, ending movies `0x20AC&06` and Magus's entry `0x20AE&40` stay the
+destination's or the sidecar's; the player summary says so
+([New Game+ return](../implementation/m43-ngplus-return-validation.md#finished-game-extras)). The minimap, area registry,
 progress and DS-only events return only within one New Game+ cycle. A return that began
 New Game+ on SNES after a first-cycle capture still binds; those captures are left out by
 name and the campaign writes the New Game+ start values, even onto a marked template

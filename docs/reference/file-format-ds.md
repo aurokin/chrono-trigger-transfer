@@ -59,11 +59,11 @@ record bytes `[4:0x7D8]`, stored at record `+0`; stored length is at `+0x24` and
 u16 version `0x000B` at `+0x28`. Title startup reads this record separately. Nonzero
 byte `+0x31` (absolute `0x7859`, native `01`) enables New Game+; `+0x34` is the
 last-slot cursor. Adventure-slot `0xD54..0xD55` holds a separate u16 clear count.
-The converter preserves the settings record and clear count by default.
+The converter preserves the settings record by default. The clear count is restored from a bound sidecar and rises to at least 1 for an SNES New Game+ source ([mapping matrix](../overview/mapping-matrix.md#ds-only-history)).
 `--unlock-new-game-plus` enables the `title_unlock` file write at `0x7859` (`00→01`)
 with source completion proof. It requires the native settings type, length and
 u16 version before writing, then recomputes only the settings checksum at `0x7828`.
-An already nonzero gate keeps its bytes. Adventure clear counts stay unchanged. See
+An already nonzero gate keeps its bytes. The option does not change adventure clear counts. See
 [title-gate evidence](../../data/ngplus_title_evidence.json) and
 [the ownership rule](../implementation/ds-history-validation.md#title-new-game-availability-research-only).
 

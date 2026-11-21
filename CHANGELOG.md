@@ -9,6 +9,15 @@
   left out and counted in the summary. A file written during a New Game+ cycle still
   refuses once a later cycle has started. Found by the long DS playthrough
   ([record](docs/implementation/m43-ngplus-return-validation.md)).
+- **An SNES save in New Game+ shows a finished game on DS.** Its DS result used to hold no
+  more movie, Extras and Dojo entries than the destination file, and a clear count of 0,
+  because New Game+ restarts the story position those were worked out from. It now gets
+  what any completed game sets (the Extras entries every ending unlocks, the full music
+  list, the story movies, the main cast's entries and techniques, a clear count of at
+  least 1). The Ending Log, ending movies and Magus's entry are not invented: an SNES save
+  does not record which ending was seen. Found by the long SNES playthrough.
+- The summary's "Moved" line no longer lists an internal name (`ds_history`) on such
+  conversions.
 
 ## 1.2.0 — November 19, 2026
 

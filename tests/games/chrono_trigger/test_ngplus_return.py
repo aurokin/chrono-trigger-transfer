@@ -4,6 +4,8 @@ Real lineages, read from private local data when present:
 - SNES origin (M43): native SNES 6C → DS, played on DS through the ending into New Game+.
 - DS origin (M13 case 2): public DS 22851 slot 1 → SNES, Lavos and New Game+ on SNES; native
   c3-ds is the same DS save played natively into New Game+, the oracle for the DS state.
+- SNES lineage of M43: native DS 6C → SNES, played through the ending into New Game+; the DS
+  lineage's own New Game+ save is the oracle for what a finished DS game holds.
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
     get_target_profile,
 )
-from saveconv.games.chrono_trigger.planners import ds_history
+from saveconv.games.chrono_trigger.planners import ds_completion, ds_history
 from saveconv.games.chrono_trigger.sidecar_lineage import (
     NEW_CYCLE_REASON,
     captured_new_game_plus,
@@ -143,3 +145,83 @@ def test_cycle_evidence_needs_a_full_event_record() -> None:
     short = SidecarStory({"events": b"\x00"}, {}, "ab" * 32)
     assert cycle_evidence(short, True) == CycleEvidence(None, True)
     assert captured_new_game_plus(short) is None
+
+
+# FIX-NGPLUS-2: the SNES lineage of M43 (DS 6C → SNES, played through the ending into New
+# Game+) returned to its DS file, and the same New Game+ save onto a fresh DS file.
+_LONG_SNES = "audit-20261115/play-long-snes/"
+_DS_6C = (
+    "native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/"
+    "native-hilt6C-world34.sav"
+)
+_FRESH_DS = "fair-history-20260927/ds-runtime/native-pre-fair.sav"
+# Slot bytes the DS game writes as Extras: movies, unlocks, the music list, endings.
+_EXTRAS = (*range(0x20AC, 0x20BB), 0x20F6, 0x20F7, 0x20F8)
+
+
+def _to_ds(source: str, destination: str, file: str | None) -> tuple[bytes, tuple[str, ...]]:
+    """The returned slot 1 and the plan's assumption reasons."""
+
+    direction = SnesToDsDirection()
+    raw = _path(source).read_bytes()
+    bound = _bind(direction, raw, file) if file is not None else SidecarInput()
+    execution = direction.execute_conversion(
+        source_bytes=raw, source_slot=0, target_bytes=_path(destination).read_bytes(),
+        target_slot=0, profile=get_target_profile("chrono_trigger.ds.campaign"),
+        policy=compatible_policy(), output_wrapper="raw", sidecar_entries=bound.entries,
+        sidecar_story=bound.story,
+    )
+    assert execution.output_bytes is not None
+    reasons = tuple(a.reason for a in execution.plan.assumptions)
+    return ds.extract_slots(execution.output_bytes)[0].data, reasons
+
+
+def _nothing_invented(output: bytes, destination: bytes) -> None:
+    """Every Extras bit is the destination's or one a DS-played finished game holds, and
+    what depends on the ending (endings log, movies 10/11, second-clear bits) is the
+    destination's alone."""
+
+    native = ds.extract_slots(_path(f"{_M43}s49/frozen/checkpoint-ngplus.sav").read_bytes())[0]
+    for offset in _EXTRAS:
+        assert output[offset] & ~(native.data[offset] | destination[offset]) == 0, hex(offset)
+    assert output[0x20AC] & 0x07 == destination[0x20AC] & 0x07
+    assert output[0x20B0] & 0x80 == destination[0x20B0] & 0x80
+    assert output[0x20B1] == destination[0x20B1]
+    assert output[0x20F6:0x20F9] == destination[0x20F6:0x20F9]
+
+
+@pytest.mark.parametrize(
+    ("destination", "file"),
+    [(_DS_6C, f"{_LONG_SNES}converted.srm.saveconv.sidecar.json"), (_FRESH_DS, None)],
+    ids=["return", "first-trip"],
+)
+def test_snes_new_game_plus_shows_a_finished_game_on_ds(destination: str, file: str | None) -> None:
+    ngplus = f"{_LONG_SNES}s55/frozen/checkpoint-ngplus.srm"
+    output, reasons = _to_ds(ngplus, destination, file)
+    before = ds.extract_slots(_path(destination).read_bytes())[0].data
+
+    # The same lineage's return one checkpoint before the ending: never more than this one,
+    # except Magus's optional join, which a New Game+ save cannot show.
+    d6, _ = _to_ds(f"{_LONG_SNES}s44/frozen/checkpoint-d6.srm", _DS_6C,
+                   f"{_LONG_SNES}converted.srm.saveconv.sidecar.json")
+    assert (output[0x20AC], output[0x20AD]) == (0xF8, 0x03) == (d6[0x20AC], d6[0x20AD])
+    assert output[0x20AE] == d6[0x20AE] & ~0x40 | before[0x20AE] == 0x3F
+    # What every completion sets: cleared bit, first-clear unlocks, music list, clear count.
+    assert (output[0x20AF], output[0x20B0]) == (0x80, 0x7F)
+    assert output[0x20B2:0x20BB] == b"\xff" * 9
+    assert output[0xD54:0xD56] == b"\x01\x00"
+    # The Dojo list: everything the D6 return registered except Magus's eight techs.
+    missing = bytes(b & ~a for a, b in zip(output[0x20BB:0x20CA], d6[0x20BB:0x20CA], strict=True))
+    assert missing == bytes([0, 0, 0, 0, 0, 0, 0xFF, *[0] * 8])
+    _nothing_invented(output, before)
+    assert any(r.startswith(ds_completion.REASON_PREFIX) for r in reasons)
+
+
+def test_first_cycle_return_adds_no_completion() -> None:
+    output, reasons = _to_ds(f"{_LONG_SNES}s44/frozen/checkpoint-d6.srm", _DS_6C,
+                             f"{_LONG_SNES}converted.srm.saveconv.sidecar.json")
+    before = ds.extract_slots(_path(_DS_6C).read_bytes())[0].data
+
+    assert not any(r.startswith(ds_completion.REASON_PREFIX) for r in reasons)
+    assert output[0x20AF:0x20BB] == before[0x20AF:0x20BB]
+    assert output[0xD54:0xD56] == before[0xD54:0xD56]

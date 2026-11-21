@@ -64,9 +64,11 @@ def test_m13_snes_ngplus_matches_native_ds_cycle_start_regions(native: str) -> N
     ("template", "gate"),
     [("inputs/ds-template.sav", 0), ("c1-ds3/frozen/ngplus-world.sav", 1)],
 )
-def test_snes_ngplus_preserves_ds_global_title_settings_and_clear_count(
+def test_snes_ngplus_preserves_ds_global_title_settings_and_raises_clear_count(
     template: str, gate: int
 ) -> None:
+    """The title gate stays file-level and opt-in; the slot's clear count becomes at least
+    the one completion a New Game+ source proves, and never drops (FIX-NGPLUS-2)."""
     target = _read(template)
     execution = SnesToDsDirection().execute_conversion(
         source_bytes=_read("c2-snes10-ngplus-check/input.save"),
@@ -82,7 +84,8 @@ def test_snes_ngplus_preserves_ds_global_title_settings_and_clear_count(
     assert output[0x7828:0x8000] == target[0x7828:0x8000]
     assert output[0x7859] == target[0x7859] == gate
     slot = ds.extract_slots(output)[0].data
-    assert slot[0xD54:0xD56] == ds.extract_slots(target)[0].data[0xD54:0xD56]
+    before = int.from_bytes(ds.extract_slots(target)[0].data[0xD54:0xD56], "little")
+    assert int.from_bytes(slot[0xD54:0xD56], "little") == max(before, 1)
     assert slot[0x3F7] & 0x10
 
 

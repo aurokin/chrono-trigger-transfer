@@ -33,7 +33,7 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
     build_ds_runtime_crosswalk_report_from_bytes,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners import ds_history
+from saveconv.games.chrono_trigger.planners import ds_completion, ds_history
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     CAMPAIGN_GROUP,
     apply_campaign_story,
@@ -282,11 +282,13 @@ def _with_return_trip(
     sidecar_entries: tuple[SidecarCapture, ...],
     sidecar_story: SidecarStory | UnreadableSidecarStory | None,
     new_cycle: bool,
+    source_new_game_plus: bool,
 ) -> ConversionPlan:
     """Restore scalars before history so Arena timestamps use the final output clock.
 
     Move displaced DS-only gear last, after captured loadouts have returned. ``new_cycle``
-    says the source began New Game+ after the export (``sidecar_restore``).
+    says the source began New Game+ after the export (``sidecar_restore``). A New Game+
+    source then adds the completed game's Extras over whatever was restored.
     """
 
     bound_return = bool(sidecar_entries) or isinstance(sidecar_story, SidecarStory)
@@ -296,6 +298,7 @@ def _with_return_trip(
         ))
     history = tuple(entry for entry in sidecar_entries if ds_history.is_history(entry))
     restore_history = bool(history) and profile.can_write(ds_history.HISTORY_GROUP)
+    completed = source_new_game_plus and profile.can_write(ds_history.HISTORY_GROUP)
     if restore_history:
         if template_slot is None:
             raise SnesToDsDirectionError(
@@ -313,6 +316,9 @@ def _with_return_trip(
         plan = ds_history.merge(
             plan, cast(bytes, template_slot), history, captured_new_game_plus(sidecar_story)
         )
+    if completed and template_slot is not None:
+        clears = ds_completion.proven_clears(history, captured_new_game_plus(sidecar_story))
+        plan = ds_completion.apply_completion(plan, template_slot, clears)
     if not bound_return:
         plan = inherited_items(keep_displaced_gear(plan, target_ir), target_ir)
         if template_slot is not None:
@@ -461,6 +467,7 @@ class SnesToDsDirection:
         return _with_return_trip(
             plan, source, target, template_slot_bytes, profile, sidecar_entries, sidecar_story,
             cycle_evidence(sidecar_story, source_new_game_plus).started_since_export,
+            source_new_game_plus,
         )
 
     def build_plan_from_bytes(

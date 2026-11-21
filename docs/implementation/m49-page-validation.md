@@ -1,7 +1,8 @@
 # M49 — browser page, Two Sides
 
 Built November 16, 2026 on `9c22aeb`; follow-up November 19 on `d040256` (engine 1.1.0), after
-which every check marked "final build" below was re-run. The old page, mock engine and help page
+which every check marked "final build" below was re-run. A 1.2.1 follow-up on November 21
+(`5356456`) is described in its own section at the end. The old page, mock engine and help page
 are replaced by one page built on [the browser engine API](web-page.md); design notes and the
 page-authored copy table are in `web/DESIGN.md`. [Machine record](../../data/m49_page_validation.json)
 has every hash, flow, harness scenario and result. The page was served from the
@@ -80,3 +81,39 @@ re-run: reflow, forced colours, reduced motion and synthetic drag and drop (that
 not change), and Firefox/WebKit parity for the five flows that ran only in Chromium. An empty source slot is not reachable in the page
 (empty and invalid slots are not selectable); its refusal was rendered only from JSON.
 `scripts/leak_scan.py` exits 0 with the font files since `d040256`.
+
+## 1.2.1: saves in New Game+ (November 21, on `5356456`)
+
+**Finding (lead).** The page proposed the direction by play time. New Game+ restarts the clock,
+so for the M43 pair (SNES `checkpoint-ngplus.srm`, level 53 at 00:02 in New Game+, and the DS
+save it came from, `native-hilt6C-world34.sav` at 05:57, counter 6C) the page said "Continuing
+your DS game on the SNES … the DS file has the longer play time", the wrong way round.
+
+**Change.** If any saved game in either file is in New Game+, the page asks which game continues
+instead of proposing, unless only one file has a saved game. Preselecting the source slot inside
+a file had the same flaw (GameFAQs 22851 has slot 1 at 31:36 and slots 2–3 in New Game+), so with
+several saved games and any in New Game+ nothing is preselected and the page asks. Engine notes
+moved from "Kept from this save" to their own "About the new copy" block on the destination side.
+Rules and copy: `web/DESIGN.md`.
+
+**Checked (engine 1.2.1).**
+
+- Byte parity, 11 of 11 equal. Chromium: SNES New Game+ → DS with its restoration file
+  (8 values restored, 4 left out) and without one; DS New Game+ → SNES with its file; 22851 slot 1
+  → SNES after answering both questions; a pair still proposed by play time (`fair_pre`). Firefox
+  and WebKit: the three New Game+ flows. No page errors; no origin besides the page and the CDN.
+- The New Game+ pair now asks, with no play-time reason. The `ds_records` note, the restoration
+  note ending "4 values were left out because this save started New Game+ after that
+  conversion, and the new cycle resets them." and the refusal "It was written during a New Game+
+  cycle, and this save's play time is now lower: …" appear verbatim. The note is on the DS side,
+  and the other two are with the restoration file. The refusal came from real files: the SNES New
+  Game+ save given the restoration file written by the DS New Game+ → SNES conversion.
+- axe-core WCAG 2.0–2.2 A/AA: 0 violations in Chromium across seven changed states (ask, preview
+  with and without the file, converted, refused, DS New Game+ preview, unpreselected slot) at
+  1280/390 px, light and dark (28 runs). Keyboard-only conversion through the direction and slot
+  questions passed in Chromium, Firefox and WebKit. The documented-JSON harness (25 scenarios)
+  places every refusal and warning as before.
+
+**Not checked in this follow-up:** axe in Firefox and WebKit, reflow, forced colours, reduced
+motion and drag and drop (CSS unchanged), and Firefox/WebKit parity for the two non-New Game+
+flows.

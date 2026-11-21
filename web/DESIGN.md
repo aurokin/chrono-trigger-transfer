@@ -38,6 +38,23 @@ explanation, so the page needs no step numbers, diagrams, mascots or selling.
 - **DOM order is visual order on every width:** SNES side, crossing, DS side, commit. Within a
   side the order is the task: file, question, slots, ledger. Focus moves forward after a file is
   read, and to "Your new files" after converting.
+- **Which game continues is the page's proposal, never the engine's.** Only one file with a saved
+  game: that file continues. Otherwise the file whose furthest saved game has the longer play
+  time continues. The page asks "Which game do you want to keep playing?" instead when the times
+  are equal or unknown, when the story counter disagrees with play time, or when any saved game
+  in either file is in New Game+ (inspection `newGamePlus`). New Game+ restarts the play clock
+  and the story counter, so a save past the ending looks younger than the mid-story save it came
+  from. The page never gives a play-time reason for a pair that involves New Game+.
+- **The same rule picks the source slot.** Within a file, the page preselects the only saved game,
+  or the one with the longest play time when none of them is in New Game+. With several saved
+  games and any in New Game+, nothing is preselected: the page asks which one continues, says
+  why, and previews only after the answer. Answering the direction question moves focus to that
+  slot question, or to the direction sentence when the slot is already settled.
+- **Notes are about the new copy.** Engine `notes[]` (DS bonus areas, the Extras of a finished
+  game) sit on the destination side under "About the new copy", above "Kept from this save",
+  because they describe what the new copy shows, not what it keeps. The restoration note,
+  including the sentence about values left out after New Game+, stays with the restoration file
+  on the source side; a refused restoration file is refused there too.
 - **Ask as little as possible.** A control appears only when the engine returns an action for it
   or the inspection shows a real choice (several usable slots). Optional choices (keep this
   save's story, New Game+ unlock, restoration file) stay secondary, in the place they affect.
@@ -94,18 +111,18 @@ replaced, amber with hatch plus a text tag = blocked. Forced-colours mode keeps 
 | Wrong side | {name} is a {DS} save, so it is on the {DS} side. |
 | Unreadable file | This file can't be read |
 | First visit | Save first: In the game you want to keep playing, save on the world map or at a save point, then close the game. · Both sides need a save: The other platform's file needs a normal save in the slot that will be replaced. How far it is in the story does not matter. · Battery saves only: Emulator save states do not work. The page makes a new copy; your files are not changed. |
-| Direction question | Which game do you want to keep playing? · Both files have saved games, and this page can't tell which one you are playing now. · The SNES game / The DS game |
+| Direction question | Which game do you want to keep playing? · Both files have saved games, and this page can't tell which one you are playing now. / (a saved game in New Game+) Both files have saved games. New Game+ starts the play time again, so play time can't show which one you are playing now. · The SNES game / The DS game |
 | Direction sentence | Continuing your {DS} game on the {SNES}. · (done) Your {DS} game now continues on the {SNES}. |
 | Why this direction | This page chose the direction: only the {DS} file has a saved game. / …: the {DS} file has the longer play time. |
 | Reverse | Reverse (accessible name: Reverse: continue the {SNES} game on the {DS} instead) |
 | Wire | {DS} slot {n} → {SNES} slot {n} · Can't cross yet · Now in slot {n} |
-| Slot questions | {n} saved games in this file. Which one are you continuing? · Which slot should the new copy replace? |
+| Slot questions | {n} saved games in this file. Which one are you continuing? · (nothing preselected) New Game+ starts the play time again, so this page did not choose one. · Which slot should the new copy replace? · (above Convert until answered) Choose the saved game you are continuing to see what moves. |
 | Slot tags | Finished game · New Game+ · Continues on the {SNES} · Replaced in the new copy · Can't be converted yet · Continued on the {SNES} · New: load this slot · Unchanged · world map · save point |
 | SNES version | Which SNES game is this save from? · USA SNES / Japanese Super Famicom |
 | DS version | Which DS game will you play this on? · Japanese DS / USA or Europe DS |
 | Refusal | Can't convert this yet · Choose another slot · Choose restoration file · Remove restoration file |
 | Restoration file | Restoration file · None added. Add the one from this game's earlier trip, if it had one. · Added: {name} · Add restoration file |
-| Ledgers | Stays on {DS} · Kept from this save · Returns with the restoration file · Does not come back · {n} kinds, {n} in all |
+| Ledgers | Stays on {DS} · About the new copy · Kept from this save · Returns with the restoration file · Does not come back · {n} kinds, {n} in all |
 | Warnings | Before you convert (above Convert for `subject: null`; under the file line for a source or destination warning) |
 | Commit | Moves across · Moved across · Checking what moves… · Convert · Converting… · Makes a new file, {name}. Your files are not changed. · Not ready to convert: see "Can't convert this yet". |
 | Options | Other choices · Unlock New Game+ on this file's title screen · Keep this save's story and location: Keeps its story, location and available party. Items are still replaced. |

@@ -1,7 +1,8 @@
-/* Chrono Trigger Save Transport, "Two Sides".
+/* Chrono Trigger Save Transport, "Two Eras".
  *
- * The page is the two machines side by side: SNES always on the left, DS always on the right
- * (SNES first when stacked). A wire runs from the slot that continues to the slot it replaces.
+ * The page is the two machines side by side as two eras: SNES always on the left, DS always on
+ * the right (SNES first when stacked). A wire runs from the slot that continues, through a gate
+ * in the crossing, to the slot it replaces.
  * Conversion rules live in the engine (engine.js, docs/implementation/web-page.md); this file
  * only decides where things are shown. Engine sentences are rendered verbatim. Every sentence
  * this page writes itself is in COPY, so the wording can be reviewed in one place
@@ -1063,8 +1064,9 @@
 
   // ---------------------------------------------------------------- the wire
   /* On wide screens the wire is an SVG curve from the continuing slot's inner edge to the
-     replaced slot's inner edge, measured from the layout. It is redrawn on resize, font load
-     and every render. Stacked (phone) layouts use the short vertical route in the crossing. */
+     replaced slot's inner edge, measured from the layout, passing through a gate of three rings
+     at its midpoint. It is redrawn on resize, font load and every render. Stacked (phone)
+     layouts use the short vertical route in the crossing, where the stylesheet draws the gate. */
   let wireFrame = 0;
   function scheduleWire() {
     cancelAnimationFrame(wireFrame);
@@ -1101,13 +1103,25 @@
     const refused = Boolean(activeRefusal());
     const pending = ph === "preview" && !state.plan && !refused;
     svg.setAttribute("class", `wire ${refused ? "broken" : ""} ${pending ? "pending" : ""}`);
+    // The gate: three rings round the curve's midpoint, drawn over the wire so it passes
+    // through them. The stylesheet closes it (dashed amber, no inner ring) when refused.
+    const cy = (y1 + y2) / 2;
+    [[22, 40], [15, 30], [8, 20]].forEach(([rx, ry], i) => {
+      const ring = document.createElementNS(ns, "ellipse");
+      ring.setAttribute("cx", mid);
+      ring.setAttribute("cy", cy);
+      ring.setAttribute("rx", rx);
+      ring.setAttribute("ry", ry);
+      ring.setAttribute("class", `gate gate-${i + 1}`);
+      svg.append(ring);
+    });
     if (refused) {
       // Leave a gap in the middle of the curve and mark it.
       const length = path.getTotalLength?.() ?? Math.abs(x2 - x1);
       path.setAttribute("stroke-dasharray", `${length * 0.38} ${length * 0.24} ${length}`);
       const cross = document.createElementNS(ns, "text");
       cross.setAttribute("x", mid);
-      cross.setAttribute("y", (y1 + y2) / 2 + 7);
+      cross.setAttribute("y", cy + 12);
       cross.setAttribute("class", "cross");
       cross.textContent = "×";
       svg.append(cross);
@@ -1120,9 +1134,12 @@
       svg.append(arrow);
     }
     label.textContent = $("crossing").querySelector(".route-text")?.textContent ?? "";
-    label.className = `wire-label ${refused ? "broken" : ""}`;
-    label.style.left = `${mid}px`;
-    label.style.top = `${Math.min(y1, y2) - 10}px`;
+    // Between slots in one row the label hangs under the gate. Between rows it sits above the
+    // upper end, as the curve and the gate fill the space below.
+    const under = Math.abs(y1 - y2) < 2;
+    label.className = `wire-label ${refused ? "broken" : ""} ${under ? "under" : ""}`;
+    label.style.left = `${Math.round(mid)}px`;
+    label.style.top = `${Math.round(under ? cy + 46 : Math.min(y1, y2) - 10)}px`;
     label.hidden = false;
   }
 

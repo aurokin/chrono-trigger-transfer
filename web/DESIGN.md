@@ -1,7 +1,9 @@
-# Browser page design: Two Sides
+# Browser page design: Two Eras
 
-Direction B from the November 16, 2026 design round (M49). The build does not copy this file
-into `dist-web/`. Engine contract: [docs/implementation/web-page.md](../docs/implementation/web-page.md).
+The layout is direction B, "Two Sides", from the November 16, 2026 design round (M49). The surface
+is direction C, "Two Eras", from the November 21 round (WD11), with direction A's pixel pointer,
+built in WD12. The build does not copy this file into `dist-web/`. Engine contract:
+[docs/implementation/web-page.md](../docs/implementation/web-page.md).
 
 ## Point of view
 
@@ -10,6 +12,13 @@ screen shows the two machines side by side, with a wire from the slot that conti
 that is replaced. Whatever cannot cross stays visibly on its own side. Position is the
 explanation, so the page needs no step numbers, diagrams, mascots or selling.
 
+The surface says where this happens: two eras on one timeline, joined by a gate. It should feel
+like it belongs to a 16-bit era time-travel role-playing game and still read as a well-made page
+from this decade. Every shape is drawn for this page in CSS or SVG. Nothing comes from the game or
+its publisher: no sprites, portraits, logos, screenshots, music, tiles or lookalike fonts, no
+character or place, no gloved-hand cursor, no blue gradient menu windows and no pendulum. When an
+ornament is in doubt, it stays out.
+
 ## Layout rules that must not erode
 
 - **Platforms never move.** SNES is always on the left and DS always on the right. On phones the
@@ -17,9 +26,10 @@ explanation, so the page needs no step numbers, diagrams, mascots or selling.
 - **Shared rows.** Each side is a subgrid of seven rows: name, file, questions, slots 1–3, ledger.
   Slot *n* on one side lines up with slot *n* on the other, so the wire runs between real rows.
 - **The wire is measured.** It is an SVG curve from the continuing slot's inner edge to the
-  replaced slot's inner edge. It is redrawn on resize, on font load and on every render. A refusal
-  breaks it (gap and ×). On phones it becomes a short vertical route in the crossing. The route
-  sentence (`DS slot 1 → SNES slot 1`) is real text; the SVG is `aria-hidden`.
+  replaced slot's inner edge, through the gate at its midpoint. It is redrawn on resize, on font
+  load and on every render. A refusal breaks it (gap and ×) and closes the gate. On phones it
+  becomes a short vertical route in the crossing with the gate on it. The route sentence
+  (`DS slot 1 → SNES slot 1`) is real text; the SVG and the gate are `aria-hidden` decoration.
 - **Things sit next to what they are about.** Losses stay on the source side under "Stays on …".
   Kept rows and options go on the destination side. The SNES version question is on the SNES side
   and the DS version question on the DS side. The restoration file sits with the source. A refusal
@@ -66,30 +76,74 @@ explanation, so the page needs no step numbers, diagrams, mascots or selling.
 
 ## Type
 
-- **Barlow Condensed 700** (OFL 1.1, self-hosted, about 20 KB): platform names, slot numerals,
-  section labels in capitals, the wire label. It is a display face only, never body text.
+- **Jersey 15** (OFL 1.1, self-hosted, about 14 KB): the title, platform names, slot numerals,
+  section headings, the direction sentence and question, Convert, the wire label and route, the
+  first-visit headings, the drop veil. It is a pixel face for display only: never paragraphs,
+  never an engine sentence, never names, stats or tags.
+- **Its grid.** Jersey 15 has 27 pixels to the em (1350 units, 50 a pixel), so it is set only at
+  `--px1` 27 px or `--px2` 54 px: each of its pixels then covers one or two whole screen pixels at
+  1x. Line heights are 27 px or 54 px and letter spacing is whole pixels, so baselines and stems
+  land on the grid. No other size; a heading that needs to be smaller is set in Sides Sans
+  instead. These sizes are in px on purpose: browser zoom still scales them.
 - **Sides Sans** (Source Sans 3 subset to weights 400–700 and renamed, as the licence's reserved
-  font name requires; about 25 KB) for everything else.
+  font name requires; about 25 KB) for everything that is read: engine sentences, hints, names,
+  buttons, tags and markers (tags and markers in bold capitals with wide tracking).
 - **System monospace** with tabular figures for slot stats and item counts.
-- Names outside the subset (Japanese kana, rare accents) fall back to system fonts. Party names
-  are bold body text, so the fallback still looks intended.
+- Names outside the subsets fall back to system fonts: Japanese kana to the system Japanese face
+  (Hiragino Sans on macOS, Yu Gothic or Meiryo on Windows, Noto Sans CJK on Android and Linux),
+  accented Latin stays in Sides Sans. Party names are bold body text, never pixel type, so the
+  fallback still looks intended. Jersey 15 has no arrows; the "→" in the wire label falls back.
 
 ## Colour
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--page` | `#f6f4ef` | `#121211` | Page, crossing |
-| `--ink` | `#1b1a17` | `#eeeae2` | Text, wire, selected outlines |
-| `--mute` | `#55504a` | `#b0a99d` | Secondary text (5.4:1 or better on every surface) |
-| `--snes` | `#ebe3d2` | `#2a251e` | SNES side (stone) |
-| `--ds` | `#dbe4e1` | `#1b2426` | DS side (grey-green) |
-| `--slot` | `#fbfaf7` | `#36322b` (DS `#29353a`) | Slot cards |
-| `--edge` | `#6d675c` | `#978f82` | Choosable slot edge, empty slots (3:1 or better) |
-| `--stay` | `#7f4306` | `#f0b064` | "Does not cross": losses heading, refusals, broken wire |
+| `--page` | `#f4efe4` | `#0f0e1c` | Page, crossing, header, footer |
+| `--ink` | `#1c1a24` | `#f3eee2` | Text, wire, pointer, focus ring, selected outlines |
+| `--mute` | `#4d4856` | `#c0b9cd` | Secondary text (6.4:1 or better on every surface) |
+| `--snes` | `#ece0cb` | `#241a26` | SNES era (sand / dusk) |
+| `--ds` | `#dce5ee` | `#112230` | DS era (sky / pre-dawn) |
+| `--slot`, `--slot-ds` | `#fcf8f0`, `#f6f9fc` | `#35283b`, `#1b3446` | Slot cards and answer chips on each side |
+| `--edge` | `#6f6878` | `#998fab` | Choosable slot edge, empty slots (4:1 or better) |
+| `--rule` | `#bfb5a3` | `#4a4059` | Ledger rules (decoration) |
+| `--tick`, `--tick-ds` | `#8f8576`, `#7d8796` | `#7d6f84`, `#5f7a91` | Ruler and dial ticks (decoration) |
+| `--gate-1`, `--gate-2` | `#5a3fb0`, `#13806f` | `#b9a7ff`, `#7fe0d0` | The gate's rings, the title clock |
+| `--stay` | `#8a4100` | `#ffb257` | "Does not cross": losses heading, refusals, broken wire, closed gate |
 
-The two side tones say only "which side". Amber says only "does not cross". The state of a slot is
-carried by its outline, not by colour: heavy solid = continues or new, heavy dashed = will be
-replaced, amber with hatch plus a text tag = blocked. Forced-colours mode keeps the shapes.
+The two era tones say only "which side". Violet and teal say only "the gate". Amber says only
+"does not cross" (5.67:1 at worst, on the light SNES side). The pointer and the focus ring are
+ink (13:1 or better on every surface they sit on). The state of a slot is carried by its outline,
+not by colour: heavy solid = continues or new, heavy dashed = will be replaced, amber with hatch
+plus a text tag = blocked. Forced-colours mode keeps the shapes and drops the decoration.
+
+## Ornaments and what they may mean
+
+- **Rulers.** The header carries a time scale and each era a ruler of ticks on its inner edge,
+  facing the crossing; the first-visit notes hang from the same scale. They mean "time" and
+  nothing else: never progress, never a count, never a control, never a state.
+- **Dials.** Every slot numeral sits in a dial of twelve ticks. The ticks darken (ink) on the
+  slot that continues, is replaced or is new, and turn amber on a blocked slot, but only as an
+  echo of the outline: a dial never carries a state on its own and is never clickable by itself.
+- **The gate.** Three rings at the wire's midpoint: violet, teal, a dotted inner ring. Pending
+  (preview running): dotted. Refused: dashed amber, inner ring gone, × in the gap. Before the
+  page knows the direction and the saved game, a closed gate (two plain rings, no wire) stands in
+  the crossing. It marks the crossing only: never a button, a loading sign or a success badge.
+  It is a generic shape of this page's own; it must not drift toward the game's own portal.
+- **The pointer.** A drawn 5 × 9 pixel triangle at 2 px a pixel, in ink. At rest it marks the
+  slot whose outline says it continues (the new slot once converted); a blocked slot gets none.
+  When a control has keyboard focus, the one pointer moves beside that control instead (slots,
+  answer chips, checkboxes, buttons, disclosure summaries, footer links). It sits outside the
+  3 px focus ring and never replaces it or the slot outlines. On wide screens a DS slot takes it
+  on its outer edge, mirrored, so it never meets the wire; at 390 px it is always on the left,
+  in the side's padding. With motion allowed it nudges once (2 px) when it arrives; under
+  reduced motion it is still. In forced colours it is drawn in `CanvasText`.
+- **The hourglass.** A drawn pixel hourglass beside "Getting the converter ready…", "Checking
+  what moves…" and "Converting…". It turns over in one step every 0.8 s while the converter
+  works, and is still under reduced motion. It means only "the converter is working".
+- **The clock** before the title, in gate violet. Decoration only.
+- **Motion** is small and ends: the wire fades in, the rings open once, the pointer nudges once.
+  Only the hourglass repeats, and only while the converter works. Under
+  `prefers-reduced-motion: reduce` nothing moves.
 
 ## Copy table (page-authored strings)
 

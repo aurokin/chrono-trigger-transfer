@@ -25,6 +25,15 @@ output is `--out`; if `gh release create` hits the GraphQL rate limit, create th
 and upload the assets through the REST API and confirm the remote tag with
 `git ls-remote`; the repository is private, so download assets with `gh api`, not `curl`.
 
+**1.2.2 (page look and label fix)** was performed November 21, 2026 as annotated tag
+`v1.2.2` on `3385593` **without step-2 CI**: two manual runs (44963423636, 44965878668)
+stayed queued with no jobs for 90 minutes while GitHub reported no incident, and the
+owner chose to publish on the local checks (T0, 944/944, leak scan, wheel installed in a
+clean Python 3.13 environment; macOS only). The code differs from `v1.2.1` by eight lines
+in `src/saveconv/web.py` and one test. The page was deployed and driven live in Chromium,
+Firefox and WebKit. If the queued runs ever start, record their result here; the cause
+is unknown (the lead's `gh` login cannot read Actions billing).
+
 1. Finish M49's new page and its browser acceptance, reconcile M43/M40's still-open
    scope honestly, and review the [player guide](operator-guide.md). The deployed
    page remains 1.1.0 until separately rebuilt/deployed. Review all release changes.

@@ -4,10 +4,13 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## State
 
-- **1.2.1 is the published release** (tag `v1.2.1` at `79927fa`, GitHub release with wheel,
-  sdist and SHA256SUMS, Nov 21; CI run 44939637527 on three systems). 1.2.0 was Nov 19
-  (`v1.2.0` at `9ea4c84`). User (Nov 15): no outside consumers, so commands, flags, payload
-  shapes and file names may change freely.
+- **1.2.2 is the published release** (tag `v1.2.2` at `3385593`, GitHub release with wheel,
+  sdist and SHA256SUMS, Nov 21): the page's "Two Eras" look and the title-gate label fix;
+  conversions as in 1.2.1 (`v1.2.1` at `79927fa`, CI run 44939637527 on three systems).
+  **1.2.2 has no CI run**: runs 44963423636 and 44965878668 stayed queued with no jobs for
+  90 minutes (cause unknown, perhaps Actions minutes; user chose to publish on local checks).
+  User (Nov 15): no outside consumers, so commands, flags, payload shapes and file names
+  may change freely.
 - Closed this round: M42 (DS-only gear return, DS-only-area refusal, technique admission, DS
   gate and movie derivation, grouped losses, post-Vortex exports, DS clock cap), M44, M45,
   M46 (settings travel), M47 (one command `ct-convert SOURCE DESTINATION`, restoration file
@@ -15,14 +18,12 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
   engine, research tools at `python -m saveconv.research_cli`), M48 (18 experimental profiles
   retired; release check is now **944 cases**).
 - T0 (`scripts/check.sh`) green at 100% coverage with and without private data; release check
-  944/944 complete; leak scan (`scripts/leak_scan.py`) clean at `79927fa`.
+  944/944 complete; leak scan (`scripts/leak_scan.py`) clean at `3385593`.
 - Supported: USA SNES, Japanese Super Famicom (`--snes-version japan`), USA/European DS,
   Japanese DS; world and save-point saves through `D6`, New Game+ included; opt-in
   `--unlock-new-game-plus`. Steam is CLI-only (`--steam-exe`, build 11890051, gated).
-- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.2.1
-  (deployed Nov 21 in the "Two Sides" look). **Master is 1.2.2, prepared and NOT published:
-  the "Two Eras" redesign (WD12) and the title-gate label fix (`web.inspect`); notes
-  `docs/release-notes-1.2.2.md`. Waiting for the user's go-ahead to release and deploy.** Deploy folder
+- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.2.2
+  (deployed Nov 21 in the "Two Eras" look, WD12; 14 live files equal the build). Deploy folder
   `~/workspace/chrono-trigger-save-transport-deploy` (outside git; keep the Vercel project
   disconnected from Git); steps in `docs/implementation/web-page.md`. Deploying needs
   `with-secret vercel`; user (Nov 21): the lead may always run `secrets-bootstrap` unasked.
@@ -39,9 +40,11 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
 
 ## In flight
 
-1. **Release 1.2.1 is complete** (assets downloaded and verified; page deployed and driven
-   live in Chromium, Firefox and WebKit with bytes equal to the CLI, for the owner's saves and
-   a New Game+ pair with a restoration file written in New Game+).
+1. **Release 1.2.2 is complete** (assets downloaded and verified; wheel installed clean; page
+   deployed and driven live in Chromium, Firefox and WebKit with bytes equal to the CLI, for
+   the owner's saves and a New Game+ pair with a restoration file written in New Game+; a
+   blank `FF` save shows no title-screen label). Check script: `lead-check/run-all.sh` under
+   `web-20261116/`. If the queued CI runs start, note the result in the release checklist.
 2. **M43 is closed**: both long playthroughs ran `6C` to the ending and a New Game+ save with
    no defect in play. Their New Game+ returns led to 1.2.1: the restoration file follows a
    save into New Game+ (FIX-NGPLUS; user, Nov 21: also a file written during New Game+, on a
@@ -51,7 +54,7 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
    (WD10). Record: `docs/implementation/m43-ngplus-return-validation.md`.
    Play worktrees (`t3-001c4959…`, `t3-eb735395…`) can be removed; scratch stays in
    `audit-20261115/play-long-{ds,snes}/`.
-3. Release steps: `docs/implementation/release-checklist.md` (all done for 1.2.1).
+3. Release steps: `docs/implementation/release-checklist.md` (done for 1.2.2 except CI).
 4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Control work.
 
 ## Known gaps to watch

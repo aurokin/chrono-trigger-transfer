@@ -1,11 +1,11 @@
 # Project status
 
-Updated November 19, 2026. [Index](../INDEX.md) · [Milestones](../../plans/project-completion.md)
+Updated November 21, 2026. [Index](../INDEX.md) · [Milestones](../../plans/project-completion.md)
 
 Master now uses **one player command**, `ct-convert SOURCE DESTINATION [options]`,
 for SNES ↔ DS and bounded DS ↔ Steam (with the owner's pinned executable).
-Version **1.2.1** (New Game+ fixes) was released November 21, 2026 (tag `v1.2.1`) and is
-what the live page runs. The browser page was rebuilt from scratch on
+Version **1.2.2** (the page's "Two Eras" look and a label fix; conversions as in 1.2.1)
+was released November 21, 2026 (tag `v1.2.2`) and is what the live page runs. The browser page was rebuilt from scratch on
 the new engine API in M49 ([record](../implementation/m49-page-validation.md)).
 
 M1–M39, M41–M42 and M44–M49 are closed. M40 (online Cloud reconciliation and native

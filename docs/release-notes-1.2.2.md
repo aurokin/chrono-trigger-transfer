@@ -37,6 +37,9 @@ release cases give the same bytes.
 
 ## Known gaps
 
+- 1.2.2 has no Linux or Windows test run of its own: the checks ran on macOS only,
+  because GitHub did not start the manual CI run. The code differs from 1.2.1, which
+  passed on Linux, macOS and Windows, by eight lines in the page's file reader.
 - The page is untested on physical phones, Safari itself, screen readers, and for how
   the pixel face renders on Windows and Linux.
 - On screens at 1x, centred pixel lines (the direction sentence, Convert) can show a

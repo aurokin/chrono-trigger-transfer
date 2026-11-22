@@ -919,3 +919,30 @@ restoration file; fly to 600 A.D. (115,28), enter the Lost Sanctum,
 observe the native first-visit scene, leave, save outside and fresh-reload.
 Control: convert `enhasa_thetimeegg_s1` (D3), whose paired native DS marker
 is zero, and check that the same gate remains closed. Ports 56060–56069.
+
+## M40 Windows and Steam Cloud (written November 21, 2026; not yet run)
+
+Plan: [windows-verification.md](windows-verification.md); steps and pass rules:
+[windows-session.md](windows-session.md). The Windows side is run by an agent with computer
+use on the owner's PC; evidence returns to ignored `local-data/runtime-probe/m40-windows/`.
+
+- **WIN-CLI.** Does the released 1.2.2 wheel, installed on Windows, give the same exit
+  codes and output bytes as the Mac for the kit's ten cases, in a pipe and in a real
+  terminal? Pass: every case `same`; no garbled or failing output in either console.
+- **WIN-PAGE.** Does the live page convert the owner's pair to the same bytes in Edge,
+  Chrome and Firefox on Windows, and do the pixel headings and the forced-colours view
+  hold up? Pass: equal hashes; readable headings; slot states distinct by shape.
+- **WIN-STEAM.** Does a DS save converted into a Windows-native Steam slot (Cloud OFF)
+  load, play, save and load again after a full restart, and does the played save convert
+  back to DS and load in the DS test core? Pass: both loads show the carried gold, play
+  time, names and levels; unselected files unchanged except the game's own rewrites; the
+  original folder is restored byte for byte.
+- **CLOUD-SHORT** (owner's yes on the day; herb online for the window). After that import,
+  what does Steam do when Cloud is switched back on, does the save reach herb and return
+  byte-identical, what does a conflict offer in each direction, and can a wrong outcome be
+  undone from a snapshot? Pass: every outcome recorded with hashes; the wanted set ends on
+  the server and on both machines.
+- **STEAM-N4** (herb, offline; does not need the Windows PC). Check N4 of
+  `data/steam_cloud_import.json`: selected-slot index, missing or zeroed `meta.bin`,
+  missing `common.bin`, manual slot 4 as `save_20.bin`, Resume as `save_03.bin`. Pass:
+  listing, explicit load, save destination and fresh reload recorded for each variant.

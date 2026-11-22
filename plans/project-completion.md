@@ -388,7 +388,7 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     *Status (Oct 28):* T2/T3 on herb done across the admitted scope (offline mode); the Cloud
     import procedure is researched ([procedure](../docs/research/steam-cloud-import.md)).
     Remaining: an online Cloud import/conflict check and a Windows or Steam Deck import, which
-    need the owner's approval or hands. M39 closed on natural (to `5D`) plus archive-derived
+    need the owner's approval or hands ([plan](windows-verification.md), Nov 21). M39 closed on natural (to `5D`) plus archive-derived
     pairs across every range (Steam gate acceptance).
   - [x] **M41 Steam review and release surface.** Independent review, CLI/browser support.
     *Progress (Oct 28):* `ds-to-steam`/`steam-to-ds` in the CLI (not the browser: Steam needs

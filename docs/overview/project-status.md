@@ -8,9 +8,9 @@ Version **1.2.2** (the page's "Two Eras" look and a label fix; conversions as in
 was released November 21, 2026 (tag `v1.2.2`) and is what the live page runs. The browser page was rebuilt from scratch on
 the new engine API in M49 ([record](../implementation/m49-page-validation.md)).
 
-M1–M39, M41–M42 and M44–M49 are closed. M40 (online Cloud reconciliation and native
-Windows/Deck imports) remains open. M43 long continuous playthroughs remain in
-progress; targeted gameplay and owner-save checkpoints do not close those routes.
+M1–M39 and M41–M49 are closed. M40 (online Cloud reconciliation and native
+Windows/Deck imports) remains open; its
+[verification plan](../../plans/windows-verification.md) waits for the owner's Windows PC.
 The lead maintains the [milestone checklist](../../plans/project-completion.md).
 
 ## Conversion behavior

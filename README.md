@@ -119,9 +119,8 @@ Validation includes native paired saves, automated load/save/reload, targeted pl
 through story consumers, endings and DS-only returns, and the owner's real SNES
 and DS saves. The [M47 check](docs/implementation/m47-shape-validation.md)
 reproduces **944 frozen cases** and the full corpus return sweep. These checks
-do not prove every route plays correctly. Long continuous playthroughs remain
-in progress (M43); online Steam Cloud reconciliation and native Windows/Deck
-imports remain open (M40). Windows evidence is CI only. Real hardware and
+do not prove every route plays correctly. Online Steam Cloud reconciliation and
+native Windows/Deck imports remain open (M40). Windows evidence is CI only. Real hardware and
 emulators other than the declared test cores have not been verified.
 
 The [browser page](https://chrono-trigger-save-transport.vercel.app) converts

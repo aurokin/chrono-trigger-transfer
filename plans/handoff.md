@@ -55,7 +55,8 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
    Play worktrees (`t3-001c4959…`, `t3-eb735395…`) can be removed; scratch stays in
    `audit-20261115/play-long-{ds,snes}/`.
 3. Release steps: `docs/implementation/release-checklist.md` (done for 1.2.2 except CI).
-4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Control work.
+4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Windows PC;
+   plan and preparation list: `plans/windows-verification.md` (nothing run yet).
 
 ## Known gaps to watch
 

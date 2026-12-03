@@ -4,7 +4,23 @@
 
 [Current status](../overview/project-status.md) summarizes acceptance; this catalog
 leads to the supporting records. [Milestones](../../plans/project-completion.md) set
-priority, not the next-step sections of a dated record.
+priority, not the next-step sections of a dated record. As of December 3, 2026 it lists
+every `*-validation.md` record in this folder, grouped by milestone, with the research
+and data records that sit beside them. Evidence pages dated before November 15, 2026
+show retired command names; the [player guide](operator-guide.md) has the current ones.
+
+Current work: [campaign transport](#campaign-transport) ·
+[M42–M43 corrections and continuous play](#m42m43-corrections-and-continuous-play) ·
+[M44–M49 player command and browser page](#m44m49-player-command-and-browser-page) ·
+[platforms and versions](#platforms-and-versions) · [Steam](#steam-m37m41) ·
+[release audits](#release-audits).
+Earlier and supporting records: [character behavior](#character-behavior-and-learning) ·
+[native controls](#native-controls-and-corpus-inputs) ·
+[retired story profiles](#retired-story-profiles-history) ·
+[runtime methods](#runtime-methods-and-foundational-checks) ·
+[checkpoints and inventory](#checkpoints-inventory-and-retained-history) ·
+[archive analysis](#progression-and-historical-archive-analysis) ·
+[completed protocols](#completed-work-protocols).
 
 ## How to read the records
 
@@ -29,7 +45,10 @@ contain the publishable map and expectations.
 - [Campaign differential and load smoke](campaign-differential-validation.md): T1 on
   every corpus pair, T2 through `D6`, save-point saves and the derived DS bytes
   (M3–M6). Data: [sample corpus](../../data/sample_corpus.json),
-  [smoke results](../../data/campaign_smoke_results.json).
+  [smoke results](../../data/campaign_smoke_results.json),
+  [campaign evidence map](../../data/campaign_progression_map.json).
+- [Story transport design](../research/story-transport-design.md) and
+  [DS-only state](../research/ds-only-state.md): the inputs to the campaign planner.
 - [DS-only history](ds-history-validation.md): what the sidecar carries across a SNES
   leg and how it merges back (M8).
 - [Character parity](character-parity-validation.md): both ROMs apply the same rules to
@@ -47,8 +66,22 @@ contain the publishable map and expectations.
   checks and the second review round; [data](../../data/m17_review_fixes.json).
 - [M18 late play](m18-late-play-validation.md): all twelve late pairs smoked both
   ways and ten converted continuations played; [data](../../data/m18_late_play_validation.json).
+- [M18 native replay](m18-native-replay-validation.md): identical-input segments for
+  routes #5, #6, #7 and #9; full-route replay remains unverified (October 25, 2026).
+- [M18 matched-party full replay](m18-full-replay-validation.md): all four routes remain
+  incomplete; retained checkpoints, synchronization and unresolved differences
+  (October 25–26, 2026).
+- [M18 divergence causes](m18-divergence-validation.md): Blackbird chest ownership and
+  inventory-capacity effects on the restock replay (October 26, 2026).
+- [Time Egg divergence](time-egg-divergence-validation.md): party-controlled Gaspar
+  replay, award predicates, native recovery and both conversion directions; no converter
+  defect (October 25, 2026).
 - [M19–M23 hardening](hardening-validation.md): converter fixes, cleanup, fresh-user
   polish, ROM questions and played gaps; [data](../../data/hardening_validation.json).
+- [Third Eye dodge sampling](third-eye-dodge-validation.md): 100 eligible physical
+  attacks in each of four groups (native, round trip, control, converted) on matched
+  battle covariates; no
+  Third Eye converter defect demonstrated (October 25, 2026).
 - [Post-M28 cleanup](cleanup3-validation.md): malformed browser-wrapper refusal,
   parser reuse and unchanged frozen conversion results; [data](../../data/cleanup3_validation.json).
 - [Release scenario catalog](release-scenarios.md) and
@@ -58,6 +91,214 @@ contain the publishable map and expectations.
   unavailable story-chain reload cases remain in the
   [historical manifest](../../data/archive/story_chain_reload_cases_lost.json), outside
   the current release inventory.
+
+## M42–M43 corrections and continuous play
+
+November 15–21, 2026: corrections found by the M42 audit, the owner's own saves, and
+converted lineages played to the ending and into New Game+.
+
+- [M42 core correction checkpoint](m42-validation.md): DS-only return inventory, map
+  admission, naming symbols, grouped losses, clear-count restoration, native technique
+  controls and remaining audit work.
+- [M42 DS gates](m42-dsgates-validation.md): Black Omen gate derivation, native controls,
+  release freeze changes and remaining static research.
+- [M42 small fixes and corpus census](m42-small-validation.md): late movies, campaign
+  diagnostics, DS reload padding and full bound returns.
+- [M42 Vortex exits and capped clocks](m42-vortex-validation.md): ROM latch evidence,
+  admission census, restoration compatibility and played SNES return.
+- [M43 owner saves](m43-owner-validation.md): initial load/save/reload and round trips;
+  story routes remain open.
+- [M43 OWNER-1 continuation](m43-owner1-validation.md): continuous owner-save play
+  through D5 revival and Cyrus’s reward, inspected menus and classified event residuals.
+- [M43 owner DS to SNES gameplay continuation](m43-owner2-validation.md): Cathedral
+  through prison `2D`, all seven trial votes, classified residuals and checkpoint returns.
+- [M43 DS-only play (DSONLY-1)](m43-play-dsonly-validation.md): DS-only gear returns,
+  Sanctum access and quests, Vortex play, location refusals and two export blockers
+  (fixed in M42 Vortex above) (partial; DSONLY-1 open).
+- [M43 LONG-DS](m43-play-long-ds-validation.md): continuous converted DS lineage from
+  `6C` through the ending and a New Game+ save; its New Game+ return with the original
+  restoration file was refused (fixed in the New Game+ return record below).
+- [M43 LONG-SNES](m43-play-long-snes-validation.md): continuous converted SNES lineage
+  from `6C` through the ending and a New Game+ save; its New Game+ return now shows the
+  finished game's DS Extras
+  ([fixed](m43-ngplus-return-validation.md#finished-game-extras)).
+- [M43 New Game+ return](m43-ngplus-return-validation.md): a save that started New Game+
+  after its conversion returns with its restoration file in both directions; what the
+  new cycle resets is left out by name.
+
+## M44–M49 player command and browser page
+
+November 15–21, 2026: one player command, a shared result for the command and the
+page, carried game settings, retired profiles and the new page. The
+[browser engine API](web-page.md) is the page's contract.
+
+- [M44 player CLI and browser engine signals](m44-validation.md): detected direction,
+  safe outputs, restoration discovery and corpus messages; engine round 5, structured
+  refusals, losses, kept state and designer wiring.
+- [M46 player preferences](m46-options-validation.md): masked shared settings transfer,
+  native controls, retained platform preferences and reviewed freeze changes.
+- [M47 command and summary consolidation](m47-shape-validation.md): one command, shared
+  summary, final 944-case check.
+- [M47 final actions and preview reports](final-pass-validation.md): an enumerated
+  action list behind the command's flag hints and the page's choices, and
+  `--preview --report` writing only the requested report on SNES/DS and Steam.
+- [M48 profile retirement](m48-retirement-validation.md): retained case hashes, identical
+  corpus sweep, removed surfaces and boundaries.
+- [M49 browser page](m49-page-validation.md): Two Sides page (Two Eras surface since
+  WD12), byte parity with the CLI in three browsers, refusals, accessibility and engine
+  problems.
+- [Browser engine API proof](browser-engine-api-validation.md): built Pyodide/CLI byte
+  parity in 28 direct Chromium API cases (November 15, 2026).
+- [Browser QA](web-page-qa-validation.md): the earlier M31 page in Firefox/WebKit,
+  emulated mobile profiles, drag/drop and accessibility checks; physical devices and
+  spoken output untested (October 25, 2026).
+
+## Platforms and versions
+
+Other game versions: M32, M33 and M36, closed October 25, 2026.
+
+- [European DS and French names](european-ds-validation.md): M32 ROM equivalence,
+  codec, native corpus and continuation evidence.
+- [Japanese DS](japanese-ds-validation.md): M33 relocated ROM evidence, bilingual native
+  corpus and exact Japanese-name returns.
+- [Japanese SFC](japanese-sfc-validation.md): M36 explicit version selection, kana codec,
+  native corpus and continuation.
+- [Other versions evaluation](../research/other-versions-evaluation.md): effort and
+  viability of other Chrono Trigger versions.
+
+## Steam (M37–M41)
+
+Bounded DS ↔ Steam conversion, recorded October 25–28, 2026. Records are listed roughly
+in the order the work was done; an entry marked historical is superseded by later ones.
+Milestone M40 (Steam Cloud and native Windows/Deck imports) is planned in
+[windows-verification.md](../../plans/windows-verification.md).
+
+### Container, adapter and native controls (M37–M38)
+
+- [Outer container validation](steam-container-validation.md): executable-derived
+  transform and strict slot/meta framing; common and native controls remain
+  unverified; historical pre-CLI controls (M37, October 25, 2026).
+  [Record](../../data/steam_container_validation.json).
+- [Steam payload adapter](steam-adapter-validation.md): M38A provisional IR and bounded
+  writer; historical pre-direction scope (October 25, 2026).
+- [Steam native controls](steam-native-validation.md): offline native saves, resource
+  control, existing-slot no-op and one bounded HP load/save/fresh-reload case; broader
+  acceptance remains open (October 26, 2026).
+- [Steam M38B controls](steam-m38b-validation.md): native resource encodings, additional
+  bounded writer cases, stat recomputation and remaining corpus work.
+- [Steam M38C continuation](steam-m38c-validation.md): provisional story/item
+  correspondence and one internal early DS → Steam Cathedral continuation, saved and
+  fresh-loaded on herb.
+- [Steam M38D return and scope](steam-m38d-validation.md): internal reverse transport,
+  sampled mid-game controls and conservative exact-export sidecars; M38 is closed.
+- [Steam M38E played returns](steam-m38e-validation.md): guarded names/history recovery
+  after play, packed vehicle observations and retained NG+ gates; offline only.
+
+### Corpus and residuals (M39)
+
+- [Steam M39A corpus](steam-m39a-validation.md): natural opening through End of Time and
+  paired residuals (October 27, 2026).
+- [Steam M39B corpus](steam-m39b-validation.md): natural magic/Medina checkpoints and
+  paired residuals.
+- [Steam M39C corpus](steam-m39c-validation.md): natural Tata checkpoint and paired
+  controls.
+- [Steam M39D corpus](steam-m39d-validation.md): natural Denadoro save point, mixed pair
+  and incomplete continuation.
+- [Steam unknowns](steam-unknowns-validation.md): M39A's unknown residuals; native
+  defaults, provisional correspondences and guarded residuals.
+- [Steam prison residuals](steam-prison-validation.md): initial script-state
+  investigation.
+- [Steam prison/Factory scripts](steam-prison2-validation.md): remaining residual
+  classifications and sampled admission.
+- [Steam native conversions](steam-native-conversions-validation.md): converted early
+  consumers and source-platform returns.
+
+### Native checks, gates and late continuation
+
+October 27–28, 2026.
+
+- [Steam integration](steam-integration-validation.md): serializer, IDs, stats, masked
+  ownership and sidecar policy.
+- [Steam integrated native checks](steam-native-checks-validation.md): returned
+  baselines, two-direction 4D continuation, serializer controls, a manual-default fix and
+  explicit remaining native prerequisites; no gates widened.
+- [Steam archive native checks](steam-archive-native-validation.md): bounded D5 Epoch
+  round trips, late field-save and NG+ gaps, Arena controls and explicit gate decisions.
+- [Steam implementation fixes](steam-fix-validation.md): ending/latch mappings, bounded
+  late field normalization, B4 save/reload correction and offline Arena sidecar checks.
+- [Steam native qualification](steam-val-validation.md): both-direction C3/D6 saving,
+  converted NG+ startup, persisted first-cycle Arena training and the remaining closed
+  gates.
+- [Steam gate acceptance](steam-gates-validation.md): bounded C3/NG+/Arena admission,
+  complete available offline sweep, sidecar policy and explicit remaining gates.
+- [Steam field locals](steam-locals-validation.md): bounded coordinate rebases, complete
+  offline refusal catalogue, retained vehicle limits and prepared Algetty consumer
+  checks.
+- [Steam world continuation](steam-world-validation.md): archive-derived world saves,
+  scoped admission, converted consumers, bound returns and herb restoration.
+- [Steam late continuation](steam-late2-validation.md): Last Village world admission,
+  symmetric Arena losses, the complete counter matrix and remaining Blackbird/Death Peak
+  qualification.
+
+### Review, CLI and acceptance (M41)
+
+October 27–28, 2026.
+
+- [Steam CLI](steam-cli-validation.md): bounded commands, paths, reports and restoration
+  files.
+- [Independent Steam review](steam-review-validation.md): output-root guards,
+  original-template admission, symmetric names, dry-run sidecar checks and
+  recorded-output replay.
+- [Installed Steam CLI acceptance](steam-e2e-validation.md): native round trips and the
+  original Arena/sidecar findings.
+- [Steam acceptance fixes](steam-e2e-fix-validation.md): fixed Arena played returns,
+  unchanged-path SNES hops and bounded completed-source New Game+.
+- [Steam cleanup](cleanup4-validation.md): behavior-preserving refactor, output
+  fingerprints and documentation checks.
+
+### Steam research
+
+- [Steam save format, step 1](../research/steam-save-format-step1.md): payload map,
+  container and owner decisions.
+- [Steam serializer](../research/steam-save-serializer.md): executable-backed logical
+  storage map.
+- [Steam tables](../research/steam-tables.md): item, tech and character identity evidence.
+- [Steam early scripts](../research/steam-early.md): shared quest consumers and ownership
+  evidence.
+- [Steam late scripts](../research/steam-late-story.md): campaign consumers and masked
+  script families.
+- [Steam extras](../research/steam-extras.md): Arena, cycles, completion counters and
+  packed vehicles.
+- [Steam Cloud import research](../research/steam-cloud-import.md): installation,
+  conflict handling and unverified platforms.
+- [DS/Steam gate alignment](../research/ds-steam-gate-alignment.md): historical
+  roster-mask correlation, superseded by later evidence.
+- Historical Steam decryption research, kept for provenance:
+  [summary](../research/steam-save-decryption/README.md) (initial research and later
+  implementation boundary), [protocol](../research/steam-save-decryption/plan.md)
+  (retained restart instructions),
+  [blockers](../research/steam-save-decryption/blocker-ledger.md) (rejected hypotheses
+  and resolved questions),
+  [candidate structures](../research/steam-save-decryption/candidate-structure-notes.md)
+  (initial byte observations),
+  [field map](../research/steam-save-decryption/initial-field-map.md) (provisional
+  container and payload candidates) and
+  [record tables](../research/steam-save-decryption/record-table-notes.md)
+  (pre-serializer evidence).
+
+## Release audits
+
+- [Release readiness](release-readiness-validation.md): M24–M29 and the 1.0.0 release
+  (October 25, 2026).
+- [1.0.0 RC audit](rc-audit-validation.md): isolated wheel installation, artifact
+  contents, metadata and documentation checks (October 26, 2026).
+- [1.1.0 RC audit](rc-audit-1.1.0-validation.md): installed artifact checks, Steam
+  conversion replay and release qualification (October 28, 2026).
+- [Release checklist](release-checklist.md): the steps for any release and a dated log of
+  1.2.0, 1.2.1 and 1.2.2, including what each ran.
+- Release notes: [1.2.2](../release-notes-1.2.2.md), [1.2.1](../release-notes-1.2.1.md),
+  [1.2.0](../release-notes-1.2.0.md), [1.1.0](../release-notes-1.1.0.md) and
+  [1.0.0](../release-notes-1.0.0.md).
 
 ## Character behavior and learning
 
@@ -311,9 +552,3 @@ instructions.
 The [research guide](../research/README.md) covers ROM/corpus investigations and
 deferred Steam work. [Fixture provenance](fixture-provenance.md) describes local
 inputs; the [test plan](test-plan.md) describes software checks and played results.
-
-## Steam container (M37)
-
-- [Outer container validation](steam-container-validation.md): executable-derived
-  transform and strict slot/meta framing; common and native controls remain
-  unverified. [Record](../../data/steam_container_validation.json).

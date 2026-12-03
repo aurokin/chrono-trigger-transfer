@@ -14,11 +14,12 @@ from contextlib import redirect_stderr, suppress
 from dataclasses import dataclass, replace
 from functools import partial
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, cast
 
 from saveconv.cli_continue import build_parser as build_continue_parser
 from saveconv.cli_identity import report_input_identity, selected_identity_warnings
 from saveconv.cli_player import (
+    ConversionRequest,
     explain_failure,
     is_steam,
     prepare,
@@ -30,7 +31,6 @@ from saveconv.cli_sidecar import (
     SidecarPaths,
     annotate_report,
     load_sidecar_input,
-    locate_sidecars,
     sidecar_file,
 )
 from saveconv.cli_steam import run_steam
@@ -38,15 +38,9 @@ from saveconv.core.errors import SaveconvError
 from saveconv.core.paths import validate_distinct_paths as _validate_distinct_paths
 from saveconv.core.plans.conversion_plan import ConversionPlan, error_summary
 from saveconv.core.plans.report import ConversionReport, FileProvenance
-from saveconv.core.policies.mismatch_policy import (
-    ConversionPolicy,
-    LossyBehavior,
-    SidecarMode,
-    compatible_policy,
-)
+from saveconv.core.policies.mismatch_policy import SidecarMode
 from saveconv.core.sidecars.document import SidecarStory
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
-    DsToSnesDirection,
     DsToSnesDirectionSpec,
     get_write_target_profile,
 )
@@ -55,30 +49,10 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirectionSpec,
     get_target_profile,
 )
-from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
 from saveconv.player_actions import cli_result_text
 from saveconv.player_refusals import classify_refusal
 from saveconv.player_result import build_result, input_facts, refused_result
 from saveconv.player_summary import build_player_summary
-
-_FORWARD_SPEC = SnesToDsDirectionSpec()
-_REVERSE_SPEC = DsToSnesDirectionSpec()
-
-
-def build_policy_from_args(args: argparse.Namespace) -> ConversionPolicy:
-    """Use restoration support to enforce the player's strict-loss preference."""
-    mode = SidecarMode.REQUIRED if args.strict else SidecarMode.AUTO
-    return replace(
-        compatible_policy(),
-        sidecar=SidecarMode.OFF if args.no_restoration_file else mode,
-        on_lossy=LossyBehavior.FAIL
-        if args.strict and args.no_restoration_file
-        else LossyBehavior.WARN,
-    )
-
-
-def _selected_output_wrapper(args: argparse.Namespace) -> Literal["match_input", "raw", "dsv"]:
-    return cast(Literal["raw", "dsv"], args.out_format) if args.out_format else "match_input"
 
 
 @dataclass(frozen=True, slots=True)
@@ -136,14 +110,6 @@ def _file_provenance(path: Path, payload: bytes) -> FileProvenance:
     """
 
     return FileProvenance(path=str(path), sha256=hashlib.sha256(payload).hexdigest())
-
-
-def _print_input_identity(
-    raw: bytes, fmt: str, slot: int, role: str, snes_version: SnesVersion | None = "usa"
-) -> tuple[str, ...]:
-    # Emit before execution: campaign admission may already refuse a lossy name.
-    warnings = selected_identity_warnings(raw, fmt, slot, role, snes_version or "usa")
-    return warnings
 
 
 def _output_format(raw: bytes | None, facts: dict[str, object] | None) -> str:
@@ -364,218 +330,103 @@ def _commit_staged_writes(pending_writes: Sequence[_PendingFileWrite]) -> None:
         )
 
 
-def run_snes_to_ds(args: argparse.Namespace) -> int:
-    """Convert one SNES source slot into one DS template slot."""
+def _run_conversion(request: ConversionRequest, identity_warnings: list[str]) -> int:
+    """Convert one selected slot between SNES and DS."""
 
-    snes_path = Path(args.snes)
-    template_path = Path(args.ds_template)
-    output_path = Path(args.out)
-    report_path = Path(args.json_report) if args.json_report is not None else None
-    direction = SnesToDsDirection(
-        snes_version=getattr(args, "snes_version", None) or "usa",
-        ds_version=getattr(args, "ds_version", "usa"),
+    direction = request.direction
+    if isinstance(direction, SnesToDsDirection):
+        spec, get_profile = SnesToDsDirectionSpec(), get_target_profile
+        convert = partial(direction.execute_conversion, output_wrapper=request.output_wrapper)
+    else:
+        spec, get_profile = DsToSnesDirectionSpec(), get_write_target_profile
+        convert = direction.execute_conversion
+
+    collision_paths = [
+        ("SOURCE", request.source),
+        ("DESTINATION", request.destination),
+        ("--out", request.output),
+    ]
+    if request.report is not None:
+        collision_paths.append(("--report", request.report))
+    _validate_distinct_paths(collision_paths + request.sidecars.collision_paths())
+    source_bytes = request.source.read_bytes()
+    sidecar_input = load_sidecar_input(
+        request.sidecars,
+        source_format=spec.source_format,
+        target_format=spec.target_format,
+        source_slot=request.source_slot,
+        source_lineage=lambda: direction.source_lineage(source_bytes, request.source_slot),
+        source_new_game_plus=lambda: direction.source_new_game_plus(
+            source_bytes, request.source_slot
+        ),
     )
-    policy = build_policy_from_args(args)
-    try:
-        sidecar_paths = locate_sidecars(
-            args,
-            mode=policy.sidecar,
-            source_path=snes_path,
-            output_path=output_path,
-            dry_run=args.dry_run,
+    profile = get_profile(request.profile_id)
+    template_bytes = request.destination.read_bytes()
+    snes_version = request.snes_version or "usa"
+    # Keep the source clues if inspecting the destination or executing the plan refuses.
+    identity_warnings.extend(
+        selected_identity_warnings(
+            source_bytes, spec.source_format, request.source_slot, "source", snes_version
         )
-        collision_paths: list[tuple[str, Path]] = [
-            ("SOURCE", snes_path),
-            ("DESTINATION", template_path),
-        ]
-        collision_paths.append(("--out", output_path))
-        if report_path is not None:
-            collision_paths.append(("--report", report_path))
-        _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
-        source_bytes = snes_path.read_bytes()
-        sidecar_input = load_sidecar_input(
-            sidecar_paths,
-            source_format=_FORWARD_SPEC.source_format,
-            target_format=_FORWARD_SPEC.target_format,
-            source_slot=args.snes_slot - 1,
-            source_lineage=lambda: direction.source_lineage(source_bytes, args.snes_slot - 1),
-            source_new_game_plus=lambda: direction.source_new_game_plus(
-                source_bytes, args.snes_slot - 1
-            ),
+    )
+    identity_warnings.extend(
+        selected_identity_warnings(
+            template_bytes,
+            spec.target_format,
+            request.destination_slot,
+            "destination",
+            snes_version,
         )
-        profile = get_target_profile(getattr(args, "target_profile", None))
-        template_bytes = template_path.read_bytes()
-        args.identity_warnings = _print_input_identity(
-            source_bytes, "snes-raw", args.snes_slot - 1, "source", args.snes_version
-        )
-        args.identity_warnings += _print_input_identity(
-            template_bytes, "ds-raw", args.ds_slot - 1, "destination"
-        )
-        execute = partial(
-            direction.execute_conversion,
-            source_bytes=source_bytes,
-            source_slot=args.snes_slot - 1,
-            target_bytes=template_bytes,
-            target_slot=args.ds_slot - 1,
-            profile=profile,
-            policy=policy,
-            output_wrapper=_selected_output_wrapper(args),
-            input_wrapper_hint=None,
-            sidecar_entries=sidecar_input.entries,
-            sidecar_story=sidecar_input.story,
-            sidecar_lineage=sidecar_input.lineage,
-            unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
-        )
-        preview = execute(dry_run=True)
-        cause = refusal_cause(preview.report)
-        if not args.dry_run and error_summary(preview.plan) is not None and cause is not None:
-            raise SaveconvError(cause)
-        execution = preview if args.dry_run else execute(dry_run=False)
-        execution = replace(
-            execution,
-            report=replace(
-                report_input_identity(
-                    execution.report,
-                    source_bytes,
-                    template_bytes,
-                    snes_version=getattr(args, "snes_version", None),
-                    detected=getattr(args, "snes_version_detected", False),
-                ),
-                source_file=_file_provenance(snes_path, source_bytes),
-                template_file=_file_provenance(template_path, template_bytes),
-            ),
-        )
-    except (OSError, SaveconvError) as exc:
-        args.refusal_detail = str(exc)
-        print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
-        return 2
-    try:
-        result = _finalize_execution_output(
-            execution,
-            output_path=output_path,
-            report_path=report_path,
-            dry_run=args.dry_run,
-            sidecar_paths=sidecar_paths,
-            sidecar_input=sidecar_input,
-            force=getattr(args, "force", False),
-            facts=input_facts(
+    )
+    execute = partial(
+        convert,
+        source_bytes=source_bytes,
+        source_slot=request.source_slot,
+        target_bytes=template_bytes,
+        target_slot=request.destination_slot,
+        profile=profile,
+        policy=request.policy,
+        sidecar_entries=sidecar_input.entries,
+        sidecar_story=sidecar_input.story,
+        sidecar_lineage=sidecar_input.lineage,
+        unlock_new_game_plus=request.unlock_new_game_plus,
+    )
+    preview = execute(dry_run=True)
+    cause = refusal_cause(preview.report)
+    if not request.dry_run and error_summary(preview.plan) is not None and cause is not None:
+        raise SaveconvError(cause)
+    execution = preview if request.dry_run else execute(dry_run=False)
+    execution = replace(
+        execution,
+        report=replace(
+            report_input_identity(
+                execution.report,
                 source_bytes,
                 template_bytes,
-                execution.report,
-                args.snes_version or "usa",
-                getattr(args, "ds_version", None),
-                _selected_output_wrapper(args),
+                snes_version=request.snes_version,
+                detected=request.snes_version_detected,
             ),
-        )
-        return result
-    except (OSError, SaveconvError) as exc:
-        args.refusal_detail = str(exc)
-        print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
-        return 2
-
-
-def run_ds_to_snes(args: argparse.Namespace) -> int:
-    """Convert one DS source slot into one SNES template slot."""
-
-    ds_path = Path(args.ds)
-    template_path = Path(args.snes_template)
-    output_path = Path(args.out)
-    report_path = Path(args.json_report) if args.json_report is not None else None
-    direction = DsToSnesDirection(snes_version=args.snes_version or "usa")
-    policy = build_policy_from_args(args)
-    try:
-        sidecar_paths = locate_sidecars(
-            args,
-            mode=policy.sidecar,
-            source_path=ds_path,
-            output_path=output_path,
-            dry_run=args.dry_run,
-        )
-        collision_paths: list[tuple[str, Path]] = [
-            ("SOURCE", ds_path),
-            ("DESTINATION", template_path),
-        ]
-        collision_paths.append(("--out", output_path))
-        if report_path is not None:
-            collision_paths.append(("--report", report_path))
-        _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
-        source_bytes = ds_path.read_bytes()
-        sidecar_input = load_sidecar_input(
-            sidecar_paths,
-            source_format=_REVERSE_SPEC.source_format,
-            target_format=_REVERSE_SPEC.target_format,
-            source_slot=args.ds_slot - 1,
-            source_lineage=lambda: direction.source_lineage(source_bytes, args.ds_slot - 1),
-            source_new_game_plus=lambda: direction.source_new_game_plus(
-                source_bytes, args.ds_slot - 1
-            ),
-        )
-        profile = get_write_target_profile(getattr(args, "target_profile", None))
-        template_bytes = template_path.read_bytes()
-        args.identity_warnings = _print_input_identity(
-            source_bytes, "ds-raw", args.ds_slot - 1, "source"
-        )
-        args.identity_warnings += _print_input_identity(
-            template_bytes, "snes-raw", args.snes_slot - 1, "destination", args.snes_version
-        )
-        execute = partial(
-            direction.execute_conversion,
-            source_bytes=source_bytes,
-            source_slot=args.ds_slot - 1,
-            target_bytes=template_bytes,
-            target_slot=args.snes_slot - 1,
-            profile=profile,
-            policy=policy,
-            sidecar_entries=sidecar_input.entries,
-            sidecar_story=sidecar_input.story,
-            sidecar_lineage=sidecar_input.lineage,
-            unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
-        )
-        preview = execute(dry_run=True)
-        cause = refusal_cause(preview.report)
-        if not args.dry_run and error_summary(preview.plan) is not None and cause is not None:
-            raise SaveconvError(cause)
-        execution = preview if args.dry_run else execute(dry_run=False)
-        execution = replace(
-            execution,
-            report=replace(
-                report_input_identity(
-                    execution.report,
-                    source_bytes,
-                    template_bytes,
-                    snes_version=getattr(args, "snes_version", None),
-                    detected=getattr(args, "snes_version_detected", False),
-                ),
-                source_file=_file_provenance(ds_path, source_bytes),
-                template_file=_file_provenance(template_path, template_bytes),
-            ),
-        )
-    except (OSError, SaveconvError) as exc:
-        args.refusal_detail = str(exc)
-        print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
-        return 2
-    try:
-        result = _finalize_execution_output(
-            execution,
-            output_path=output_path,
-            report_path=report_path,
-            dry_run=args.dry_run,
-            sidecar_paths=sidecar_paths,
-            sidecar_input=sidecar_input,
-            force=getattr(args, "force", False),
-            facts=input_facts(
-                source_bytes,
-                template_bytes,
-                execution.report,
-                args.snes_version or "usa",
-                getattr(args, "ds_version", None),
-            ),
-        )
-        return result
-    except (OSError, SaveconvError) as exc:
-        args.refusal_detail = str(exc)
-        print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
-        return 2
+            source_file=_file_provenance(request.source, source_bytes),
+            template_file=_file_provenance(request.destination, template_bytes),
+        ),
+    )
+    return _finalize_execution_output(
+        execution,
+        output_path=request.output,
+        report_path=request.report,
+        dry_run=request.dry_run,
+        sidecar_paths=request.sidecars,
+        sidecar_input=sidecar_input,
+        force=request.force,
+        facts=input_facts(
+            source_bytes,
+            template_bytes,
+            execution.report,
+            snes_version,
+            request.ds_version,
+            request.output_wrapper,
+        ),
+    )
 
 
 def use_utf8_stdout() -> None:
@@ -598,16 +449,7 @@ def _write_refusal_report(args: argparse.Namespace, detail: str) -> None:
     path = Path(args.json_report)
     inputs = [
         Path(value)
-        for name in (
-            "out",
-            "source",
-            "destination",
-            "snes",
-            "ds",
-            "ds_template",
-            "snes_template",
-            "sidecar_in",
-        )
+        for name in ("out", "source", "destination", "ds", "ds_template", "sidecar_in")
         if (value := getattr(args, name, None)) is not None
     ]
     _validate_distinct_paths(
@@ -624,13 +466,16 @@ def _write_refusal_report(args: argparse.Namespace, detail: str) -> None:
 def _run_player_command(args: argparse.Namespace) -> int:
     """Keep a refusal's root cause ahead of optional default/version announcements."""
     messages = io.StringIO()
+    identity_warnings: list[str] = []
+    refusal_detail: str | None = None
     with redirect_stderr(messages):
         try:
-            prepare(args)
-            handler = run_snes_to_ds if args.command == "snes-to-ds" else run_ds_to_snes
-            result = run_steam(args) if "steam" in args.command else handler(args)
+            request = prepare(args)
+            result = (
+                run_steam(args) if request is None else _run_conversion(request, identity_warnings)
+            )
         except (OSError, SaveconvError) as exc:
-            args.refusal_detail = str(exc)
+            refusal_detail = str(exc)
             print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
             result = 2
     lines = messages.getvalue().splitlines(keepends=True)
@@ -643,9 +488,9 @@ def _run_player_command(args: argparse.Namespace) -> int:
             with suppress(SaveconvError, OSError):
                 _write_refusal_report(
                     args,
-                    getattr(args, "refusal_detail", detail.strip())
+                    (detail.strip() if refusal_detail is None else refusal_detail)
                     + "\n"
-                    + "\n".join(getattr(args, "identity_warnings", ())),
+                    + "\n".join(identity_warnings),
                 )
         lines = [line for line in lines if line.startswith("error:")]
     else:

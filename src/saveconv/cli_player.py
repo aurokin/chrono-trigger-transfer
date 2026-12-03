@@ -6,11 +6,22 @@ import argparse
 import os
 import re
 import sys
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Literal, cast
 
+from saveconv.cli_sidecar import SidecarPaths, locate_sidecars
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.report import ConversionReport
+from saveconv.core.policies.mismatch_policy import (
+    ConversionPolicy,
+    LossyBehavior,
+    SidecarMode,
+    compatible_policy,
+)
+from saveconv.games.chrono_trigger.directions.ds_to_snes import DsToSnesDirection
+from saveconv.games.chrono_trigger.directions.snes_to_ds import OutputWrapperMode, SnesToDsDirection
+from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
 from saveconv.player_actions import cli_hints
 from saveconv.player_refusals import (
     area_refusal as area_refusal,
@@ -29,6 +40,29 @@ from saveconv.player_refusals import (
     restoration_reason as restoration_reason,
 )
 from saveconv.player_summary import player_summary as player_summary
+
+
+@dataclass(frozen=True, slots=True)
+class ConversionRequest:
+    """Resolved inputs and options for a SNES/DS conversion."""
+
+    direction: SnesToDsDirection | DsToSnesDirection
+    source: Path
+    destination: Path
+    source_slot: int
+    destination_slot: int
+    output: Path
+    report: Path | None
+    policy: ConversionPolicy
+    sidecars: SidecarPaths
+    profile_id: str | None
+    snes_version: SnesVersion | None
+    snes_version_detected: bool
+    ds_version: Literal["usa", "europe", "japan"] | None
+    output_wrapper: OutputWrapperMode
+    dry_run: bool
+    force: bool
+    unlock_new_game_plus: bool
 
 
 def _inspect(path: Path, version: str, role: str) -> dict[str, object]:
@@ -72,7 +106,7 @@ def _slot(info: dict[str, object], chosen: int | None, role: str, flag: str) -> 
     return chosen
 
 
-def _version(args: argparse.Namespace, path: Path, slot: int, role: str) -> None:
+def _version(args: argparse.Namespace, path: Path, slot: int, role: str) -> bool:
     from saveconv.games.chrono_trigger.adapters import snes
 
     save = snes.SnesSaveAdapter().parse(path.read_bytes())
@@ -83,42 +117,73 @@ def _version(args: argparse.Namespace, path: Path, slot: int, role: str) -> None
         if not snes.names_have_unknown_bytes(snes.decode_slot_names(data, version=v))
     ]
     if len(readable) != 1:
-        return
+        return False
     detected = readable[0]
     if args.snes_version is not None and args.snes_version != detected:
         if role == "destination":
-            return
+            return False
         raise SaveconvError(
             f"The {role} names cannot be read using {args.snes_version}. "
             f"Choose --snes-version {detected}."
         )
     # The result says so (identity warning), for the command line and the page alike.
-    args.snes_version_detected = args.snes_version is None
+    automatic = args.snes_version is None
     args.snes_version = detected
+    return automatic
 
 
-def prepare(args: argparse.Namespace) -> None:
-    """Resolve direction, valid-slot defaults, output name and readable SNES encoding."""
+def prepare(args: argparse.Namespace) -> ConversionRequest | None:
+    """Resolve a SNES/DS conversion; return None after preparing ``args`` for a Steam pair."""
     source, destination = Path(args.source), Path(args.destination)
     if is_steam(source) or is_steam(destination):
         _prepare_steam(args)
-        return
+        return None
     forward = len(source.read_bytes()) == 0x2000
-    command = "snes-to-ds" if forward else "ds-to-snes"
     source_slot, destination_slot = _resolve_slots(args, source, destination)
-    args.snes_slot, args.ds_slot = (
-        (source_slot, destination_slot) if forward else (destination_slot, source_slot)
+    version_detected = (
+        _version(args, source, source_slot, "source")
+        if forward
+        else _version(args, destination, destination_slot, "destination")
     )
-    args.snes, args.ds = str(source), str(source)
-    args.ds_template, args.snes_template = str(destination), str(destination)
-    _version(
-        args,
-        source if forward else destination,
-        args.snes_slot,
-        "source" if forward else "destination",
+    if not forward and args.out_format is not None:
+        raise SaveconvError("--out-format applies only to a DS destination.")
+    if forward:
+        _ds_version(args, source, destination, source_slot, destination_slot)
+    profile_id = None
+    if args.keep_destination_story:
+        profile_id = f"chrono_trigger.{'ds' if forward else 'snes'}.default"
+    if args.out is None:
+        args.out = str(destination.with_name(f"{destination.stem}-continued{destination.suffix}"))
+    output = Path(args.out)
+    report = Path(args.json_report) if args.json_report is not None else None
+    direction = (
+        SnesToDsDirection(snes_version=args.snes_version or "usa", ds_version=args.ds_version)
+        if forward
+        else DsToSnesDirection(snes_version=args.snes_version or "usa")
     )
-    _finish_defaults(args, source, destination, source_slot, forward)
-    args.command = command
+    policy = _conversion_policy(args)
+    sidecars = locate_sidecars(
+        args, mode=policy.sidecar, source_path=source, output_path=output, dry_run=args.dry_run
+    )
+    return ConversionRequest(
+        direction=direction,
+        source=source,
+        destination=destination,
+        source_slot=source_slot - 1,
+        destination_slot=destination_slot - 1,
+        output=output,
+        report=report,
+        policy=policy,
+        sidecars=sidecars,
+        profile_id=profile_id,
+        snes_version=args.snes_version,
+        snes_version_detected=version_detected,
+        ds_version=args.ds_version,
+        output_wrapper=args.out_format or "match_input",
+        dry_run=args.dry_run,
+        force=args.force,
+        unlock_new_game_plus=args.unlock_new_game_plus,
+    )
 
 
 def _resolve_slots(
@@ -141,21 +206,16 @@ def _resolve_slots(
     )
 
 
-def _finish_defaults(
-    args: argparse.Namespace,
-    source: Path,
-    destination: Path,
-    source_slot: int,
-    forward: bool,
-) -> None:
-    if not forward and getattr(args, "out_format", None) is not None:
-        raise SaveconvError("--out-format applies only to a DS destination.")
-    if forward:
-        _ds_version(args, source, destination)
-    if args.keep_destination_story:
-        args.target_profile = f"chrono_trigger.{'ds' if forward else 'snes'}.default"
-    if args.out is None:
-        args.out = str(destination.with_name(f"{destination.stem}-continued{destination.suffix}"))
+def _conversion_policy(args: argparse.Namespace) -> ConversionPolicy:
+    """Use restoration support to enforce the player's strict-loss preference."""
+    mode = SidecarMode.REQUIRED if args.strict else SidecarMode.AUTO
+    return replace(
+        compatible_policy(),
+        sidecar=SidecarMode.OFF if args.no_restoration_file else mode,
+        on_lossy=LossyBehavior.FAIL
+        if args.strict and args.no_restoration_file
+        else LossyBehavior.WARN,
+    )
 
 
 def require_fresh(paths: list[Path | None], force: bool) -> None:
@@ -169,7 +229,9 @@ def require_fresh(paths: list[Path | None], force: bool) -> None:
             )
 
 
-def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> None:
+def _ds_version(
+    args: argparse.Namespace, source: Path, destination: Path, source_slot: int, ds_slot: int
+) -> None:
     if args.ds_version is not None:
         return
     from saveconv.games.chrono_trigger.adapters import ds, snes
@@ -178,11 +240,9 @@ def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> No
     raw = destination.read_bytes()
     if classify_dsv_candidate(raw) == "valid_dsv":
         raw = DsDsvAdapter().unwrap(raw)
-    data = ds.DsSaveAdapter().parse(raw).slots[cast(int, args.ds_slot) - 1].data
+    data = ds.DsSaveAdapter().parse(raw).slots[ds_slot - 1].data
     language = int.from_bytes(data[0x2208:0x220C], "little")
-    source_data = (
-        snes.SnesSaveAdapter().parse(source.read_bytes()).slots[cast(int, args.snes_slot) - 1].data
-    )
+    source_data = snes.SnesSaveAdapter().parse(source.read_bytes()).slots[source_slot - 1].data
     names = snes.decode_slot_names(source_data, version=args.snes_version or "usa")
     if (
         language != 0

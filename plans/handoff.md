@@ -1,64 +1,56 @@
 # Handoff
 
-Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
+Updated December 3, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
 
 ## State
 
-- **1.2.2 is the published release** (tag `v1.2.2` at `3385593`, GitHub release with wheel,
-  sdist and SHA256SUMS, Nov 21): the page's "Two Eras" look and the title-gate label fix;
-  conversions as in 1.2.1 (`v1.2.1` at `79927fa`, CI run 44939637527 on three systems).
-  **1.2.2 has no CI run**: runs 44963423636 and 44965878668 stayed queued with no jobs for
-  90 minutes (cause unknown, perhaps Actions minutes; user chose to publish on local checks).
-  User (Nov 15): no outside consumers, so commands, flags, payload shapes and file names
-  may change freely.
-- Closed this round: M42 (DS-only gear return, DS-only-area refusal, technique admission, DS
-  gate and movie derivation, grouped losses, post-Vortex exports, DS clock cap), M44, M45,
-  M46 (settings travel), M47 (one command `ct-convert SOURCE DESTINATION`, restoration file
-  `<output>.restoration.json`, one result structure for CLI, `--report` and the browser
-  engine, research tools at `python -m saveconv.research_cli`), M48 (18 experimental profiles
-  retired; release check is now **944 cases**).
-- T0 (`scripts/check.sh`) green at 100% coverage with and without private data; release check
-  944/944 complete; leak scan (`scripts/leak_scan.py`) clean at `3385593`.
+- **1.3.0 is prepared and not published.** Version commit `879e00f` on master: M40 closed,
+  two fixes, no conversion change. Local steps 1 to 7 of the
+  [release checklist](../docs/implementation/release-checklist.md) are done for it (see its
+  release log; CI run 47203991011 passed on three systems). **Left for the owner: tag `v1.3.0` on `879e00f`, the GitHub release, the page
+  deploy.** Artifacts built from that commit on koopa:
+  `local-data/runtime-probe/release-1.3.0/dist/` (wheel `368e727d…`, sdist `1a00cc41…`,
+  `SHA256SUMS`), with `t0.txt`, `release-check.json`, both leak scans and the rebuilt kit.
+- **1.2.2 is still the published release** (tag `v1.2.2` at `3385593`) and what the live page
+  runs. User (Nov 15): no outside consumers, so commands, flags, payload shapes and file
+  names may change freely.
+- **M40 closed December 3** on the owner's Windows PC and through Steam Cloud to herb:
+  `docs/implementation/m40-windows-cloud-validation.md`. All milestones M1 to M49 are closed.
+  Not done: Steam Deck (owner has none), Cloud checks N1 and N4 and most of N2.
+- T0 green at 100% coverage with and without private data; release check 944/944 complete;
+  leak scan clean, all at `879e00f`. `scripts/check.sh` now also passes on Windows without
+  the corpus (coverage gate off there, symlink tests skip without Developer Mode).
 - Supported: USA SNES, Japanese Super Famicom (`--snes-version japan`), USA/European DS,
   Japanese DS; world and save-point saves through `D6`, New Game+ included; opt-in
   `--unlock-new-game-plus`. Steam is CLI-only (`--steam-exe`, build 11890051, gated).
-- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.2.2
-  (deployed Nov 21 in the "Two Eras" look, WD12; 14 live files equal the build). Deploy folder
-  `~/workspace/chrono-trigger-save-transport-deploy` (outside git; keep the Vercel project
-  disconnected from Git); steps in `docs/implementation/web-page.md`. Deploying needs
-  `with-secret vercel`; user (Nov 21): the lead may always run `secrets-bootstrap` unasked.
-- Owner assets (ignored `local-data/roms/chrono-trigger/`, hashes in
-  `data/version_assets.json`); the owner's own saves are corpus entries `owner_snes_s1`,
-  `owner_ds_s1`.
-- Herb (owner's CachyOS box): Steam stays OFFLINE, never restart or sign out; no display,
-  KDE or package changes; Steam evidence in `~/workspace/ct-m37/` on herb.
-- Orchestration: T3 `delegate_task`. User (Nov 19): all subagents on Opus 5.5 high (play included; Terra for very
-  simple work), Opus 5.5 high as the only page designer. Agents finish about one stage per
-  run: relaunch from their `stop-note.md` in the same worktree (`isolation: shared`).
-  Briefs, reports and stop notes: `local-data/runtime-probe/audit-20261115/` (play, fixes)
-  and `local-data/runtime-probe/web-20261116/` (page).
+- **Browser page**: live at <https://chrono-trigger-save-transport.vercel.app> on 1.2.2.
+  Deploy folder `~/workspace/chrono-trigger-save-transport-deploy` on koopa (outside git;
+  keep the Vercel project disconnected from Git); steps in `docs/implementation/web-page.md`.
+  Deploying needs `with-secret vercel`.
+- Machines: koopa (Mac) has the corpus and runs the corpus gates; the Windows PC has none.
+  From Windows, `ssh koopa` and `ssh herb.home.arpa` work.
+- Herb: Steam stays OFFLINE, never restart or sign out; no display, KDE or package changes.
+  It was online for the M40 window only (owner's yes, Dec 3) and is offline again with its
+  four original save files.
+- Orchestration: T3 `delegate_task`. User (Dec 3): the lead plans and orchestrates; Sol 6.2
+  high does the work and anything needing computer use; Opus 5.5 high for taste,
+  architecture, design, UX and for leaning out what Sol writes.
 
-## In flight
+## After the M40 session (owner's machines)
 
-1. **Release 1.2.2 is complete** (assets downloaded and verified; wheel installed clean; page
-   deployed and driven live in Chromium, Firefox and WebKit with bytes equal to the CLI, for
-   the owner's saves and a New Game+ pair with a restoration file written in New Game+; a
-   blank `FF` save shows no title-screen label). Check script: `lead-check/run-all.sh` under
-   `web-20261116/`. If the queued CI runs start, note the result in the release checklist.
-2. **M43 is closed**: both long playthroughs ran `6C` to the ending and a New Game+ save with
-   no defect in play. Their New Game+ returns led to 1.2.1: the restoration file follows a
-   save into New Game+ (FIX-NGPLUS; user, Nov 21: also a file written during New Game+, on a
-   lower clock with EXP not lower; stand-in pair and unit tests only), an SNES New Game+
-   source shows a finished game on DS without inventing ending-specific entries
-   (FIX-NGPLUS-2), and the page asks for direction and slot when New Game+ is involved
-   (WD10). Record: `docs/implementation/m43-ngplus-return-validation.md`.
-   Play worktrees (`t3-001c4959…`, `t3-eb735395…`) can be removed; scratch stays in
-   `audit-20261115/play-long-{ds,snes}/`.
-3. Release steps: `docs/implementation/release-checklist.md` (done for 1.2.2 except CI).
-4. M40 (online Steam Cloud, native Windows/Deck imports) waits for the owner's Windows PC.
-   Plan `plans/windows-verification.md`, runbook `plans/windows-session.md` (for an agent with
-   computer use there), kit built at `local-data/runtime-probe/m40-kit.zip` (rebuild command in
-   the plan). Not run on Windows yet. Stage C (Cloud ON, herb online) needs the owner's yes.
+- **Steam Cloud, Chrono Trigger.** Before: no files on the server. Now: herb's own
+  `common.bin` and `meta.bin` (490 bytes), which herb uploaded by itself on going online.
+  The session's test slots were removed from the server. Windows PC: per-game Cloud OFF.
+  Herb: per-game Cloud ON, as found.
+- **Windows PC.** The game is installed (824 MB, default library; it was not before). Its
+  save folder holds two test saves made by the session (slots 1 and 2, a new game outside
+  Crono's house) and a Resume save. Uninstall or keep: the owner's call.
+- `C:\ct-m40\` on the Windows PC holds the kit, snapshots, screenshots and run reports 1 to
+  7 (private). A copy is on koopa under `local-data/runtime-probe/m40-windows/`; the
+  Windows folder can be deleted once the owner has no more use for it.
+- koopa: the session's scratch worktree and branches are removed, and the main checkout is
+  fast-forwarded to master. The command-line comparison tool and its recordings are kept
+  in `local-data/runtime-probe/release-1.3.0/cli-baseline/`.
 
 ## Known gaps to watch
 
@@ -66,12 +58,16 @@ Updated November 21, 2026. Overwrite each session; keep under 80 lines. Older: [
 - Stored derived stats the source menu would not reproduce are carried as stored.
 - DS-only bag order can change on a return trip; Arena flag `2137&02` is not carried; DS byte
   `2167` bit 1 is unresolved; an inherited unfinished Sanctum quest reward is unproved.
-- Page: phones, Safari itself and screen readers untested. Version guard reads names only.
+- Page: phones, Safari itself and screen readers untested; a real Windows contrast theme
+  untested (forced colours were emulated). Version guard reads names only.
+- Windows game input: software keyboard input does not reach the game; agents use its
+  Touch Pad/Mouse interface. A controller reporting a held direction pins the cursor.
+- Tidying deliberately not done (Opus review, Dec 3): a `steam/` package (about 480 stale
+  citations to fix), moving research tooling out of the package, renaming `*_experimental`
+  IDs. Possible later: moving sidecar I/O, merging the two write transactions.
+- `m40_kit.py check` needs `--ct-convert` as an absolute path or with `.\`: it runs each
+  case from its own folder.
 - Reports record absolute file paths (user is fine with that for now).
-- Worktrees: 27 merged, clean ones removed Nov 20 (branches kept). Left: the two play
-  worktrees, four merged ones with uncommitted files and six with one unmerged commit
-  (list in the Nov 20 survey, `/tmp/disk-survey/ct-wt-status.txt`); branch pruning pending.
-- Disk (user, Nov 20): 222,252 uncited automatic `screenshots/*.png` deleted from pre-Nov-15
-  `local-data/runtime-probe/` folders (list: `deleted-screenshots-20261120.txt` there).
-  `m15-native-ds`, `early-arc-20260928` (running emulator binary) and `audit-20261115` were
-  left for the running playthrough: prune and compress logs after M43.
+- Worktrees on koopa: the Nov 20 survey's leftovers and branch pruning are still pending.
+  On the Windows PC, five clean child worktrees under `C:\Users\auro\.t3\worktrees\` and
+  their branches hold work that is already in master.

@@ -128,6 +128,22 @@ Placeholders used below:
 
 ## Release log
 
+**1.3.0, prepared December 3, 2026 (M40 closed; report and path fixes).** Version commit
+`879e00f`; notes in [release-notes-1.3.0.md](../release-notes-1.3.0.md). Steps 1 to 7 ran
+at that commit: T0 with the corpus (4,358 passed at 100% coverage; 2,956 without private
+data), `passed=True complete=True: 944 cases pass, 0 fail, 0 unavailable`, both leak
+scans without findings, wheel `368e727d…` and sdist `1a00cc41…` built with `SHA256SUMS`
+and the wheel installed clean on macOS and on Windows 11, where the rebuilt kit's ten
+conversions matched the Mac's. CI run 47203991011 passed on that commit: quality and the
+installed-package jobs on Linux, macOS and Windows; workflow disabled again. An earlier
+probe run on `a7f0503` (47174162784) passed on Linux and Windows and lost its macOS job
+to a runner shortage. The two runs queued since November 21 (44963423636, 44965878668)
+never started and cannot be cancelled. Before the version commit, 2,150 runs of the
+command over the corpus gave identical results before and after the command-line
+refactor. **Steps 8 and 9 (tag, GitHub release, page deploy) have not been run:** they
+are the owner's. When they are, replace "prepared" with the release date here, in the
+changelog and in the release notes.
+
 **1.2.2, November 21, 2026 (page look and title-screen label fix).** Annotated tag
 `v1.2.2` on `3385593`; notes in [release-notes-1.2.2.md](../release-notes-1.2.2.md).
 **It shipped without a CI run.** Two manual runs (44963423636, 44965878668) stayed queued

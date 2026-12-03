@@ -425,6 +425,12 @@ def test_rejects_unsafe_paths_and_missing_inputs(
     command += ["--out", str(output)]
     assert main([*command, "--report", str(report)]) == 2
     assert not sidecar_path_for(output).exists() or problem == "sidecar"
+    if problem == "report":
+        assert report.read_text() == "old report"
+    elif problem == "missing-source":
+        assert not report.exists()
+    else:
+        assert json.loads(report.read_text(encoding="utf-8"))["status"] == "refused"
 
 
 def test_dsv_template_preserves_wrapper_and_unselected_slots(inputs: Inputs) -> None:
@@ -570,8 +576,11 @@ def test_single_file_mode_refuses_artifacts_inside_steam_save_root(
         == 2
     )
     assert folder_snapshot(inputs.steam) == before
-    assert not output.exists() and not report.exists()
-    assert not sidecar_path_for(output).exists()
+    assert not output.exists() and not sidecar_path_for(output).exists()
+    if artifact == "report":
+        assert not report.exists()
+    else:
+        assert json.loads(report.read_text(encoding="utf-8"))["status"] == "refused"
 
 
 @pytest.mark.parametrize("via_symlink", [False, True], ids=["nested", "symlink"])

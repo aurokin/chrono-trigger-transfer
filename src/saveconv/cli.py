@@ -447,14 +447,14 @@ def _write_refusal_report(args: argparse.Namespace, detail: str) -> None:
     if args.json_report is None or classify_refusal(detail)["kind"] == "conversion":
         return
     path = Path(args.json_report)
-    inputs = [
-        Path(value)
-        for name in ("out", "source", "destination", "ds", "ds_template", "sidecar_in")
-        if (value := getattr(args, name, None)) is not None
-    ]
-    _validate_distinct_paths(
-        [("input", item) for item in dict.fromkeys(inputs)] + [("report", path)]
+    inputs = list(
+        dict.fromkeys(
+            Path(value)
+            for name in ("out", "source", "destination", "sidecar_in")
+            if (value := getattr(args, name, None)) is not None
+        )
     )
+    _validate_distinct_paths([("input", item) for item in inputs] + [("report", path)])
     if is_steam(Path(args.source)) or is_steam(Path(args.destination)):
         from saveconv.cli_steam_io import validate_paths
 

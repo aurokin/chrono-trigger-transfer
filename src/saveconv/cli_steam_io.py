@@ -18,7 +18,9 @@ def _require_outside_steam_folders(path: Path) -> None:
     Both backups and live roots can contain meta/common; neither is an output
     destination. Their presence is a conservative guard, not live-folder detection.
     """
-    for parent in path.resolve().parents:
+    # A link is replaced where it is named, so check that folder as well as its target's.
+    named_in = path.parent.resolve()
+    for parent in {*path.resolve().parents, named_in, *named_in.parents}:
         if all((parent / name).exists() for name in ("meta.bin", "common.bin")):
             raise SaveconvError(f"Output paths must be outside Steam save folders: {path}")
 
@@ -31,7 +33,7 @@ def validate_paths(
         [("input", path) for path in inputs] + [("output", path) for path in outputs]
     )
     for path in outputs:
-        if not force and (path.exists() or path.is_symlink()):
+        if not force and os.path.lexists(path):
             raise SaveconvError(f"Use a fresh output path; already exists: {path}")
         _require_outside_steam_folders(path)
         for other in (*inputs, *outputs):
@@ -130,7 +132,7 @@ def write_fresh(
     backups: list[tuple[Path, Path]] = []
     try:
         for path in paths:
-            if path.exists() or path.is_symlink():
+            if os.path.lexists(path):
                 backup = Path(tempfile.mkdtemp(prefix=f".{path.name}.backup-", dir=path.parent))
                 backups.append((path, backup))
                 os.replace(path, backup / "original")
@@ -146,7 +148,7 @@ def write_fresh(
         for _, backup in backups:
             # A failed restore leaves the only surviving original here.
             original = backup / "original"
-            if not original.exists() and not original.is_symlink():
+            if not os.path.lexists(original):
                 shutil.rmtree(backup)
 
 
@@ -155,7 +157,7 @@ def _restore_replaced(backups: Sequence[tuple[Path, Path]]) -> None:
     failures: list[str] = []
     for path, backup in reversed(backups):
         original = backup / "original"
-        if original.exists() or original.is_symlink():
+        if os.path.lexists(original):
             try:
                 os.replace(original, path)
             except OSError:

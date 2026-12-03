@@ -11,6 +11,7 @@ import pytest
 from games.chrono_trigger.directions.test_ds_to_steam_experimental import source, template
 from games.chrono_trigger.directions.test_steam_played_return import ds_original
 from saveconv.cli import main
+from saveconv.cli_player import require_fresh
 from saveconv.cli_steam_io import folder_snapshot, validate_paths, write_fresh
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import PlanMeta
@@ -25,7 +26,7 @@ from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_s
 from saveconv.games.chrono_trigger.directions.steam import execute
 from saveconv.games.chrono_trigger.steam_common import slot_filename
 from saveconv.games.chrono_trigger.steam_sidecar import capture_exact_return
-from symlink_helpers import symlink_or_skip
+from symlink_helpers import junction_or_skip, symlink_or_skip
 
 
 def sidecar_path_for(path: Path) -> Path:
@@ -516,6 +517,36 @@ def test_path_guard_rejects_dangling_symlink(tmp_path: Path) -> None:
     symlink_or_skip(output, tmp_path / "absent")
     with pytest.raises(SaveconvError, match="already exists"):
         validate_paths([], [output])
+
+
+def test_path_guard_rejects_dangling_junction(tmp_path: Path) -> None:
+    target = tmp_path / "absent"
+    target.mkdir()
+    output = tmp_path / "dangling"
+    junction_or_skip(output, target)
+    target.rmdir()
+    with pytest.raises(SaveconvError, match="already exists"):
+        validate_paths([], [output])
+    with pytest.raises(SaveconvError, match="already exists"):
+        require_fresh([output], force=False)
+
+
+@pytest.mark.parametrize("kind", ["symlink", "junction"])
+def test_output_guard_checks_the_folder_a_link_is_named_in(tmp_path: Path, kind: str) -> None:
+    """Replacing a link writes where the link is, whatever it points to."""
+    saves = tmp_path / "steam-root"
+    saves.mkdir()
+    for name in ("meta.bin", "common.bin"):
+        (saves / name).write_bytes(b"opaque")
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    output = saves / "report.json"
+    if kind == "symlink":
+        symlink_or_skip(output, outside, target_is_directory=True)
+    else:
+        junction_or_skip(output, outside)
+    with pytest.raises(SaveconvError, match="Steam save folders"):
+        validate_paths([], [output], force=True)
 
 
 @pytest.mark.parametrize("reverse", [False, True])

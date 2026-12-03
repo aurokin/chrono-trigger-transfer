@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -162,7 +163,7 @@ def require_fresh(paths: list[Path | None], force: bool) -> None:
     if force:
         return
     for path in paths:
-        if path is not None and (path.exists() or path.is_symlink()):
+        if path is not None and os.path.lexists(path):
             raise SaveconvError(
                 f"Use a fresh output path; already exists: {path}. Use --force to replace it."
             )

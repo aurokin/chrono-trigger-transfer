@@ -387,11 +387,6 @@ def _build_template_band_validation(
 class SnesToDsDirection:
     """Build and execute the shipping SNES-to-DS conversion path."""
 
-    direction_id = SnesToDsDirectionSpec.direction_id
-    source_format = SnesToDsDirectionSpec.source_format
-    target_format = SnesToDsDirectionSpec.target_format
-    default_target_profile = SnesToDsDirectionSpec.default_target_profile
-
     def __init__(
         self,
         *,

@@ -107,14 +107,14 @@ converted lineages played to the ending and into New Game+.
 - [M42 Vortex exits and capped clocks](m42-vortex-validation.md): ROM latch evidence,
   admission census, restoration compatibility and played SNES return.
 - [M43 owner saves](m43-owner-validation.md): initial load/save/reload and round trips;
-  story routes remain open.
+  the story play is in the two continuation records below.
 - [M43 OWNER-1 continuation](m43-owner1-validation.md): continuous owner-save play
   through D5 revival and Cyrus’s reward, inspected menus and classified event residuals.
 - [M43 owner DS to SNES gameplay continuation](m43-owner2-validation.md): Cathedral
   through prison `2D`, all seven trial votes, classified residuals and checkpoint returns.
 - [M43 DS-only play (DSONLY-1)](m43-play-dsonly-validation.md): DS-only gear returns,
   Sanctum access and quests, Vortex play, location refusals and two export blockers
-  (fixed in M42 Vortex above) (partial; DSONLY-1 open).
+  (fixed in M42 Vortex above); one inherited quest reward was not proved.
 - [M43 LONG-DS](m43-play-long-ds-validation.md): continuous converted DS lineage from
   `6C` through the ending and a New Game+ save; its New Game+ return with the original
   restoration file was refused (fixed in the New Game+ return record below).
@@ -176,14 +176,14 @@ Milestone M40 (Steam Cloud and native Windows/Deck imports) is planned in
 ### Container, adapter and native controls (M37–M38)
 
 - [Outer container validation](steam-container-validation.md): executable-derived
-  transform and strict slot/meta framing; common and native controls remain
-  unverified; historical pre-CLI controls (M37, October 25, 2026).
+  transform and strict slot/meta framing; common and native controls were not
+  yet verified; historical pre-CLI controls (M37, October 25, 2026).
   [Record](../../data/steam_container_validation.json).
 - [Steam payload adapter](steam-adapter-validation.md): M38A provisional IR and bounded
   writer; historical pre-direction scope (October 25, 2026).
 - [Steam native controls](steam-native-validation.md): offline native saves, resource
   control, existing-slot no-op and one bounded HP load/save/fresh-reload case; broader
-  acceptance remains open (October 26, 2026).
+  acceptance followed in M39 (October 26, 2026).
 - [Steam M38B controls](steam-m38b-validation.md): native resource encodings, additional
   bounded writer cases, stat recomputation and remaining corpus work.
 - [Steam M38C continuation](steam-m38c-validation.md): provisional story/item

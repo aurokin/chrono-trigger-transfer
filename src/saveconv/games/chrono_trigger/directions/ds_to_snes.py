@@ -192,11 +192,6 @@ def _guard_destination_names(
 class DsToSnesDirection:
     """Build reverse plans, reports, and the minimal SNES write surface."""
 
-    direction_id = DsToSnesDirectionSpec.direction_id
-    source_format = DsToSnesDirectionSpec.source_format
-    target_format = DsToSnesDirectionSpec.target_format
-    default_target_profile = DsToSnesDirectionSpec.default_target_profile
-
     def __init__(self, *, snes_version: SnesVersion = "usa") -> None:
         self._ds_adapter = DsSaveAdapter()
         self._snes_adapter = SnesSaveAdapter(version=snes_version)

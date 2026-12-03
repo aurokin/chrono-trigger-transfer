@@ -9,6 +9,7 @@ import pytest
 
 from saveconv.games.chrono_trigger import runtime_validation as validation
 from saveconv.games.chrono_trigger.adapters import ds, snes
+from symlink_helpers import symlink_or_skip
 
 
 def _artifact(path: Path, payload: bytes) -> dict[str, object]:
@@ -225,7 +226,7 @@ def test_output_cannot_overwrite_any_input(tmp_path: Path, target: str, alias: s
     if alias != "direct":
         output = tmp_path / "alias"
         if alias == "symlink":
-            output.symlink_to(protected)
+            symlink_or_skip(output, protected)
         else:
             output.hardlink_to(protected)
     original = protected.read_bytes()

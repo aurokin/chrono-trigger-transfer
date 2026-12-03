@@ -25,6 +25,7 @@ from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_s
 from saveconv.games.chrono_trigger.directions.steam import execute
 from saveconv.games.chrono_trigger.steam_common import slot_filename
 from saveconv.games.chrono_trigger.steam_sidecar import capture_exact_return
+from symlink_helpers import symlink_or_skip
 
 
 def sidecar_path_for(path: Path) -> Path:
@@ -447,7 +448,7 @@ def test_folder_snapshot_never_drops_content(inputs: Inputs, kind: str) -> None:
     if kind == "nested":
         (inputs.steam / "nested").mkdir()
     elif kind == "symlink":
-        (inputs.steam / "link").symlink_to(inputs.ds)
+        symlink_or_skip(inputs.steam / "link", inputs.ds)
     else:
         (inputs.steam / ("common.bin" if kind == "missing-common" else "meta.bin")).unlink()
     assert main([*inputs.command(), "--out", str(inputs.root / "out")]) == 2
@@ -505,11 +506,14 @@ def test_transaction_never_overwrites_a_file_that_appears_after_validation(tmp_p
         validate_paths([], [output])
 
 
-def test_path_guard_rejects_parent_output_and_dangling_symlink(tmp_path: Path) -> None:
+def test_path_guard_rejects_parent_output(tmp_path: Path) -> None:
     with pytest.raises(SaveconvError, match="trees"):
         validate_paths([tmp_path / "future" / "input"], [tmp_path / "future"])
+
+
+def test_path_guard_rejects_dangling_symlink(tmp_path: Path) -> None:
     output = tmp_path / "dangling"
-    output.symlink_to(tmp_path / "absent")
+    symlink_or_skip(output, tmp_path / "absent")
     with pytest.raises(SaveconvError, match="already exists"):
         validate_paths([], [output])
 
@@ -539,18 +543,21 @@ def test_single_file_mode_refuses_artifacts_inside_steam_save_root(
     assert not sidecar_path_for(output).exists()
 
 
-def test_output_guard_recognizes_nested_and_symlinked_unrelated_steam_folders(
-    tmp_path: Path,
+@pytest.mark.parametrize("via_symlink", [False, True], ids=["nested", "symlink"])
+def test_output_guard_recognizes_unrelated_steam_folders(
+    tmp_path: Path, via_symlink: bool,
 ) -> None:
     saves = tmp_path / "other-steam-root"
     saves.mkdir()
     for name in ("meta.bin", "common.bin"):
         (saves / name).write_bytes(b"opaque")
-    alias = tmp_path / "alias"
-    alias.symlink_to(saves, target_is_directory=True)
-    for output in (saves / "nested" / "report.json", alias / "new.bin"):
-        with pytest.raises(SaveconvError, match="Steam save folders"):
-            validate_paths([], [output])
+    output = saves / "nested" / "report.json"
+    if via_symlink:
+        alias = tmp_path / "alias"
+        symlink_or_skip(alias, saves, target_is_directory=True)
+        output = alias / "new.bin"
+    with pytest.raises(SaveconvError, match="Steam save folders"):
+        validate_paths([], [output])
 
 
 @pytest.mark.parametrize("mode", ["auto", "off"])

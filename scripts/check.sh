@@ -7,6 +7,12 @@ cd "$(dirname "$0")/.."
 uv run ruff check src tests docs
 uv run basedpyright
 uv run xenon --max-absolute C --max-modules B --max-average A src tests
-uv run pytest -q
-SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q
+
+# Windows omits the POSIX runtime harness tests, as in CI.
+case "$(uname -s)" in
+    MINGW*|MSYS*) set -- --cov-fail-under=0 ;;
+    *) set -- ;;
+esac
+uv run pytest -q "$@"
+SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q "$@"
 echo "T0 passed"

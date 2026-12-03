@@ -94,6 +94,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsExecution,
 )
 from saveconv.research_cli import main as research_main
+from symlink_helpers import symlink_or_skip
 
 
 def _encode_ds_text(text: str) -> bytes:
@@ -1822,7 +1823,7 @@ def test_output_provenance_names_replaced_symlink_not_its_old_target(
     previous = tmp_path / "previous.save"
     previous.write_bytes(b"old save")
     output = tmp_path / "output.save"
-    output.symlink_to(previous)
+    symlink_or_skip(output, previous)
     report_path = tmp_path / "report.json"
     assert (
         _finalize_execution_output(

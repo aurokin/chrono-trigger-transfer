@@ -63,7 +63,6 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirectionError,
     available_target_profiles,
     build_changed_ranges,
-    get_default_target_profile,
     get_target_profile,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
@@ -339,10 +338,6 @@ def _allowed_offsets_from_writes(
     return allowed_offsets
 
 
-def test_get_default_target_profile_continues_the_playthrough() -> None:
-    assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_CAMPAIGN.profile_id
-
-
 def test_available_target_profiles_excludes_non_ds_targets() -> None:
     assert [profile.profile_id for profile in available_target_profiles()] == [
         "chrono_trigger.ds.default",
@@ -357,7 +352,7 @@ def test_get_default_target_profile_raises_when_missing(monkeypatch: pytest.Monk
     )
 
     with pytest.raises(SnesToDsDirectionError, match="unknown default target profile"):
-        get_default_target_profile()
+        get_target_profile()
 
 
 def test_get_default_target_profile_skips_nonmatching_profile(
@@ -372,7 +367,7 @@ def test_get_default_target_profile_skips_nonmatching_profile(
         lambda: (alternate, CHRONO_TRIGGER_DS_CAMPAIGN),
     )
 
-    assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_CAMPAIGN.profile_id
+    assert get_target_profile().profile_id == CHRONO_TRIGGER_DS_CAMPAIGN.profile_id
 
 
 def test_get_target_profile_raises_for_unknown_profile() -> None:

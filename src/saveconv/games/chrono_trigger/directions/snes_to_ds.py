@@ -118,12 +118,6 @@ class SnesToDsExecution:
     export_story: SidecarStory | None = None
 
 
-def get_default_target_profile() -> CapabilityProfile:
-    """Return the shipping default profile for SNES-to-DS conversion."""
-
-    return get_target_profile()
-
-
 def available_target_profiles() -> tuple[CapabilityProfile, ...]:
     """Return built-in target profiles compatible with SNES-to-DS conversion."""
 

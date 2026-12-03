@@ -8,8 +8,8 @@ See data/steam_gates.json and the native title/start/save/reload cases in steam_
 from dataclasses import replace
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite
-from saveconv.games.chrono_trigger.adapters import ds, ds_settings
-from saveconv.games.chrono_trigger.planners.title_unlock import TITLE_GROUP, completion_proofs
+from saveconv.games.chrono_trigger.adapters import ds_settings
+from saveconv.games.chrono_trigger.planners.title_unlock import TITLE_GROUP
 from saveconv.games.chrono_trigger.steam_common import SteamCommon
 from saveconv.games.chrono_trigger.steam_layout import SteamField
 
@@ -103,25 +103,6 @@ def apply_ds_title(
         owned_field_groups=(*plan.owned_field_groups, TITLE_GROUP),
         writes=(*plan.writes, write),
     )
-
-
-def map_ds_title(source: bytes, template: SteamCommon, source_slot: int = 0) -> SteamCommon:
-    """Preview one common.bin latch update; all other global bytes stay exact.
-
-    This pure mapping does not install files or admit a conversion. No count is
-    inferred from the file-level unlock, and an unlocked destination stays so.
-    """
-    ds.validate_slot_index(source_slot)
-    parsed = ds.DsSaveAdapter().parse(source)
-    slot = parsed.slots[source_slot].data
-    ds.validate_slot_record(slot, role="source", slot_index=source_slot)
-    if parsed.checksum_status.expected[source_slot] != parsed.checksum_status.actual[source_slot]:
-        raise ValueError("Invalid selected DS source checksum")
-    if not completion_proofs(source, slot, "ds-raw") or template.new_game_plus_unlocked:
-        return template
-    body = bytearray(template.container.payload)
-    body[2] = 1
-    return replace(template, container=replace(template.container, payload=bytes(body)))
 
 
 def generation_field(roster: int) -> SteamField:

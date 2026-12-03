@@ -14,11 +14,10 @@ from games.chrono_trigger.directions.test_ds_to_steam_experimental import (
 )
 from saveconv.core.sidecars.document import SidecarError
 from saveconv.games.chrono_trigger.adapters import ds
-from saveconv.games.chrono_trigger.adapters.steam_container import SteamCipher, SteamContainer
 from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_steam
 from saveconv.games.chrono_trigger.directions.steam_to_ds import convert_steam_to_ds
 from saveconv.games.chrono_trigger.ds_names import encode_name
-from saveconv.games.chrono_trigger.steam_common import SteamCommon, decode_common, slot_filename
+from saveconv.games.chrono_trigger.steam_common import slot_filename
 from saveconv.games.chrono_trigger.steam_cycle import require_supported_cycle
 from saveconv.games.chrono_trigger.steam_exclusive import ds_exclusive_values
 from saveconv.games.chrono_trigger.steam_masks import EXTENDED_MASKS
@@ -68,47 +67,11 @@ def test_serializer_storage_map_matches_the_reviewed_evidence() -> None:
 
 
 def test_common_prefix_endian_boolean_default_dispatch_and_opaque_preservation() -> None:
-    cipher = SteamCipher(list(range(1042)), bytes(8))
-    body = bytearray(range(27))
-    body[2], body[3] = 0xFF, 20
-    body[17:21] = b"\x01\x23\x45\x67"
-    container = SteamContainer(bytes(body), b"\xa5", bytes(range(8)))
-    raw = b"\x0f\x00" + cipher.encrypt(container)
-    common = decode_common(raw, cipher)
-    assert common.container == container
-    assert common.new_game_plus_unlocked and common.ending_gallery_mask == 0x01234567
-    assert common.last_selected_slot == 20
-    assert [common.default_slot(mode, 3) for mode in range(6)] == [3, 0, 0, 0, 3, 3]
-    assert common.default_slot(0, 21) == common.default_slot(5, -1) == 0
-    body[2], body[3] = 0, 255
-    invalid_index = replace(container, payload=bytes(body))
-    decoded = decode_common(b"\x0f\x00" + cipher.encrypt(invalid_index), cipher)
-    assert not decoded.new_game_plus_unlocked and decoded.default_slot(1, 4) == 0
-    for mode in (-1, 6):
-        with pytest.raises(ValueError, match="menu mode"):
-            common.default_slot(mode, 0)
-    with pytest.raises(ValueError, match="version"):
-        decode_common(b"\x03\x00" + raw[2:], cipher)
-    short = SteamContainer(bytes(26), bytes(2), bytes(8))
-    with pytest.raises(ValueError, match="27 logical"):
-        decode_common(b"\x0f\x00" + cipher.encrypt(short), cipher)
     assert slot_filename(3) == "save_20.bin" and slot_filename(20) == "save_03.bin"
     assert slot_filename(0) == "save_00.bin" and slot_filename(19) == "save_19.bin"
     for index in (-1, 21):
         with pytest.raises(ValueError, match="internal slot"):
             slot_filename(index)
-
-
-@pytest.mark.parametrize("index,expected", [(19, 19), (20, 0)])
-def test_manual_menu_default_excludes_resume(index: int, expected: int) -> None:
-    body = bytearray(27)
-    body[3] = index
-    common = SteamCommon(SteamContainer(bytes(body), b"", bytes(8)))
-    assert common.default_slot(1, 4) == expected
-    for mode in (0, 4, 5):
-        assert common.default_slot(mode, index) == expected
-    for mode in (2, 3):
-        assert common.default_slot(mode, index) == 0
 
 
 def test_full_identity_maps_match_reviewed_ids_in_both_directions() -> None:

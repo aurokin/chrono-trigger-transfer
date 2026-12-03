@@ -63,7 +63,6 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     compute_slot_checksum,
     decode_character_status_blocks,
     decode_ds_name,
-    decode_ds_text,
     decode_party,
     decode_position,
     decode_slot_names,
@@ -71,7 +70,6 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     extract_slots,
     names_have_replacement_characters,
     read_u32le,
-    text_has_replacement_characters,
     validate_ds_checksums,
     write_ds_slot_checksum,
 )
@@ -314,13 +312,6 @@ def test_checksum_algorithm_rejects_wrong_length_input() -> None:
         raise AssertionError("expected DsAdapterError")
 
 
-def test_text_decoder_handles_shift_jis_and_replacement_bytes() -> None:
-    assert decode_ds_text(_encode_ds_text("Crono")) == "Crono"
-    assert decode_ds_text(_encode_ds_text(raw=b"\xff")) == "�"
-    assert text_has_replacement_characters("�")
-    assert not text_has_replacement_characters("Crono")
-
-
 def test_decode_slot_names_returns_seven_entries() -> None:
     names = decode_slot_names(_make_slot())
 
@@ -332,7 +323,6 @@ def test_decode_slot_names_returns_seven_entries() -> None:
 @pytest.mark.parametrize("text", ["", " ", "     ", "  ca", "ca  ", " A B "])
 def test_name_decoder_normalizes_only_entirely_ascii_blank_names(text: str) -> None:
     encoded = _encode_ds_text(text)
-    assert decode_ds_text(encoded) == text
     assert decode_ds_name(encoded) == (text if text.strip(" ") else "")
 
 

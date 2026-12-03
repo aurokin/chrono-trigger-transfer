@@ -540,12 +540,6 @@ def _load_ds_compare_report(path: Path) -> dict[str, object]:
     return payload
 
 
-def load_ds_compare_report(path: Path) -> dict[str, object]:
-    """Public wrapper for loading saved ``compare-ds-raw`` reports in tests/tools."""
-
-    return _load_ds_compare_report(path)
-
-
 def _require_string_list(value: object, *, path: Path, context: str) -> list[str]:
     """Validate a JSON array of strings from a saved report."""
 

@@ -558,13 +558,6 @@ def write_ds_slot_checksum(raw_bytes: bytes, slot_index: int) -> bytes:
     return bytes(out)
 
 
-def decode_ds_text(text_bytes: bytes) -> str:
-    """Decode one fixed-width Shift_JIS text field conservatively."""
-
-    raw_text = text_bytes.split(b"\x00", 1)[0]
-    return raw_text.decode("shift_jis", errors="replace")
-
-
 def decode_ds_name(name_bytes: bytes) -> str:
     """Treat a nonempty ASCII blank spelling as the canonical empty name."""
 

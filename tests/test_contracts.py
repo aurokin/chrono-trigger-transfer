@@ -15,7 +15,6 @@ from saveconv.core.plans.conversion_plan import (
     PreservedTargetFeature,
     PreserveRegion,
     SidecarPlan,
-    empty_plan,
 )
 from saveconv.core.plans.report import ConversionReport
 from saveconv.core.policies.capability_profiles import (
@@ -182,20 +181,6 @@ def test_fixture_manifest_schema_requires_hash_origin_and_usage() -> None:
         "external_repo",
     ]
     assert usage["items"]["enum"] == ["regression", "exploration"]
-
-
-def test_empty_plan_has_no_writes() -> None:
-    plan = empty_plan(
-        PlanMeta(
-            game="chrono-trigger",
-            source_format="snes-raw",
-            target_format="ds-raw",
-            target_profile="chrono_trigger.ds.default",
-        )
-    )
-
-    assert plan.mapped_fields() == ()
-    assert plan.to_dict()["writes"] == []
 
 
 def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:

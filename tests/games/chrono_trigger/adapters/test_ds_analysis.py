@@ -29,7 +29,6 @@ from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_watch_window_hits,
     classify_ds_slot_state,
     default_snapshot_path,
-    load_ds_compare_report,
     reclassify_conditional_progress_offsets,
     summarize_ds_compare_reports,
     summarize_ds_inspection_reports,
@@ -683,14 +682,14 @@ def test_load_ds_compare_report_rejects_invalid_payload(tmp_path: Path) -> None:
     path.write_text("{\"slot_changes\": []}\n", encoding="utf-8")
 
     with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        load_ds_compare_report(path)
+        summarize_ds_compare_reports((path,))
 
 
 def test_load_ds_compare_report_rejects_non_object_and_bad_exploration(tmp_path: Path) -> None:
     list_path = tmp_path / "list.compare.json"
     list_path.write_text("[]\n", encoding="utf-8")
     with pytest.raises(SaveconvError, match="top-level JSON object"):
-        load_ds_compare_report(list_path)
+        summarize_ds_compare_reports((list_path,))
 
     bad_path = tmp_path / "bad.compare.json"
     bad_path.write_text(
@@ -698,7 +697,7 @@ def test_load_ds_compare_report_rejects_non_object_and_bad_exploration(tmp_path:
         encoding="utf-8",
     )
     with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        load_ds_compare_report(bad_path)
+        summarize_ds_compare_reports((bad_path,))
 
 
 def test_load_ds_compare_report_rejects_missing_assessment_and_bad_json(
@@ -713,12 +712,12 @@ def test_load_ds_compare_report_rejects_missing_assessment_and_bad_json(
         SaveconvError,
         match=r"does not contain exploration\.experiment_assessment",
     ):
-        load_ds_compare_report(missing_assessment)
+        summarize_ds_compare_reports((missing_assessment,))
 
     invalid_json = tmp_path / "invalid.compare.json"
     invalid_json.write_text("{\n", encoding="utf-8")
     with pytest.raises(SaveconvError, match="is not valid JSON"):
-        load_ds_compare_report(invalid_json)
+        summarize_ds_compare_reports((invalid_json,))
 
     def broken_read_text(self: Path, *, encoding: str) -> str:
         del self, encoding
@@ -726,7 +725,7 @@ def test_load_ds_compare_report_rejects_missing_assessment_and_bad_json(
 
     monkeypatch.setattr(Path, "read_text", broken_read_text)
     with pytest.raises(SaveconvError, match="could not be read"):
-        load_ds_compare_report(tmp_path / "missing.compare.json")
+        summarize_ds_compare_reports((tmp_path / "missing.compare.json",))
 
 
 def test_summarize_ds_compare_reports_rejects_empty_input() -> None:

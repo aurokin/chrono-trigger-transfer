@@ -231,12 +231,6 @@ class ConversionPlan:
         }
 
 
-def empty_plan(meta: PlanMeta) -> ConversionPlan:
-    """Create an empty plan for dry-run orchestration or blocked planners."""
-
-    return ConversionPlan(meta=meta)
-
-
 def error_summary(plan: ConversionPlan, limit: int = 5) -> str | None:
     """The plan's error-level issues as one line, or None when there are none. Only the
     first ``limit`` are spelled out; the report lists them all."""

@@ -1,7 +1,5 @@
 """Generated counter, late field and Arena contracts; native gates stay closed."""
 
-from dataclasses import replace
-
 import pytest
 
 from games.chrono_trigger.directions.test_ds_to_steam_experimental import (
@@ -25,7 +23,6 @@ from saveconv.games.chrono_trigger.steam_cycle import (
     CYCLE_OWNERSHIP,
     apply_ds_title,
     ending_count,
-    map_ds_title,
 )
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
 from saveconv.games.chrono_trigger.steam_played_return import (
@@ -107,35 +104,6 @@ def test_ng_mapping_and_native_qualified_direction_preserve_slot_and_file_latche
     _, returned = convert_ds_to_steam(out, template())
     assert returned[0x1E66] == 1 and returned[0xB21] == 3
     assert returned[0xB1D] == 0  # Unbound DS history cannot invent a generation.
-
-
-@pytest.mark.parametrize("proof", ["none", "file", "slot"])
-@pytest.mark.parametrize("already", [0, 7])
-def test_ds_to_steam_common_latch_is_monotonic_and_other_globals_exact(
-    proof: str, already: int
-) -> None:
-    raw = with_settings(source())
-    if proof == "file":
-        body = bytearray(raw)
-        body[ds_settings.TITLE_GATE_OFFSET] = 1
-        raw = ds_settings.write_settings_checksum(bytes(body))
-    if proof == "slot":
-        slot = bytearray(selected(raw))
-        slot[0x3F7] |= 0x10
-        raw = with_settings(source(slot))
-    body = bytearray(range(27))
-    body[2] = already
-    common = SteamCommon(SteamContainer(bytes(body), b"\xa5", bytes(8)))
-    mapped = map_ds_title(raw, common)
-    expected = bytearray(body)
-    expected[2] = already or int(proof != "none")
-    assert mapped.container == replace(common.container, payload=bytes(expected))
-    damaged = bytearray(raw)
-    damaged[ds.SLOT_BASE + 0xD44] ^= 1
-    with pytest.raises(ValueError, match="checksum"):
-        map_ds_title(bytes(damaged), common)
-    with pytest.raises(ds.DsAdapterError, match="slot"):
-        map_ds_title(raw, common, -1)
 
 
 @pytest.mark.parametrize("map_id,counter", [(0x194, 0xC3), (0x1DA, 0xD6)])

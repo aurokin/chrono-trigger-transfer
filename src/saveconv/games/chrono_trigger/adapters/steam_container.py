@@ -90,7 +90,7 @@ class SteamCipher:
         """Transform full blocks and preserve an incomplete tail verbatim.
 
         This reproduces the reference transform without checking framing. Use
-        decrypt() for slots/meta, or decode_common() for versioned common.bin.
+        decrypt() for slots/meta.
         """
         if len(raw) < 8:
             raise ValueError("Steam container needs an eight-byte header")

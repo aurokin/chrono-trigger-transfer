@@ -1,11 +1,12 @@
 # Project status
 
-Updated November 21, 2026. [Index](../INDEX.md) · [Milestones](../../plans/project-completion.md)
+Updated December 3, 2026. [Index](../INDEX.md) · [Milestones](../../plans/project-completion.md)
 
-Master now uses **one player command**, `ct-convert SOURCE DESTINATION [options]`,
+The project has **one player command**, `ct-convert SOURCE DESTINATION [options]`,
 for SNES ↔ DS and bounded DS ↔ Steam (with the owner's pinned executable).
-Version **1.2.2** (the page's "Two Eras" look and a label fix; conversions as in 1.2.1)
-was released November 21, 2026 (tag `v1.2.2`) and is what the live page runs. The browser page was rebuilt from scratch on
+Version **1.3.0** (Steam on Windows and Steam Cloud checked on real machines, two path
+and report fixes; conversions as in 1.2.2) was released December 3, 2026 (tag `v1.3.0`)
+and is what the live page runs. The browser page was rebuilt from scratch on
 the new engine API in M49 ([record](../implementation/m49-page-validation.md)).
 
 M1–M49 are closed. M40 closed December 3, 2026: a converted save was imported into the

@@ -1,6 +1,6 @@
 # 1.3.0
 
-Prepared December 3, 2026 (tag `v1.3.0`). The wheel, source archive and `SHA256SUMS` are
+Released December 3, 2026 (tag `v1.3.0`). The wheel, source archive and `SHA256SUMS` are
 attached to the GitHub release; no package index upload.
 [Changelog](../CHANGELOG.md) · [Player guide](implementation/operator-guide.md) ·
 [1.2.2 notes](release-notes-1.2.2.md)

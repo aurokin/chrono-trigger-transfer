@@ -16,7 +16,7 @@ Placeholders used below:
 ## Steps
 
 1. **Scope and review.** Review every change since the last release
-   (`git log PREVIOUS..master`). Describe still-open milestones honestly in the release
+   (`git log PREVIOUS..main`). Describe still-open milestones honestly in the release
    notes and README; do not imply scope the evidence does not cover. Review the
    [player guide](operator-guide.md). Write `docs/release-notes-VERSION.md`, including
    the remaining gaps.
@@ -90,7 +90,7 @@ Placeholders used below:
 
    ```sh
    gh workflow enable ci.yml
-   gh workflow run ci.yml --ref master
+   gh workflow run ci.yml --ref main
    gh run list --workflow ci.yml
    gh run view RUN_ID --exit-status
    gh workflow disable ci.yml
@@ -128,9 +128,9 @@ Placeholders used below:
 
 ## Release log
 
-**1.3.0, prepared December 3, 2026 (M40 closed; report and path fixes).** Version commit
-`879e00f`; notes in [release-notes-1.3.0.md](../release-notes-1.3.0.md). Steps 1 to 7 ran
-at that commit: T0 with the corpus (4,358 passed at 100% coverage; 2,956 without private
+**1.3.0, December 3, 2026 (M40 closed; report and path fixes).** Annotated tag `v1.3.0`
+on `879e00f`; notes in [release-notes-1.3.0.md](../release-notes-1.3.0.md). Steps 1 to 7
+ran at that commit: T0 with the corpus (4,358 passed at 100% coverage; 2,956 without private
 data), `passed=True complete=True: 944 cases pass, 0 fail, 0 unavailable`, both leak
 scans without findings, wheel `368e727d…` and sdist `1a00cc41…` built with `SHA256SUMS`
 and the wheel installed clean on macOS and on Windows 11, where the rebuilt kit's ten
@@ -140,9 +140,15 @@ probe run on `a7f0503` (47174162784) passed on Linux and Windows and lost its ma
 to a runner shortage. The two runs queued since November 21 (44963423636, 44965878668)
 never started and cannot be cancelled. Before the version commit, 2,150 runs of the
 command over the corpus gave identical results before and after the command-line
-refactor. **Steps 8 and 9 (tag, GitHub release, page deploy) have not been run:** they
-are the owner's. When they are, replace "prepared" with the release date here, in the
-changelog and in the release notes.
+refactor. With the owner's go-ahead the lead then pushed the tag, created the release
+with the wheel, sdist and `SHA256SUMS`, downloaded the three assets, checked them and
+installed the downloaded wheel. The page was built from the tag (its wheel is the
+released one), deployed to preview and then to production: all 14 live files equal the
+build, the 1.2.2 wheel returns 404, and the owner's pair converted on the live page in
+Chromium, Firefox and WebKit to the command's bytes. The New Game+ page case was not
+repeated (its inputs were temporary files that no longer exist). The preview differs
+from the build only by the toolbar script Vercel adds to preview HTML. The same day the
+default branch was renamed from `master` to `main`.
 
 **1.2.2, November 21, 2026 (page look and title-screen label fix).** Annotated tag
 `v1.2.2` on `3385593`; notes in [release-notes-1.2.2.md](../release-notes-1.2.2.md).

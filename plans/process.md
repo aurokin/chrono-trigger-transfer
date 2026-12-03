@@ -10,7 +10,7 @@ character family, or a written question about one. A scene is not a unit of work
 Story progress is transported as a whole: the 512-byte event buffer has the same
 layout on both platforms, so one campaign planner carries it, and correctness is
 checked against native saves at sampled points instead of step by step. Each unit
-lands on master with tests in one or a few commits.
+lands on main with tests in one or a few commits.
 
 ## Evidence tiers
 
@@ -85,7 +85,7 @@ ignored `local-data/`; commit only derived findings, offsets, hashes and provena
   JSON in `data/`. Record what a session established, not a log of it.
 - Keep one rolling [handoff.md](handoff.md) under 80 lines. Overwrite it; old
   handoffs live in `plans/archive/`.
-- Work on master or a branch merged the same day. Push master at the end of each
+- Work on main or a branch merged the same day. Push main at the end of each
   session. No long-lived draft PRs.
 
 ## Definition of done

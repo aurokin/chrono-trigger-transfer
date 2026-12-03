@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.3.0 — December 3, 2026
+
+Steam on Windows and Steam Cloud are now checked on real machines, and two safety fixes
+come from that work. SNES/DS conversions are unchanged.
+
+- **Checked on a Windows PC and through Steam Cloud.** The command and the page give the
+  Mac's results on Windows 11. A converted save loaded, played, saved and reloaded in the
+  Steam game on Windows, converted back, survived Cloud being switched on again and
+  reached a second machine byte for byte. The player guide's
+  [import steps](docs/implementation/operator-guide.md#locate-import-and-recover) now say
+  what Steam did, including its conflict dialog
+  ([record](docs/implementation/m40-windows-cloud-validation.md)). Steam Deck is untested.
+- **A refused Steam conversion writes the report it was asked for.** With `--report`, a
+  Steam pair refused for an existing output, an output inside the save folder or an
+  output on top of an input wrote no report; an SNES/DS pair always did.
+- **Output paths: Windows junctions and links into a save folder are refused.** The
+  guards that keep outputs out of a Steam save folder and off existing files now see a
+  junction, a link whose target is missing, and a link that is itself named inside a
+  save folder.
+- The project's own checks pass on a standard Windows account, the two SNES/DS command
+  paths share one runner, and unused code and data were removed. All 944 release cases
+  give the same bytes as 1.2.2.
+
 ## 1.2.2 — November 21, 2026
 
 A new look for the browser page and one small reading fix. Conversions are unchanged.

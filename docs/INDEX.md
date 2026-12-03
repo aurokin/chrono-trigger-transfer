@@ -49,17 +49,18 @@ and dated evidence have separate homes.
 - [Handoff](../plans/handoff.md): current state for the next session; dated handoffs live in [plans/archive](../plans/archive/).
 - [Task board](../plans/task-board.yaml): per-task decision record (CT-xxx); milestones own status.
 - [Playthrough questions](../plans/playthroughs.md) and [results](../data/playthrough_results.json): the reliability phase.
-- Release notes: [1.2.2](release-notes-1.2.2.md) (the page's "Two Eras" look; the title-screen label needs a readable saved game),
+- Release notes: [1.3.0](release-notes-1.3.0.md) (Steam on Windows and Steam Cloud checked on real machines; two path and report fixes),
+  [1.2.2](release-notes-1.2.2.md) (the page's "Two Eras" look; the title-screen label needs a readable saved game),
   [1.2.1](release-notes-1.2.1.md) (New Game+ saves keep their restoration file and show a finished game on DS; both long playthroughs complete),
   [1.2.0](release-notes-1.2.0.md) (one command, shared result, new browser page, evidence and known gaps) and
   [1.1.0](release-notes-1.1.0.md) (bounded Steam CLI scope, evidence and remaining limits).
-- [Release checklist](implementation/release-checklist.md): the steps for any release, and a dated log of what 1.2.0–1.2.2 ran.
+- [Release checklist](implementation/release-checklist.md): the steps for any release, and a dated log of what each release since 1.2.0 ran.
 - [Evidence guide](implementation/evidence-guide.md): every validation record, current and historical, grouped by milestone:
   campaign transport and late play (M3–M23), M42–M43 corrections and continuous play, M44–M49 player command and browser page,
   other versions, Steam (M37–M41) and release audits. Evidence pages dated before November 15, 2026 show retired command names;
   use the [player guide](implementation/operator-guide.md) for current commands.
 - [Open research questions](implementation/open-questions-and-experiments.md) and [deferred extensions](future/phases-and-architecture.md).
-- [Windows and Steam Cloud verification plan](../plans/windows-verification.md) and its [runbook](../plans/windows-session.md): what M40 still needs, the kit (`scripts/m40_kit.py`, `scripts/steam_snapshot.py`) and the steps for the agent on the Windows PC; session not run yet.
+- [Windows and Steam Cloud verification plan](../plans/windows-verification.md) and its [runbook](../plans/windows-session.md): the kit (`scripts/m40_kit.py`, `scripts/steam_snapshot.py`) and the steps an agent followed on the Windows PC on December 3, 2026 ([record](implementation/m40-windows-cloud-validation.md)).
 
 ## Archive
 

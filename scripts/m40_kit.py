@@ -65,7 +65,7 @@ _NGPLUS = {"ds.sav": "ngplus-ds.sav", "c1.restoration.json": "ngplus.restoration
 _SLOTS = ("--source-slot", "1", "--destination-slot", "1")
 
 CASES: tuple[Case, ...] = (
-    Case("version", "Is the installed command 1.2.2?", {}, (("--version",),)),
+    Case("version", "Which version is the installed command?", {}, (("--version",),)),
     Case(
         "owner-there-and-back",
         "The owner's SNES save to DS, then that DS save back to SNES with its restoration file.",

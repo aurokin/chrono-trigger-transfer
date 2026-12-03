@@ -644,7 +644,7 @@
       "title": "Offline additions, unwanted matching files and deletions",
       "online_required": true,
       "owner_approval_required": true,
-      "status": "not_run",
+      "status": "partly_run_2026-12-03",
       "variants": [
         "Add a valid newly populated manual slot offline",
         "In isolated test only, add a harmless distinct copy named backup.bin to verify broad upload eligibility",
@@ -652,14 +652,15 @@
         "Test same logical path already existing remotely",
         "If nested backup guidance is ever needed, test recursive behavior separately"
       ],
-      "pass_rule": "Record local discovery, remote addition/deletion/recreation and whether untouched server slots survive; restore approved baseline after each case. Never test using irreplaceable saves."
+      "pass_rule": "Record local discovery, remote addition/deletion/recreation and whether untouched server slots survive; restore approved baseline after each case. Never test using irreplaceable saves.",
+      "result": "Local deletion only: with the game closed the file came back at the next launch; during a game session it was deleted from the server at exit. Additions and unwanted matching files not run."
     },
     {
       "id": "N3",
       "title": "First reconciliation and explicit conflict directions",
       "online_required": true,
       "owner_approval_required": true,
-      "status": "not_run",
+      "status": "partly_run_2026-12-03",
       "variants": [
         "Re-enable Cloud while client online, no game running",
         "Reconnect offline client with per-game Cloud already ON",
@@ -667,7 +668,8 @@
         "Both sides changed: separately choose local upload and remote download on expendable baselines",
         "No prompt case: inspect actual bytes rather than assume local precedence"
       ],
-      "pass_rule": "Capture prompt/status/log timing, compare all synced-file hashes, confirm an error/ambiguity can be safely cancelled before continuing, and retain external recovery copy."
+      "pass_rule": "Capture prompt/status/log timing, compare all synced-file hashes, confirm an error/ambiguity can be safely cancelled before continuing, and retain external recovery copy.",
+      "result": "Re-enabling Cloud with the client online and no game running moved nothing until the game was started and closed, then uploaded the changed files without a dialog. Both sides changed: Local Save and Cloud Save each chosen once, bytes compared. Not run: reconnecting a client that was in offline mode with local changes."
     },
     {
       "id": "N4",
@@ -689,7 +691,7 @@
       "title": "Native Windows and Steam Deck path/import plus Windows-Proton Cloud transfer",
       "online_required": true,
       "owner_approval_required": true,
-      "status": "not_run",
+      "status": "partly_run_2026-12-03",
       "offline_substeps": [
         "Windows known-folder path discovery and existing-slot load/save/fresh-reload",
         "Steam Deck active prefix path/symlink confirmation and existing-slot acceptance with Cloud OFF"
@@ -699,14 +701,15 @@
         "Proton/Deck to Windows return transfer, comparing ciphertext and all companion files",
         "Fresh-load verified manual slot on each destination and inspect global/default-selection effects"
       ],
-      "pass_rule": "Exact transferred bytes match intended accepted set and gameplay load/save/fresh-reload succeeds on each device; OS labels alone do not pass."
+      "pass_rule": "Exact transferred bytes match intended accepted set and gameplay load/save/fresh-reload succeeds on each device; OS labels alone do not pass.",
+      "result": "Windows: known-folder path found, existing slot imported, loaded, saved and fresh-loaded; Windows to Proton transfer and the return compared byte for byte, companions included; the slot loaded on both. Steam Deck not run."
     },
     {
       "id": "N6",
       "title": "Recovery rehearsal and removal of rejected test state from eventual sync",
       "online_required": true,
       "owner_approval_required": true,
-      "status": "not_run",
+      "status": "partly_run_2026-12-03",
       "offline_substeps": [
         "Restore complete original snapshot after a rejected import with Cloud OFF; explicitly load original manual slot",
         "Restore accepted import snapshot from external backup after a simulated local overwrite; keep cache snapshots as diagnostics only"
@@ -715,7 +718,8 @@
         "Approved local-set promotion after previous cloud-download overwrite",
         "Approved original-baseline restoration to server after an unwanted expendable upload; verify exact final server inventory and no second-device contamination"
       ],
-      "pass_rule": "Demonstrate recoverable local and server state using retained backups; make no promise of server version-history recovery."
+      "pass_rule": "Demonstrate recoverable local and server state using retained backups; make no promise of server version-history recovery.",
+      "result": "Original snapshot restored after the import with Cloud OFF and the original slot loaded; an earlier accepted set restored to the server after a Cloud Save overwrite (Cloud OFF, restore, Cloud ON, start and close). A slot file missing from a restored folder was downloaded again; slot files deleted while the game was running were deleted from the server at exit."
     }
   ],
   "reproduction": {
@@ -775,5 +779,11 @@
       "required": false,
       "reason": "Research-only Markdown/JSON; no conversion code changes."
     }
+  },
+  "follow_up": {
+    "date": "2026-12-03",
+    "milestone_closed": true,
+    "record": "data/m40_windows_cloud_validation.json",
+    "note": "Checks N2, N3, N5 and N6 were partly run on Windows and Proton; everything above this key is the October 27 research as written."
   }
 }

@@ -1,0 +1,206 @@
+{
+  "milestone": "M40",
+  "date": "2026-12-03",
+  "status": "passed_m40_closed",
+  "question": "Does the released converter behave on a real Windows PC as on the Mac, does a converted save work in the Steam game on Windows, and what does Steam Cloud do with it?",
+  "method": "Agents with computer use followed plans/windows-session.md on the owner's Windows PC (WIN) and drove the owner's Linux machine (HERB, Proton) over SSH. Nobody played by hand. No account identifier and no save bytes are recorded here.",
+  "evidence_root": "local-data/runtime-probe/m40-windows/ on the lead's Mac (private: saves, snapshots, screenshots, Steam logs, run reports 1-7)",
+  "converter": {
+    "version": "1.2.2",
+    "source": "released wheel from the kit",
+    "kit_zip_sha256_prefix": "51ea7160"
+  },
+  "machines": {
+    "WIN": {
+      "os": "Windows 11 Pro 24H2, build 26100.9711",
+      "display": "three 3840x2160 displays at 150%",
+      "python": "3.13.14",
+      "uv": "0.12.7",
+      "browsers": {
+        "edge": "158.0.4370.45",
+        "chrome": "158.0.8127.89",
+        "firefox": "146.0.1 (143.0.1 updated itself at first start)"
+      }
+    },
+    "HERB": {
+      "os": "Linux, KDE, game under Proton",
+      "driven_with": "ydotool keyboard and pointer, screenshots, over SSH"
+    },
+    "steam_client_build": "1794536281 on both",
+    "game": {
+      "app": 613830,
+      "build": "11890051",
+      "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+      "same_on_both": true
+    }
+  },
+  "stage_a": {
+    "cli_kit": {
+      "cases": 9,
+      "result": "same exit codes, output hashes and text as the Mac",
+      "note": "a printed path uses \\ where the Mac prints /; the tenth case needs the Steam executable and ran in stage B"
+    },
+    "terminals": {
+      "windows_terminal": "plan and kana names readable",
+      "cmd_exe": "plan and kana names readable"
+    },
+    "page": {
+      "url": "https://chrono-trigger-save-transport.vercel.app",
+      "version_shown": "1.2.2",
+      "proposal": "SNES slot 1 -> DS slot 1 for the owner's pair",
+      "download_sha256": "573c6d9bd21faeb12840567a970086e83301a1b51f20418d462b25fadfec049a",
+      "edge": {
+        "driven": "by hand (computer use)",
+        "download_matches": true,
+        "headings_100_150": "crisp, nothing clipped"
+      },
+      "chrome": {
+        "driven": "by hand (computer use)",
+        "download_matches": true,
+        "headings_100_150": "crisp, nothing clipped"
+      },
+      "firefox": {
+        "driven": "WebDriver BiDi, fresh profile, headless",
+        "download_matches": true,
+        "headings_100_150": "crisp, nothing clipped"
+      },
+      "diagnostics": "Edge (CDP) and Firefox: no uncaught exception, no failed request; Pyodide logs 'Loading micropip'/'Loaded micropip'; Edge raises two SharedArrayBuffer notices from pyodide.asm.mjs; Firefox drops two vendor CSS properties",
+      "forced_colours": "Edge, emulated forced-colors: active: slot frames (solid or dashed) and the pointer stay visible; a real Windows contrast theme was not tried"
+    }
+  },
+  "stage_b": {
+    "cloud": "per-game switch OFF throughout",
+    "kit_with_executable": "all ten cases same, exit 0",
+    "destination": "this PC's own manual slot 2 (a new game saved outside Crono's house)",
+    "source": {
+      "file": "early-ds.sav",
+      "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+      "slot": 1
+    },
+    "converted_slot_sha256": "dce3d53865caffba45389632649844c9966f6a4ae8348fe3b0c133043d4a1012",
+    "loaded": {
+      "chapter": "A Vanished Princess / Middle Ages",
+      "gold": 419,
+      "time": "00:57",
+      "party": "Crono Lv 3 HP 50/96, Lucca Lv 2 HP 40/75, Frog Lv 5 HP 128/128",
+      "place": "600 A.D. world map outside Manolia Cathedral",
+      "menus": "18 Potions; Bronze Blade, Hide Cap, Hide Tunic, Headband; Cyclone, Wind Slash"
+    },
+    "played": "entered Manolia Cathedral, left, walked, saved to slot 2 (00:59), quit, fresh start, Load Game slot 2: same party and gold",
+    "folder_changes": [
+      "save_01.bin",
+      "common.bin",
+      "meta.bin",
+      "save_03.bin"
+    ],
+    "return": {
+      "exit": 0,
+      "restored_values": 9,
+      "ds_sha256": "ad3a7c845ae8abc87c954fada85c21eb1b7158fb393b8a8077e97aa097460b1b",
+      "ds_load": "melonDS DS (JIT off) on the Mac: boot check exact for names, gold, inventory, events, locals, location, roster and techniques; world map at the same place with the same HP",
+      "character_bytes": "8 saved bytes read 0 in memory after the load (record offsets 7, 26, 27, 94, 95, 103, 122, 123); the original early-ds.sav shows the same 8 in a control session, and the returned file holds the original's values there"
+    },
+    "restore": "original folder restored; compare says same files, including times. The game rewrites common.bin on any start, so the restore was run again after the check load."
+  },
+  "stage_c": {
+    "authorization": "owner, December 3, 2026, for this window, with the state before logged",
+    "deviations": [
+      "WIN 'offline' steps used the per-game Cloud switch; Steam on WIN was never restarted or taken offline",
+      "HERB went online before WIN's first sync (run 5), which produced the first-contact conflict; the run stopped there and resumed as run 6",
+      "C1 served as the keep-local conflict and C5 as the keep-Cloud conflict; the runbook's separate C6 was not run"
+    ],
+    "first_contact": {
+      "herb_online": "uploaded its common.bin (42 B) and meta.bin (448 B) at once, game closed, no dialog",
+      "win_cloud_on": "status 'File conflict'; launch blocked by the Cloud Conflict dialog",
+      "cause": "common.bin and meta.bin differ between two machines that never synced; no slot file was involved"
+    },
+    "conflict_dialog": {
+      "title": "Cloud Conflict",
+      "text": "Your local CHRONO TRIGGER save data conflicts with what is stored in the Steam Cloud. Whichever save data you choose to keep will be synced to this device and the cloud. The option you choose not to keep will be overwritten. Note: You must make a selection to launch the application",
+      "options": [
+        "Cloud Save (modified date)",
+        "Local Save (modified date)"
+      ],
+      "buttons": [
+        "Continue",
+        "Cancel"
+      ]
+    },
+    "steps": {
+      "C1": {
+        "result": "pass",
+        "choice": "Local Save",
+        "effect": "server took WIN's five .bin files; WIN's bytes unchanged"
+      },
+      "C2": {
+        "result": "pass",
+        "seen": "after Cloud ON: 'Out of sync', nothing moved with the game closed; after start and close: save_01.bin, common.bin, meta.bin uploaded; no dialog; bytes on disk unchanged",
+        "resaved_slot_sha256": "c23fcffaf888075f3c7f0b5bd359cc0c83bb206e1b49453754834f0bef942a58"
+      },
+      "C3": {
+        "result": "pass",
+        "seen": "HERB downloaded five files at launch; all five SHA-256 equal WIN's"
+      },
+      "C4": {
+        "result": "pass",
+        "seen": "HERB loaded the same party and 419 G, re-saved, uploaded three files; WIN received them with its game closed; all five hashes equal",
+        "slot_sha256": "ac26dfe8dd6e44331bfacc5543339203ac65694d8212efbf7cb7f717ed73cd4c"
+      },
+      "C5": {
+        "result": "pass",
+        "choice": "Cloud Save",
+        "effect": "WIN's three differing files replaced by HERB's; all five hashes equal afterwards",
+        "slot_sha256": "1a5cfbcf021623ad96a5573f33bb0d1224b7d569c35b9fb43462b65d7ea42f60"
+      },
+      "C6": {
+        "result": "not_run"
+      },
+      "C7": {
+        "result": "pass",
+        "seen": "Cloud OFF, restore the C2 snapshot, Cloud ON, start and close: three files uploaded, no dialog; HERB then held exactly the C2 set; the Cloud page listed those five files"
+      },
+      "C8": {
+        "result": "pass_after_cleanup",
+        "seen": "both folders restored byte for byte including times; a restored folder without slot files gets them downloaded again at the next launch (twice, run 6)",
+        "cleanup": "run 7, HERB only: the three slot files deleted while the game was at its title screen; at exit Steam logged 'Delete OK' for each (change 8); the Cloud page then listed two files; restoring HERB's originals with the game closed caused no further sync in two minutes"
+      }
+    },
+    "server_before": "no files for app 613830",
+    "server_after": {
+      "files": [
+        {
+          "name": "common.bin",
+          "bytes": 42,
+          "written": "Nov 8",
+          "origin": "HERB's own, uploaded when HERB went online"
+        },
+        {
+          "name": "meta.bin",
+          "bytes": 448,
+          "written": "Nov 8",
+          "origin": "HERB's own, uploaded when HERB went online"
+        }
+      ],
+      "differs_from_before": "the server held nothing before; the two bookkeeping files were not removed",
+      "read_from": "Steam's signed-in Cloud file list and the client's cloud log; the two files were not downloaded for a byte check"
+    },
+    "final_state": {
+      "WIN": "game closed, Steam online, per-game Cloud OFF, folder equal to its pre-import snapshot",
+      "HERB": "game closed, Steam offline, per-game Cloud ON as found, folder equal to its four original files"
+    }
+  },
+  "tooling_findings": [
+    "steam_snapshot.py locate exits 1 until the game has run once (no folder yet)",
+    "software keyboard input (scan codes, virtual keys, posted messages) did not reach the game on Windows; the Touch Pad/Mouse interface did",
+    "a wireless receiver exposing a game controller with a held direction pinned the game's cursor until it was disconnected",
+    "installing shows the publisher's licence agreement; first launch runs a Visual C++ setup step without elevation; the opening cannot be skipped",
+    "cmd.exe does not expand * in cd"
+  ],
+  "not_verified": [
+    "Steam Deck",
+    "checks N1, N2 and N4 of data/steam_cloud_import.json",
+    "a real Windows contrast theme",
+    "other game builds",
+    "what Steam does on a later launch after the clean-up"
+  ]
+}

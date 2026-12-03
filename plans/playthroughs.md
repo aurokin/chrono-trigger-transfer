@@ -920,7 +920,10 @@ observe the native first-visit scene, leave, save outside and fresh-reload.
 Control: convert `enhasa_thetimeegg_s1` (D3), whose paired native DS marker
 is zero, and check that the same gate remains closed. Ports 56060–56069.
 
-## M40 Windows and Steam Cloud (written November 21, 2026; not yet run)
+## M40 Windows and Steam Cloud (written November 21, 2026; run December 3, 2026)
+
+`WIN-CLI`, `WIN-PAGE`, `WIN-STEAM` and `CLOUD-SHORT` passed
+([record](../docs/implementation/m40-windows-cloud-validation.md)); `STEAM-N4` was not run.
 
 Plan: [windows-verification.md](windows-verification.md); steps and pass rules:
 [windows-session.md](windows-session.md). The Windows side is run by an agent with computer

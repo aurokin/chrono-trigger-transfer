@@ -383,8 +383,15 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     converter: serializer field map, ID maps, stat coherence, masked story ownership, Arena
     guard fix, vehicle fields, sidecar preservation; late/NG+ gates still closed
     ([validation](../docs/implementation/steam-integration-validation.md)). Native checks next.
-  - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
+  - [x] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.
+    *Done (Dec 3):* on the owner's Windows PC a converted save loaded, played, saved and
+    reloaded in the Steam game, converted back and loaded on DS; with Cloud switched back
+    on it reached herb byte for byte, returned after a re-save there, and both conflict
+    choices and a snapshot recovery were recorded
+    ([record](../docs/implementation/m40-windows-cloud-validation.md)). Not done: Steam
+    Deck (the owner has none), the full reconciliation matrix (checks N1, N2) and the
+    save-list details (N4).
     *Status (Oct 28):* T2/T3 on herb done across the admitted scope (offline mode); the Cloud
     import procedure is researched ([procedure](../docs/research/steam-cloud-import.md)).
     Remaining: an online Cloud import/conflict check and a Windows or Steam Deck import, which

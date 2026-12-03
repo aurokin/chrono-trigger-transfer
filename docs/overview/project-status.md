@@ -8,9 +8,9 @@ Version **1.2.2** (the page's "Two Eras" look and a label fix; conversions as in
 was released November 21, 2026 (tag `v1.2.2`) and is what the live page runs. The browser page was rebuilt from scratch on
 the new engine API in M49 ([record](../implementation/m49-page-validation.md)).
 
-M1–M39 and M41–M49 are closed. M40 (online Cloud reconciliation and native
-Windows/Deck imports) remains open; its
-[verification plan](../../plans/windows-verification.md) waits for the owner's Windows PC.
+M1–M49 are closed. M40 closed December 3, 2026: a converted save was imported into the
+Steam game on a Windows PC and followed through Steam Cloud to a second machine
+([record](../implementation/m40-windows-cloud-validation.md)). Steam Deck is unverified.
 The lead maintains the [milestone checklist](../../plans/project-completion.md).
 
 ## Conversion behavior
@@ -70,12 +70,14 @@ DS, at the [declared revisions/cores](../../data/declared_versions.json).
 [Japanese SFC](../implementation/japanese-sfc-validation.md) records state native
 and static evidence. Save name encoding only suggests region; renamed parties
 can defeat clues. Real hardware, other emulators and other revisions are unverified.
-Windows evidence is CI, not native game imports. Physical browser devices, the
+Windows evidence is CI plus one session on a real PC (the command, the page in
+Edge, Chrome and Firefox, and one Steam import). Physical browser devices, the
 Safari app and spoken screen-reader output remain untested.
 
 Steam is CLI-only, pinned to build 11890051, bounded by gates on both saves.
-Sampled offline Proton imports/play have evidence; online Cloud reconciliation
-and Windows/Deck native acceptance remain open. See the
+Sampled offline Proton imports/play have evidence, as do one native Windows import
+and its trip through Steam Cloud; Steam Deck and Steam's rules for resolving
+differences without a dialog are unverified. See the
 [gate matrix](../implementation/steam-gates-validation.md),
 [late scope](../implementation/steam-late2-validation.md) and
 [independent review](../implementation/steam-review-validation.md).

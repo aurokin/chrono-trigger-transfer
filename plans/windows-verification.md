@@ -1,13 +1,18 @@
 # Windows and Steam Cloud verification plan (M40)
 
 Written November 21, 2026, for the day the owner's Windows PC (haste, Windows side) is
-free. The session itself has not been run; the kit for it is ready. Times are the lead's
-estimates, not measurements. The steps are in the [runbook](windows-session.md), which an
-agent with computer use on that PC follows (owner, Nov 21).
+free. **The session ran on December 3, 2026: Stages A, B and C passed and M40 is closed**
+([record](../docs/implementation/m40-windows-cloud-validation.md)). The rest of this page
+is the plan as written, with what happened noted. Times are the lead's estimates, not
+measurements. The steps are in the [runbook](windows-session.md), which an agent with
+computer use on that PC follows (owner, Nov 21).
 [Milestones](project-completion.md) · [Cloud research](../docs/research/steam-cloud-import.md) ·
 [check matrix](../data/steam_cloud_import.json) · [player guide](../docs/implementation/operator-guide.md#steam-cli)
 
-## What is unverified today
+## What was unverified on November 21
+
+Gaps 1 to 4 were answered on December 3. Gap 5 was not run. Gap 6 stays: the owner has no
+Steam Deck.
 
 | # | Gap | Evidence today | Needs |
 |---|---|---|---|
@@ -27,13 +32,13 @@ the same session, so they ride along.
 1. **Who runs it (decided Nov 21).** An agent with computer use on the Windows PC runs
    Stages A and B and the Windows half of Stage C from the runbook. The lead runs herb's
    half of Stage C over SSH and loads the returned DS save in the DS test core.
-2. **Cloud window (open).** Stage C turns Cloud ON for app 613830 on the real account and
-   puts herb's Steam online for that window. Both are forbidden today. Stage C needs the
-   owner's explicit yes on the day; without it the session ends after Stage B.
-3. **How much of the Cloud matrix (open; recommended: the short set).** Stage C answers the
-   player's question and closes M40. Stage D documents the Steam client's own conflict
-   rules and adds about a day.
-4. **Steam Deck (open).** Have one or not.
+2. **Cloud window (owner: yes, Dec 3).** Stage C turns Cloud ON for app 613830 on the real
+   account and puts herb's Steam online for that window, with the state before logged so
+   it can be put back. Outside such a window both stay forbidden.
+3. **How much of the Cloud matrix (the short set was run).** Stage C answers the player's
+   question and closes M40. Stage D documents the Steam client's own conflict rules and
+   adds about a day; it was not run.
+4. **Steam Deck (owner, Dec 3: has none).** It stays documented as unverified.
 
 ## Risks
 
@@ -73,10 +78,11 @@ the same session, so they ride along.
       local-data/runtime-probe/m40-kit --work <empty folder> --wheel <released wheel>
       --ct-convert <ct-convert installed from that wheel> --steam-exe <pinned executable>
       --local-data local-data`. It writes `m40-kit.zip` beside the folder and prints its hash.
-- [ ] Owner: copy `m40-kit.zip` to the Windows PC as `C:\ct-m40\m40-kit.zip` and give the
-      agent the hash (`shasum -a 256` on koopa).
+- [x] `m40-kit.zip` copied to the Windows PC as `C:\ct-m40\m40-kit.zip` and its hash
+      checked against koopa's (Dec 3; the lead did it over SSH).
 - [ ] Gap 5 (check N4) on herb, offline, as an ordinary delegated run.
-- [ ] A CI run for 1.2.2 once GitHub Actions accepts runs again (Linux and Windows).
+- [x] A CI run once GitHub Actions accepts runs again: see the
+      [release log](../docs/implementation/release-checklist.md#release-log).
 
 ## The session
 
@@ -98,3 +104,5 @@ are in the [runbook](windows-session.md).
 - Check statuses updated in `data/steam_cloud_import.json`; the player guide's Steam
   section and the README's limits rewritten from "unverified" to what was seen.
 - M40 ticked in the milestone list if Stages B and C pass; the handoff updated.
+
+All three were done on December 3, 2026.

@@ -1,6 +1,6 @@
 # Player guide
 
-This guide describes release 1.2.2. [Install from a checkout](../../README.md#install); with uv, prefix the examples' `ct-convert` with `uv run`.
+This guide describes release 1.3.0. [Install from a checkout](../../README.md#install); with uv, prefix the examples' `ct-convert` with `uv run`.
 All conversion examples below were run with real private saves copied to these
 filenames; use your own files. Keep the original saves and all restoration files.
 
@@ -239,8 +239,9 @@ three-platform guarantee. See [Steam restoration evidence](steam-e2e-fix-validat
 
 ### Locate, import and recover
 
-The [Cloud/import research](../research/steam-cloud-import.md) separates established
-offline behavior from proposed precautions and unverified online reconciliation.
+The steps below were followed on Windows and on Linux (Proton) with one save on
+December 3, 2026 ([record](m40-windows-cloud-validation.md)). Steam Deck is unverified.
+The [Cloud/import research](../research/steam-cloud-import.md) has the background.
 
 1. Close the game on every device. Back up and hash the **whole actual save folder**
    outside it. Windows uses the actual Documents known folder (possibly redirected),
@@ -248,8 +249,9 @@ offline behavior from proposed precautions and unverified online reconciliation.
    `steamapps/compatdata/613830/pfx/drive_c/users/steamuser/Documents/My Games/Chrono Trigger/`,
    not the host's Documents. Userdata `613830/remote` is not the installation target.
 2. For the normal online-client procedure, disable per-game Cloud under Properties →
-   General, verify OFF and exit Steam before replacing files. Offline Mode alone
-   delays sync. Preserve app-613830 userdata/cache separately if present.
+   General and verify OFF before replacing files. Exiting Steam as well is an extra
+   precaution; the recorded Windows run left it running. Offline Mode alone delays
+   sync. Preserve app-613830 userdata/cache separately if present.
 3. Choose an already populated manual slot 1/2, fresh-loaded with Cloud OFF. Convert
    against an external backup, preview first and review the real output's hash.
 4. Replace only the chosen manual slot in the actual folder and verify its hash.
@@ -258,10 +260,14 @@ offline behavior from proposed precautions and unverified online reconciliation.
 5. Start Steam with Cloud OFF, explicitly Load the chosen manual slot, inspect and
    play a relevant interaction, save to that slot, exit and fresh-load. Freeze the
    accepted whole folder separately; native saves may update companions.
-6. Leave Cloud OFF until online promotion is deliberately authorized and backed up.
-   Re-enabling may sync immediately. Cancel unclear conflicts; do not delete caches
-   or change timestamps to force upload. Confirm app-613830 sync and downloaded
-   hashes before another device. First reconnect and Windows/Deck sync are unverified.
+6. Leave Cloud OFF until you want the save on your other devices, and back up first.
+   In the recorded run, switching it back on showed "Out of sync" and uploaded nothing
+   until the game was started and closed; the imported save then went up unchanged and
+   reached the second machine byte for byte. If the server changed meanwhile (another
+   device played, or a device that had never synced came online), Steam shows a
+   **Cloud Conflict** dialog that gives only two dates: Local Save keeps this folder,
+   Cloud Save replaces it. Cancel if you cannot tell which is which; do not delete
+   caches or change timestamps to force an upload.
 
 For a client **already in Offline Mode**, the recorded herb procedure keeps Steam
 running and Cloud ON: close only the game, back up/hash the whole actual folder
@@ -269,12 +275,14 @@ and userdata/cache, convert externally, replace only the populated manual slot,
 explicitly Load, play, save and fresh-load by restarting only the game. Keep the
 client offline. For recovery, close the game, retain failed files/logs and restore
 the complete backup and separately captured userdata/cache while still offline.
-Neither procedure establishes online reconciliation or native Windows/Deck acceptance.
+Only the normal online procedure above was followed with Cloud switched back on.
 
 For normal online-client recovery, close the game, disable Cloud and exit Steam;
 retain failed files externally and restore the **complete** chosen backup with
 companions, then fresh-load with Cloud OFF. Do not merge conflicting meta/common
-or restore stale cache as a sync command. Server-history recovery is unverified.
+or restore stale cache as a sync command. To put a known set back on the server as
+well, switch Cloud on again afterwards and start and close the game (seen once). A
+slot file that is only missing from the folder is downloaded again at the next launch.
 
 ## Interrupted writes
 

@@ -1,8 +1,9 @@
 # Windows session runbook (M40)
 
 For an agent with computer use on the owner's Windows PC. Why and how much:
-[plan](windows-verification.md). Written November 21, 2026; nothing here has been run on
-Windows, and the two scripts were only exercised on macOS.
+[plan](windows-verification.md). Written November 21, 2026 and first run on Windows on
+December 3, 2026 ([record](../docs/implementation/m40-windows-cloud-validation.md)); the
+notes marked *Seen* come from that run.
 
 You verify that Chrono Trigger Save Transport 1.2.2 behaves on Windows as it does on the
 lead's Mac, and that a converted save works in the Steam game on Windows. You do not change
@@ -78,6 +79,7 @@ cd .\work-a\folder-with-kana-and-spaces\*
 ```
 
 Expected: the plan prints with no error and no garbled text. Screenshot both.
+*Seen:* `cmd.exe` does not expand the `*` in `cd`; type the folder's name there.
 
 **A3. The page.** In Edge, and in Chrome and Firefox if installed, open
 <https://chrono-trigger-save-transport.vercel.app>:
@@ -92,6 +94,10 @@ Expected: the plan prints with no error and no garbled text. Screenshot both.
    Screenshot. Slot states must still differ by shape (solid or dashed frame, the
    pointer beside the slot that continues), not only by colour.
 
+*Seen:* a browser may ask where to save the download; save it under `C:\ct-m40\work-a\page\`.
+An agent that cannot drive one of the browsers by hand may run steps 1 to 5 through that
+browser's automation protocol in a fresh profile, and must say so in the report.
+
 **Pass:** A1 as expected, A2 readable, A3 same bytes in every browser tried.
 
 ## Stage B: Steam on Windows with Cloud off
@@ -101,6 +107,8 @@ Expected: the plan prints with no error and no garbled text. Screenshot both.
 switch off "Keep games saves in the Steam Cloud for Chrono Trigger". Screenshot it off.
 If the game has already been launched here with Cloud on, say so in the report and still
 switch it off now.
+*Seen:* installing shows the publisher's licence agreement, and the first launch runs a
+Visual C++ setup step without asking for administrator rights.
 
 **B2. The executable.** Find `Chrono Trigger.exe` under the Steam library
 (`steamapps\common\...`) and read `buildid` in `steamapps\appmanifest_613830.acf`.
@@ -126,6 +134,11 @@ Both must name the same folder; if the script fails, pass the second one as `--f
 every later command and report the failure. If the folder has no `save_01.bin` (manual
 slot 2), start the game, begin a new game, reach the first place the game lets you save,
 save to slot 1 and to slot 2, and quit from the game's menu. Record the keys you used.
+*Seen:* `locate` exits 1 until the game has been started once, because the folder does
+not exist yet. The opening cannot be skipped. Keys sent by software did not reach the
+game, and a connected game controller that reports a held direction pins the cursor;
+choosing **Touch Pad/Mouse** under Interface when starting a new game lets every step be
+done with clicks (drag with the left button to walk).
 If slot 2 holds a save the owner cares about, ask which slot to use instead and adjust the
 file name (`save_00.bin` is slot 1, `save_01.bin` slot 2; never use `save_03.bin`).
 
@@ -158,7 +171,7 @@ of `steam-there-and-back` in `expected.json`. Say in the report which destinatio
 .\venv\Scripts\python.exe .\m40-kit\steam_snapshot.py install .\stage-b\to-steam\save_01.bin --as save_01.bin
 ```
 
-Start the game. Choose Load and slot 2 yourself; do not use Continue. The DS save that was
+Start the game. Choose Load Game and slot 2 yourself; do not use Resume. The DS save that was
 carried has gold 419, play time 00:57 and a level 3 leader, with Crono, Lucca and Frog as
 its party on the world map. Gold, play time, names and levels must match. For party and
 place, write down what the game shows next to what `to-steam.json` says was moved and
@@ -195,6 +208,8 @@ lead loads `from-steam.sav` in a DS emulator afterwards.
 ```
 
 Start the game, Load slot 2: it is the save from before the import. Quit.
+*Seen:* the game rewrites `common.bin` on that start even without a save. Run the same
+`restore` once more with the game closed; `compare` must then say `same files`.
 
 **Pass:** the imported save loads, plays, saves and loads again in a fresh start; the trip
 back converts or refuses with a sentence a player can act on; the original is back.
@@ -220,6 +235,20 @@ exists, and screenshot the game's Cloud status line in the Steam library each ti
 **Pass:** the imported save survives switching Cloud back on and arrives byte-identical on
 the other machine, or the exact condition under which it does not is written down; an
 unwanted outcome is undone from a snapshot.
+
+*Seen (December 3, 2026):*
+
+- Two machines that have each played without syncing conflict on first contact, over
+  `common.bin` and `meta.bin` alone. Expect the Cloud Conflict dialog at C1 and decide
+  beforehand which side to keep; bring HERB online only at C3.
+- Switching Cloud on moves nothing by itself. A changed folder uploads when the game is
+  next started and closed. A machine that is online can receive files with its game closed.
+- "While WIN is offline" in C5 and C6 was done with the per-game Cloud switch off, so
+  Steam on WIN never restarted. C1 served as the local choice and C5 as the server's.
+- C8 as written cannot remove slot files from the server: a slot file missing from a
+  restored folder is downloaded again at the next launch. Deleting the test slots while
+  the game sat at its title screen, then closing it, did remove them (`Delete OK` in
+  Steam's cloud log). The game's `common.bin` and `meta.bin` stay on the server.
 
 Stage D (the full matrix: checks N1, N2 and the rest of N3 in
 `data/steam_cloud_import.json`) runs only if the lead asks for it.

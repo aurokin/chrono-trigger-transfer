@@ -17,7 +17,7 @@ uv run ct-convert --version
 
 The examples below use `ct-convert`; prefix it with `uv run` from the checkout.
 A release wheel can instead be installed in a Python 3.13+ virtual environment
-with pip. These instructions describe release **1.2.2**. No ROM or emulator is needed for SNES/DS
+with pip. These instructions describe release **1.3.0**. No ROM or emulator is needed for SNES/DS
 conversion. Supply your own normal battery saves, not emulator states.
 
 ## Continue on the other version
@@ -119,9 +119,12 @@ Validation includes native paired saves, automated load/save/reload, targeted pl
 through story consumers, endings and DS-only returns, and the owner's real SNES
 and DS saves. The [M47 check](docs/implementation/m47-shape-validation.md)
 reproduces **944 frozen cases** and the full corpus return sweep. These checks
-do not prove every route plays correctly. Online Steam Cloud reconciliation and
-native Windows/Deck imports remain open (M40). Windows evidence is CI only. Real hardware and
-emulators other than the declared test cores have not been verified.
+do not prove every route plays correctly. On Windows, the command, the page and one
+converted save in the Steam game were checked on a real PC, and that save was followed
+through Steam Cloud to a second machine
+([record](docs/implementation/m40-windows-cloud-validation.md)); Steam Deck is
+unverified. Real hardware and emulators other than the declared test cores have not
+been verified.
 
 The [browser page](https://chrono-trigger-save-transport.vercel.app) converts
 SNES/DS locally without uploading saves, with the same engine as this release. See the

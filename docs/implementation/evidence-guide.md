@@ -170,8 +170,12 @@ Other game versions: M32, M33 and M36, closed October 25, 2026.
 
 Bounded DS ↔ Steam conversion, recorded October 25–28, 2026. Records are listed roughly
 in the order the work was done; an entry marked historical is superseded by later ones.
-Milestone M40 (Steam Cloud and native Windows/Deck imports) is planned in
-[windows-verification.md](../../plans/windows-verification.md).
+Milestone M40 closed December 3, 2026:
+
+- [M40 Windows and Steam Cloud](m40-windows-cloud-validation.md): the command and the
+  page on a Windows PC, one converted save played in the Steam game there, its trip
+  through Steam Cloud to a Linux machine and back, two conflict choices and a snapshot
+  recovery; Steam Deck untested. [Plan](../../plans/windows-verification.md).
 
 ### Container, adapter and native controls (M37–M38)
 
